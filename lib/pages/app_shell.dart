@@ -3,6 +3,7 @@ import 'package:ez_expense/constants/page_paddings.dart';
 import 'package:ez_expense/constants/text_styles.dart';
 import 'package:ez_expense/pages/home_page.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key});
@@ -11,13 +12,16 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: NavigationDrawer(
+        header: _NavigationDrawerHeader(),
+        footer: _NavigationDrawerFooter(),
         // MARK: temp destinations
         children: [
-          _NavigationDrawerHeader(),
+          SizedBox(height: 4),
           NavigationDrawerDestination(
             icon: Icon(Icons.home_rounded),
             label: Text("Home"),
           ),
+          SizedBox(height: 4),
           NavigationDrawerDestination(
             icon: Icon(Icons.temple_hindu),
             label: Text("Expenses"),
@@ -25,6 +29,39 @@ class AppShell extends StatelessWidget {
         ],
       ),
       body: HomePage(),
+    );
+  }
+}
+
+class _NavigationDrawerFooter extends StatelessWidget {
+  const _NavigationDrawerFooter();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<PackageInfo>(
+      future: PackageInfo.fromPlatform(),
+      builder: (context, snapshot) {
+        return Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              if (snapshot.hasData)
+                Text(
+                  "EzExpense v.${snapshot.data!.version}",
+                  style: KTextStyles.medium16.copyWith(
+                    color: KColors.grayLightText,
+                  ),
+                ),
+              Text(
+                "Contact Developer",
+                style: KTextStyles.regular10.copyWith(
+                  color: KColors.grayLightText,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
