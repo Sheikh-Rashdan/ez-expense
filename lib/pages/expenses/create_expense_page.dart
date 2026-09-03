@@ -1,4 +1,5 @@
 import 'package:ez_expense/constants/colors.dart';
+import 'package:ez_expense/constants/hero_tags.dart';
 import 'package:ez_expense/constants/page_paddings.dart';
 import 'package:ez_expense/constants/text_styles.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
@@ -131,7 +132,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                   spacing: KPagePaddings.columnGroupedSpacing,
                   children: [
                     Hero(
-                      tag: "Add",
+                      tag: KHeroTags.addExpenseButton,
                       child: PrimaryButton(
                         label: Text(
                           "Add Expense",

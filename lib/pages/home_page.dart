@@ -1,4 +1,5 @@
 import 'package:ez_expense/constants/colors.dart';
+import 'package:ez_expense/constants/hero_tags.dart';
 import 'package:ez_expense/constants/page_paddings.dart';
 import 'package:ez_expense/constants/text_styles.dart';
 import 'package:ez_expense/pages/expenses/create_expense_page.dart';
@@ -33,7 +34,7 @@ class HomePage extends StatelessWidget {
             children: [
               // TODO: change tag use constants
               Hero(
-                tag: "Add",
+                tag: KHeroTags.addExpenseButton,
                 child: PrimaryButton(
                   label: Text("Add Expense", style: KTextStyles.regular22),
                   icon: Icon(
