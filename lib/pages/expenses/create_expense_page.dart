@@ -53,10 +53,11 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
           vertical: KPagePaddings.columnSpacing,
         ),
         child: SingleChildScrollView(
+          clipBehavior: Clip.none,
           physics: BouncingScrollPhysics(),
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: MediaQuery.sizeOf(context).height,
+              minHeight: MediaQuery.sizeOf(context).height * 0.8,
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
