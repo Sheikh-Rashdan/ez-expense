@@ -28,6 +28,23 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   @override
   Widget build(BuildContext context) {
+    final tempCategoryList = [
+      "-",
+      "id1",
+      "id2",
+      "id3",
+      "id4",
+      "id5",
+      "id6",
+      "id7",
+      "id8",
+      "id9",
+      "id10",
+      "id11",
+      "id12",
+      "id13",
+    ];
+
     return Scaffold(
       appBar: AppBar(title: Text("Create Expense")),
       body: Padding(
@@ -37,134 +54,136 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         ),
         child: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: KPagePaddings.columnSpacing,
-            children: [
-              if (!widget.isEditing) ExpenseTemplateCard(),
-              WhiteCard(
-                child: Column(
-                  spacing: 10,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: KColors.greenPrimary2,
-                        borderRadius: BorderRadius.circular(10),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.sizeOf(context).height,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KPagePaddings.columnSpacing,
+              children: [
+                if (!widget.isEditing) ExpenseTemplateCard(),
+                WhiteCard(
+                  child: Column(
+                    spacing: 10,
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          color: KColors.greenPrimary2,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          children: [
+                            Text("Amount", style: KTextStyles.regular28),
+                            _AmountField(amountController: _amountController),
+                          ],
+                        ),
                       ),
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        children: [
-                          Text("Amount", style: KTextStyles.regular28),
-                          _AmountField(amountController: _amountController),
-                        ],
+                      Padding(
+                        padding: const EdgeInsetsGeometry.symmetric(
+                          horizontal: 10,
+                        ),
+                        child: DropdownButton<String>(
+                          items: tempCategoryList
+                              .map(
+                                (categoryName) => DropdownMenuItem<String>(
+                                  value: categoryName,
+                                  child: Text(categoryName),
+                                ),
+                              )
+                              .toList(),
+                          selectedItemBuilder: (context) => tempCategoryList
+                              .map(
+                                (categoryName) => _CategoryDisplayWidget(
+                                  categoryName: categoryName,
+                                ),
+                              )
+                              .toList(),
+                          value: _selectedCategoryId,
+                          style: KTextStyles.regular22.copyWith(
+                            color: KColors.grayLightText,
+                          ),
+                          menuMaxHeight: 400,
+                          isExpanded: true,
+                          hint: Text("Category"),
+                          alignment: AlignmentGeometry.center,
+                          underline: Container(
+                            height: 1,
+                            color: KColors.grayLightText,
+                          ),
+                          onChanged: (String? categoryId) {
+                            setState(() {
+                              _selectedCategoryId = categoryId != "-"
+                                  ? categoryId
+                                  : null;
+                            });
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: KPagePaddings.columnGroupedSpacing,
+                  children: [
+                    Hero(
+                      tag: "Add",
+                      child: PrimaryButton(
+                        label: Text(
+                          "Add Expense",
+                          style: KTextStyles.regular22,
+                        ),
+                        icon: Icon(
+                          Icons.add_circle_rounded,
+                          size: KTextStyles.regular22.fontSize,
+                        ),
+                        onPressed: () {},
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsetsGeometry.symmetric(
-                        horizontal: 10,
+                    PrimaryButton(
+                      label: Text(
+                        "Repeat Last Expense",
+                        style: KTextStyles.regular22,
                       ),
-                      child: DropdownButton<String>(
-                        items:
-                            [
-                                  "-",
-                                  "id1",
-                                  "id2",
-                                  "id3",
-                                  "id4",
-                                  "id5",
-                                  "id6",
-                                  "id7",
-                                  "id8",
-                                  "id9",
-                                  "id10",
-                                  "id11",
-                                  "id12",
-                                  "id13",
-                                ]
-                                .map(
-                                  (value) => DropdownMenuItem<String>(
-                                    value: value,
-                                    child: Text(value),
-                                  ),
-                                )
-                                .toList(),
-                        selectedItemBuilder: (context) =>
-                            [
-                                  "-",
-                                  "id1",
-                                  "id2",
-                                  "id3",
-                                  "id4",
-                                  "id5",
-                                  "id6",
-                                  "id7",
-                                  "id8",
-                                  "id9",
-                                  "id10",
-                                  "id11",
-                                  "id12",
-                                  "id13",
-                                ]
-                                .map(
-                                  (value) => Center(
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      spacing: 10,
-                                      children: [
-                                        Icon(
-                                          Icons.category_rounded,
-                                          color: Colors.pink,
-                                        ),
-                                        Text(
-                                          value.toUpperCase(),
-                                          style: KTextStyles.regular22.copyWith(
-                                            color: Colors.pink,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                                .toList(),
-                        value: _selectedCategoryId,
-                        style: KTextStyles.regular22.copyWith(
-                          color: KColors.grayLightText,
-                        ),
-                        menuMaxHeight: 500,
-                        isExpanded: true,
-                        hint: Text("Category"),
-                        alignment: AlignmentGeometry.center,
-                        underline: Container(
-                          height: 1,
-                          color: KColors.grayLightText,
-                        ),
-                        onChanged: (String? categoryId) {
-                          setState(() {
-                            _selectedCategoryId = categoryId != "-"
-                                ? categoryId
-                                : null;
-                          });
-                        },
+                      icon: Icon(
+                        Icons.reply_all_rounded,
+                        size: KTextStyles.regular22.fontSize,
                       ),
+                      color: KColors.yellowSecondary2,
+                      onPressed: () {},
                     ),
                   ],
                 ),
-              ),
-              Hero(
-                tag: "Add",
-                child: PrimaryButton(
-                  label: Text("Add Expense", style: KTextStyles.regular22),
-                  icon: Icon(
-                    Icons.add_circle_rounded,
-                    size: KTextStyles.regular22.fontSize,
-                  ),
-                  onPressed: () {},
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _CategoryDisplayWidget extends StatelessWidget {
+  const _CategoryDisplayWidget({required this.categoryName});
+
+  final String categoryName;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 10,
+        children: [
+          Icon(Icons.category_rounded, color: Colors.pink),
+          Text(
+            categoryName.toUpperCase(),
+            style: KTextStyles.regular22.copyWith(color: Colors.pink),
+          ),
+        ],
       ),
     );
   }
