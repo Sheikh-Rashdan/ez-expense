@@ -7,17 +7,19 @@ class PrimaryButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.color = KColors.greenPrimary2,
   });
 
   final Widget label;
   final Widget icon;
   final VoidCallback? onPressed;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return FilledButton.icon(
       style: FilledButton.styleFrom(
-        backgroundColor: KColors.greenPrimary2,
+        backgroundColor: color,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       ),
       onPressed: onPressed,
