@@ -87,34 +87,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                         padding: const EdgeInsetsGeometry.symmetric(
                           horizontal: 10,
                         ),
-                        child: DropdownButton<String>(
-                          items: tempCategoryList
-                              .map(
-                                (categoryName) => DropdownMenuItem<String>(
-                                  value: categoryName,
-                                  child: Text(categoryName),
-                                ),
-                              )
-                              .toList(),
-                          selectedItemBuilder: (context) => tempCategoryList
-                              .map(
-                                (categoryName) => _CategoryDisplayWidget(
-                                  categoryName: categoryName,
-                                ),
-                              )
-                              .toList(),
-                          value: _selectedCategoryId,
-                          style: KTextStyles.regular22.copyWith(
-                            color: KColors.grayLightText,
-                          ),
-                          menuMaxHeight: 400,
-                          isExpanded: true,
-                          hint: Text("Category"),
-                          alignment: AlignmentGeometry.center,
-                          underline: Container(
-                            height: 1,
-                            color: KColors.grayLightText,
-                          ),
+                        child: _CategoryDropdownButton(
+                          categoryList: tempCategoryList,
+                          selectedCategoryId: _selectedCategoryId,
                           onChanged: (String? categoryId) {
                             setState(() {
                               _selectedCategoryId = categoryId != "-"
@@ -164,6 +139,46 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _CategoryDropdownButton extends StatelessWidget {
+  const _CategoryDropdownButton({
+    required this.categoryList,
+    required this.selectedCategoryId,
+    this.onChanged,
+  });
+
+  final List<String> categoryList;
+  final String? selectedCategoryId;
+  final ValueChanged<String?>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return DropdownButton<String>(
+      items: categoryList
+          .map(
+            (categoryName) => DropdownMenuItem<String>(
+              value: categoryName,
+              child: Text(categoryName),
+            ),
+          )
+          .toList(),
+      selectedItemBuilder: (context) => categoryList
+          .map(
+            (categoryName) =>
+                _CategoryDisplayWidget(categoryName: categoryName),
+          )
+          .toList(),
+      value: selectedCategoryId,
+      style: KTextStyles.regular22.copyWith(color: KColors.grayLightText),
+      menuMaxHeight: 400,
+      isExpanded: true,
+      hint: Text("Category"),
+      alignment: AlignmentGeometry.center,
+      underline: Container(height: 1, color: KColors.grayLightText),
+      onChanged: onChanged,
     );
   }
 }
