@@ -27,6 +27,13 @@ class AppbarContainer extends StatelessWidget {
             bottom: Radius.elliptical(50, 30),
           ),
         ),
+        shadows: [
+          BoxShadow(
+            offset: Offset(0, 4),
+            blurRadius: 10,
+            color: KColors.shadow,
+          ),
+        ],
       ),
       padding: EdgeInsets.only(
         right: 24,
