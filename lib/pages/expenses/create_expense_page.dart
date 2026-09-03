@@ -62,6 +62,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       "Mandify",
     ];
 
+    // TODO:  implement isEditing to fill fields
+    // TODO:  implement filling from templates
+    // TODO:  implement repeat last expense
+    // TODO:  make page scroll to bottom when clicking merchant field
     return Scaffold(
       appBar: AppBar(title: Text("Create Expense")),
       body: Padding(
