@@ -226,18 +226,16 @@ class _AmountFieldState extends State<_AmountField> {
       textDirection: TextDirection.ltr,
     )..layout();
 
-    return painter.width + 50;
+    return painter.width + 36;
   }
 
   @override
   Widget build(BuildContext context) {
+    final Color activeColor = widget._amountController.text.isEmpty
+        ? KColors.greenPrimary3
+        : KColors.whiteText;
     final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
-      borderSide: BorderSide(
-        width: 2,
-        color: widget._amountController.text.isEmpty
-            ? KColors.greenPrimary3
-            : KColors.whiteText,
-      ),
+      borderSide: BorderSide(width: 2, color: activeColor),
     );
 
     return Center(
@@ -247,7 +245,7 @@ class _AmountFieldState extends State<_AmountField> {
           controller: widget._amountController,
           decoration: InputDecoration(
             prefixText: "₹ ",
-            prefixStyle: KTextStyles.regular36,
+            prefixStyle: KTextStyles.regular36.copyWith(color: activeColor),
             hintText: "0",
             hintStyle: KTextStyles.regular36.copyWith(
               color: KColors.greenPrimary3,
