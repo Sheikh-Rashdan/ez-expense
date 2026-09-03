@@ -310,7 +310,7 @@ class _CategoryDropdownButton extends StatelessWidget {
           )
           .toList(),
       value: selectedCategoryId,
-      style: KTextStyles.regular22.copyWith(color: KColors.grayLightText),
+      style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
       menuMaxHeight: 400,
       isExpanded: true,
       hint: Padding(
