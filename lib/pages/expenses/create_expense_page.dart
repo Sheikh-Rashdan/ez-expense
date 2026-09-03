@@ -19,11 +19,21 @@ class CreateExpensePage extends StatefulWidget {
 
 class _CreateExpensePageState extends State<CreateExpensePage> {
   final TextEditingController _amountController = TextEditingController();
+  final TextEditingController _merchantController = TextEditingController();
+  late FocusNode _merchantFocusNode;
   String? _selectedCategoryId;
+
+  @override
+  void initState() {
+    super.initState();
+    _merchantFocusNode = FocusNode();
+  }
 
   @override
   void dispose() {
     _amountController.dispose();
+    _merchantController.dispose();
+    _merchantFocusNode.dispose();
     super.dispose();
   }
 
@@ -44,6 +54,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       "id11",
       "id12",
       "id13",
+    ];
+    final tempMerchantNames = [
+      "Hungry House",
+      "Taco House",
+      "Butterfly Cafe",
+      "Mandify",
     ];
 
     return Scaffold(
@@ -83,20 +99,30 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                           ],
                         ),
                       ),
+                      SizedBox(),
                       Padding(
                         padding: const EdgeInsetsGeometry.symmetric(
                           horizontal: 10,
                         ),
-                        child: _CategoryDropdownButton(
-                          categoryList: tempCategoryList,
-                          selectedCategoryId: _selectedCategoryId,
-                          onChanged: (String? categoryId) {
-                            setState(() {
-                              _selectedCategoryId = categoryId != "-"
-                                  ? categoryId
-                                  : null;
-                            });
-                          },
+                        child: Column(
+                          children: [
+                            _CategoryDropdownButton(
+                              categoryList: tempCategoryList,
+                              selectedCategoryId: _selectedCategoryId,
+                              onChanged: (String? categoryId) {
+                                setState(() {
+                                  _selectedCategoryId = categoryId != "-"
+                                      ? categoryId
+                                      : null;
+                                });
+                              },
+                            ),
+                            _MerchantAutocompleteField(
+                              tempMerchantNames: tempMerchantNames,
+                              textEditingController: _merchantController,
+                              focusNode: _merchantFocusNode,
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -136,6 +162,114 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _MerchantAutocompleteField extends StatelessWidget {
+  const _MerchantAutocompleteField({
+    required this.tempMerchantNames,
+    required this.textEditingController,
+    required this.focusNode,
+  });
+
+  final List<String> tempMerchantNames;
+  final TextEditingController textEditingController;
+  final FocusNode focusNode;
+
+  @override
+  Widget build(BuildContext context) {
+    return Autocomplete<String>(
+      textEditingController: textEditingController,
+      focusNode: focusNode,
+      optionsBuilder: (TextEditingValue textEditingValue) {
+        final String lowerCaseText = textEditingValue.text.toLowerCase();
+        if (lowerCaseText.isEmpty) {
+          return const Iterable<String>.empty();
+        }
+        return tempMerchantNames.where(
+          (String name) => name.toLowerCase().contains(lowerCaseText),
+        );
+      },
+      fieldViewBuilder:
+          (
+            BuildContext context,
+            TextEditingController controller,
+            FocusNode focusNode,
+            VoidCallback onFieldSubmitted,
+          ) => TextField(
+            controller: controller,
+            focusNode: focusNode,
+            style: KTextStyles.regular22.copyWith(color: KColors.grayLightText),
+            textAlign: TextAlign.center,
+            decoration: InputDecoration(
+              hintText: "Merchant",
+              hintStyle: KTextStyles.regular22.copyWith(
+                color: KColors.grayLightText,
+              ),
+              focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(color: KColors.grayLightText),
+              ),
+            ),
+          ),
+      optionsViewBuilder: (context, onSelected, options) =>
+          _MerchantAutocompleteOptionsBuilder(
+            onSelected: onSelected,
+            options: options,
+          ),
+    );
+  }
+}
+
+class _MerchantAutocompleteOptionsBuilder extends StatelessWidget {
+  const _MerchantAutocompleteOptionsBuilder({
+    required this.onSelected,
+    required this.options,
+  });
+
+  final ValueChanged<String> onSelected;
+  final Iterable<String> options;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topLeft,
+      child: Material(
+        elevation: 4,
+        borderRadius: BorderRadius.circular(4),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 250, maxWidth: 400),
+          child: ListView.builder(
+            padding: EdgeInsets.zero,
+            shrinkWrap: true,
+            itemCount: options.length,
+            itemBuilder: (context, index) {
+              final String merchantName = options.elementAt(index);
+
+              return InkWell(
+                onTap: () => onSelected(merchantName),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    children: [
+                      const SizedBox(width: 12),
+                      Text(
+                        merchantName,
+                        style: KTextStyles.regular16.copyWith(
+                          color: KColors.grayLightText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
           ),
         ),
       ),
