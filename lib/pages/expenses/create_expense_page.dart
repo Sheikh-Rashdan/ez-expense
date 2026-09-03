@@ -175,7 +175,13 @@ class _CategoryDropdownButton extends StatelessWidget {
       style: KTextStyles.regular22.copyWith(color: KColors.grayLightText),
       menuMaxHeight: 400,
       isExpanded: true,
-      hint: Text("Category"),
+      hint: Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Text(
+          "Category",
+          style: KTextStyles.regular22.copyWith(color: KColors.grayLightText),
+        ),
+      ),
       alignment: AlignmentGeometry.center,
       underline: Container(height: 1, color: KColors.grayLightText),
       onChanged: onChanged,
@@ -190,7 +196,9 @@ class _CategoryDisplayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return Container(
+      alignment: Alignment.center,
+      margin: EdgeInsets.only(bottom: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 10,
