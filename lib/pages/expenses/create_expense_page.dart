@@ -214,6 +214,15 @@ class _AmountFieldState extends State<_AmountField> {
 
   @override
   Widget build(BuildContext context) {
+    final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
+      borderSide: BorderSide(
+        width: 2,
+        color: widget._amountController.text.isEmpty
+            ? KColors.greenPrimary3
+            : KColors.whiteText,
+      ),
+    );
+
     return Center(
       child: SizedBox(
         width: _getAmountWidth(),
@@ -227,6 +236,8 @@ class _AmountFieldState extends State<_AmountField> {
               color: KColors.greenPrimary3,
             ),
             floatingLabelBehavior: FloatingLabelBehavior.always,
+            enabledBorder: textFieldBorder,
+            focusedBorder: textFieldBorder,
           ),
           style: KTextStyles.regular36,
           keyboardType: TextInputType.numberWithOptions(decimal: true),
