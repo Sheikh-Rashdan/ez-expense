@@ -101,7 +101,7 @@ class HomePage extends StatelessWidget {
                       ),
                     ),
                     child: VerticalListView(
-                      height: 240,
+                      height: 230,
                       itemCount: 5,
                       itemBuilder: (context, index) {
                         return _RecentExpenseCard();
