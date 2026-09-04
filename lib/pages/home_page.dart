@@ -17,6 +17,12 @@ import 'package:flutter/material.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
+  void _onAddExpensePressed(BuildContext context) {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => CreateExpensePage()));
+  }
+
   @override
   Widget build(BuildContext context) {
     return SliverPageColumn(
@@ -41,13 +47,7 @@ class HomePage extends StatelessWidget {
                     Icons.add_circle_rounded,
                     size: KTextStyles.regular22.fontSize,
                   ),
-                  onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => CreateExpensePage(),
-                      ),
-                    );
-                  },
+                  onPressed: () => _onAddExpensePressed(context),
                 ),
               ),
               ExpenseTemplateCard(),
@@ -182,6 +182,15 @@ class _WeekBarChart extends StatefulWidget {
 class _WeekBarChartState extends State<_WeekBarChart> {
   int? selectedGroup;
 
+  void _touchCallback(FlTouchEvent event, BarTouchResponse? response) {
+    if (event is FlTapDownEvent && response?.spot != null) {
+      setState(() {
+        final index = response!.spot!.touchedBarGroupIndex;
+        selectedGroup = selectedGroup == index ? null : index;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -217,14 +226,7 @@ class _WeekBarChartState extends State<_WeekBarChart> {
           alignment: BarChartAlignment.spaceBetween,
           barTouchData: BarTouchData(
             handleBuiltInTouches: false,
-            touchCallback: (event, response) {
-              if (event is FlTapDownEvent && response?.spot != null) {
-                setState(() {
-                  final index = response!.spot!.touchedBarGroupIndex;
-                  selectedGroup = selectedGroup == index ? null : index;
-                });
-              }
-            },
+            touchCallback: _touchCallback,
             touchTooltipData: BarTouchTooltipData(
               getTooltipColor: (group) =>
                   KColors.yellowSecondary2.withValues(alpha: 0.75),

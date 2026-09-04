@@ -37,6 +37,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     super.dispose();
   }
 
+  void _setCategoryNull(String? categoryId) {
+    setState(() {
+      _selectedCategoryId = categoryId != "-" ? categoryId : null;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final tempCategoryList = [
@@ -113,13 +119,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                             _CategoryDropdownButton(
                               categoryList: tempCategoryList,
                               selectedCategoryId: _selectedCategoryId,
-                              onChanged: (String? categoryId) {
-                                setState(() {
-                                  _selectedCategoryId = categoryId != "-"
-                                      ? categoryId
-                                      : null;
-                                });
-                              },
+                              onChanged: _setCategoryNull,
                             ),
                             _MerchantAutocompleteField(
                               tempMerchantNames: tempMerchantNames,
