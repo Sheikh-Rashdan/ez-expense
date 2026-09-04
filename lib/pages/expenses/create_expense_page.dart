@@ -405,7 +405,6 @@ class _AmountFieldState extends State<_AmountField> {
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
           ],
-          autofocus: true,
           onChanged: (_) {
             setState(() {});
           },
