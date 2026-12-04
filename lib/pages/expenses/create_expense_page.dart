@@ -5,6 +5,7 @@ import 'package:ez_expense/constants/text_styles.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
+import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -81,94 +82,77 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
           horizontal: KPagePaddings.horizontalMargin,
           vertical: KPagePaddings.columnSpacing,
         ),
-        child: SingleChildScrollView(
-          clipBehavior: Clip.none,
-          physics: BouncingScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: MediaQuery.sizeOf(context).height * 0.8,
+        child: ContentColumn(
+          children: [
+            if (!widget.isEditing) ExpenseTemplateCard(),
+            WhiteCard(
+              child: Column(
+                spacing: 10,
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      color: KColors.greenPrimary2,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      children: [
+                        Text("Amount", style: KTextStyles.regular28),
+                        _AmountField(amountController: _amountController),
+                      ],
+                    ),
+                  ),
+                  SizedBox(),
+                  Padding(
+                    padding: const EdgeInsetsGeometry.symmetric(horizontal: 10),
+                    child: Column(
+                      children: [
+                        _CategoryDropdownButton(
+                          categoryList: tempCategoryList,
+                          selectedCategoryId: _selectedCategoryId,
+                          onChanged: _setCategoryNull,
+                        ),
+                        _MerchantAutocompleteField(
+                          tempMerchantNames: tempMerchantNames,
+                          textEditingController: _merchantController,
+                          focusNode: _merchantFocusNode,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+            Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: KPagePaddings.columnSpacing,
+              spacing: KPagePaddings.columnGroupedSpacing,
               children: [
-                if (!widget.isEditing) ExpenseTemplateCard(),
-                WhiteCard(
-                  child: Column(
-                    spacing: 10,
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          color: KColors.greenPrimary2,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: const EdgeInsets.all(20),
-                        child: Column(
-                          children: [
-                            Text("Amount", style: KTextStyles.regular28),
-                            _AmountField(amountController: _amountController),
-                          ],
-                        ),
-                      ),
-                      SizedBox(),
-                      Padding(
-                        padding: const EdgeInsetsGeometry.symmetric(
-                          horizontal: 10,
-                        ),
-                        child: Column(
-                          children: [
-                            _CategoryDropdownButton(
-                              categoryList: tempCategoryList,
-                              selectedCategoryId: _selectedCategoryId,
-                              onChanged: _setCategoryNull,
-                            ),
-                            _MerchantAutocompleteField(
-                              tempMerchantNames: tempMerchantNames,
-                              textEditingController: _merchantController,
-                              focusNode: _merchantFocusNode,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                Hero(
+                  tag: KHeroTags.addExpenseButton,
+                  child: PrimaryButton(
+                    label: Text("Add Expense", style: KTextStyles.regular22),
+                    icon: Icon(
+                      Icons.add_circle_rounded,
+                      size: KTextStyles.regular22.fontSize,
+                    ),
+                    onPressed: () {},
                   ),
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: KPagePaddings.columnGroupedSpacing,
-                  children: [
-                    Hero(
-                      tag: KHeroTags.addExpenseButton,
-                      child: PrimaryButton(
-                        label: Text(
-                          "Add Expense",
-                          style: KTextStyles.regular22,
-                        ),
-                        icon: Icon(
-                          Icons.add_circle_rounded,
-                          size: KTextStyles.regular22.fontSize,
-                        ),
-                        onPressed: () {},
-                      ),
-                    ),
-                    PrimaryButton(
-                      label: Text(
-                        "Repeat Last Expense",
-                        style: KTextStyles.regular22,
-                      ),
-                      icon: Icon(
-                        Icons.reply_all_rounded,
-                        size: KTextStyles.regular22.fontSize,
-                      ),
-                      color: KColors.yellowSecondary2,
-                      onPressed: () {},
-                    ),
-                  ],
+                PrimaryButton(
+                  label: Text(
+                    "Repeat Last Expense",
+                    style: KTextStyles.regular22,
+                  ),
+                  icon: Icon(
+                    Icons.reply_all_rounded,
+                    size: KTextStyles.regular22.fontSize,
+                  ),
+                  color: KColors.yellowSecondary2,
+                  onPressed: () {},
                 ),
               ],
             ),
-          ),
+          ],
         ),
       ),
     );
