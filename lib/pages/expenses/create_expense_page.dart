@@ -171,6 +171,11 @@ class _DescriptionTextbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final OutlineInputBorder textFieldBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+    );
+
     return Padding(
       padding: EdgeInsetsGeometry.directional(top: 15),
       child: TextField(
@@ -182,14 +187,8 @@ class _DescriptionTextbox extends StatelessWidget {
           labelStyle: KTextStyles.regular16.copyWith(
             color: KColors.grayLightText,
           ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(width: 1.5, color: KColors.grayLightText),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(width: 1.5, color: KColors.grayLightText),
-          ),
+          enabledBorder: textFieldBorder,
+          focusedBorder: textFieldBorder,
         ),
       ),
     );
@@ -209,6 +208,10 @@ class _MerchantAutocompleteField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
+      borderSide: BorderSide(color: KColors.grayLight),
+    );
+
     return Autocomplete<String>(
       textEditingController: textEditingController,
       focusNode: focusNode,
@@ -237,9 +240,8 @@ class _MerchantAutocompleteField extends StatelessWidget {
               hintStyle: KTextStyles.regular22.copyWith(
                 color: KColors.grayLightText,
               ),
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: KColors.grayLightText),
-              ),
+              enabledBorder: textFieldBorder,
+              focusedBorder: textFieldBorder,
             ),
           ),
       optionsViewBuilder: (context, onSelected, options) =>
@@ -344,7 +346,7 @@ class _CategoryDropdownButton extends StatelessWidget {
         ),
       ),
       alignment: AlignmentGeometry.center,
-      underline: Container(height: 1, color: KColors.grayLightText),
+      underline: Container(height: 1, color: KColors.grayLight),
       onChanged: onChanged,
     );
   }
