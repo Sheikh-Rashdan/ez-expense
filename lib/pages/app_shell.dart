@@ -58,6 +58,7 @@ class _NavigationDrawerFooter extends StatelessWidget {
                   color: KColors.grayLightText,
                 ),
               ),
+              SizedBox(height: 10),
             ],
           ),
         );
