@@ -73,7 +73,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     // TODO:  implement repeat last expense
     // TODO:  make page scroll to bottom when clicking merchant field
     return Scaffold(
-      appBar: AppBar(title: Text("Create Expense")),
+      appBar: AppBar(
+        title: Text("${widget.isEditing ? "Edit" : "Create"} Expense"),
+      ),
       body: Padding(
         padding: const EdgeInsetsGeometry.symmetric(
           horizontal: KPagePaddings.horizontalMargin,
