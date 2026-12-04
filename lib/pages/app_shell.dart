@@ -23,7 +23,7 @@ class AppShell extends StatelessWidget {
           ),
           SizedBox(height: 4),
           NavigationDrawerDestination(
-            icon: Icon(Icons.temple_hindu),
+            icon: Icon(Icons.account_balance_wallet_rounded),
             label: Text("Expenses"),
           ),
         ],
