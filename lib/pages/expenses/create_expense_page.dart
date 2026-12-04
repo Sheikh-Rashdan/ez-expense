@@ -21,6 +21,7 @@ class CreateExpensePage extends StatefulWidget {
 class _CreateExpensePageState extends State<CreateExpensePage> {
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _merchantController = TextEditingController();
+  final TextEditingController _descriptionController = TextEditingController();
   late FocusNode _merchantFocusNode;
   String? _selectedCategoryId;
 
@@ -34,6 +35,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   void dispose() {
     _amountController.dispose();
     _merchantController.dispose();
+    _descriptionController.dispose();
     _merchantFocusNode.dispose();
     super.dispose();
   }
@@ -117,6 +119,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                           textEditingController: _merchantController,
                           focusNode: _merchantFocusNode,
                         ),
+                        _DescriptionTextbox(
+                          descriptionController: _descriptionController,
+                        ),
                       ],
                     ),
                   ),
@@ -153,6 +158,38 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
               ],
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DescriptionTextbox extends StatelessWidget {
+  const _DescriptionTextbox({required this.descriptionController});
+
+  final TextEditingController descriptionController;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsetsGeometry.directional(top: 15),
+      child: TextField(
+        controller: descriptionController,
+        style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
+        maxLines: 2,
+        decoration: InputDecoration(
+          labelText: "Description",
+          labelStyle: KTextStyles.regular16.copyWith(
+            color: KColors.grayLightText,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide(width: 1.5, color: KColors.grayLightText),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide(width: 1.5, color: KColors.grayLightText),
+          ),
         ),
       ),
     );
