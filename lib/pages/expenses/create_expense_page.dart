@@ -135,7 +135,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                 Hero(
                   tag: KHeroTags.addExpenseButton,
                   child: PrimaryButton(
-                    label: Text("Add Expense", style: KTextStyles.regular22),
+                    label: Text(
+                      "${widget.isEditing ? "Edit" : "Add"} Expense",
+                      style: KTextStyles.regular22,
+                    ),
                     icon: Icon(
                       Icons.add_circle_rounded,
                       size: KTextStyles.regular22.fontSize,
