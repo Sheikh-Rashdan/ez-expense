@@ -2,6 +2,7 @@ import 'package:ez_expense/constants/colors.dart';
 import 'package:ez_expense/constants/hero_tags.dart';
 import 'package:ez_expense/constants/page_paddings.dart';
 import 'package:ez_expense/constants/text_styles.dart';
+import 'package:ez_expense/pages/categories/create_category_page.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
@@ -44,6 +45,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     setState(() {
       _selectedCategoryId = categoryId != "-" ? categoryId : null;
     });
+  }
+
+  void _onCategoryPlusPressed(BuildContext context) {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => CreateCategoryPage()));
   }
 
   @override
@@ -109,10 +116,37 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                     padding: const EdgeInsetsGeometry.symmetric(horizontal: 10),
                     child: Column(
                       children: [
-                        _CategoryDropdownButton(
-                          categoryList: tempCategoryList,
-                          selectedCategoryId: _selectedCategoryId,
-                          onChanged: _setCategoryNull,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width / 1.4,
+                              child: _CategoryDropdownButton(
+                                categoryList: tempCategoryList,
+                                selectedCategoryId: _selectedCategoryId,
+                                onChanged: _setCategoryNull,
+                              ),
+                            ),
+                            Padding(
+                              padding: EdgeInsetsGeometry.only(
+                                bottom: 12,
+                                right: 4,
+                              ),
+                              child: IconButton.filled(
+                                style: FilledButton.styleFrom(
+                                  foregroundColor: KColors.whiteText,
+                                  backgroundColor: KColors.grayLightText,
+                                  tapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                onPressed: () =>
+                                    _onCategoryPlusPressed(context),
+                                icon: Icon(Icons.add_rounded),
+                                padding: EdgeInsets.zero,
+                                constraints: BoxConstraints(),
+                              ),
+                            ),
+                          ],
                         ),
                         _MerchantAutocompleteField(
                           tempMerchantNames: tempMerchantNames,
