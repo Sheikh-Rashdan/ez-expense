@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+
+class KCategory {
+  static const List<Color> colors = [
+    Color(0xFFE06528), // (Orange)
+    Color(0xFF389E47), // (Green)
+    Color(0xFF2B7DE9), // (Blue)
+    Color(0xFFC98A00), // (Yellow)
+    Color(0xFFD63E8A), // (Pink)
+    Color(0xFF8E54E9), // (Purple)
+    Color(0xFFE04352), // (Red)
+    Color(0xFF1B998B), // (Teal)
+    Color(0xFF7CB342), // (Lime)
+    Color(0xFF8090A3), // (Gray)
+    Color(0xFFC77F45), // (Brown)
+    Color(0xFFB9BE34), // (Olive)
+    Color(0xFFB238AA), // (Magenta)
+  ];
+
+  static const List<IconData> icons = [
+    Icons.restaurant_rounded,
+    Icons.home_rounded,
+    Icons.storefront,
+    Icons.local_grocery_store_rounded,
+    Icons.commute_rounded,
+    Icons.local_hospital_rounded,
+    Icons.checkroom_rounded,
+    Icons.sports_tennis_rounded,
+    Icons.celebration_rounded,
+    Icons.emoji_objects_rounded,
+    Icons.receipt_long,
+    Icons.construction_rounded,
+    Icons.emoji_emotions_rounded,
+    Icons.favorite_outlined,
+    Icons.inventory_2_rounded,
+    Icons.star_rounded,
+    Icons.pets_rounded,
+    Icons.work_rounded,
+    Icons.groups_rounded,
+    Icons.coffee_rounded,
+  ];
+}
