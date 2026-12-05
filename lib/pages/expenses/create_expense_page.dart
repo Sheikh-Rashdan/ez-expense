@@ -6,6 +6,7 @@ import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/pages/categories/create_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
@@ -46,6 +47,25 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _amountFocusNode.dispose();
     _merchantFocusNode.dispose();
     super.dispose();
+  }
+
+  void _onAddExpensePressed(BuildContext context) {
+    final double? amount = double.tryParse(_amountController.text.trim());
+    final String? categoryId = _selectedCategoryId;
+    final String description = _descriptionController.text.trim();
+    final String merchant = _merchantController.text.trim();
+
+    if (amount == null) {
+      _amountFocusNode.requestFocus();
+      return;
+    }
+
+    context.read<ExpenseProvider>().addExpense(
+      amount: amount,
+      categoryId: categoryId,
+      merchant: merchant.isEmpty ? null : merchant,
+      description: description.isEmpty ? null : description,
+    );
   }
 
   void _setCategoryNull(String? categoryId) {
@@ -175,7 +195,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                       Icons.add_circle_rounded,
                       size: KTextStyles.regular22.fontSize,
                     ),
-                    onPressed: () {},
+                    onPressed: () => _onAddExpensePressed(context),
                   ),
                 ),
                 PrimaryButton(
