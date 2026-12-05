@@ -2,11 +2,13 @@ import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class CreateCategoryPage extends StatefulWidget {
   const CreateCategoryPage({super.key, this.isEditing = false});
@@ -37,6 +39,28 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     _nameController.dispose();
     _nameFocusNode.dispose();
     super.dispose();
+  }
+
+  void _onAddCategoryPage(BuildContext context) {
+    final String categoryName = _nameController.text.trim();
+    final int colorIndex = _categoryColorIndex;
+    final int iconIndex = _categoryIconIndex;
+    final int? spendingGoal = _categorySpendingRatioSet
+        ? (_categorySpendingRatio * 3000)
+              .round() // TODO: replace constant
+        : null;
+
+    if (categoryName.isEmpty) {
+      _nameFocusNode.requestFocus();
+      return;
+    }
+
+    context.read<CategoryProvider>().addCategory(
+      name: categoryName,
+      colorIndex: colorIndex,
+      iconIndex: iconIndex,
+      spendingGoal: spendingGoal,
+    );
   }
 
   void _onCategorySpendingRatioCheckboxPressed() {
@@ -119,7 +143,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
                 Icons.add_circle_rounded,
                 size: KTextStyles.regular22.fontSize,
               ),
-              onPressed: () {},
+              onPressed: () => _onAddCategoryPage(context),
               color: KColors.purpleSecondary2,
             ),
           ],
