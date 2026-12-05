@@ -8,6 +8,7 @@ import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
 class CreateCategoryPage extends StatefulWidget {
@@ -292,7 +293,9 @@ class _LabelledWhiteCard extends StatelessWidget {
                           bool selected = currentIndex == selectedIndex;
                           return GestureDetector(
                             onTap: () => onPressed(currentIndex),
-                            child: Container(
+                            child: AnimatedContainer(
+                              duration: 300.ms,
+                              curve: Curves.easeOut,
                               margin: EdgeInsets.all(4),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(6),
@@ -314,6 +317,9 @@ class _LabelledWhiteCard extends StatelessWidget {
                                             Icons.check_rounded,
                                             size:
                                                 KTextStyles.regular36.fontSize,
+                                          ).animate().fadeIn(
+                                            duration: 300.ms,
+                                            curve: Curves.easeOut,
                                           )
                                         : null
                                   : Icon(
