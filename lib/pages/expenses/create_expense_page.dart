@@ -27,12 +27,14 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _merchantController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
+  late FocusNode _amountFocusNode;
   late FocusNode _merchantFocusNode;
   String? _selectedCategoryId;
 
   @override
   void initState() {
     super.initState();
+    _amountFocusNode = FocusNode();
     _merchantFocusNode = FocusNode();
   }
 
@@ -41,6 +43,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _amountController.dispose();
     _merchantController.dispose();
     _descriptionController.dispose();
+    _amountFocusNode.dispose();
     _merchantFocusNode.dispose();
     super.dispose();
   }
@@ -95,7 +98,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                     child: Column(
                       children: [
                         Text("Amount", style: KTextStyles.regular28),
-                        _AmountField(amountController: _amountController),
+                        _AmountField(
+                          amountController: _amountController,
+                          amountFocusNode: _amountFocusNode,
+                        ),
                       ],
                     ),
                   ),
@@ -427,9 +433,13 @@ class _CategoryDisplayWidget extends StatelessWidget {
 }
 
 class _AmountField extends StatefulWidget {
-  const _AmountField({required this._amountController});
+  const _AmountField({
+    required this.amountController,
+    required this.amountFocusNode,
+  });
 
-  final TextEditingController _amountController;
+  final TextEditingController amountController;
+  final FocusNode amountFocusNode;
 
   @override
   State<_AmountField> createState() => _AmountFieldState();
@@ -437,7 +447,7 @@ class _AmountField extends StatefulWidget {
 
 class _AmountFieldState extends State<_AmountField> {
   double _getAmountWidth() {
-    final String text = widget._amountController.text;
+    final String text = widget.amountController.text;
     final painter = TextPainter(
       text: TextSpan(
         text: text.isEmpty ? "0" : text,
@@ -451,7 +461,7 @@ class _AmountFieldState extends State<_AmountField> {
 
   @override
   Widget build(BuildContext context) {
-    final Color activeColor = widget._amountController.text.isEmpty
+    final Color activeColor = widget.amountController.text.isEmpty
         ? KColors.greenPrimary3
         : KColors.whiteText;
     final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
@@ -462,7 +472,8 @@ class _AmountFieldState extends State<_AmountField> {
       child: SizedBox(
         width: _getAmountWidth(),
         child: TextField(
-          controller: widget._amountController,
+          controller: widget.amountController,
+          focusNode: widget.amountFocusNode,
           decoration: InputDecoration(
             prefixText: "₹ ",
             prefixStyle: KTextStyles.regular36.copyWith(color: activeColor),
