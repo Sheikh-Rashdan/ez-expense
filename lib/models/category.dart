@@ -1,3 +1,5 @@
+import 'package:uuid/uuid.dart';
+
 class Category {
   final String id;
   String name;
@@ -8,14 +10,16 @@ class Category {
   DateTime updatedAt;
 
   Category({
-    required this.id,
+    String? id,
     required this.name,
     required this.colorIndex,
     required this.iconIndex,
     this.spendingGoal,
-    required this.createdAt,
+    DateTime? createdAt,
     DateTime? updatedAt,
-  }) : updatedAt = updatedAt ?? createdAt;
+  }) : createdAt = createdAt ?? DateTime.now(),
+       updatedAt = updatedAt ?? createdAt ?? DateTime.now(),
+       id = id ?? Uuid().v4();
 
   factory Category.fromJson(Map<String, dynamic> json) {
     return Category(
