@@ -15,4 +15,27 @@ class CategoryProvider with ChangeNotifier {
     _categoryList.addAll(KCategory.defaultCategories);
     notifyListeners();
   }
+
+  void addCategory({
+    String? id,
+    required String name,
+    required int colorIndex,
+    required int iconIndex,
+    int? spendingGoal,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) {
+    _categoryList.add(
+      Category(
+        id: id,
+        name: name,
+        colorIndex: colorIndex,
+        iconIndex: iconIndex,
+        spendingGoal: spendingGoal,
+        createdAt: createdAt,
+        updatedAt: updatedAt,
+      ),
+    );
+    notifyListeners();
+  }
 }
