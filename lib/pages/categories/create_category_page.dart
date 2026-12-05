@@ -19,14 +19,23 @@ class CreateCategoryPage extends StatefulWidget {
 
 class _CreateCategoryPageState extends State<CreateCategoryPage> {
   final TextEditingController _nameController = TextEditingController();
+  late FocusNode _nameFocusNode;
+
   bool _categorySpendingRatioSet = false;
   double _categorySpendingRatio = 0;
   int _categoryColorIndex = 0;
   int _categoryIconIndex = 0;
 
   @override
+  void initState() {
+    super.initState();
+    _nameFocusNode = FocusNode();
+  }
+
+  @override
   void dispose() {
     _nameController.dispose();
+    _nameFocusNode.dispose();
     super.dispose();
   }
 
@@ -71,7 +80,10 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
               child: Column(
                 spacing: KPagePaddings.columnGroupedSpacing,
                 children: [
-                  _NameTextField(nameController: _nameController),
+                  _NameTextField(
+                    nameController: _nameController,
+                    nameFocusNode: _nameFocusNode,
+                  ),
                   _CategorySpendingCard(
                     categorySpendingRatioSet: _categorySpendingRatioSet,
                     categorySpendingRatio: _categorySpendingRatio,
@@ -314,9 +326,13 @@ class _LabelledWhiteCard extends StatelessWidget {
 }
 
 class _NameTextField extends StatelessWidget {
-  const _NameTextField({required this._nameController});
+  const _NameTextField({
+    required this._nameController,
+    required this._nameFocusNode,
+  });
 
   final TextEditingController _nameController;
+  final FocusNode _nameFocusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -327,6 +343,7 @@ class _NameTextField extends StatelessWidget {
 
     return TextField(
       controller: _nameController,
+      focusNode: _nameFocusNode,
       style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
       decoration: InputDecoration(
         labelText: "Category Name",
