@@ -20,6 +20,8 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
   final TextEditingController _nameController = TextEditingController();
   bool categorySpendingRatioSet = false;
   double categorySpendingRatio = 0;
+  int categoryColorIndex = 0;
+  int categoryIconIndex = 0;
 
   @override
   void dispose() {
@@ -36,6 +38,18 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
   void _onCategorySpendingRatioSliderChange(double value) {
     setState(() {
       categorySpendingRatio = value;
+    });
+  }
+
+  void _onCategoryColorGridPressed(int index) {
+    setState(() {
+      categoryColorIndex = index;
+    });
+  }
+
+  void _onCategoryIconGridPressed(int index) {
+    setState(() {
+      categoryIconIndex = index;
     });
   }
 
