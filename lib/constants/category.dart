@@ -1,3 +1,4 @@
+import 'package:ez_expense/models/category.dart';
 import 'package:flutter/material.dart';
 
 class KCategory {
@@ -38,5 +39,12 @@ class KCategory {
     Icons.work_rounded,
     Icons.groups_rounded,
     Icons.coffee_rounded,
+  ];
+
+  static final List<Category> defaultCategories = [
+    Category(name: "Food", colorIndex: 6, iconIndex: 0),
+    Category(name: "Travel", colorIndex: 3, iconIndex: 4),
+    Category(name: "Groceries", colorIndex: 1, iconIndex: 0),
+    Category(name: "Fun", colorIndex: 5, iconIndex: 12),
   ];
 }
