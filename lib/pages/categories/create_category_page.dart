@@ -19,10 +19,10 @@ class CreateCategoryPage extends StatefulWidget {
 
 class _CreateCategoryPageState extends State<CreateCategoryPage> {
   final TextEditingController _nameController = TextEditingController();
-  bool categorySpendingRatioSet = false;
-  double categorySpendingRatio = 0;
-  int categoryColorIndex = 0;
-  int categoryIconIndex = 0;
+  bool _categorySpendingRatioSet = false;
+  double _categorySpendingRatio = 0;
+  int _categoryColorIndex = 0;
+  int _categoryIconIndex = 0;
 
   @override
   void dispose() {
@@ -32,25 +32,25 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
 
   void _onCategorySpendingRatioCheckboxPressed() {
     setState(() {
-      categorySpendingRatioSet = !categorySpendingRatioSet;
+      _categorySpendingRatioSet = !_categorySpendingRatioSet;
     });
   }
 
   void _onCategorySpendingRatioSliderChange(double value) {
     setState(() {
-      categorySpendingRatio = value;
+      _categorySpendingRatio = value;
     });
   }
 
   void _onCategoryColorGridPressed(int index) {
     setState(() {
-      categoryColorIndex = index;
+      _categoryColorIndex = index;
     });
   }
 
   void _onCategoryIconGridPressed(int index) {
     setState(() {
-      categoryIconIndex = index;
+      _categoryIconIndex = index;
     });
   }
 
@@ -73,8 +73,8 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
                 children: [
                   _NameTextField(nameController: _nameController),
                   _CategorySpendingCard(
-                    categorySpendingRatioSet: categorySpendingRatioSet,
-                    categorySpendingRatio: categorySpendingRatio,
+                    categorySpendingRatioSet: _categorySpendingRatioSet,
+                    categorySpendingRatio: _categorySpendingRatio,
                     onCategorySpendingRatioCheckboxClick:
                         _onCategorySpendingRatioCheckboxPressed,
                     onCategorySpendingRatioSliderChange:
@@ -86,16 +86,16 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
             _LabelledWhiteCard(
               labelString: "Color",
               itemCount: KCategory.colors.length,
-              selectedIndex: categoryColorIndex,
+              selectedIndex: _categoryColorIndex,
               checkWhenSelected: true,
               onPressed: _onCategoryColorGridPressed,
             ),
             _LabelledWhiteCard(
               labelString: "Icon",
               itemCount: KCategory.icons.length,
-              selectedIndex: categoryIconIndex,
+              selectedIndex: _categoryIconIndex,
               checkWhenSelected: false,
-              activeColor: KCategory.colors[categoryColorIndex],
+              activeColor: KCategory.colors[_categoryColorIndex],
               onPressed: _onCategoryIconGridPressed,
             ),
             PrimaryButton(
