@@ -38,7 +38,6 @@ class HomePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KPagePaddings.columnSpacing,
             children: [
-              // TODO: change tag use constants
               Hero(
                 tag: KHeroTags.addExpenseButton,
                 child: PrimaryButton(
