@@ -62,6 +62,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
       iconIndex: iconIndex,
       spendingGoal: spendingGoal,
     );
+    Navigator.of(context).pop();
   }
 
   void _onCategorySpendingRatioCheckboxPressed() {

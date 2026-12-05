@@ -66,6 +66,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       merchant: merchant.isEmpty ? null : merchant,
       description: description.isEmpty ? null : description,
     );
+    Navigator.of(context).pop();
   }
 
   void _setCategoryNull(String? categoryId) {
