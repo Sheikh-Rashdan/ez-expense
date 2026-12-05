@@ -186,6 +186,7 @@ class _CategorySpendingCard extends StatelessWidget {
                   onChanged: (bool? _) =>
                       onCategorySpendingRatioCheckboxClick(),
                   activeColor: KColors.orangePrimary1,
+                  visualDensity: VisualDensity.compact,
                 ),
                 Text(
                   "Set Category Spending Ratio",
@@ -225,7 +226,7 @@ class _CategorySpendingCard extends StatelessWidget {
                   thumbColor: KColors.whiteText,
                   activeColor: KColors.orangePrimary1,
                   inactiveColor: KColors.orangePrimary3,
-                  padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 20),
                   divisions: 100,
                 ),
               ),
