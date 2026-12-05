@@ -5,7 +5,7 @@ class Category {
   String name;
   int colorIndex;
   int iconIndex;
-  double? spendingGoal;
+  int? spendingGoal;
   DateTime createdAt;
   DateTime updatedAt;
 
@@ -27,7 +27,7 @@ class Category {
       name: json["name"] as String,
       colorIndex: (json["colorIndex"] as num).toInt(),
       iconIndex: (json["iconIndex"] as num).toInt(),
-      spendingGoal: (json["spendingGoal"] as num).toDouble(),
+      spendingGoal: json["spendingGoal"] as int,
       createdAt: DateTime.parse(json["createdAt"] as String),
       updatedAt: DateTime.parse(json["updatedAt"] as String),
     );
