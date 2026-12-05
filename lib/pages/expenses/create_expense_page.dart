@@ -1,7 +1,7 @@
-import 'package:ez_expense/constants/colors.dart';
-import 'package:ez_expense/constants/hero_tags.dart';
-import 'package:ez_expense/constants/page_paddings.dart';
-import 'package:ez_expense/constants/text_styles.dart';
+import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_hero_tags.dart';
+import 'package:ez_expense/constants/k_page_paddings.dart';
+import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/pages/categories/create_category_page.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';

@@ -1,4 +1,4 @@
-import 'package:ez_expense/constants/text_styles.dart';
+import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/expense_template_chip.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';

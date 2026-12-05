@@ -1,5 +1,5 @@
-import 'package:ez_expense/constants/colors.dart';
-import 'package:ez_expense/constants/text_styles.dart';
+import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class SliverPageColumn extends StatelessWidget {

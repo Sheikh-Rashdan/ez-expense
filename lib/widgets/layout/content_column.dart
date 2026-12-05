@@ -1,4 +1,4 @@
-import 'package:ez_expense/constants/page_paddings.dart';
+import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:flutter/cupertino.dart';
 
 class ContentColumn extends StatelessWidget {

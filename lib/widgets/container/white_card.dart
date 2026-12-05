@@ -1,4 +1,4 @@
-import 'package:ez_expense/constants/colors.dart';
+import 'package:ez_expense/constants/k_colors.dart';
 import 'package:flutter/material.dart';
 
 class WhiteCard extends StatelessWidget {
