@@ -359,7 +359,7 @@ class _CategoryDropdownButton extends StatelessWidget {
         DropdownMenuItem(value: "-", child: Text("-")),
         ...categoryList.map<DropdownMenuItem<String>>(
           (category) => DropdownMenuItem<String>(
-            value: category.name,
+            value: category.id,
             child: Text(category.name),
           ),
         ),
