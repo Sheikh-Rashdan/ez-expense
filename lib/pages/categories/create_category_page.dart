@@ -203,6 +203,7 @@ class _CategorySpendingCard extends StatelessWidget {
                   activeColor: KColors.orangePrimary1,
                   inactiveColor: KColors.orangePrimary3,
                   padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                  divisions: 100,
                 ),
               ),
             ],
