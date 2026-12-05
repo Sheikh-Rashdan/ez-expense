@@ -62,6 +62,12 @@ class MainApp extends StatelessWidget {
           ),
           constraints: BoxConstraints(maxWidth: 240),
         ),
+        checkboxTheme: CheckboxThemeData(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadiusGeometry.circular(4),
+          ),
+          side: BorderSide(color: KColors.whiteText),
+        )
       ),
       home: AppShell(),
     );
