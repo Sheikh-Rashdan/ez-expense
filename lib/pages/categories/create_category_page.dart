@@ -1,3 +1,4 @@
+import 'package:ez_expense/constants/category.dart';
 import 'package:ez_expense/constants/colors.dart';
 import 'package:ez_expense/constants/page_paddings.dart';
 import 'package:ez_expense/constants/text_styles.dart';
@@ -84,46 +85,18 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
             ),
             _LabelledWhiteCard(
               labelString: "Color",
-              itemBuilder: (context, index) {
-                bool selected = index == 2;
-                return Container(
-                  margin: EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    border: selected
-                        ? Border.all(color: KColors.highlight, width: 3.5)
-                        : null,
-                    color: Colors.pink,
-                  ),
-                  child: selected
-                      ? Icon(
-                          Icons.check_rounded,
-                          size: KTextStyles.regular36.fontSize,
-                        )
-                      : null,
-                );
-              },
+              itemCount: KCategory.colors.length,
+              selectedIndex: categoryColorIndex,
+              checkWhenSelected: true,
+              onPressed: _onCategoryColorGridPressed,
             ),
             _LabelledWhiteCard(
               labelString: "Icon",
-              itemBuilder: (context, index) {
-                bool selected = index == 5;
-                return Container(
-                  margin: EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    border: selected
-                        ? Border.all(color: KColors.highlight, width: 3.5)
-                        : null,
-                    color: selected ? Colors.pink : KColors.grayLight,
-                  ),
-                  child: Icon(
-                    Icons.forum_outlined,
-                    size: KTextStyles.regular36.fontSize,
-                    color: selected ? KColors.whiteText : KColors.grayLightText,
-                  ),
-                );
-              },
+              itemCount: KCategory.icons.length,
+              selectedIndex: categoryIconIndex,
+              checkWhenSelected: false,
+              activeColor: KCategory.colors[categoryColorIndex],
+              onPressed: _onCategoryIconGridPressed,
             ),
             PrimaryButton(
               label: Text(
@@ -231,14 +204,26 @@ class _CategorySpendingCard extends StatelessWidget {
 class _LabelledWhiteCard extends StatelessWidget {
   const _LabelledWhiteCard({
     required this.labelString,
-    required this.itemBuilder,
+    required this.itemCount,
+    required this.selectedIndex,
+    required this.onPressed,
+    this.activeColor,
+    required this.checkWhenSelected,
   });
 
   final String labelString;
-  final Widget? Function(BuildContext, int) itemBuilder;
+  final int itemCount;
+  final int selectedIndex;
+  final bool checkWhenSelected;
+  final ValueChanged<int> onPressed;
+  final Color? activeColor;
 
   @override
   Widget build(BuildContext context) {
+    final int gridCount = 10;
+    final int outerItemCount = (itemCount / gridCount).ceil();
+    final bool perfectFit = itemCount % gridCount == 0;
+
     return Stack(
       children: [
         Padding(
@@ -251,7 +236,7 @@ class _LabelledWhiteCard extends StatelessWidget {
                   height: MediaQuery.of(context).size.height / 6.4,
                   child: PageView.builder(
                     scrollBehavior: CupertinoScrollBehavior(),
-                    itemCount: (20 / 10).toInt(),
+                    itemCount: outerItemCount,
                     itemBuilder: (context, outerIndex) => Padding(
                       padding: EdgeInsetsGeometry.symmetric(horizontal: 10),
                       child: GridView.builder(
@@ -259,8 +244,51 @@ class _LabelledWhiteCard extends StatelessWidget {
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                         ),
-                        itemCount: 10,
-                        itemBuilder: itemBuilder,
+                        itemCount: perfectFit
+                            ? gridCount
+                            : outerIndex == outerItemCount - 1
+                            ? itemCount % gridCount
+                            : gridCount,
+                        itemBuilder: (context, innerIndex) {
+                          int currentIndex =
+                              outerIndex * gridCount + innerIndex;
+                          bool selected = currentIndex == selectedIndex;
+                          return GestureDetector(
+                            onTap: () => onPressed(currentIndex),
+                            child: Container(
+                              margin: EdgeInsets.all(4),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(6),
+                                border: selected
+                                    ? Border.all(
+                                        color: KColors.highlight,
+                                        width: 3.5,
+                                      )
+                                    : null,
+                                color: activeColor != null
+                                    ? selected
+                                          ? activeColor
+                                          : KColors.grayLight
+                                    : KCategory.colors[currentIndex],
+                              ),
+                              child: checkWhenSelected
+                                  ? selected
+                                        ? Icon(
+                                            Icons.check_rounded,
+                                            size:
+                                                KTextStyles.regular36.fontSize,
+                                          )
+                                        : null
+                                  : Icon(
+                                      KCategory.icons[currentIndex],
+                                      size: KTextStyles.regular36.fontSize,
+                                      color: selected
+                                          ? KColors.whiteText
+                                          : KColors.grayLightText,
+                                    ),
+                            ),
+                          );
+                        },
                         physics: NeverScrollableScrollPhysics(),
                         scrollDirection: Axis.horizontal,
                       ),
