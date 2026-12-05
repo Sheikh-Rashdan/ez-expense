@@ -27,13 +27,13 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     super.dispose();
   }
 
-  void onCategorySpendingRatioCheckboxClick() {
+  void _onCategorySpendingRatioCheckboxPressed() {
     setState(() {
       categorySpendingRatioSet = !categorySpendingRatioSet;
     });
   }
 
-  void onCategorySpendingRatioSliderChange(double value) {
+  void _onCategorySpendingRatioSliderChange(double value) {
     setState(() {
       categorySpendingRatio = value;
     });
@@ -61,9 +61,9 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
                     categorySpendingRatioSet: categorySpendingRatioSet,
                     categorySpendingRatio: categorySpendingRatio,
                     onCategorySpendingRatioCheckboxClick:
-                        onCategorySpendingRatioCheckboxClick,
+                        _onCategorySpendingRatioCheckboxPressed,
                     onCategorySpendingRatioSliderChange:
-                        onCategorySpendingRatioSliderChange,
+                        _onCategorySpendingRatioSliderChange,
                   ),
                 ],
               ),
