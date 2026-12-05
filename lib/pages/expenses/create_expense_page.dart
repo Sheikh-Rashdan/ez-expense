@@ -1,14 +1,18 @@
+import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/pages/categories/create_category_page.dart';
+import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
 class CreateExpensePage extends StatefulWidget {
   const CreateExpensePage({super.key, this.isEditing = false});
@@ -55,22 +59,6 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   @override
   Widget build(BuildContext context) {
-    final tempCategoryList = [
-      "-",
-      "id1",
-      "id2",
-      "id3",
-      "id4",
-      "id5",
-      "id6",
-      "id7",
-      "id8",
-      "id9",
-      "id10",
-      "id11",
-      "id12",
-      "id13",
-    ];
     final tempMerchantNames = [
       "Hungry House",
       "Taco House",
@@ -121,10 +109,14 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                           children: [
                             SizedBox(
                               width: MediaQuery.of(context).size.width / 1.4,
-                              child: _CategoryDropdownButton(
-                                categoryList: tempCategoryList,
-                                selectedCategoryId: _selectedCategoryId,
-                                onChanged: _setCategoryNull,
+                              child: Consumer<CategoryProvider>(
+                                builder: (context, categoryProvider, child) =>
+                                    _CategoryDropdownButton(
+                                      categoryList:
+                                          categoryProvider.categoryList,
+                                      selectedCategoryId: _selectedCategoryId,
+                                      onChanged: _setCategoryNull,
+                                    ),
                               ),
                             ),
                             Padding(
@@ -350,27 +342,36 @@ class _CategoryDropdownButton extends StatelessWidget {
     this.onChanged,
   });
 
-  final List<String> categoryList;
+  final List<Category> categoryList;
   final String? selectedCategoryId;
   final ValueChanged<String?>? onChanged;
 
   @override
   Widget build(BuildContext context) {
     return DropdownButton<String>(
-      items: categoryList
-          .map(
-            (categoryName) => DropdownMenuItem<String>(
-              value: categoryName,
-              child: Text(categoryName),
-            ),
-          )
-          .toList(),
-      selectedItemBuilder: (context) => categoryList
-          .map(
-            (categoryName) =>
-                _CategoryDisplayWidget(categoryName: categoryName),
-          )
-          .toList(),
+      items: [
+        DropdownMenuItem(value: "-", child: Text("-")),
+        ...categoryList.map<DropdownMenuItem<String>>(
+          (category) => DropdownMenuItem<String>(
+            value: category.name,
+            child: Text(category.name),
+          ),
+        ),
+      ],
+      selectedItemBuilder: (context) => [
+        _CategoryDisplayWidget(
+          categoryName: "-",
+          categoryColorIndex: 0,
+          categoryIconIndex: 0,
+        ),
+        ...categoryList.map<Widget>(
+          (category) => _CategoryDisplayWidget(
+            categoryName: category.name,
+            categoryColorIndex: category.colorIndex,
+            categoryIconIndex: category.iconIndex,
+          ),
+        ),
+      ],
       value: selectedCategoryId,
       style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
       menuMaxHeight: 400,
@@ -390,9 +391,15 @@ class _CategoryDropdownButton extends StatelessWidget {
 }
 
 class _CategoryDisplayWidget extends StatelessWidget {
-  const _CategoryDisplayWidget({required this.categoryName});
+  const _CategoryDisplayWidget({
+    required this.categoryName,
+    required this.categoryColorIndex,
+    required this.categoryIconIndex,
+  });
 
   final String categoryName;
+  final int categoryColorIndex;
+  final int categoryIconIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -403,10 +410,15 @@ class _CategoryDisplayWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 10,
         children: [
-          Icon(Icons.category_rounded, color: Colors.pink),
+          Icon(
+            KCategory.icons[categoryIconIndex],
+            color: KCategory.colors[categoryColorIndex],
+          ),
           Text(
-            categoryName.toUpperCase(),
-            style: KTextStyles.regular22.copyWith(color: Colors.pink),
+            categoryName,
+            style: KTextStyles.medium22.copyWith(
+              color: KCategory.colors[categoryColorIndex],
+            ),
           ),
         ],
       ),
