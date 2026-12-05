@@ -67,7 +67,13 @@ class MainApp extends StatelessWidget {
             borderRadius: BorderRadiusGeometry.circular(4),
           ),
           side: BorderSide(color: KColors.whiteText),
-        )
+        ),
+        sliderTheme: SliderThemeData(
+          trackHeight: 6,
+          disabledActiveTrackColor: KColors.orangePrimary3,
+          disabledInactiveTrackColor: KColors.orangePrimary3,
+          disabledThumbColor: KColors.orangePrimary3,
+        ),
       ),
       home: AppShell(),
     );
