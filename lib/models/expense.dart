@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:uuid/uuid.dart';
 
 class Expense {
   final String id;
@@ -10,14 +11,16 @@ class Expense {
   DateTime updatedAt;
 
   Expense({
-    required this.id,
+    String? id,
     required this.amount,
     this.categoryId,
-    this.description,
     this.merchant,
-    required this.createdAt,
+    this.description,
+    DateTime? createdAt,
     DateTime? updatedAt,
-  }) : updatedAt = updatedAt ?? createdAt;
+  }) : createdAt = createdAt ?? DateTime.now(),
+       updatedAt = updatedAt ?? createdAt ?? DateTime.now(),
+       id = id ?? Uuid().v4();
 
   String get createdAtDDMMYY => DateFormat("dd-MM-yy").format(createdAt);
 
