@@ -74,6 +74,7 @@ class HomePage extends StatelessWidget {
                           children: [
                             Text("Last 7 Days", style: KTextStyles.regular16),
                             FittedBox(
+                              fit: BoxFit.scaleDown,
                               child: Text(
                                 "₹ 550",
                                 style: KTextStyles.regular28,
@@ -276,6 +277,7 @@ class _HomePageAppbarWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               FittedBox(
+                fit: BoxFit.scaleDown,
                 child: Text("₹ 1,346/3,000", style: KTextStyles.medium36),
               ),
               Text.rich(
