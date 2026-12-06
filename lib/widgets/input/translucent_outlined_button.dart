@@ -19,6 +19,9 @@ class TranslucentOutlinedButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedButton.icon(
       style: OutlinedButton.styleFrom(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(16),
+        ),
         side: BorderSide(width: 2, color: color),
         backgroundColor: color.withAlpha(25),
         foregroundColor: color,
