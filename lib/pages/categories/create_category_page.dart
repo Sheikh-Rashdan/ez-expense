@@ -175,6 +175,9 @@ class _CategorySpendingCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
         color: KColors.orangePrimary2,
+        boxShadow: const [
+          BoxShadow(blurRadius: 8, offset: Offset(0, 2), color: KColors.shadow),
+        ],
       ),
       child: Column(
         children: [
