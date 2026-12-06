@@ -352,6 +352,13 @@ class _LabelledWhiteCard extends StatelessWidget {
           decoration: ShapeDecoration(
             color: KColors.greenPrimary2,
             shape: StadiumBorder(),
+            shadows: const [
+              BoxShadow(
+                blurRadius: 8,
+                offset: Offset(0, 2),
+                color: KColors.shadow,
+              ),
+            ],
           ),
           child: Text(labelString, style: KTextStyles.regular16),
         ),
