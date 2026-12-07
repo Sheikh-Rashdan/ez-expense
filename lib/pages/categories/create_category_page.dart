@@ -56,13 +56,13 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
       return;
     }
 
-    context.read<CategoryProvider>().addCategory(
+    final String categoryId = context.read<CategoryProvider>().addCategory(
       name: categoryName,
       colorIndex: colorIndex,
       iconIndex: iconIndex,
       spendingGoal: spendingGoal,
     );
-    Navigator.of(context).pop();
+    Navigator.of(context).pop<String>(categoryId);
   }
 
   void _onCategorySpendingRatioCheckboxPressed() {
