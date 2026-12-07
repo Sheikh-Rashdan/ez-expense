@@ -3,6 +3,7 @@ import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/pages/expenses/create_expense_page.dart';
+import 'package:ez_expense/pages/expenses/view_expense_page.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/container/outlined_labelled_column.dart';
@@ -21,6 +22,12 @@ class HomePage extends StatelessWidget {
     Navigator.of(
       context,
     ).push(MaterialPageRoute(builder: (context) => CreateExpensePage()));
+  }
+
+  void _onRecentExpensesArrowPressed(BuildContext context) {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => ViewExpensePage()));
   }
 
   @override
@@ -91,7 +98,7 @@ class HomePage extends StatelessWidget {
               OutlinedLabelledColumn(
                 label: "Recent Expenses",
                 iconData: Icons.history_rounded,
-                onTap: () {},
+                onTap: () => _onRecentExpensesArrowPressed(context),
                 children: [
                   Container(
                     decoration: BoxDecoration(
