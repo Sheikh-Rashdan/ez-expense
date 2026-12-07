@@ -249,7 +249,7 @@ class _WeekBarChartState extends State<_WeekBarChart> {
                   color: KColors.purpleSecondary2,
                   backDrawRodData: BackgroundBarChartRodData(
                     show: true,
-                    color: KColors.neutralBackground,
+                    color: KColors.grayLight,
                     toY: 7 * 1.15,
                   ),
                   width: 10,

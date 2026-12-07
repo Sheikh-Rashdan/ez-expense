@@ -41,7 +41,7 @@ class KColors {
 
   // others
   static const Color grayLight = Color(0xFFDDDDDD);
-  static const Color grayDark = Color(0xFF555555);
+  static const Color grayDark = Color(0xFF5C5C5C);
 
   static const Color cardLight = Color(0xFFFFFFFF);
   static const Color cardDark = Color(0xFF474747);
@@ -51,5 +51,4 @@ class KColors {
 
   static const Color shadow = Color(0x40000000);
   static const Color highlight = Color(0x40FFFFFF);
-  static const Color neutralBackground = Color(0xFFDADADA);
 }
