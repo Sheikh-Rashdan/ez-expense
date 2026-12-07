@@ -1,4 +1,3 @@
-import 'package:ez_expense/constants/k_colors.dart';
 import 'package:flutter/material.dart';
 
 class VerticalListView extends StatelessWidget {
@@ -25,13 +24,8 @@ class VerticalListView extends StatelessWidget {
         physics: BouncingScrollPhysics(),
         itemCount: itemCount,
         padding: padding,
-        separatorBuilder: separatorBuilder == null
-            ? (context, index) => const Divider(
-                color: KColors.dividerLight,
-                indent: 20,
-                endIndent: 20,
-              )
-            : separatorBuilder!,
+        separatorBuilder:
+            separatorBuilder ?? (context, index) => SizedBox.shrink(),
         itemBuilder: itemBuilder,
       ),
     );

@@ -113,6 +113,11 @@ class HomePage extends StatelessWidget {
                       itemBuilder: (context, index) {
                         return _RecentExpenseCard();
                       },
+                      separatorBuilder: (context, index) => const Divider(
+                        color: KColors.dividerLight,
+                        indent: 20,
+                        endIndent: 20,
+                      ),
                     ),
                   ),
                 ],
