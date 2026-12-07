@@ -23,6 +23,7 @@ class KCategory {
     Color(0xFFC77F45), // Brown
     Color(0xFF9C8A78), // Taupe
   ];
+  static const Color defaultColor = Color(0xFF8090A3); // Slate
 
   static const List<IconData> icons = [
     Icons.restaurant_rounded,
@@ -46,6 +47,7 @@ class KCategory {
     Icons.groups_rounded,
     Icons.coffee_rounded,
   ];
+  static const IconData defaultIcon = Icons.inventory_2_rounded;
 
   static final List<Category> defaultCategories = [
     Category(name: "Food", colorIndex: 0, iconIndex: 0),
