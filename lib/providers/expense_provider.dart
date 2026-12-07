@@ -1,4 +1,5 @@
 import 'package:ez_expense/models/expense.dart';
+import 'package:ez_expense/utilities/expense_month_year.dart';
 import 'package:flutter/cupertino.dart';
 
 class ExpenseProvider with ChangeNotifier {
@@ -35,5 +36,19 @@ class ExpenseProvider with ChangeNotifier {
     _expenseList.add(newExpense);
     notifyListeners();
     return newExpense.id;
+  }
+
+  // TODO: implement filtering
+  Map<String, List<Expense>> getFilteredMonthwiseExpenses() {
+    final Map<String, List<Expense>> expenseGroups = {};
+    for (Expense expense in _expenseList) {
+      final String key = getExpenseGroupKey(expense);
+      if (expenseGroups.containsKey(key)) {
+        expenseGroups[key]?.add(expense);
+      } else {
+        expenseGroups[key] = [expense];
+      }
+    }
+    return expenseGroups;
   }
 }
