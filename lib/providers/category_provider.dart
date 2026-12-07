@@ -16,7 +16,7 @@ class CategoryProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void addCategory({
+  String addCategory({
     String? id,
     required String name,
     required int colorIndex,
@@ -25,17 +25,17 @@ class CategoryProvider with ChangeNotifier {
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
-    _categoryList.add(
-      Category(
-        id: id,
-        name: name,
-        colorIndex: colorIndex,
-        iconIndex: iconIndex,
-        spendingGoal: spendingGoal,
-        createdAt: createdAt,
-        updatedAt: updatedAt,
-      ),
+    final Category newCategory = Category(
+      id: id,
+      name: name,
+      colorIndex: colorIndex,
+      iconIndex: iconIndex,
+      spendingGoal: spendingGoal,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
     );
+    _categoryList.add(newCategory);
     notifyListeners();
+    return newCategory.id;
   }
 }
