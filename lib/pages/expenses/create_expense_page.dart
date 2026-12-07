@@ -75,10 +75,16 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     });
   }
 
-  void _onCategoryPlusPressed(BuildContext context) {
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (context) => CreateCategoryPage()));
+  void _onCategoryPlusPressed(BuildContext context) async {
+    String? newCategoryId = await Navigator.of(context).push<String?>(
+      MaterialPageRoute(builder: (context) => CreateCategoryPage()),
+    );
+
+    if (newCategoryId == null) return;
+
+    setState(() {
+      _selectedCategoryId = newCategoryId;
+    });
   }
 
   @override
