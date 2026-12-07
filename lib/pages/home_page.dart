@@ -174,7 +174,7 @@ class _RecentExpenseCard extends StatelessWidget {
           ),
           leading: Icon(
             Icons.restaurant_rounded, // MARK: category icon
-            size: KTextStyles.regular28.fontSize!,
+            size: KTextStyles.regular28.fontSize,
             color: Colors.pink,
           ),
           trailing: Text("₹ 65", style: KTextStyles.regular22), // MARK: amount
