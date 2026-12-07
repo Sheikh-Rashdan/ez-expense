@@ -13,6 +13,7 @@ import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
 class CreateExpensePage extends StatefulWidget {
@@ -28,8 +29,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _merchantController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
+
   late FocusNode _amountFocusNode;
   late FocusNode _merchantFocusNode;
+
+  final ScrollController _pageScrollControler = ScrollController();
+
   String? _selectedCategoryId;
 
   @override
@@ -37,6 +42,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     super.initState();
     _amountFocusNode = FocusNode();
     _merchantFocusNode = FocusNode();
+
+    _merchantFocusNode.addListener(_onMerchantFocusChanged);
   }
 
   @override
@@ -46,6 +53,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _descriptionController.dispose();
     _amountFocusNode.dispose();
     _merchantFocusNode.dispose();
+    _pageScrollControler.dispose();
     super.dispose();
   }
 
@@ -87,6 +95,19 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     });
   }
 
+  void _onMerchantFocusChanged() {
+    if (_merchantFocusNode.hasFocus) {
+      Future.delayed(
+        700.ms,
+        () => _pageScrollControler.animateTo(
+          _pageScrollControler.position.maxScrollExtent,
+          duration: 300.ms,
+          curve: Curves.easeOut,
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final tempMerchantNames = [
@@ -99,7 +120,6 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     // TODO:  implement isEditing to fill fields
     // TODO:  implement filling from templates
     // TODO:  implement repeat last expense
-    // TODO:  make page scroll to bottom when clicking merchant field
     return Scaffold(
       appBar: AppBar(
         title: Text("${widget.isEditing ? "Edit" : "Create"} Expense"),
@@ -110,6 +130,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
           vertical: KPagePaddings.columnSpacing,
         ),
         child: ContentColumn(
+          controller: _pageScrollControler,
           children: [
             if (!widget.isEditing) ExpenseTemplateCard(),
             WhiteCard(
