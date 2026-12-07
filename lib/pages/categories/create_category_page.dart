@@ -243,7 +243,7 @@ class _CategorySpendingCard extends StatelessWidget {
   }
 }
 
-class _LabelledWhiteCard extends StatelessWidget {
+class _LabelledWhiteCard extends StatefulWidget {
   const _LabelledWhiteCard({
     required this.labelString,
     required this.itemCount,
@@ -261,10 +261,17 @@ class _LabelledWhiteCard extends StatelessWidget {
   final Color? activeColor;
 
   @override
+  State<_LabelledWhiteCard> createState() => _LabelledWhiteCardState();
+}
+
+class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
+  int _pageIndex = 0;
+
+  @override
   Widget build(BuildContext context) {
     final int gridCount = 10;
-    final int outerItemCount = (itemCount / gridCount).ceil();
-    final bool perfectFit = itemCount % gridCount == 0;
+    final int outerItemCount = (widget.itemCount / gridCount).ceil();
+    final bool perfectFit = widget.itemCount % gridCount == 0;
 
     return Stack(
       children: [
@@ -289,14 +296,14 @@ class _LabelledWhiteCard extends StatelessWidget {
                         itemCount: perfectFit
                             ? gridCount
                             : outerIndex == outerItemCount - 1
-                            ? itemCount % gridCount
+                            ? widget.itemCount % gridCount
                             : gridCount,
                         itemBuilder: (context, innerIndex) {
                           int currentIndex =
                               outerIndex * gridCount + innerIndex;
-                          bool selected = currentIndex == selectedIndex;
+                          bool selected = currentIndex == widget.selectedIndex;
                           return GestureDetector(
-                            onTap: () => onPressed(currentIndex),
+                            onTap: () => widget.onPressed(currentIndex),
                             child: AnimatedContainer(
                               duration: 300.ms,
                               curve: Curves.easeOut,
@@ -309,13 +316,13 @@ class _LabelledWhiteCard extends StatelessWidget {
                                         width: 3.5,
                                       )
                                     : null,
-                                color: activeColor != null
+                                color: widget.activeColor != null
                                     ? selected
-                                          ? activeColor
+                                          ? widget.activeColor
                                           : KColors.grayLight
                                     : KCategory.colors[currentIndex],
                               ),
-                              child: checkWhenSelected
+                              child: widget.checkWhenSelected
                                   ? selected
                                         ? Icon(
                                             Icons.check_rounded,
@@ -340,6 +347,27 @@ class _LabelledWhiteCard extends StatelessWidget {
                         scrollDirection: Axis.horizontal,
                       ),
                     ),
+                    onPageChanged: (index) => setState(() {
+                      _pageIndex = index;
+                    }),
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    outerItemCount,
+                    (index) => AnimatedContainer(
+                      duration: 150.ms,
+                      curve: Curves.easeOut,
+                      padding: EdgeInsets.all(3),
+                      margin: EdgeInsets.only(top: 3, left: 2, right: 2),
+                      decoration: ShapeDecoration(
+                        shape: CircleBorder(),
+                        color: index == _pageIndex
+                            ? KColors.grayLightText
+                            : KColors.grayLight,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -360,7 +388,7 @@ class _LabelledWhiteCard extends StatelessWidget {
               ),
             ],
           ),
-          child: Text(labelString, style: KTextStyles.regular16),
+          child: Text(widget.labelString, style: KTextStyles.regular16),
         ),
       ],
     );
