@@ -14,7 +14,7 @@ class ExpenseProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void addExpense({
+  String addExpense({
     String? id,
     required double amount,
     String? categoryId,
@@ -23,17 +23,17 @@ class ExpenseProvider with ChangeNotifier {
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
-    _expenseList.add(
-      Expense(
-        id: id,
-        amount: amount,
-        categoryId: categoryId,
-        description: description,
-        merchant: merchant,
-        createdAt: createdAt,
-        updatedAt: updatedAt,
-      ),
+    final Expense newExpense = Expense(
+      id: id,
+      amount: amount,
+      categoryId: categoryId,
+      description: description,
+      merchant: merchant,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
     );
+    _expenseList.add(newExpense);
     notifyListeners();
+    return newExpense.id;
   }
 }
