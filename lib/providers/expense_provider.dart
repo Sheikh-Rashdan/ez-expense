@@ -61,4 +61,11 @@ class ExpenseProvider with ChangeNotifier {
     if (expense.categoryId == null) return null;
     return categoryProvider.getCategoryById(expense.categoryId!);
   }
+
+  double getExpenseGroupSum(List<Expense> expenseGroupList) {
+    return expenseGroupList.fold(
+      0,
+      (previousValue, expense) => previousValue + expense.amount,
+    );
+  }
 }
