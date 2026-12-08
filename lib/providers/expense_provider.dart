@@ -54,6 +54,13 @@ class ExpenseProvider with ChangeNotifier {
     return newExpense.id;
   }
 
+  Expense? getExpenseById(String id) {
+    for (Expense expense in _expenseList) {
+      if (expense.id == id) return expense;
+    }
+    return null;
+  }
+
   Category? getExpenseCategoryId(
     Expense expense,
     CategoryProvider categoryProvider,
