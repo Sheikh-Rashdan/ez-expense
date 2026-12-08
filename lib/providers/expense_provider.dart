@@ -69,7 +69,7 @@ class ExpenseProvider with ChangeNotifier {
     return categoryProvider.getCategoryById(expense.categoryId!);
   }
 
-  double getExpenseGroupSum(List<Expense> expenseGroupList) {
+  double getExpenseGroupSum(Iterable<Expense> expenseGroupList) {
     return expenseGroupList.fold(
       0,
       (previousValue, expense) => previousValue + expense.amount,
