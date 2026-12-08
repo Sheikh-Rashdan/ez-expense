@@ -43,10 +43,77 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
           horizontal: KPagePaddings.horizontalMargin,
           vertical: KPagePaddings.columnSpacing,
         ),
-        child: ContentColumn(
-          children: [_ActionCard(isFiltering: false, expensesSelected: false)],
+        child: SingleChildScrollView(
+          clipBehavior: Clip.none,
+          physics: BouncingScrollPhysics(),
+          child: Column(
+            children: [
+              _ActionCard(
+                isFiltering: _isFiltering,
+                expensesSelected: _selectedExpenseIds.isNotEmpty,
+              ),
+              _ExpenseViewColumn(
+                onExpensePressed: _onExpensePressed,
+                selectedExpenseIds: _selectedExpenseIds,
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+class _ExpenseViewColumn extends StatelessWidget {
+  const _ExpenseViewColumn({
+    required this.onExpensePressed,
+    required this.selectedExpenseIds,
+  });
+
+  final ValueChanged<String> onExpensePressed;
+  final List<String> selectedExpenseIds;
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<ExpenseProvider>(
+      builder: (context, expenseProvider, child) {
+        final Map<String, List<Expense>> expenseGroups = expenseProvider
+            .getFilteredMonthwiseExpenses();
+
+        return VerticalListView(
+          height: MediaQuery.of(context).size.height * 0.64,
+          itemCount: expenseGroups.length,
+          itemBuilder: (context, index) {
+            final MapEntry<String, List<Expense>> expenseGroupEntry =
+                expenseGroups.entries.elementAt(index);
+            final String expenseGroupKey = expenseGroupEntry.key;
+            final List<Expense> expenseGroupValue = expenseGroupEntry.value;
+
+            final double maxMonthHeight = 250;
+
+            return WhiteCard(
+              padding: EdgeInsets.only(top: 10, left: 10, right: 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _ExpenseMonthHeader(
+                    expenseGroupKey: expenseGroupKey,
+                    expenseGroupValue: expenseGroupValue,
+                  ),
+                  _ExpenseCard(
+                    maxMonthHeight: maxMonthHeight,
+                    expenseGroupValue: expenseGroupValue,
+                    selectedExpenseIds: selectedExpenseIds,
+                    onExpensePressed: onExpensePressed,
+                  ),
+                ],
+              ),
+            );
+          },
+          separatorBuilder: (context, index) =>
+              SizedBox(height: KPagePaddings.columnSpacing),
+        );
+      },
     );
   }
 }
