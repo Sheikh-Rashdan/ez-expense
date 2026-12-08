@@ -13,6 +13,18 @@ class ViewExpensePage extends StatefulWidget {
 }
 
 class _ViewExpensePageState extends State<ViewExpensePage> {
+  bool _isFiltering = false;
+  final List<String> _selectedExpenseIds = [];
+
+  void _onExpensePressed(String expenseId) {
+    if (_selectedExpenseIds.contains(expenseId)) {
+      _selectedExpenseIds.remove(expenseId);
+    } else {
+      _selectedExpenseIds.add(expenseId);
+    }
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
