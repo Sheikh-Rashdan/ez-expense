@@ -275,7 +275,7 @@ class _ExpenseMonthHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final double expenseGroupSum = context
         .read<ExpenseProvider>()
-        .getExpenseGroupSum(expenseGroupValue);
+        .getExpenseListSum(expenseGroupValue);
 
     return Container(
       margin: EdgeInsets.only(bottom: 4),
