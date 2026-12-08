@@ -75,4 +75,9 @@ class ExpenseProvider with ChangeNotifier {
       (previousValue, expense) => previousValue + expense.amount,
     );
   }
+
+  void deleteExpensesById(List<String> expenseIds) {
+    _expenseList.removeWhere((expense) => expenseIds.contains(expense.id));
+    notifyListeners();
+  }
 }
