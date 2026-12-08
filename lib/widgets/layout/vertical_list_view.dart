@@ -8,6 +8,7 @@ class VerticalListView extends StatelessWidget {
     required this.itemBuilder,
     this.separatorBuilder,
     this.padding = const EdgeInsets.symmetric(vertical: 10),
+    this.shrinkWrap = false,
   });
 
   final double height;
@@ -15,12 +16,14 @@ class VerticalListView extends StatelessWidget {
   final Widget? Function(BuildContext context, int index) itemBuilder;
   final Widget Function(BuildContext context, int index)? separatorBuilder;
   final EdgeInsets padding;
+  final bool shrinkWrap;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: height,
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: height),
       child: ListView.separated(
+        shrinkWrap: shrinkWrap,
         physics: BouncingScrollPhysics(),
         itemCount: itemCount,
         padding: padding,
