@@ -1,4 +1,6 @@
+import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
+import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/utilities/expense_month_year.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -13,6 +15,20 @@ class ExpenseProvider with ChangeNotifier {
 
   void _loadExpenses() {
     notifyListeners();
+  }
+
+  // TODO: implement filtering
+  Map<String, List<Expense>> getFilteredMonthwiseExpenses() {
+    final Map<String, List<Expense>> expenseGroups = {};
+    for (Expense expense in _expenseList) {
+      final String key = getExpenseGroupKey(expense);
+      if (expenseGroups.containsKey(key)) {
+        expenseGroups[key]?.add(expense);
+      } else {
+        expenseGroups[key] = [expense];
+      }
+    }
+    return expenseGroups;
   }
 
   String addExpense({
@@ -38,17 +54,11 @@ class ExpenseProvider with ChangeNotifier {
     return newExpense.id;
   }
 
-  // TODO: implement filtering
-  Map<String, List<Expense>> getFilteredMonthwiseExpenses() {
-    final Map<String, List<Expense>> expenseGroups = {};
-    for (Expense expense in _expenseList) {
-      final String key = getExpenseGroupKey(expense);
-      if (expenseGroups.containsKey(key)) {
-        expenseGroups[key]?.add(expense);
-      } else {
-        expenseGroups[key] = [expense];
-      }
-    }
-    return expenseGroups;
+  Category? getExpenseCategoryId(
+    Expense expense,
+    CategoryProvider categoryProvider,
+  ) {
+    if (expense.categoryId == null) return null;
+    return categoryProvider.getCategoryById(expense.categoryId!);
   }
 }
