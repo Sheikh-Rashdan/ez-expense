@@ -1,9 +1,18 @@
+import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/models/category.dart';
+import 'package:ez_expense/models/expense.dart';
+import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/expense_provider.dart';
+import 'package:ez_expense/utilities/currency.dart';
+import 'package:ez_expense/utilities/expense_month_year.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
-import 'package:ez_expense/widgets/layout/content_column.dart';
+import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:provider/provider.dart';
 
 class ViewExpensePage extends StatefulWidget {
   const ViewExpensePage({super.key});
@@ -37,6 +46,135 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
         child: ContentColumn(
           children: [_ActionCard(isFiltering: false, expensesSelected: false)],
         ),
+      ),
+    );
+  }
+}
+
+class _ExpenseCard extends StatelessWidget {
+  const _ExpenseCard({
+    required this.maxMonthHeight,
+    required this.expenseGroupValue,
+    required this.selectedExpenseIds,
+    required this.onExpensePressed,
+  });
+
+  final double maxMonthHeight;
+  final List<Expense> expenseGroupValue;
+  final List<String> selectedExpenseIds;
+  final ValueChanged<String> onExpensePressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (bounds) => LinearGradient(
+        colors: [
+          Colors.transparent,
+          Colors.black,
+          Colors.black,
+          Colors.transparent,
+        ],
+        stops: [0, 0.1, 0.9, 1],
+        begin: AlignmentGeometry.topCenter,
+        end: AlignmentGeometry.bottomCenter,
+      ).createShader(bounds),
+      child: VerticalListView(
+        height: maxMonthHeight,
+        shrinkWrap: true,
+        itemCount: expenseGroupValue.length,
+        separatorBuilder: (context, index) =>
+            SizedBox(height: KPagePaddings.columnGroupedSpacing),
+        itemBuilder: (context, index) {
+          final Expense expense = expenseGroupValue[index];
+          final Category? category = context
+              .read<ExpenseProvider>()
+              .getExpenseCategoryId(expense, context.read<CategoryProvider>());
+
+          final String categoryName = category?.name ?? KCategory.defaultName;
+
+          final Color categoryColor = category == null
+              ? KCategory.defaultColor
+              : KCategory.colors[category.colorIndex];
+          final IconData categoryIcon = category == null
+              ? KCategory.defaultIcon
+              : KCategory.icons[category.iconIndex];
+
+          final selected = selectedExpenseIds.contains(expense.id);
+
+          return GestureDetector(
+            onTap: () => onExpensePressed(expense.id),
+            child: AnimatedContainer(
+              duration: 100.ms,
+              curve: Curves.easeOut,
+              margin: EdgeInsets.symmetric(horizontal: 10),
+              padding: EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                border: BorderDirectional(
+                  start: BorderSide(
+                    width: selected ? 10 : 5,
+                    color: categoryColor,
+                  ),
+                ),
+                borderRadius: BorderRadius.circular(6),
+                color: categoryColor.withValues(alpha: 0.25),
+              ),
+              child: Row(
+                spacing: KPagePaddings.columnGroupedSpacing,
+                children: [
+                  Icon(
+                    categoryIcon,
+                    color: categoryColor,
+                    size: KTextStyles.regular28.fontSize,
+                  ),
+                  Expanded(
+                    flex: 5,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "$categoryName${expense.merchant != null ? " • ${expense.merchant}" : ""}",
+                          style: KTextStyles.regular16.copyWith(
+                            color: KColors.grayLightText,
+                          ),
+                        ),
+                        if (expense.description != null)
+                          Text(
+                            expense.description!,
+                            style: KTextStyles.regular12.copyWith(
+                              color: KColors.grayLightText,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Flexible(
+                    flex: 2,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          formatCurrency(expense.amount),
+                          style: KTextStyles.medium16.copyWith(
+                            color: KColors.grayLightText,
+                          ),
+                          textAlign: TextAlign.end,
+                        ),
+                        Text(
+                          expense.createdAtDDMMYY,
+                          style: KTextStyles.regular12.copyWith(
+                            color: KColors.grayLightText,
+                          ),
+                          textAlign: TextAlign.end,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
