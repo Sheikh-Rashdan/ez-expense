@@ -38,4 +38,11 @@ class CategoryProvider with ChangeNotifier {
     notifyListeners();
     return newCategory.id;
   }
+
+  Category? getCategoryById(String id) {
+    for (Category category in _categoryList) {
+      if (category.id == id) return category;
+    }
+    return null;
+  }
 }
