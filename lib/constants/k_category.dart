@@ -2,6 +2,8 @@ import 'package:ez_expense/models/category.dart';
 import 'package:flutter/material.dart';
 
 class KCategory {
+  static const String defaultName = "No Category";
+
   static const List<Color> colors = [
     Color(0xFFE04352), // Red
     Color(0xFFE06528), // Orange
