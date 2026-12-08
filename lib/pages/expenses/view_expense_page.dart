@@ -34,6 +34,13 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
     setState(() {});
   }
 
+  void _onExpenseDeletePressed(BuildContext context) {
+    context.read<ExpenseProvider>().deleteExpensesById(_selectedExpenseIds);
+    setState(() {
+      _selectedExpenseIds.clear();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,6 +58,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
               _ActionCard(
                 isFiltering: _isFiltering,
                 expensesSelected: _selectedExpenseIds.isNotEmpty,
+                onExpenseDeletePressed: _onExpenseDeletePressed,
               ),
               _ExpenseViewColumn(
                 onExpensePressed: _onExpensePressed,
@@ -290,10 +298,12 @@ class _ActionCard extends StatelessWidget {
   const _ActionCard({
     required this.isFiltering,
     required this.expensesSelected,
+    required this.onExpenseDeletePressed,
   });
 
   final bool isFiltering;
   final bool expensesSelected;
+  final Function(BuildContext) onExpenseDeletePressed;
 
   @override
   Widget build(BuildContext context) {
@@ -361,7 +371,7 @@ class _ActionCard extends StatelessWidget {
                 Expanded(
                   child: _ActionCardButton(
                     iconData: Icons.delete_forever_rounded,
-                    onPressed: () {},
+                    onPressed: () => onExpenseDeletePressed(context),
                     expensesSelected: expensesSelected,
                   ),
                 ),
