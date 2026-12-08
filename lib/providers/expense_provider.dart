@@ -76,6 +76,14 @@ class ExpenseProvider with ChangeNotifier {
     );
   }
 
+  double getExpenseGroupSum(Map<String, List<Expense>> expenseGroupMap) {
+    return expenseGroupMap.values.fold(
+      0,
+      (previousValue, expenseList) =>
+          previousValue + getExpenseListSum(expenseList),
+    );
+  }
+
   void deleteExpensesById(List<String> expenseIds) {
     _expenseList.removeWhere((expense) => expenseIds.contains(expense.id));
     notifyListeners();
