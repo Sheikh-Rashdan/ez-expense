@@ -180,6 +180,45 @@ class _ExpenseCard extends StatelessWidget {
   }
 }
 
+class _ExpenseMonthHeader extends StatelessWidget {
+  const _ExpenseMonthHeader({
+    required this.expenseGroupKey,
+    required this.expenseGroupValue,
+  });
+
+  final String expenseGroupKey;
+  final List<Expense> expenseGroupValue;
+
+  @override
+  Widget build(BuildContext context) {
+    final double expenseGroupSum = context
+        .read<ExpenseProvider>()
+        .getExpenseGroupSum(expenseGroupValue);
+
+    return Container(
+      margin: EdgeInsets.only(bottom: 4),
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: KColors.purpleSecondary2,
+        boxShadow: [
+          BoxShadow(color: KColors.purpleSecondary3, offset: Offset(0, 4)),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            getLabelFromExpenseGroupKey(expenseGroupKey),
+            style: KTextStyles.medium22,
+          ),
+          Text(formatCurrency(expenseGroupSum), style: KTextStyles.medium22),
+        ],
+      ),
+    );
+  }
+}
+
 class _ActionCard extends StatelessWidget {
   const _ActionCard({
     required this.isFiltering,
