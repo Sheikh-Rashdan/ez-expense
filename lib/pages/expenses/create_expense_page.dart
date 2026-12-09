@@ -107,10 +107,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
             ? FieldUpdate.set(categoryId)
             : FieldUpdate.unset(),
         description: description != commonValues.description.value
-            ? FieldUpdate.set(description)
+            ? FieldUpdate.set(description.isEmpty ? null : description)
             : FieldUpdate.unset(),
         merchant: merchant != commonValues.merchant.value
-            ? FieldUpdate.set(merchant)
+            ? FieldUpdate.set(merchant.isEmpty ? null : merchant)
             : FieldUpdate.unset(),
       );
 
