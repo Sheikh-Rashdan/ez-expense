@@ -143,6 +143,34 @@ class ExpenseProvider with ChangeNotifier {
     for (Expense expense in resultingExpenseList) {
       editExpense(expense, update, doNotifyListeners: false);
     }
+
+    if (update.createdAt.isSet) {
+      deleteExpensesById(idList);
+      DateTime newDate = update.createdAt.value!;
+
+      int lower = 0, higher = _expenseList.length - 1, middle = 0;
+      while (lower <= higher) {
+        middle = ((lower + higher) / 2).floor();
+        DateTime middleElementcreatedAt = _expenseList[middle].createdAt;
+        DateTime normalizedMiddleElementcreatedAt = DateTime(
+          middleElementcreatedAt.year,
+          middleElementcreatedAt.month,
+          middleElementcreatedAt.day,
+        );
+        int dateComparison = newDate.compareTo(
+          normalizedMiddleElementcreatedAt,
+        );
+        if (dateComparison == 0) {
+          break;
+        } else if (dateComparison > 0) {
+          higher = middle - 1;
+        } else {
+          lower = middle + 1;
+        }
+      }
+      _expenseList.insertAll(lower, resultingExpenseList);
+    }
+
     notifyListeners();
   }
 
