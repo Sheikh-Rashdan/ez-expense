@@ -99,6 +99,20 @@ class ExpenseProvider with ChangeNotifier {
     return null;
   }
 
+  List<Expense> getExpenseListByIds(List<String> idList) {
+    final List<Expense> resultingExpenseList = [];
+    int totalRetrieved = 0;
+
+    for (Expense expense in _expenseList) {
+      if (idList.contains(expense.id)) {
+        resultingExpenseList.add(expense);
+        if (++totalRetrieved == idList.length) break;
+      }
+    }
+
+    return resultingExpenseList;
+  }
+
   Category? getExpenseCategoryId(
     Expense expense,
     CategoryProvider categoryProvider,
