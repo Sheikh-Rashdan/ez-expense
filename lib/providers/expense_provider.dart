@@ -55,14 +55,11 @@ class ExpenseProvider with ChangeNotifier {
     return newExpense.id;
   }
 
-  void editExpenseById(
-    String id,
+  void editExpense(
+    Expense expense,
     ExpenseUpdate update, {
     bool doNotifyListeners = true,
   }) {
-    Expense? expense = getExpenseById(id);
-    if (expense == null) return;
-
     if (update.amount.isSet) {
       expense.amount = update.amount.value!;
     }
@@ -141,8 +138,10 @@ class ExpenseProvider with ChangeNotifier {
   }
 
   void editExpenseListByIds(List<String> idList, ExpenseUpdate update) {
-    for (String id in idList) {
-      editExpenseById(id, update, doNotifyListeners: false);
+    List<Expense> resultingExpenseList = getExpenseListByIds(idList);
+
+    for (Expense expense in resultingExpenseList) {
+      editExpense(expense, update, doNotifyListeners: false);
     }
     notifyListeners();
   }
