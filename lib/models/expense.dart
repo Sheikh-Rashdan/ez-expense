@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
+import 'package:ez_expense/utilities/field_update.dart';
 
 class Expense {
   final String id;
@@ -47,4 +48,20 @@ class Expense {
       "updatedAt": updatedAt.toIso8601String(),
     };
   }
+}
+
+class ExpenseUpdate {
+  final FieldUpdate<double> amount;
+  final FieldUpdate<String> categoryId;
+  final FieldUpdate<String> description;
+  final FieldUpdate<String> merchant;
+  final FieldUpdate<DateTime> createdAt;
+
+  const ExpenseUpdate({
+    this.amount = const FieldUpdate.unset(),
+    this.categoryId = const FieldUpdate.unset(),
+    this.description = const FieldUpdate.unset(),
+    this.merchant = const FieldUpdate.unset(),
+    this.createdAt = const FieldUpdate.unset(),
+  });
 }
