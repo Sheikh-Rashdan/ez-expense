@@ -54,6 +54,44 @@ class ExpenseProvider with ChangeNotifier {
     return newExpense.id;
   }
 
+  void editExpenseById(
+    String id,
+    ExpenseUpdate update, {
+    bool doNotifyListeners = true,
+  }) {
+    Expense? expense = getExpenseById(id);
+    if (expense == null) return;
+
+    if (update.amount.isSet) {
+      expense.amount = update.amount.value!;
+    }
+    if (update.categoryId.isSet) {
+      expense.categoryId = update.categoryId.value;
+    }
+    if (update.description.isSet) {
+      expense.description = update.description.value;
+    }
+    if (update.merchant.isSet) {
+      expense.merchant = update.merchant.value;
+    }
+    if (update.createdAt.isSet) {
+      expense.createdAt = update.createdAt.value!;
+    }
+
+    expense.updatedAt = DateTime.now();
+
+    if (doNotifyListeners) {
+      notifyListeners();
+    }
+  }
+
+  void editExpenseListByIds(List<String> idList, ExpenseUpdate update) {
+    for (String id in idList) {
+      editExpenseById(id, update, doNotifyListeners: false);
+    }
+    notifyListeners();
+  }
+
   Expense? getExpenseById(String id) {
     for (Expense expense in _expenseList) {
       if (expense.id == id) return expense;
