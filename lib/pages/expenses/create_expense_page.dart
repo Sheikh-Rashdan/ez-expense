@@ -16,6 +16,7 @@ import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:provider/provider.dart';
 
 class CreateExpensePage extends StatefulWidget {
@@ -38,7 +39,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   final ScrollController _pageScrollControler = ScrollController();
 
   late ExpenseUpdate commonValues;
+
   String? _selectedCategoryId;
+  DateTime? _selectedDate;
 
   @override
   void initState() {
@@ -75,6 +78,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _selectedCategoryId = commonValues.categoryId.value;
     _merchantController.text = commonValues.merchant.value ?? "";
     _descriptionController.text = commonValues.description.value ?? "";
+    _selectedDate = commonValues.createdAt.value;
   }
 
   // TODO: implement editing createdAt
@@ -83,6 +87,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final String? categoryId = _selectedCategoryId;
     final String description = _descriptionController.text.trim();
     final String merchant = _merchantController.text.trim();
+    final DateTime? createdAt = _selectedDate;
 
     final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
 
@@ -111,6 +116,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
             : FieldUpdate.unset(),
         merchant: merchant != commonValues.merchant.value
             ? FieldUpdate.set(merchant.isEmpty ? null : merchant)
+            : FieldUpdate.unset(),
+        createdAt: createdAt != commonValues.createdAt.value
+            ? FieldUpdate.set(createdAt)
             : FieldUpdate.unset(),
       );
 
@@ -152,6 +160,46 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         ),
       );
     }
+  }
+
+  void _onExpenseDatePressed() async {
+    _selectedDate =
+        await showDatePicker(
+          context: context,
+          firstDate: DateTime(0),
+          lastDate: DateTime.now(),
+          initialDate: _selectedDate,
+          builder: (context, child) => Theme(
+            data: Theme.of(context).copyWith(
+              textButtonTheme: TextButtonThemeData(
+                style: TextButton.styleFrom(
+                  foregroundColor: KColors.greenPrimary3,
+                ),
+              ),
+              inputDecorationTheme: InputDecorationThemeData(
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+                ),
+                labelStyle: KTextStyles.regular16.copyWith(
+                  color: KColors.grayLightText,
+                ),
+              ),
+              textTheme: Theme.of(context).textTheme.copyWith(
+                bodyLarge: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(color: KColors.grayLightText),
+              ),
+            ),
+            child: child!,
+          ),
+        ) ??
+        _selectedDate;
+    setState(() {});
   }
 
   @override
@@ -202,6 +250,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                   Padding(
                     padding: const EdgeInsetsGeometry.symmetric(horizontal: 10),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -246,6 +295,35 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                         _DescriptionTextbox(
                           descriptionController: _descriptionController,
                         ),
+                        if (isEditing) ...[
+                          SizedBox(height: KPagePaddings.columnGroupedSpacing),
+                          OutlinedButton.icon(
+                            onPressed: _onExpenseDatePressed,
+                            style: OutlinedButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadiusGeometry.circular(10),
+                              ),
+                              side: BorderSide(
+                                width: 1.5,
+                                color: KColors.grayLight,
+                              ),
+                              visualDensity: VisualDensity(
+                                vertical: VisualDensity.maximumDensity * 0.75,
+                              ),
+                            ),
+                            icon: Icon(Icons.calendar_today_rounded),
+                            label: Text(
+                              _selectedDate == null
+                                  ? "Date"
+                                  : DateFormat(
+                                      "dd MMMM yyyy",
+                                    ).format(_selectedDate!),
+                              style: KTextStyles.regular16.copyWith(
+                                color: KColors.grayLightText,
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
