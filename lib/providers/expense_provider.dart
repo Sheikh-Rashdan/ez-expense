@@ -83,60 +83,6 @@ class ExpenseProvider with ChangeNotifier {
     }
   }
 
-  ExpenseUpdate findCommonValues(List<String> idList) {
-    FieldUpdate<T> getCommonValue<T>(
-      List<Expense> expenses,
-      T? Function(Expense expense) selector,
-    ) {
-      if (expenses.isEmpty) return FieldUpdate.unset();
-
-      final firstValue = selector(expenses.first);
-
-      for (Expense expense in expenses.skip(1)) {
-        if (selector(expense) != firstValue) {
-          return FieldUpdate.set(null);
-        }
-      }
-
-      return FieldUpdate.set(firstValue);
-    }
-
-    final List<Expense> resultingExpenseList = getExpenseListByIds(idList);
-
-    final FieldUpdate<double> amountField = getCommonValue<double>(
-      resultingExpenseList,
-      (expense) => expense.amount,
-    );
-    final FieldUpdate<String> categoryIdField = getCommonValue<String>(
-      resultingExpenseList,
-      (expense) => expense.categoryId,
-    );
-    final FieldUpdate<String> descriptionField = getCommonValue<String>(
-      resultingExpenseList,
-      (expense) => expense.description,
-    );
-    final FieldUpdate<String> merchantField = getCommonValue<String>(
-      resultingExpenseList,
-      (expense) => expense.merchant,
-    );
-    final FieldUpdate<DateTime> createdAtField = getCommonValue<DateTime>(
-      resultingExpenseList,
-      (expense) => DateTime(
-        expense.createdAt.year,
-        expense.createdAt.month,
-        expense.createdAt.day,
-      ),
-    );
-
-    return ExpenseUpdate(
-      amount: amountField,
-      categoryId: categoryIdField,
-      description: descriptionField,
-      merchant: merchantField,
-      createdAt: createdAtField,
-    );
-  }
-
   void editExpenseListByIds(List<String> idList, ExpenseUpdate update) {
     List<Expense> resultingExpenseList = getExpenseListByIds(idList);
 
@@ -221,5 +167,59 @@ class ExpenseProvider with ChangeNotifier {
   void deleteExpensesById(List<String> expenseIds) {
     _expenseList.removeWhere((expense) => expenseIds.contains(expense.id));
     notifyListeners();
+  }
+
+  ExpenseUpdate findCommonValues(List<String> idList) {
+    FieldUpdate<T> getCommonValue<T>(
+      List<Expense> expenses,
+      T? Function(Expense expense) selector,
+    ) {
+      if (expenses.isEmpty) return FieldUpdate.unset();
+
+      final firstValue = selector(expenses.first);
+
+      for (Expense expense in expenses.skip(1)) {
+        if (selector(expense) != firstValue) {
+          return FieldUpdate.set(null);
+        }
+      }
+
+      return FieldUpdate.set(firstValue);
+    }
+
+    final List<Expense> resultingExpenseList = getExpenseListByIds(idList);
+
+    final FieldUpdate<double> amountField = getCommonValue<double>(
+      resultingExpenseList,
+      (expense) => expense.amount,
+    );
+    final FieldUpdate<String> categoryIdField = getCommonValue<String>(
+      resultingExpenseList,
+      (expense) => expense.categoryId,
+    );
+    final FieldUpdate<String> descriptionField = getCommonValue<String>(
+      resultingExpenseList,
+      (expense) => expense.description,
+    );
+    final FieldUpdate<String> merchantField = getCommonValue<String>(
+      resultingExpenseList,
+      (expense) => expense.merchant,
+    );
+    final FieldUpdate<DateTime> createdAtField = getCommonValue<DateTime>(
+      resultingExpenseList,
+      (expense) => DateTime(
+        expense.createdAt.year,
+        expense.createdAt.month,
+        expense.createdAt.day,
+      ),
+    );
+
+    return ExpenseUpdate(
+      amount: amountField,
+      categoryId: categoryIdField,
+      description: descriptionField,
+      merchant: merchantField,
+      createdAt: createdAtField,
+    );
   }
 }
