@@ -4,6 +4,7 @@ import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
+import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/categories/create_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
@@ -44,6 +45,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _merchantFocusNode = FocusNode();
 
     _merchantFocusNode.addListener(_onMerchantFocusChanged);
+
+    _setFieldsForEditing(context);
   }
 
   @override
@@ -55,6 +58,21 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _merchantFocusNode.dispose();
     _pageScrollControler.dispose();
     super.dispose();
+  }
+
+  void _setFieldsForEditing(BuildContext context) {
+    if (widget.editingExpenseIdList == null) return;
+
+    final ExpenseUpdate commonValues = context
+        .read<ExpenseProvider>()
+        .findCommonValues(widget.editingExpenseIdList!);
+
+    _amountController.text = commonValues.amount.value != null
+        ? commonValues.amount.value.toString()
+        : "";
+    _selectedCategoryId = commonValues.categoryId.value;
+    _merchantController.text = commonValues.merchant.value ?? "";
+    _descriptionController.text = commonValues.description.value ?? "";
   }
 
   void _onAddExpensePressed(BuildContext context) {
@@ -119,7 +137,6 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
     final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
 
-    // TODO:  implement isEditing to fill fields
     // TODO:  implement filling from templates
     // TODO:  implement repeat last expense
     return Scaffold(
