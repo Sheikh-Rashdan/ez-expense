@@ -17,9 +17,9 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
 class CreateExpensePage extends StatefulWidget {
-  const CreateExpensePage({super.key, this.isEditing = false});
+  const CreateExpensePage({super.key, this.editingExpenseIdList});
 
-  final bool isEditing;
+  final List<String>? editingExpenseIdList;
 
   @override
   State<CreateExpensePage> createState() => _CreateExpensePageState();
@@ -117,13 +117,13 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       "Mandify",
     ];
 
+    final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
+
     // TODO:  implement isEditing to fill fields
     // TODO:  implement filling from templates
     // TODO:  implement repeat last expense
     return Scaffold(
-      appBar: AppBar(
-        title: Text("${widget.isEditing ? "Edit" : "Create"} Expense"),
-      ),
+      appBar: AppBar(title: Text("${isEditing ? "Edit" : "Create"} Expense")),
       body: Padding(
         padding: const EdgeInsetsGeometry.symmetric(
           horizontal: KPagePaddings.horizontalMargin,
@@ -132,7 +132,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         child: ContentColumn(
           controller: _pageScrollControler,
           children: [
-            if (!widget.isEditing) ExpenseTemplateCard(),
+            if (!isEditing) ExpenseTemplateCard(),
             WhiteCard(
               child: Column(
                 spacing: 10,
@@ -216,7 +216,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                   tag: KHeroTags.addExpenseButton,
                   child: PrimaryButton(
                     label: Text(
-                      "${widget.isEditing ? "Edit" : "Add"} Expense",
+                      "${isEditing ? "Edit" : "Add"} Expense",
                       style: KTextStyles.regular22,
                     ),
                     icon: Icon(
