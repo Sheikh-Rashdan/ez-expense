@@ -244,18 +244,19 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                     onPressed: () => _onAddExpensePressed(context),
                   ),
                 ),
-                PrimaryButton(
-                  label: Text(
-                    "Repeat Last Expense",
-                    style: KTextStyles.regular22,
+                if (!isEditing)
+                  PrimaryButton(
+                    label: Text(
+                      "Repeat Last Expense",
+                      style: KTextStyles.regular22,
+                    ),
+                    icon: Icon(
+                      Icons.reply_all_rounded,
+                      size: KTextStyles.regular22.fontSize,
+                    ),
+                    color: KColors.yellowSecondary2,
+                    onPressed: () {},
                   ),
-                  icon: Icon(
-                    Icons.reply_all_rounded,
-                    size: KTextStyles.regular22.fontSize,
-                  ),
-                  color: KColors.yellowSecondary2,
-                  onPressed: () {},
-                ),
               ],
             ),
           ],
