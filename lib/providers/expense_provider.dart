@@ -50,7 +50,7 @@ class ExpenseProvider with ChangeNotifier {
       createdAt: createdAt,
       updatedAt: updatedAt,
     );
-    _expenseList.add(newExpense);
+    _expenseList.insert(0, newExpense);
     notifyListeners();
     return newExpense.id;
   }
