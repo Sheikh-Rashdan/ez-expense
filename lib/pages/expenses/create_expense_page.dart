@@ -8,6 +8,7 @@ import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/categories/create_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
+import 'package:ez_expense/utilities/field_update.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
@@ -76,23 +77,47 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _descriptionController.text = commonValues.description.value ?? "";
   }
 
-  void _onAddExpensePressed(BuildContext context) {
+  // TODO: implement editing createdAt
+  void _onAddEditExpensePressed(BuildContext context, bool isEditing) {
     final double? amount = double.tryParse(_amountController.text.trim());
     final String? categoryId = _selectedCategoryId;
     final String description = _descriptionController.text.trim();
     final String merchant = _merchantController.text.trim();
 
-    if (amount == null) {
-      _amountFocusNode.requestFocus();
-      return;
+    if (!isEditing) {
+      if (amount == null) {
+        _amountFocusNode.requestFocus();
+        return;
+      }
+
+      context.read<ExpenseProvider>().addExpense(
+        amount: amount,
+        categoryId: categoryId,
+        merchant: merchant.isEmpty ? null : merchant,
+        description: description.isEmpty ? null : description,
+      );
+    } else {
+      final ExpenseUpdate updateValues = ExpenseUpdate(
+        amount: amount != commonValues.amount.value
+            ? FieldUpdate.set(amount)
+            : FieldUpdate.unset(),
+        categoryId: categoryId != commonValues.categoryId.value
+            ? FieldUpdate.set(categoryId)
+            : FieldUpdate.unset(),
+        description: description != commonValues.description.value
+            ? FieldUpdate.set(description)
+            : FieldUpdate.unset(),
+        merchant: merchant != commonValues.merchant.value
+            ? FieldUpdate.set(merchant)
+            : FieldUpdate.unset(),
+      );
+
+      context.read<ExpenseProvider>().editExpenseListByIds(
+        widget.editingExpenseIdList!,
+        updateValues,
+      );
     }
 
-    context.read<ExpenseProvider>().addExpense(
-      amount: amount,
-      categoryId: categoryId,
-      merchant: merchant.isEmpty ? null : merchant,
-      description: description.isEmpty ? null : description,
-    );
     Navigator.of(context).pop();
   }
 
@@ -241,7 +266,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                       isEditing ? Icons.edit_rounded : Icons.add_circle_rounded,
                       size: KTextStyles.regular22.fontSize,
                     ),
-                    onPressed: () => _onAddExpensePressed(context),
+                    onPressed: () =>
+                        _onAddEditExpensePressed(context, isEditing),
                   ),
                 ),
                 if (!isEditing)
