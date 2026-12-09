@@ -85,6 +85,40 @@ class MainApp extends StatelessWidget {
           disabledInactiveTrackColor: KColors.orangePrimary3,
           disabledThumbColor: KColors.orangePrimary3,
         ),
+        datePickerTheme: DatePickerThemeData(
+          backgroundColor: KColors.cardLight,
+          todayBorder: BorderSide.none,
+          todayForegroundColor: WidgetStateProperty.resolveWith<Color?>((
+            states,
+          ) {
+            if (!states.contains(WidgetState.selected)) {
+              return Theme.of(context).textTheme.bodyMedium?.color;
+            }
+            return null;
+          }),
+          todayBackgroundColor: WidgetStateProperty.resolveWith<Color?>((
+            states,
+          ) {
+            if (states.contains(WidgetState.selected)) {
+              return KColors.orangePrimary2;
+            }
+            return null;
+          }),
+          dayBackgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
+            if (states.contains(WidgetState.selected)) {
+              return KColors.orangePrimary2;
+            }
+            return null;
+          }),
+          yearBackgroundColor: WidgetStateProperty.resolveWith<Color?>((
+            states,
+          ) {
+            if (states.contains(WidgetState.selected)) {
+              return KColors.orangePrimary2;
+            }
+            return null;
+          }),
+        ),
       ),
       home: AppShell(),
     );
