@@ -4,6 +4,7 @@ import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
+import 'package:ez_expense/pages/expenses/create_expense_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
@@ -36,9 +37,19 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
 
   void _onExpenseDeletePressed(BuildContext context) {
     context.read<ExpenseProvider>().deleteExpensesById(_selectedExpenseIds);
-    setState(() {
-      _selectedExpenseIds.clear();
-    });
+
+    _onExpenseDeselectPressed();
+  }
+
+  void _onExpenseEditPressed(BuildContext context) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) =>
+            CreateExpensePage(editingExpenseIdList: _selectedExpenseIds),
+      ),
+    );
+
+    _onExpenseDeselectPressed();
   }
 
   void _onExpenseDeselectPressed() {
@@ -71,6 +82,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                     isFiltering: _isFiltering,
                     selectedExpenseIds: _selectedExpenseIds,
                     onExpenseDeletePressed: _onExpenseDeletePressed,
+                    onExpenseEditPressed: _onExpenseEditPressed,
                     onExpenseDeselectPressed: _onExpenseDeselectPressed,
                   ),
                   _ExpenseViewColumn(
@@ -312,6 +324,7 @@ class _ActionCard extends StatelessWidget {
     required this.isFiltering,
     required this.selectedExpenseIds,
     required this.onExpenseDeletePressed,
+    required this.onExpenseEditPressed,
     required this.onExpenseDeselectPressed,
   });
 
@@ -320,6 +333,7 @@ class _ActionCard extends StatelessWidget {
   final List<String> selectedExpenseIds;
 
   final Function(BuildContext) onExpenseDeletePressed;
+  final Function(BuildContext) onExpenseEditPressed;
   final VoidCallback onExpenseDeselectPressed;
 
   @override
@@ -414,7 +428,7 @@ class _ActionCard extends StatelessWidget {
                 Expanded(
                   child: _ActionCardButton(
                     iconData: Icons.edit_rounded,
-                    onPressed: () {},
+                    onPressed: () => onExpenseEditPressed(context),
                     expensesSelected: expensesSelected,
                   ),
                 ),
