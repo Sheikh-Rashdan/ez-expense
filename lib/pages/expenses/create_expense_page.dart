@@ -36,6 +36,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   final ScrollController _pageScrollControler = ScrollController();
 
+  late ExpenseUpdate commonValues;
   String? _selectedCategoryId;
 
   @override
@@ -63,9 +64,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   void _setFieldsForEditing(BuildContext context) {
     if (widget.editingExpenseIdList == null) return;
 
-    final ExpenseUpdate commonValues = context
-        .read<ExpenseProvider>()
-        .findCommonValues(widget.editingExpenseIdList!);
+    commonValues = context.read<ExpenseProvider>().findCommonValues(
+      widget.editingExpenseIdList!,
+    );
 
     _amountController.text = commonValues.amount.value != null
         ? commonValues.amount.value.toString()
