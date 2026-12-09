@@ -237,7 +237,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                       style: KTextStyles.regular22,
                     ),
                     icon: Icon(
-                      Icons.add_circle_rounded,
+                      isEditing ? Icons.edit_rounded : Icons.add_circle_rounded,
                       size: KTextStyles.regular22.fontSize,
                     ),
                     onPressed: () => _onAddExpensePressed(context),
