@@ -178,7 +178,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
             if (!isEditing) ExpenseTemplateCard(),
             WhiteCard(
               child: Column(
-                spacing: 10,
+                spacing: KPagePaddings.columnGroupedSpacing,
                 children: [
                   Container(
                     decoration: BoxDecoration(
