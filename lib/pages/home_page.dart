@@ -64,6 +64,7 @@ class HomePage extends StatelessWidget {
                   vertical: 15,
                 ),
                 child: Row(
+                  spacing: 20,
                   children: [
                     Expanded(
                       flex: 3,
@@ -90,7 +91,6 @@ class HomePage extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(width: 20),
                     Expanded(flex: 5, child: _WeekBarChart()),
                   ],
                 ),
