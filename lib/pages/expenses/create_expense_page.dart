@@ -48,7 +48,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
     _merchantFocusNode.addListener(_onMerchantFocusChanged);
 
-    _setFieldsForEditing(context);
+    _setFieldsForEditing();
   }
 
   @override
@@ -62,7 +62,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     super.dispose();
   }
 
-  void _setFieldsForEditing(BuildContext context) {
+  void _setFieldsForEditing() {
     if (widget.editingExpenseIdList == null) return;
 
     commonValues = context.read<ExpenseProvider>().findCommonValues(
@@ -78,11 +78,13 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   }
 
   // TODO: implement editing createdAt
-  void _onAddEditExpensePressed(BuildContext context, bool isEditing) {
+  void _onAddEditExpensePressed() {
     final double? amount = double.tryParse(_amountController.text.trim());
     final String? categoryId = _selectedCategoryId;
     final String description = _descriptionController.text.trim();
     final String merchant = _merchantController.text.trim();
+
+    final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
 
     if (!isEditing) {
       if (amount == null) {
@@ -127,7 +129,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     });
   }
 
-  void _onCategoryPlusPressed(BuildContext context) async {
+  void _onCategoryPlusPressed() async {
     String? newCategoryId = await Navigator.of(context).push<String?>(
       MaterialPageRoute(builder: (context) => CreateCategoryPage()),
     );
@@ -228,8 +230,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                                   tapTargetSize:
                                       MaterialTapTargetSize.shrinkWrap,
                                 ),
-                                onPressed: () =>
-                                    _onCategoryPlusPressed(context),
+                                onPressed: _onCategoryPlusPressed,
                                 icon: Icon(Icons.add_rounded),
                                 padding: EdgeInsets.zero,
                                 constraints: BoxConstraints(),
@@ -266,8 +267,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                       isEditing ? Icons.edit_rounded : Icons.add_circle_rounded,
                       size: KTextStyles.regular22.fontSize,
                     ),
-                    onPressed: () =>
-                        _onAddEditExpensePressed(context, isEditing),
+                    onPressed: _onAddEditExpensePressed,
                   ),
                 ),
                 if (!isEditing)

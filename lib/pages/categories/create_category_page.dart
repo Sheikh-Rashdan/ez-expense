@@ -42,7 +42,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     super.dispose();
   }
 
-  void _onAddCategoryPage(BuildContext context) {
+  void _onAddCategoryPage() {
     final String categoryName = _nameController.text.trim();
     final int colorIndex = _categoryColorIndex;
     final int iconIndex = _categoryIconIndex;
@@ -145,7 +145,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
                 Icons.add_circle_rounded,
                 size: KTextStyles.regular22.fontSize,
               ),
-              onPressed: () => _onAddCategoryPage(context),
+              onPressed: _onAddCategoryPage,
               color: KColors.purpleSecondary2,
             ),
           ],
