@@ -119,6 +119,11 @@ class MainApp extends StatelessWidget {
             return null;
           }),
         ),
+        textSelectionTheme: TextSelectionThemeData(
+          cursorColor: KColors.greenPrimary2,
+          selectionHandleColor: KColors.greenPrimary2,
+          selectionColor: KColors.shadow,
+        ),
       ),
       home: AppShell(),
     );
