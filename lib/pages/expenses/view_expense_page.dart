@@ -16,6 +16,7 @@ import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
@@ -160,6 +161,39 @@ class _FilterBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final OutlineInputBorder textFieldBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+    );
+
+    Widget amountTextFieldBuilder(bool isStart) {
+      final ExpenseFilterProvider expenseFilterProvider = context
+          .read<ExpenseFilterProvider>();
+
+      return TextField(
+        controller: isStart
+            ? expenseFilterProvider.filterAmountStartController
+            : expenseFilterProvider.filterAmountEndController,
+        onChanged: (value) => expenseFilterProvider.onAmountRangeUpdate(),
+        textAlign: TextAlign.center,
+        style: KTextStyles.medium16.copyWith(color: KColors.grayLightText),
+        decoration: InputDecoration(
+          label: Center(child: Text("₹ ${isStart ? "Start" : "End"}")),
+          labelStyle: KTextStyles.regular16.copyWith(
+            color: KColors.grayLightText,
+          ),
+          floatingLabelBehavior: FloatingLabelBehavior.never,
+          visualDensity: VisualDensity(vertical: VisualDensity.minimumDensity),
+          enabledBorder: textFieldBorder,
+          focusedBorder: textFieldBorder,
+        ),
+        keyboardType: TextInputType.numberWithOptions(decimal: true),
+        inputFormatters: [
+          FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+        ],
+      );
+    }
+
     return Consumer<ExpenseFilterProvider>(
       builder: (context, expenseFilterProvider, child) => BottomSheet(
         enableDrag: false,
@@ -190,6 +224,7 @@ class _FilterBottomSheet extends StatelessWidget {
                         ),
                       ),
                     ),
+                    SizedBox(height: KPagePaddings.columnGroupedSpacing - 6),
                     Row(
                       spacing: KPagePaddings.columnGroupedSpacing,
                       children: [
@@ -211,6 +246,27 @@ class _FilterBottomSheet extends StatelessWidget {
                             missingDateText: "End",
                           ),
                         ),
+                      ],
+                    ),
+                  ],
+                ),
+                Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Amount",
+                        style: KTextStyles.medium16.copyWith(
+                          color: KColors.grayLightText,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: KPagePaddings.columnGroupedSpacing),
+                    Row(
+                      spacing: KPagePaddings.columnGroupedSpacing,
+                      children: [
+                        Expanded(child: amountTextFieldBuilder(true)),
+                        Expanded(child: amountTextFieldBuilder(false)),
                       ],
                     ),
                   ],
