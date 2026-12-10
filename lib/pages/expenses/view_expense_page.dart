@@ -570,14 +570,15 @@ class _ActionCard extends StatelessWidget {
               IntrinsicHeight(
                 child: AspectRatio(
                   aspectRatio: 1,
-                  child: IconButton.outlined(
+                  child: IconButton.filled(
                     onPressed: onExpenseFilterPressed,
-                    style: OutlinedButton.styleFrom(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: expenseFilterProvider.isFiltering
+                          ? KColors.pinkSecondary2
+                          : Colors.transparent,
                       side: BorderSide(
-                        width: 1.5,
-                        color: expenseFilterProvider.isFiltering
-                            ? KColors.greenPrimary2
-                            : KColors.grayLight,
+                        width: expenseFilterProvider.isFiltering ? 0 : 1.5,
+                        color: KColors.grayLight,
                       ),
                     ),
                     icon: Icon(
@@ -585,7 +586,7 @@ class _ActionCard extends StatelessWidget {
                       size: KTextStyles.regular28.fontSize,
                     ),
                     color: expenseFilterProvider.isFiltering
-                        ? KColors.greenPrimary2
+                        ? KColors.whiteText
                         : KColors.grayLightText,
                   ),
                 ),
