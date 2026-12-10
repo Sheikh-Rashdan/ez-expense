@@ -52,6 +52,15 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
     );
   }
 
+  void _onExpenseFilterPressed() {
+    showModalBottomSheet(
+      context: context,
+      builder: (context) {
+        return _FilterBottomSheet();
+      },
+    );
+  }
+
   void _onExpenseEditPressed() async {
     final bool editComplete =
         await Navigator.of(context).push(
@@ -96,6 +105,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                     expenseGroups: expenseGroups,
                     isFiltering: _isFiltering,
                     selectedExpenseIds: _selectedExpenseIds,
+                    onExpenseFilterPressed: _onExpenseFilterPressed,
                     onExpenseDeletePressed: _onExpenseDeletePressed,
                     onExpenseEditPressed: _onExpenseEditPressed,
                     onExpenseDeselectPressed: _onExpenseDeselectPressed,
@@ -112,6 +122,38 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
         );
       },
     );
+  }
+}
+
+class _FilterBottomSheet extends StatelessWidget {
+  const _FilterBottomSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    return 
+      BottomSheet(
+        enableDrag: false,
+        backgroundColor: KColors.cardLight,
+        onClosing: () {},
+        builder: (context) {
+          return Padding(
+            padding: EdgeInsetsGeometry.symmetric(horizontal: 24, vertical: 20),
+            child: Column(
+              spacing: KPagePaddings.columnSpacing,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  "Filters",
+                  style: KTextStyles.regular22.copyWith(
+                    color: KColors.grayLightText,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          );
+        },
+      );
   }
 }
 
@@ -334,6 +376,7 @@ class _ActionCard extends StatelessWidget {
     required this.expenseGroups,
     required this.isFiltering,
     required this.selectedExpenseIds,
+    required this.onExpenseFilterPressed,
     required this.onExpenseDeletePressed,
     required this.onExpenseEditPressed,
     required this.onExpenseDeselectPressed,
@@ -343,6 +386,7 @@ class _ActionCard extends StatelessWidget {
   final bool isFiltering;
   final List<String> selectedExpenseIds;
 
+  final VoidCallback onExpenseFilterPressed;
   final VoidCallback onExpenseDeletePressed;
   final VoidCallback onExpenseEditPressed;
   final VoidCallback onExpenseDeselectPressed;
@@ -397,7 +441,7 @@ class _ActionCard extends StatelessWidget {
                 child: AspectRatio(
                   aspectRatio: 1,
                   child: IconButton.outlined(
-                    onPressed: () {},
+                    onPressed: onExpenseFilterPressed,
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(
                         width: 1.5,
