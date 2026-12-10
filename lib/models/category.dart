@@ -1,3 +1,5 @@
+import 'package:ez_expense/constants/k_category.dart';
+import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
 class Category {
@@ -8,6 +10,9 @@ class Category {
   int? spendingGoal;
   DateTime createdAt;
   DateTime updatedAt;
+
+  Color get color => KCategory.colors[colorIndex];
+  IconData get iconData => KCategory.icons[colorIndex];
 
   Category({
     String? id,
