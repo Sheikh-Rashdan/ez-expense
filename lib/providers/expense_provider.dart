@@ -208,7 +208,7 @@ class ExpenseProvider with ChangeNotifier {
       final int middle = (lower + higher) ~/ 2;
       final DateTime middleElementcreatedAt = _expenseList[middle].createdAt;
 
-      if (keyDateTime.compareTo(middleElementcreatedAt) >= 0) {
+      if (!keyDateTime.isBefore(middleElementcreatedAt)) {
         higher = middle;
       } else {
         lower = middle + 1;
@@ -222,7 +222,7 @@ class ExpenseProvider with ChangeNotifier {
     DateTime startDate,
     DateTime endDate,
   ) {
-    if (startDate.compareTo(endDate) > 0) {
+    if (startDate.isAfter(endDate)) {
       (startDate, endDate) = (endDate, startDate);
     }
 
