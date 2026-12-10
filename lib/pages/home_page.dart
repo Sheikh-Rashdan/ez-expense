@@ -65,66 +65,7 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               ExpenseTemplateCard(),
-              Consumer<ExpenseProvider>(
-                builder: (context, expenseProvider, child) {
-                  final List<double> weekExpenseAmounts = expenseProvider
-                      .getWeekExpenseAmounts();
-                  final double weekExpenseAmountSum = weekExpenseAmounts.fold(
-                    0,
-                    (previousValue, element) => previousValue + element,
-                  );
-
-                  return WhiteCard(
-                    borderRadius: 18,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 15,
-                    ),
-                    child: Row(
-                      spacing: 20,
-                      children: [
-                        Expanded(
-                          flex: 3,
-                          child: Container(
-                            height: 80,
-                            decoration: BoxDecoration(
-                              color: KColors.purpleSecondary2,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 8,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  "Last 7 Days",
-                                  style: KTextStyles.regular16,
-                                ),
-                                AutoSizeText(
-                                  formatCurrency(weekExpenseAmountSum),
-                                  style: KTextStyles.medium28,
-                                  maxLines: 1,
-                                  minFontSize:
-                                      KTextStyles.regular12.fontSize ?? 12,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 5,
-                          child: _WeekBarChart(
-                            weekExpenseAmounts: weekExpenseAmounts,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
+              _WeekStatisticsCard(),
               Consumer<ExpenseProvider>(
                 builder: (context, expenseProvider, child) {
                   final List<Expense> recentExpenseList = expenseProvider
@@ -181,6 +122,65 @@ class HomePage extends StatelessWidget {
         ),
         SizedBox(height: 12),
       ],
+    );
+  }
+}
+
+class _WeekStatisticsCard extends StatelessWidget {
+  const _WeekStatisticsCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<ExpenseProvider>(
+      builder: (context, expenseProvider, child) {
+        final List<double> weekExpenseAmounts = expenseProvider
+            .getWeekExpenseAmounts();
+        final double weekExpenseAmountSum = weekExpenseAmounts.fold(
+          0,
+          (previousValue, element) => previousValue + element,
+        );
+
+        return WhiteCard(
+          borderRadius: 18,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+          child: Row(
+            spacing: 20,
+            children: [
+              Expanded(
+                flex: 3,
+                child: Container(
+                  height: 80,
+                  decoration: BoxDecoration(
+                    color: KColors.purpleSecondary2,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 8,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text("Last 7 Days", style: KTextStyles.regular16),
+                      AutoSizeText(
+                        formatCurrency(weekExpenseAmountSum),
+                        style: KTextStyles.medium28,
+                        maxLines: 1,
+                        minFontSize: KTextStyles.regular12.fontSize ?? 12,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                flex: 5,
+                child: _WeekBarChart(weekExpenseAmounts: weekExpenseAmounts),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
