@@ -1,3 +1,4 @@
+import 'package:ez_expense/utilities/time.dart';
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 import 'package:ez_expense/utilities/field_update.dart';
@@ -19,8 +20,8 @@ class Expense {
     this.description,
     DateTime? createdAt,
     DateTime? updatedAt,
-  }) : createdAt = createdAt ?? DateTime.now(),
-       updatedAt = updatedAt ?? createdAt ?? DateTime.now(),
+  }) : createdAt = createdAt ?? normalizeDateTime(DateTime.now()),
+       updatedAt = updatedAt ?? createdAt ?? normalizeDateTime(DateTime.now()),
        id = id ?? Uuid().v4();
 
   String get createdAtDDMMYY => DateFormat("dd-MM-yy").format(createdAt);

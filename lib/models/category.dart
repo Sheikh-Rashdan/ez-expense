@@ -1,4 +1,5 @@
 import 'package:ez_expense/constants/k_category.dart';
+import 'package:ez_expense/utilities/time.dart';
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
 
@@ -22,8 +23,8 @@ class Category {
     this.spendingGoal,
     DateTime? createdAt,
     DateTime? updatedAt,
-  }) : createdAt = createdAt ?? DateTime.now(),
-       updatedAt = updatedAt ?? createdAt ?? DateTime.now(),
+  }) : createdAt = createdAt ?? normalizeDateTime(DateTime.now()),
+       updatedAt = updatedAt ?? createdAt ?? normalizeDateTime(DateTime.now()),
        id = id ?? Uuid().v4();
 
   factory Category.fromJson(Map<String, dynamic> json) {
