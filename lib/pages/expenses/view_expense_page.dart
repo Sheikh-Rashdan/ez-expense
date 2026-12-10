@@ -30,30 +30,8 @@ class ViewExpensePage extends StatefulWidget {
 }
 
 class _ViewExpensePageState extends State<ViewExpensePage> {
-  final List<String> _selectedExpenseIds = [];
-
   void _onExpensePressed(String expenseId) {
-    if (_selectedExpenseIds.contains(expenseId)) {
-      _selectedExpenseIds.remove(expenseId);
-    } else {
-      _selectedExpenseIds.add(expenseId);
-    }
-    setState(() {});
-  }
-
-  void _onExpenseDeletePressed() {
-    showDialog(
-      context: context,
-      builder: (context) => ConfirmationDialog(
-        contentText: "Delete selected expenses?",
-        onConfirm: () {
-          context.read<ExpenseProvider>().deleteExpensesById(
-            _selectedExpenseIds,
-          );
-          _onExpenseDeselectPressed();
-        },
-      ),
-    );
+    context.read<ExpenseFilterProvider>().toggleSelectExpense(expenseId);
   }
 
   void _onExpenseFilterPressed() {
@@ -65,12 +43,30 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
     );
   }
 
+  void _onExpenseDeletePressed() {
+    showDialog(
+      context: context,
+      builder: (context) => ConfirmationDialog(
+        contentText: "Delete selected expenses?",
+        onConfirm: () {
+          context.read<ExpenseProvider>().deleteExpensesById(
+            context.read<ExpenseFilterProvider>().selectedExpenseIdList,
+          );
+          _onExpenseDeselectPressed();
+        },
+      ),
+    );
+  }
+
   void _onExpenseEditPressed() async {
     final bool editComplete =
         await Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (context) =>
-                CreateExpensePage(editingExpenseIdList: _selectedExpenseIds),
+            builder: (context) => CreateExpensePage(
+              editingExpenseIdList: context
+                  .read<ExpenseFilterProvider>()
+                  .selectedExpenseIdList,
+            ),
           ),
         ) ??
         false;
@@ -81,9 +77,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
   }
 
   void _onExpenseDeselectPressed() {
-    setState(() {
-      _selectedExpenseIds.clear();
-    });
+    context.read<ExpenseFilterProvider>().clearSelectedExpenses();
   }
 
   @override
@@ -109,7 +103,6 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                 children: [
                   _ActionCard(
                     expenseGroups: expenseGroups,
-                    selectedExpenseIds: _selectedExpenseIds,
                     onExpenseFilterPressed: _onExpenseFilterPressed,
                     onExpenseDeletePressed: _onExpenseDeletePressed,
                     onExpenseEditPressed: _onExpenseEditPressed,
@@ -117,7 +110,6 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                   ),
                   _ExpenseViewColumn(
                     onExpensePressed: _onExpensePressed,
-                    selectedExpenseIds: _selectedExpenseIds,
                     expenseGroups: expenseGroups,
                   ),
                 ],
@@ -298,12 +290,10 @@ class _FilterBottomSheet extends StatelessWidget {
 class _ExpenseViewColumn extends StatelessWidget {
   const _ExpenseViewColumn({
     required this.onExpensePressed,
-    required this.selectedExpenseIds,
     required this.expenseGroups,
   });
 
   final ValueChanged<String> onExpensePressed;
-  final List<String> selectedExpenseIds;
   final Map<String, List<Expense>> expenseGroups;
 
   @override
@@ -332,7 +322,6 @@ class _ExpenseViewColumn extends StatelessWidget {
               _ExpenseCard(
                 maxMonthHeight: maxMonthHeight,
                 expenseGroupValue: expenseGroupValue,
-                selectedExpenseIds: selectedExpenseIds,
                 onExpensePressed: onExpensePressed,
               ),
             ],
@@ -349,13 +338,11 @@ class _ExpenseCard extends StatelessWidget {
   const _ExpenseCard({
     required this.maxMonthHeight,
     required this.expenseGroupValue,
-    required this.selectedExpenseIds,
     required this.onExpensePressed,
   });
 
   final double maxMonthHeight;
   final List<Expense> expenseGroupValue;
-  final List<String> selectedExpenseIds;
   final ValueChanged<String> onExpensePressed;
 
   @override
@@ -373,98 +360,103 @@ class _ExpenseCard extends StatelessWidget {
         begin: AlignmentGeometry.topCenter,
         end: AlignmentGeometry.bottomCenter,
       ).createShader(bounds),
-      child: VerticalListView(
-        height: maxMonthHeight,
-        shrinkWrap: true,
-        itemCount: expenseGroupValue.length,
-        separatorBuilder: (context, index) =>
-            SizedBox(height: KPagePaddings.columnGroupedSpacing),
-        itemBuilder: (context, index) {
-          final Expense expense = expenseGroupValue[index];
-          final Category? category = context
-              .read<ExpenseProvider>()
-              .getExpenseCategory(expense, context.read<CategoryProvider>());
+      child: Consumer<ExpenseFilterProvider>(
+        builder: (context, expenseFilterProvider, child) => VerticalListView(
+          height: maxMonthHeight,
+          shrinkWrap: true,
+          itemCount: expenseGroupValue.length,
+          separatorBuilder: (context, index) =>
+              SizedBox(height: KPagePaddings.columnGroupedSpacing),
+          itemBuilder: (context, index) {
+            final Expense expense = expenseGroupValue[index];
+            final Category? category = context
+                .read<ExpenseProvider>()
+                .getExpenseCategory(expense, context.read<CategoryProvider>());
 
-          final String categoryName = category?.name ?? KCategory.defaultName;
-          final Color categoryColor = category?.color ?? KCategory.defaultColor;
-          final IconData categoryIconData =
-              category?.iconData ?? KCategory.defaultIconData;
+            final String categoryName = category?.name ?? KCategory.defaultName;
+            final Color categoryColor =
+                category?.color ?? KCategory.defaultColor;
+            final IconData categoryIconData =
+                category?.iconData ?? KCategory.defaultIconData;
 
-          final selected = selectedExpenseIds.contains(expense.id);
+            final selected = expenseFilterProvider.isExpenseIdSelected(
+              expense.id,
+            );
 
-          return GestureDetector(
-            onTap: () => onExpensePressed(expense.id),
-            child: AnimatedContainer(
-              duration: 100.ms,
-              curve: Curves.easeOut,
-              margin: EdgeInsets.symmetric(horizontal: 10),
-              padding: EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                border: BorderDirectional(
-                  start: BorderSide(
-                    width: selected ? 10 : 5,
-                    color: categoryColor,
+            return GestureDetector(
+              onTap: () => onExpensePressed(expense.id),
+              child: AnimatedContainer(
+                duration: 100.ms,
+                curve: Curves.easeOut,
+                margin: EdgeInsets.symmetric(horizontal: 10),
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  border: BorderDirectional(
+                    start: BorderSide(
+                      width: selected ? 10 : 5,
+                      color: categoryColor,
+                    ),
                   ),
+                  borderRadius: BorderRadius.circular(6),
+                  color: categoryColor.withValues(alpha: 0.25),
                 ),
-                borderRadius: BorderRadius.circular(6),
-                color: categoryColor.withValues(alpha: 0.25),
-              ),
-              child: Row(
-                spacing: KPagePaddings.columnGroupedSpacing,
-                children: [
-                  Icon(
-                    categoryIconData,
-                    color: categoryColor,
-                    size: KTextStyles.regular28.fontSize,
-                  ),
-                  Expanded(
-                    flex: 5,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "$categoryName${expense.merchant != null ? " • ${expense.merchant}" : ""}",
-                          style: KTextStyles.regular16.copyWith(
-                            color: KColors.grayLightText,
-                          ),
-                        ),
-                        if (expense.description != null)
+                child: Row(
+                  spacing: KPagePaddings.columnGroupedSpacing,
+                  children: [
+                    Icon(
+                      categoryIconData,
+                      color: categoryColor,
+                      size: KTextStyles.regular28.fontSize,
+                    ),
+                    Expanded(
+                      flex: 5,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            expense.description!,
-                            style: KTextStyles.regular12.copyWith(
+                            "$categoryName${expense.merchant != null ? " • ${expense.merchant}" : ""}",
+                            style: KTextStyles.regular16.copyWith(
                               color: KColors.grayLightText,
                             ),
                           ),
-                      ],
+                          if (expense.description != null)
+                            Text(
+                              expense.description!,
+                              style: KTextStyles.regular12.copyWith(
+                                color: KColors.grayLightText,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                  Flexible(
-                    flex: 2,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          formatCurrency(expense.amount),
-                          style: KTextStyles.medium16.copyWith(
-                            color: KColors.grayLightText,
+                    Flexible(
+                      flex: 2,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            formatCurrency(expense.amount),
+                            style: KTextStyles.medium16.copyWith(
+                              color: KColors.grayLightText,
+                            ),
+                            textAlign: TextAlign.end,
                           ),
-                          textAlign: TextAlign.end,
-                        ),
-                        Text(
-                          expense.createdAtDDMMYY,
-                          style: KTextStyles.regular12.copyWith(
-                            color: KColors.grayLightText,
+                          Text(
+                            expense.createdAtDDMMYY,
+                            style: KTextStyles.regular12.copyWith(
+                              color: KColors.grayLightText,
+                            ),
+                            textAlign: TextAlign.end,
                           ),
-                          textAlign: TextAlign.end,
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
@@ -512,7 +504,6 @@ class _ExpenseMonthHeader extends StatelessWidget {
 class _ActionCard extends StatelessWidget {
   const _ActionCard({
     required this.expenseGroups,
-    required this.selectedExpenseIds,
     required this.onExpenseFilterPressed,
     required this.onExpenseDeletePressed,
     required this.onExpenseEditPressed,
@@ -520,7 +511,6 @@ class _ActionCard extends StatelessWidget {
   });
 
   final Map<String, List<Expense>> expenseGroups;
-  final List<String> selectedExpenseIds;
 
   final VoidCallback onExpenseFilterPressed;
   final VoidCallback onExpenseDeletePressed;
@@ -537,11 +527,12 @@ class _ActionCard extends StatelessWidget {
       borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
     );
 
-    final bool expensesSelected = selectedExpenseIds.isNotEmpty;
+    final bool expensesSelected =
+        expenseFilterProvider.selectedExpenseIdList.isNotEmpty;
 
     final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
     final double selectedExpenseSum = expenseProvider.getExpenseListSum(
-      selectedExpenseIds.map<Expense>(
+      expenseFilterProvider.selectedExpenseIdList.map<Expense>(
         (id) => expenseProvider.getExpenseById(id)!,
       ),
     );
