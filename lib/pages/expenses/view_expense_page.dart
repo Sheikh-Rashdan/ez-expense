@@ -161,14 +161,17 @@ class _FilterBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final OutlineInputBorder textFieldBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10),
-      borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
-    );
-
     Widget amountTextFieldBuilder(bool isStart) {
       final ExpenseFilterProvider expenseFilterProvider = context
           .read<ExpenseFilterProvider>();
+
+      final OutlineInputBorder textFieldBorder = OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+      );
+      final OutlineInputBorder errorTextFieldBorder = textFieldBorder.copyWith(
+        borderSide: BorderSide(width: 2, color: KColors.redPrimary2),
+      );
 
       return TextField(
         controller: isStart
@@ -176,16 +179,26 @@ class _FilterBottomSheet extends StatelessWidget {
             : expenseFilterProvider.filterAmountEndController,
         onChanged: (value) => expenseFilterProvider.onAmountRangeUpdate(),
         textAlign: TextAlign.center,
-        style: KTextStyles.medium16.copyWith(color: KColors.grayLightText),
+        style: KTextStyles.medium16.copyWith(
+          color: expenseFilterProvider.invalidAmountValues
+              ? KColors.redPrimary2
+              : KColors.grayLightText,
+        ),
         decoration: InputDecoration(
           label: Center(child: Text("₹ ${isStart ? "Start" : "End"}")),
           labelStyle: KTextStyles.regular16.copyWith(
             color: KColors.grayLightText,
           ),
+          errorText: expenseFilterProvider.invalidAmountValues
+              ? "Invalid Range"
+              : null,
           floatingLabelBehavior: FloatingLabelBehavior.never,
           visualDensity: VisualDensity(vertical: VisualDensity.minimumDensity),
           enabledBorder: textFieldBorder,
           focusedBorder: textFieldBorder,
+          errorBorder: errorTextFieldBorder,
+          focusedErrorBorder: errorTextFieldBorder,
+          errorStyle: KTextStyles.medium12.copyWith(color: KColors.redPrimary2),
         ),
         keyboardType: TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [
