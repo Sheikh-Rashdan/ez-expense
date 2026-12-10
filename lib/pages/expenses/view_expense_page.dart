@@ -191,13 +191,9 @@ class _ExpenseCard extends StatelessWidget {
               .getExpenseCategory(expense, context.read<CategoryProvider>());
 
           final String categoryName = category?.name ?? KCategory.defaultName;
-
-          final Color categoryColor = category == null
-              ? KCategory.defaultColor
-              : KCategory.colors[category.colorIndex];
-          final IconData categoryIcon = category == null
-              ? KCategory.defaultIcon
-              : KCategory.icons[category.iconIndex];
+          final Color categoryColor = category?.color ?? KCategory.defaultColor;
+          final IconData categoryIconData =
+              category?.iconData ?? KCategory.defaultIconData;
 
           final selected = selectedExpenseIds.contains(expense.id);
 
@@ -222,7 +218,7 @@ class _ExpenseCard extends StatelessWidget {
                 spacing: KPagePaddings.columnGroupedSpacing,
                 children: [
                   Icon(
-                    categoryIcon,
+                    categoryIconData,
                     color: categoryColor,
                     size: KTextStyles.regular28.fontSize,
                   ),

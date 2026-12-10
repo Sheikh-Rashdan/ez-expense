@@ -49,7 +49,7 @@ class KCategory {
     Icons.groups_rounded,
     Icons.coffee_rounded,
   ];
-  static const IconData defaultIcon = Icons.inventory_2_rounded;
+  static const IconData defaultIconData = Icons.inventory_2_rounded;
 
   static final List<Category> defaultCategories = [
     Category(name: "Food", colorIndex: 0, iconIndex: 0),
