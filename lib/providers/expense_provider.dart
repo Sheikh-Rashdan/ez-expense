@@ -1,6 +1,7 @@
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/expense_filter_provider.dart';
 import 'package:ez_expense/utilities/expense_month_year.dart';
 import 'package:ez_expense/utilities/field_update.dart';
 import 'package:ez_expense/utilities/time.dart';
@@ -19,10 +20,35 @@ class ExpenseProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  // TODO: implement filtering
-  Map<String, List<Expense>> getFilteredMonthwiseExpenses() {
+  Map<String, List<Expense>> getFilteredMonthwiseExpenses(
+    ExpenseFilterProvider expenseFilterProvider,
+  ) {
     final Map<String, List<Expense>> expenseGroups = {};
-    for (Expense expense in _expenseList) {
+    List<Expense> resultingExpenseList = [..._expenseList];
+
+    final DateTime? filterDateStart = expenseFilterProvider.filterDateStart;
+    final DateTime? filterDateEnd = expenseFilterProvider.filterDateEnd;
+    final double? filterAmountStart =
+        expenseFilterProvider.filterAmountStartValue;
+    final double? filterAmountEnd = expenseFilterProvider.filterAmountEndValue;
+
+    if (expenseFilterProvider.isFiltering) {
+      if (filterDateStart != null || filterDateEnd != null) {
+        resultingExpenseList = getExpenseWithinDateRange(
+          filterDateStart ?? DateTime(0),
+          filterDateEnd ?? normalizeDateTime(DateTime.now()),
+        );
+      }
+      if (filterAmountStart != null || filterAmountEnd != null) {
+        resultingExpenseList.retainWhere(
+          (expense) =>
+              expense.amount >= (filterAmountStart ?? 0) &&
+              expense.amount <= (filterAmountEnd ?? double.infinity),
+        );
+      }
+    }
+
+    for (Expense expense in resultingExpenseList) {
       final String key = getExpenseGroupKey(expense);
       if (expenseGroups.containsKey(key)) {
         expenseGroups[key]?.add(expense);

@@ -90,8 +90,10 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
   Widget build(BuildContext context) {
     return Consumer<ExpenseProvider>(
       builder: (context, expenseProvider, child) {
+        final ExpenseFilterProvider expenseFilterProvider = context
+            .watch<ExpenseFilterProvider>();
         final Map<String, List<Expense>> expenseGroups = expenseProvider
-            .getFilteredMonthwiseExpenses();
+            .getFilteredMonthwiseExpenses(expenseFilterProvider);
 
         return Scaffold(
           appBar: AppBar(title: Text("Your Expenses")),
