@@ -15,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
+import '../../widgets/input/confirmation_dialog.dart';
+
 class ViewExpensePage extends StatefulWidget {
   const ViewExpensePage({super.key});
 
@@ -36,9 +38,18 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
   }
 
   void _onExpenseDeletePressed() {
-    context.read<ExpenseProvider>().deleteExpensesById(_selectedExpenseIds);
-
-    _onExpenseDeselectPressed();
+    showDialog(
+      context: context,
+      builder: (context) => ConfirmationDialog(
+        contentText: "Delete selected expenses?",
+        onConfirm: () {
+          context.read<ExpenseProvider>().deleteExpensesById(
+            _selectedExpenseIds,
+          );
+          _onExpenseDeselectPressed();
+        },
+      ),
+    );
   }
 
   void _onExpenseEditPressed() async {
