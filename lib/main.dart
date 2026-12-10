@@ -17,12 +17,21 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
+  late final ExpenseProvider expenseProvider;
+
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => CategoryProvider()),
-        ChangeNotifierProvider(create: (_) => ExpenseProvider()),
-        ChangeNotifierProvider(create: (_) => ExpenseFilterProvider()),
+        ChangeNotifierProvider(
+          create: (_) {
+            expenseProvider = ExpenseProvider();
+            return expenseProvider;
+          },
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ExpenseFilterProvider(expenseProvider),
+        ),
       ],
       child: const MainApp(),
     ),
