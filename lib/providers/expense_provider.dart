@@ -3,6 +3,7 @@ import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/utilities/expense_month_year.dart';
 import 'package:ez_expense/utilities/field_update.dart';
+import 'package:ez_expense/utilities/time.dart';
 import 'package:flutter/cupertino.dart';
 
 class ExpenseProvider with ChangeNotifier {
@@ -76,7 +77,7 @@ class ExpenseProvider with ChangeNotifier {
       expense.createdAt = update.createdAt.value!;
     }
 
-    expense.updatedAt = DateTime.now();
+    expense.updatedAt = normalizeDateTime(DateTime.now());
 
     if (doNotifyListeners) {
       notifyListeners();
@@ -98,14 +99,7 @@ class ExpenseProvider with ChangeNotifier {
       while (lower <= higher) {
         middle = ((lower + higher) / 2).floor();
         DateTime middleElementcreatedAt = _expenseList[middle].createdAt;
-        DateTime normalizedMiddleElementcreatedAt = DateTime(
-          middleElementcreatedAt.year,
-          middleElementcreatedAt.month,
-          middleElementcreatedAt.day,
-        );
-        int dateComparison = newDate.compareTo(
-          normalizedMiddleElementcreatedAt,
-        );
+        int dateComparison = newDate.compareTo(middleElementcreatedAt);
         if (dateComparison == 0) {
           break;
         } else if (dateComparison > 0) {
@@ -207,11 +201,7 @@ class ExpenseProvider with ChangeNotifier {
     );
     final FieldUpdate<DateTime> createdAtField = getCommonValue<DateTime>(
       resultingExpenseList,
-      (expense) => DateTime(
-        expense.createdAt.year,
-        expense.createdAt.month,
-        expense.createdAt.day,
-      ),
+      (expense) => normalizeDateTime(expense.createdAt),
     );
 
     return ExpenseUpdate(
