@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-String formatCurrency(double amount) {
+String formatCurrency(num amount) {
   bool isWholeNumber = (amount * 100).round() % 100 == 0;
   return NumberFormat.currency(
     locale: "en_IN",
