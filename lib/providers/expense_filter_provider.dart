@@ -9,6 +9,7 @@ class ExpenseFilterProvider with ChangeNotifier {
       TextEditingController();
   final TextEditingController _filterAmountEndController =
       TextEditingController();
+  bool _invalidAmountValues = false;
 
   bool get isFiltering {
     return [
@@ -30,6 +31,7 @@ class ExpenseFilterProvider with ChangeNotifier {
       double.tryParse(filterAmountStartController.text.trim());
   double? get filterAmountEndValue =>
       double.tryParse(filterAmountEndController.text.trim());
+  bool get invalidAmountValues => _invalidAmountValues;
 
   set filterDateStart(DateTime? dateTime) {
     final DateTime? normalizedDateTime = normalizeDateTimeNullable(dateTime);
@@ -55,6 +57,14 @@ class ExpenseFilterProvider with ChangeNotifier {
   }
 
   void onAmountRangeUpdate() {
+    if (filterAmountStartValue != null &&
+        filterAmountEndValue != null &&
+        filterAmountStartValue! > filterAmountEndValue!) {
+      _invalidAmountValues = true;
+    } else {
+      _invalidAmountValues = false;
+    }
+
     notifyListeners();
   }
 }
