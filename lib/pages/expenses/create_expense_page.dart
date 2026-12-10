@@ -531,12 +531,21 @@ class _CategoryDropdownButton extends StatelessWidget {
     return DropdownButton<String>(
       items: [
         DropdownMenuItem(value: "-", child: Text("-")),
-        ...categoryList.map<DropdownMenuItem<String>>(
-          (category) => DropdownMenuItem<String>(
+        ...categoryList.map<DropdownMenuItem<String>>((category) {
+          return DropdownMenuItem<String>(
             value: category.id,
-            child: Text(category.name),
-          ),
-        ),
+            child: Row(
+              spacing: KPagePaddings.columnGroupedSpacing,
+              children: [
+                Icon(category.iconData, color: category.color),
+                Text(
+                  category.name,
+                  style: KTextStyles.regular22.copyWith(color: category.color),
+                ),
+              ],
+            ),
+          );
+        }),
       ],
       selectedItemBuilder: (context) => [
         _CategoryDisplayWidget(
