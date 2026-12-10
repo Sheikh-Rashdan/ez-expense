@@ -92,6 +92,11 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
     final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
 
+    if (amount == 0) {
+      _amountFocusNode.requestFocus();
+      return;
+    }
+
     if (!isEditing) {
       if (amount == null) {
         _amountFocusNode.requestFocus();
@@ -216,6 +221,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                         _AmountField(
                           amountController: _amountController,
                           amountFocusNode: _amountFocusNode,
+                          isEditing: isEditing,
                         ),
                       ],
                     ),
@@ -571,16 +577,20 @@ class _AmountField extends StatefulWidget {
   const _AmountField({
     required this.amountController,
     required this.amountFocusNode,
+    required this.isEditing,
   });
 
   final TextEditingController amountController;
   final FocusNode amountFocusNode;
+  final bool isEditing;
 
   @override
   State<_AmountField> createState() => _AmountFieldState();
 }
 
 class _AmountFieldState extends State<_AmountField> {
+  bool _inputInvalid = false;
+
   double _getAmountWidth() {
     final String text = widget.amountController.text;
     final painter = TextPainter(
@@ -602,6 +612,11 @@ class _AmountFieldState extends State<_AmountField> {
     final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
       borderSide: BorderSide(width: 2, color: activeColor),
     );
+    final UnderlineInputBorder errorTextFieldBorder = textFieldBorder.copyWith(
+      borderSide: textFieldBorder.borderSide.copyWith(
+        color: KColors.redPrimary2,
+      ),
+    );
 
     return Center(
       child: SizedBox(
@@ -619,13 +634,20 @@ class _AmountFieldState extends State<_AmountField> {
             floatingLabelBehavior: FloatingLabelBehavior.always,
             enabledBorder: textFieldBorder,
             focusedBorder: textFieldBorder,
+            errorBorder: errorTextFieldBorder,
+            focusedErrorBorder: errorTextFieldBorder,
+            errorText: _inputInvalid ? "Invalid" : null,
           ),
           style: KTextStyles.regular36,
           keyboardType: TextInputType.numberWithOptions(decimal: true),
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
           ],
-          onChanged: (_) {
+          onChanged: (value) {
+            double? numericValue = double.tryParse(value);
+            _inputInvalid =
+                (!widget.isEditing && numericValue == null) ||
+                (numericValue != null && numericValue <= 0);
             setState(() {});
           },
         ),
