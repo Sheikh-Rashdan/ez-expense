@@ -120,7 +120,7 @@ class MainApp extends StatelessWidget {
           }),
         ),
         textSelectionTheme: TextSelectionThemeData(
-          cursorColor: KColors.greenPrimary2,
+          cursorColor: KColors.shadow,
           selectionHandleColor: KColors.greenPrimary2,
           selectionColor: KColors.shadow,
         ),
