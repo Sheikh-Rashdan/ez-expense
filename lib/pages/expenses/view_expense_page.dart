@@ -6,10 +6,14 @@ import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/expenses/create_expense_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/expense_filter_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/expense_month_year.dart';
+import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
+import 'package:ez_expense/widgets/input/date_picker_builder.dart';
+import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -128,10 +132,38 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
 class _FilterBottomSheet extends StatelessWidget {
   const _FilterBottomSheet();
 
+  void _onFilterDatePressed(BuildContext context, bool isStart) async {
+    final ExpenseFilterProvider expenseFilterProvider = context
+        .read<ExpenseFilterProvider>();
+
+    DateTime? selectedDateTime = await showDatePicker(
+      context: context,
+      firstDate: DateTime(0),
+      lastDate: normalizeDateTime(DateTime.now()),
+      barrierDismissible: false,
+      initialDate:
+          (isStart
+              ? expenseFilterProvider.filterDateStart
+              : expenseFilterProvider.filterDateEnd) ??
+          DateTime.now(),
+      builder: (context, child) => DatePickerBuilder(child: child!),
+    );
+
+    if (selectedDateTime != null) {
+      selectedDateTime = normalizeDateTime(selectedDateTime);
+    }
+
+    if (isStart) {
+      expenseFilterProvider.filterDateStart = selectedDateTime;
+    } else {
+      expenseFilterProvider.filterDateEnd = selectedDateTime;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return 
-      BottomSheet(
+    return Consumer<ExpenseFilterProvider>(
+      builder: (context, expenseFilterProvider, child) => BottomSheet(
         enableDrag: false,
         backgroundColor: KColors.cardLight,
         onClosing: () {},
@@ -149,11 +181,48 @@ class _FilterBottomSheet extends StatelessWidget {
                   ),
                   textAlign: TextAlign.center,
                 ),
+                Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Date",
+                        style: KTextStyles.medium16.copyWith(
+                          color: KColors.grayLightText,
+                        ),
+                      ),
+                    ),
+                    Row(
+                      spacing: KPagePaddings.columnGroupedSpacing,
+                      children: [
+                        Expanded(
+                          child: DatePickerButton(
+                            selectedDate: expenseFilterProvider.filterDateStart,
+                            onPressed: () =>
+                                _onFilterDatePressed(context, true),
+                            compact: true,
+                            missingDateText: "Start",
+                          ),
+                        ),
+                        Expanded(
+                          child: DatePickerButton(
+                            selectedDate: expenseFilterProvider.filterDateEnd,
+                            onPressed: () =>
+                                _onFilterDatePressed(context, false),
+                            compact: true,
+                            missingDateText: "End",
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ],
             ),
           );
         },
-      );
+      ),
+    );
   }
 }
 
