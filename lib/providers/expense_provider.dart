@@ -93,10 +93,10 @@ class ExpenseProvider with ChangeNotifier {
 
     if (update.createdAt.isSet) {
       deleteExpensesById(idList);
-      final List<int> binarySearchIndices = _getIndexForSortedDate(
+      final int binarySearchIndex = _getIndexForSortedDate(
         update.createdAt.value!,
       );
-      _expenseList.insertAll(binarySearchIndices[0], resultingExpenseList);
+      _expenseList.insertAll(binarySearchIndex, resultingExpenseList);
     }
 
     notifyListeners();
@@ -201,22 +201,20 @@ class ExpenseProvider with ChangeNotifier {
     );
   }
 
-  List<int> _getIndexForSortedDate(DateTime keyDateTime) {
-    int lower = 0, higher = _expenseList.length - 1, middle = 0;
+  int _getIndexForSortedDate(DateTime keyDateTime) {
+    int lower = 0, higher = _expenseList.length;
 
-    while (lower <= higher) {
-      middle = ((lower + higher) / 2).floor();
-      DateTime middleElementcreatedAt = _expenseList[middle].createdAt;
-      int dateComparison = keyDateTime.compareTo(middleElementcreatedAt);
-      if (dateComparison == 0) {
-        break;
-      } else if (dateComparison > 0) {
-        higher = middle - 1;
+    while (lower < higher) {
+      final int middle = (lower + higher) ~/ 2;
+      final DateTime middleElementcreatedAt = _expenseList[middle].createdAt;
+
+      if (keyDateTime.compareTo(middleElementcreatedAt) >= 0) {
+        higher = middle;
       } else {
         lower = middle + 1;
       }
     }
 
-    return [lower, middle, higher];
+    return lower;
   }
 }
