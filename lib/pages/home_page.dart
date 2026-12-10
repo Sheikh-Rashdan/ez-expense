@@ -1,9 +1,15 @@
+import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/models/category.dart';
+import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/expenses/create_expense_page.dart';
 import 'package:ez_expense/pages/expenses/view_expense_page.dart';
+import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/expense_provider.dart';
+import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/container/outlined_labelled_column.dart';
@@ -14,6 +20,7 @@ import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -95,32 +102,56 @@ class HomePage extends StatelessWidget {
                   ],
                 ),
               ),
-              OutlinedLabelledColumn(
-                label: "Recent Expenses",
-                iconData: Icons.history_rounded,
-                onTap: () => _onRecentExpensesArrowPressed(context),
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      color: KColors.greenPrimary2.withAlpha(25),
-                      borderRadius: BorderRadius.vertical(
-                        bottom: Radius.circular(10),
+              Consumer<ExpenseProvider>(
+                builder: (context, expenseProvider, child) {
+                  final List<Expense> recentExpenseList = expenseProvider
+                      .expenseList
+                      .take(10)
+                      .toList();
+
+                  return OutlinedLabelledColumn(
+                    label: "Recent Expenses",
+                    iconData: Icons.history_rounded,
+                    onTap: () => _onRecentExpensesArrowPressed(context),
+                    children: [
+                      Container(
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: KColors.greenPrimary2.withAlpha(25),
+                          borderRadius: BorderRadius.vertical(
+                            bottom: Radius.circular(10),
+                          ),
+                        ),
+                        child: recentExpenseList.isNotEmpty
+                            ? VerticalListView(
+                                height: 230,
+                                shrinkWrap: true,
+                                itemCount: recentExpenseList.length,
+                                itemBuilder: (context, index) {
+                                  return _RecentExpenseCard(
+                                    expense: recentExpenseList[index],
+                                  );
+                                },
+                                separatorBuilder: (context, index) =>
+                                    const Divider(
+                                      color: KColors.dividerLight,
+                                      indent: 20,
+                                      endIndent: 20,
+                                    ),
+                              )
+                            : Padding(
+                                padding: EdgeInsetsGeometry.all(10),
+                                child: Text(
+                                  "Add an expense to see it here",
+                                  style: KTextStyles.regular16.copyWith(
+                                    color: KColors.grayLightText,
+                                  ),
+                                ),
+                              ),
                       ),
-                    ),
-                    child: VerticalListView(
-                      height: 230,
-                      itemCount: 5,
-                      itemBuilder: (context, index) {
-                        return _RecentExpenseCard();
-                      },
-                      separatorBuilder: (context, index) => const Divider(
-                        color: KColors.dividerLight,
-                        indent: 20,
-                        endIndent: 20,
-                      ),
-                    ),
-                  ),
-                ],
+                    ],
+                  );
+                },
               ),
             ],
           ),
@@ -132,52 +163,72 @@ class HomePage extends StatelessWidget {
 }
 
 class _RecentExpenseCard extends StatelessWidget {
-  const _RecentExpenseCard();
+  const _RecentExpenseCard({required this.expense});
 
-  // TODO: take parameter as Expense and change display values
+  final Expense expense;
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      richMessage: WidgetSpan(
-        child: Text(
-          "Aldo's" * 100, // MARK: description
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
+    final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
+
+    final Category? category = expenseProvider.getExpenseCategory(
+      expense,
+      categoryProvider,
+    );
+
+    final String categoryName = category?.name ?? KCategory.defaultName;
+    final Color categoryColor = category?.color ?? KCategory.defaultColor;
+    final IconData categoryIconData =
+        category?.iconData ?? KCategory.defaultIconData;
+
+    return TooltipVisibility(
+      visible: expense.description != null,
+      child: Tooltip(
+        richMessage: WidgetSpan(
+          child: Text(
+            expense.description ?? "",
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
-      ),
-      verticalOffset: 10,
-      preferBelow: false,
-      triggerMode: TooltipTriggerMode.tap,
-      child: SizedBox(
-        height: 50,
-        child: ListTile(
-          textColor: KColors.grayLightText,
-          title: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: "Breakfast", // MARK: category name
-                    style: KTextStyles.regular22.copyWith(color: Colors.pink),
-                  ),
-                  TextSpan(text: " • ", style: KTextStyles.regular22),
-                  TextSpan(
-                    text: "07/08/26",
-                    style: KTextStyles.regular12,
-                  ), // MARK: date
-                ],
+        verticalOffset: 10,
+        preferBelow: false,
+        triggerMode: TooltipTriggerMode.tap,
+        child: SizedBox(
+          height: 50,
+          child: ListTile(
+            textColor: KColors.grayLightText,
+            title: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: "$categoryName  ",
+                      style: KTextStyles.regular22.copyWith(
+                        color: categoryColor,
+                      ),
+                    ),
+                    TextSpan(
+                      text: expense.createdAtDDMMYY,
+                      style: KTextStyles.regular12,
+                    ),
+                  ],
+                ),
               ),
             ),
+            leading: Icon(
+              categoryIconData,
+              size: KTextStyles.regular28.fontSize,
+              color: categoryColor,
+            ),
+            trailing: Text(
+              formatCurrency(expense.amount),
+              style: KTextStyles.regular22,
+            ),
           ),
-          leading: Icon(
-            Icons.restaurant_rounded, // MARK: category icon
-            size: KTextStyles.regular28.fontSize,
-            color: Colors.pink,
-          ),
-          trailing: Text("₹ 65", style: KTextStyles.regular22), // MARK: amount
         ),
       ),
     );
