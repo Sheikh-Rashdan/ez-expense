@@ -591,10 +591,13 @@ class _CategoryDisplayWidget extends StatelessWidget {
             KCategory.icons[categoryIconIndex],
             color: KCategory.colors[categoryColorIndex],
           ),
-          Text(
-            categoryName,
-            style: KTextStyles.medium22.copyWith(
-              color: KCategory.colors[categoryColorIndex],
+          Flexible(
+            child: Text(
+              categoryName,
+              style: KTextStyles.medium22.copyWith(
+                color: KCategory.colors[categoryColorIndex],
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ),
         ],
