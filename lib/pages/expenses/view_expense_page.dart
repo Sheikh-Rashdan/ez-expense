@@ -164,7 +164,7 @@ class _FilterBottomSheet extends StatelessWidget {
         borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
       );
       final OutlineInputBorder errorTextFieldBorder = textFieldBorder.copyWith(
-        borderSide: BorderSide(width: 2, color: KColors.redPrimary2),
+        borderSide: BorderSide(width: 3, color: KColors.pinkSecondary2),
       );
 
       return TextField(
@@ -175,7 +175,7 @@ class _FilterBottomSheet extends StatelessWidget {
         textAlign: TextAlign.center,
         style: KTextStyles.medium16.copyWith(
           color: expenseFilterProvider.invalidAmountValues
-              ? KColors.redPrimary2
+              ? KColors.pinkSecondary3
               : KColors.grayLightText,
         ),
         decoration: InputDecoration(
@@ -192,7 +192,9 @@ class _FilterBottomSheet extends StatelessWidget {
           focusedBorder: textFieldBorder,
           errorBorder: errorTextFieldBorder,
           focusedErrorBorder: errorTextFieldBorder,
-          errorStyle: KTextStyles.medium12.copyWith(color: KColors.redPrimary2),
+          errorStyle: KTextStyles.medium12.copyWith(
+            color: KColors.pinkSecondary3,
+          ),
         ),
         keyboardType: TextInputType.numberWithOptions(decimal: true),
         inputFormatters: [

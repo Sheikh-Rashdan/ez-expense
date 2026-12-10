@@ -613,9 +613,7 @@ class _AmountFieldState extends State<_AmountField> {
       borderSide: BorderSide(width: 2, color: activeColor),
     );
     final UnderlineInputBorder errorTextFieldBorder = textFieldBorder.copyWith(
-      borderSide: textFieldBorder.borderSide.copyWith(
-        color: KColors.redPrimary2,
-      ),
+      borderSide: BorderSide(width: 3, color: KColors.pinkSecondary2),
     );
 
     return Center(
@@ -637,6 +635,9 @@ class _AmountFieldState extends State<_AmountField> {
             errorBorder: errorTextFieldBorder,
             focusedErrorBorder: errorTextFieldBorder,
             errorText: _inputInvalid ? "Invalid" : null,
+            errorStyle: KTextStyles.medium12.copyWith(
+              color: KColors.pinkSecondary3,
+            ),
           ),
           style: KTextStyles.regular36,
           keyboardType: TextInputType.numberWithOptions(decimal: true),
