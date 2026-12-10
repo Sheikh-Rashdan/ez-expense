@@ -119,10 +119,11 @@ class ExpenseProvider with ChangeNotifier {
 
     if (update.createdAt.isSet) {
       deleteExpensesById(idList);
-      final int binarySearchIndex = _getIndexForSortedDate(
-        update.createdAt.value!,
+      final DateTime newDate = update.createdAt.value!;
+      final int insertIndex = _expenseListFirstIndexWhere(
+        (date) => !date.isAfter(newDate),
       );
-      _expenseList.insertAll(binarySearchIndex, resultingExpenseList);
+      _expenseList.insertAll(insertIndex, resultingExpenseList);
     }
 
     notifyListeners();
@@ -227,14 +228,13 @@ class ExpenseProvider with ChangeNotifier {
     );
   }
 
-  int _getIndexForSortedDate(DateTime keyDateTime) {
+  int _expenseListFirstIndexWhere(bool Function(DateTime createdAt) reached) {
     int lower = 0, higher = _expenseList.length;
 
     while (lower < higher) {
       final int middle = (lower + higher) ~/ 2;
-      final DateTime middleElementcreatedAt = _expenseList[middle].createdAt;
 
-      if (!keyDateTime.isBefore(middleElementcreatedAt)) {
+      if (reached(_expenseList[middle].createdAt)) {
         higher = middle;
       } else {
         lower = middle + 1;
@@ -252,12 +252,14 @@ class ExpenseProvider with ChangeNotifier {
       (startDate, endDate) = (endDate, startDate);
     }
 
-    int startIndex = _getIndexForSortedDate(endDate.add(Duration(days: 1)));
-    int endIndex = _getIndexForSortedDate(
-      startDate.subtract(Duration(days: 1)),
+    final int startIndex = _expenseListFirstIndexWhere(
+      (date) => !date.isAfter(endDate),
+    );
+    final int endIndex = _expenseListFirstIndexWhere(
+      (date) => date.isBefore(startDate),
     );
 
-    return _expenseList.getRange(startIndex, endIndex).toList();
+    return _expenseList.sublist(startIndex, endIndex);
   }
 
   List<double> getWeekExpenseAmounts() {
