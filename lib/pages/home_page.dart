@@ -65,45 +65,65 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               ExpenseTemplateCard(),
-              WhiteCard(
-                borderRadius: 18,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 15,
-                ),
-                child: Row(
-                  spacing: 20,
-                  children: [
-                    Expanded(
-                      flex: 3,
-                      child: Container(
-                        height: 80,
-                        decoration: BoxDecoration(
-                          color: KColors.purpleSecondary2,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text("Last 7 Days", style: KTextStyles.regular16),
-                            AutoSizeText(
-                              formatCurrency(592.3),
-                              style: KTextStyles.medium28,
-                              maxLines: 1,
-                              minFontSize: KTextStyles.regular12.fontSize ?? 12,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        ),
-                      ),
+              Consumer<ExpenseProvider>(
+                builder: (context, expenseProvider, child) {
+                  final List<double> weekExpenseAmounts = expenseProvider
+                      .getWeekExpenseAmounts();
+                  final double weekExpenseAmountSum = weekExpenseAmounts.fold(
+                    0,
+                    (previousValue, element) => previousValue + element,
+                  );
+
+                  return WhiteCard(
+                    borderRadius: 18,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 15,
                     ),
-                    Expanded(flex: 5, child: _WeekBarChart()),
-                  ],
-                ),
+                    child: Row(
+                      spacing: 20,
+                      children: [
+                        Expanded(
+                          flex: 3,
+                          child: Container(
+                            height: 80,
+                            decoration: BoxDecoration(
+                              color: KColors.purpleSecondary2,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 8,
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  "Last 7 Days",
+                                  style: KTextStyles.regular16,
+                                ),
+                                AutoSizeText(
+                                  formatCurrency(weekExpenseAmountSum),
+                                  style: KTextStyles.medium28,
+                                  maxLines: 1,
+                                  minFontSize:
+                                      KTextStyles.regular12.fontSize ?? 12,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 5,
+                          child: _WeekBarChart(
+                            weekExpenseAmounts: weekExpenseAmounts,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
               ),
               Consumer<ExpenseProvider>(
                 builder: (context, expenseProvider, child) {
@@ -236,7 +256,9 @@ class _RecentExpenseCard extends StatelessWidget {
 }
 
 class _WeekBarChart extends StatefulWidget {
-  const _WeekBarChart();
+  const _WeekBarChart({required this.weekExpenseAmounts});
+
+  final List<double> weekExpenseAmounts;
 
   @override
   State<_WeekBarChart> createState() => _WeekBarChartState();
@@ -256,92 +278,81 @@ class _WeekBarChartState extends State<_WeekBarChart> {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<ExpenseProvider>(
-      builder: (context, expenseProvider, child) {
-        final List<double> weekExpenseAmounts = expenseProvider
-            .getWeekExpenseAmounts();
+    final double maxY =
+        widget.weekExpenseAmounts.fold<double>(
+          0,
+          (previousValue, element) =>
+              previousValue > element ? previousValue : element,
+        ) *
+        1.2;
 
-        final double maxY =
-            weekExpenseAmounts.fold<double>(
-              0,
-              (previousValue, element) =>
-                  previousValue > element ? previousValue : element,
-            ) *
-            1.2;
-
-        return SizedBox(
-          height: 80,
-          child: BarChart(
-            BarChartData(
-              maxY: maxY != 0 ? maxY : 1,
-              borderData: FlBorderData(show: false),
-              titlesData: FlTitlesData(
-                leftTitles: const AxisTitles(
-                  sideTitles: SideTitles(showTitles: false),
-                ),
-                rightTitles: const AxisTitles(
-                  sideTitles: SideTitles(showTitles: false),
-                ),
-                topTitles: const AxisTitles(
-                  sideTitles: SideTitles(showTitles: false),
-                ),
-                bottomTitles: AxisTitles(
-                  sideTitles: SideTitles(
-                    showTitles: true,
-                    reservedSize: KTextStyles.regular12.fontSize ?? 12,
-                    getTitlesWidget: (value, meta) => Text(
-                      value.toInt().toString(), // TODO: add day name logic
-                      style: KTextStyles.medium10.copyWith(
-                        color: KColors.grayLightText,
-                      ),
-                    ),
+    return SizedBox(
+      height: 80,
+      child: BarChart(
+        BarChartData(
+          maxY: maxY != 0 ? maxY : 1,
+          borderData: FlBorderData(show: false),
+          titlesData: FlTitlesData(
+            leftTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: false),
+            ),
+            rightTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: false),
+            ),
+            topTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: false),
+            ),
+            bottomTitles: AxisTitles(
+              sideTitles: SideTitles(
+                showTitles: true,
+                reservedSize: KTextStyles.regular12.fontSize ?? 12,
+                getTitlesWidget: (value, meta) => Text(
+                  value.toInt().toString(), // TODO: add day name logic
+                  style: KTextStyles.medium10.copyWith(
+                    color: KColors.grayLightText,
                   ),
                 ),
               ),
-              gridData: const FlGridData(show: false),
-              alignment: BarChartAlignment.spaceBetween,
-              barTouchData: BarTouchData(
-                handleBuiltInTouches: false,
-                touchCallback: _touchCallback,
-                touchTooltipData: BarTouchTooltipData(
-                  getTooltipColor: (group) =>
-                      KColors.yellowSecondary2.withValues(alpha: 0.75),
-                  getTooltipItem: (group, groupIndex, rod, rodIndex) =>
-                      BarTooltipItem(
-                        formatCurrency(rod.toY),
-                        KTextStyles.regular12,
-                      ),
-                  tooltipPadding: const EdgeInsets.only(
-                    left: 4,
-                    right: 4,
-                    top: 2,
-                  ),
-                ),
-              ),
-              barGroups: weekExpenseAmounts.asMap().entries.map((entry) {
-                final int index = entry.key;
-                final double value = entry.value;
-                return BarChartGroupData(
-                  x: index,
-                  barRods: [
-                    BarChartRodData(
-                      toY: value,
-                      color: KColors.purpleSecondary2,
-                      backDrawRodData: BackgroundBarChartRodData(
-                        show: true,
-                        color: KColors.grayLight,
-                        toY: maxY != 0 ? maxY : 1,
-                      ),
-                      width: 10,
-                    ),
-                  ],
-                  showingTooltipIndicators: selectedGroup == index ? [0] : [1],
-                );
-              }).toList(),
             ),
           ),
-        );
-      },
+          gridData: const FlGridData(show: false),
+          alignment: BarChartAlignment.spaceBetween,
+          barTouchData: BarTouchData(
+            handleBuiltInTouches: false,
+            touchCallback: _touchCallback,
+            touchTooltipData: BarTouchTooltipData(
+              getTooltipColor: (group) =>
+                  KColors.yellowSecondary2.withValues(alpha: 0.75),
+              getTooltipItem: (group, groupIndex, rod, rodIndex) =>
+                  BarTooltipItem(
+                    formatCurrency(rod.toY),
+                    KTextStyles.regular12,
+                  ),
+              tooltipPadding: const EdgeInsets.only(left: 4, right: 4, top: 2),
+            ),
+          ),
+          barGroups: widget.weekExpenseAmounts.asMap().entries.map((entry) {
+            final int index = entry.key;
+            final double value = entry.value;
+            return BarChartGroupData(
+              x: index,
+              barRods: [
+                BarChartRodData(
+                  toY: value,
+                  color: KColors.purpleSecondary2,
+                  backDrawRodData: BackgroundBarChartRodData(
+                    show: true,
+                    color: KColors.grayLight,
+                    toY: maxY != 0 ? maxY : 1,
+                  ),
+                  width: 10,
+                ),
+              ],
+              showingTooltipIndicators: selectedGroup == index ? [0] : [1],
+            );
+          }).toList(),
+        ),
+      ),
     );
   }
 }
