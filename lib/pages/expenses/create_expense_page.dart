@@ -15,10 +15,10 @@ import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
+import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:intl/intl.dart' show DateFormat;
 import 'package:provider/provider.dart';
 
 class CreateExpensePage extends StatefulWidget {
@@ -274,31 +274,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                         ),
                         if (isEditing) ...[
                           SizedBox(height: KPagePaddings.columnGroupedSpacing),
-                          OutlinedButton.icon(
+                          DatePickerButton(
+                            selectedDate: _selectedDate,
                             onPressed: _onExpenseDatePressed,
-                            style: OutlinedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadiusGeometry.circular(10),
-                              ),
-                              side: BorderSide(
-                                width: 1.5,
-                                color: KColors.grayLight,
-                              ),
-                              visualDensity: VisualDensity(
-                                vertical: VisualDensity.maximumDensity * 0.75,
-                              ),
-                            ),
-                            icon: Icon(Icons.calendar_today_rounded),
-                            label: Text(
-                              _selectedDate == null
-                                  ? "Date"
-                                  : DateFormat(
-                                      "dd MMMM yyyy",
-                                    ).format(_selectedDate!),
-                              style: KTextStyles.regular16.copyWith(
-                                color: KColors.grayLightText,
-                              ),
-                            ),
                           ),
                         ],
                       ],
