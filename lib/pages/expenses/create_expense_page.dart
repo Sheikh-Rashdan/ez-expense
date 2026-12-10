@@ -131,7 +131,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       );
     }
 
-    Navigator.of(context).pop();
+    Navigator.of(context).pop<bool>(true);
   }
 
   void _setCategoryNull(String? categoryId) {
