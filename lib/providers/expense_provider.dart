@@ -141,7 +141,7 @@ class ExpenseProvider with ChangeNotifier {
     return resultingExpenseList;
   }
 
-  Category? getExpenseCategoryId(
+  Category? getExpenseCategory(
     Expense expense,
     CategoryProvider categoryProvider,
   ) {

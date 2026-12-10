@@ -188,7 +188,7 @@ class _ExpenseCard extends StatelessWidget {
           final Expense expense = expenseGroupValue[index];
           final Category? category = context
               .read<ExpenseProvider>()
-              .getExpenseCategoryId(expense, context.read<CategoryProvider>());
+              .getExpenseCategory(expense, context.read<CategoryProvider>());
 
           final String categoryName = category?.name ?? KCategory.defaultName;
 
