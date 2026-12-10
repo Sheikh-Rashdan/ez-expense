@@ -39,6 +39,10 @@ class KColors {
   static const Color yellowSecondary2 = Color(0xFFC59E34);
   static const Color yellowSecondary3 = Color(0xFF9C7B23);
 
+  static const Color pinkSecondary1 = Color(0xFFDA82B9);
+  static const Color pinkSecondary2 = Color(0xFFCF6EAA);
+  static const Color pinkSecondary3 = Color(0xFFAB5188);
+
   // others
   static const Color grayLight = Color(0xFFDDDDDD);
   static const Color grayDark = Color(0xFF5C5C5C);
