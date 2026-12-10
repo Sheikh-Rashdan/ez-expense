@@ -21,6 +21,7 @@ import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:text_autosize/text_autosize.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -199,25 +200,22 @@ class _RecentExpenseCard extends StatelessWidget {
           height: 50,
           child: ListTile(
             textColor: KColors.grayLightText,
-            title: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: "$categoryName  ",
-                      style: KTextStyles.regular22.copyWith(
-                        color: categoryColor,
-                      ),
-                    ),
-                    TextSpan(
-                      text: expense.createdAtDDMMYY,
-                      style: KTextStyles.regular12,
-                    ),
-                  ],
-                ),
+            title: AutoSizeText.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: "$categoryName  ",
+                    style: KTextStyles.regular22.copyWith(color: categoryColor),
+                  ),
+                  TextSpan(
+                    text: expense.createdAtDDMMYY,
+                    style: KTextStyles.regular12,
+                  ),
+                ],
               ),
+              maxLines: 1,
+              minFontSize: KTextStyles.regular10.fontSize ?? 10,
+              overflow: TextOverflow.ellipsis,
             ),
             leading: Icon(
               categoryIconData,
