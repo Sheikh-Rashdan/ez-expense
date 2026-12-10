@@ -8,3 +8,8 @@ String formatCurrency(num amount) {
     decimalDigits: isWholeNumber ? 0 : 2,
   ).format(amount);
 }
+
+String formatCurrencyNoSymbol(num amount) {
+  String formattedCurrency = formatCurrency(amount);
+  return formattedCurrency.substring(1);
+}
