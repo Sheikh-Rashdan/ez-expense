@@ -449,62 +449,71 @@ class _ActionCard extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: KPagePaddings.columnGroupedSpacing,
-              children: [
-                if (!expensesSelected && !isFiltering)
-                  Text(
-                    "Tap an expense below to select it",
-                    style: KTextStyles.regular16.copyWith(
-                      color: KColors.grayLightText,
-                    ),
-                  ),
+              children: expenseGroups.isEmpty
+                  ? [
+                      Text(
+                        "Create an expense to get started",
+                        style: KTextStyles.regular16.copyWith(
+                          color: KColors.grayLightText,
+                        ),
+                      ),
+                    ]
+                  : [
+                      if (!expensesSelected && !isFiltering)
+                        Text(
+                          "Tap an expense below to select it",
+                          style: KTextStyles.regular16.copyWith(
+                            color: KColors.grayLightText,
+                          ),
+                        ),
 
-                if (expensesSelected)
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Selected: ",
-                          style: KTextStyles.regular16.copyWith(
-                            color: KColors.grayLightText,
+                      if (expensesSelected)
+                        Expanded(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Selected: ",
+                                style: KTextStyles.regular16.copyWith(
+                                  color: KColors.grayLightText,
+                                ),
+                              ),
+                              Text(
+                                formatCurrency(selectedExpenseSum),
+                                style: KTextStyles.medium16.copyWith(
+                                  color: KColors.grayLightText,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        Text(
-                          formatCurrency(selectedExpenseSum),
-                          style: KTextStyles.medium16.copyWith(
-                            color: KColors.grayLightText,
+                      if (expensesSelected && isFiltering)
+                        VerticalDivider(
+                          width: 4,
+                          thickness: 2,
+                          color: KColors.grayLight,
+                        ),
+                      if (isFiltering)
+                        Expanded(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Filtered: ",
+                                style: KTextStyles.regular16.copyWith(
+                                  color: KColors.grayLightText,
+                                ),
+                              ),
+                              Text(
+                                formatCurrency(filteredExpenseSum),
+                                style: KTextStyles.medium16.copyWith(
+                                  color: KColors.grayLightText,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                if (expensesSelected && isFiltering)
-                  VerticalDivider(
-                    width: 4,
-                    thickness: 2,
-                    color: KColors.grayLight,
-                  ),
-                if (isFiltering)
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Filtered: ",
-                          style: KTextStyles.regular16.copyWith(
-                            color: KColors.grayLightText,
-                          ),
-                        ),
-                        Text(
-                          formatCurrency(filteredExpenseSum),
-                          style: KTextStyles.medium16.copyWith(
-                            color: KColors.grayLightText,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
+                    ],
             ),
           ),
         ],
