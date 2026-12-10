@@ -72,6 +72,15 @@ class ExpenseFilterProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void clearAllFilters() {
+    filterDateStart = null;
+    filterDateEnd = null;
+    filterAmountStartController.text = "";
+    filterAmountEndController.text = "";
+
+    notifyListeners();
+  }
+
   void _verifyDateFilters() {
     if (_filterDateStart == null || _filterDateEnd == null) return;
     if (_filterDateStart!.isBefore(_filterDateEnd!)) return;
