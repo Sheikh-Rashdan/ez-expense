@@ -233,4 +233,28 @@ class ExpenseProvider with ChangeNotifier {
 
     return _expenseList.getRange(startIndex, endIndex).toList();
   }
+
+  List<double> getWeekExpenseAmounts() {
+    final List<Expense> weekExpenses = getExpenseWithinDateRange(
+      normalizeDateTime(DateTime.now()).subtract(Duration(days: 7)),
+      normalizeDateTime(DateTime.now()),
+    );
+    final List<double> weekExpenseAmounts = List<double>.generate(
+      7,
+      (index) => 0,
+    );
+    final DateTime today = normalizeDateTime(DateTime.now());
+
+    for (int daysBefore = 0; daysBefore < 7; daysBefore++) {
+      for (Expense expense in weekExpenses) {
+        if (expense.createdAt.isAtSameMomentAs(
+          today.subtract(Duration(days: daysBefore)),
+        )) {
+          weekExpenseAmounts[7 - daysBefore - 1] += expense.amount;
+        }
+      }
+    }
+
+    return weekExpenseAmounts;
+  }
 }
