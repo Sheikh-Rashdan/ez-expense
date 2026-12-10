@@ -19,7 +19,22 @@ class ExpenseFilterProvider with ChangeNotifier {
       TextEditingController();
   bool _invalidAmountValues = false;
 
-  List<String> get selectedExpenseIdList => _selectedExpenseIdList;
+  List<String> get selectedExpenseIdList {
+    return _selectedExpenseIdList
+        .map<Expense?>((expenseId) => expenseProvider.getExpenseById(expenseId))
+        .where(
+          (expense) =>
+              expense != null &&
+              expense.amount >= (filterAmountStartValue ?? 0) &&
+              expense.amount <= (filterAmountEndValue ?? double.infinity) &&
+              !expense.createdAt.isBefore(filterDateStart ?? DateTime(0)) &&
+              !expense.createdAt.isAfter(
+                (filterDateEnd ?? normalizeDateTime(DateTime.now())),
+              ),
+        )
+        .map((expense) => expense!.id)
+        .toList();
+  }
 
   bool get isFiltering {
     return [
