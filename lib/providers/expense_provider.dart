@@ -93,22 +93,10 @@ class ExpenseProvider with ChangeNotifier {
 
     if (update.createdAt.isSet) {
       deleteExpensesById(idList);
-      DateTime newDate = update.createdAt.value!;
-
-      int lower = 0, higher = _expenseList.length - 1, middle = 0;
-      while (lower <= higher) {
-        middle = ((lower + higher) / 2).floor();
-        DateTime middleElementcreatedAt = _expenseList[middle].createdAt;
-        int dateComparison = newDate.compareTo(middleElementcreatedAt);
-        if (dateComparison == 0) {
-          break;
-        } else if (dateComparison > 0) {
-          higher = middle - 1;
-        } else {
-          lower = middle + 1;
-        }
-      }
-      _expenseList.insertAll(lower, resultingExpenseList);
+      final List<int> binarySearchIndices = _getIndexForSortedDate(
+        update.createdAt.value!,
+      );
+      _expenseList.insertAll(binarySearchIndices[0], resultingExpenseList);
     }
 
     notifyListeners();
@@ -211,5 +199,24 @@ class ExpenseProvider with ChangeNotifier {
       merchant: merchantField,
       createdAt: createdAtField,
     );
+  }
+
+  List<int> _getIndexForSortedDate(DateTime keyDateTime) {
+    int lower = 0, higher = _expenseList.length - 1, middle = 0;
+
+    while (lower <= higher) {
+      middle = ((lower + higher) / 2).floor();
+      DateTime middleElementcreatedAt = _expenseList[middle].createdAt;
+      int dateComparison = keyDateTime.compareTo(middleElementcreatedAt);
+      if (dateComparison == 0) {
+        break;
+      } else if (dateComparison > 0) {
+        higher = middle - 1;
+      } else {
+        lower = middle + 1;
+      }
+    }
+
+    return [lower, middle, higher];
   }
 }
