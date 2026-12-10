@@ -217,4 +217,20 @@ class ExpenseProvider with ChangeNotifier {
 
     return lower;
   }
+
+  List<Expense> getExpenseWithinDateRange(
+    DateTime startDate,
+    DateTime endDate,
+  ) {
+    if (startDate.compareTo(endDate) > 0) {
+      (startDate, endDate) = (endDate, startDate);
+    }
+
+    int startIndex = _getIndexForSortedDate(endDate.add(Duration(days: 1)));
+    int endIndex = _getIndexForSortedDate(
+      startDate.subtract(Duration(days: 1)),
+    );
+
+    return _expenseList.getRange(startIndex, endIndex).toList();
+  }
 }
