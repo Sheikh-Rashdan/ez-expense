@@ -1,0 +1,62 @@
+import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_page_paddings.dart';
+import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:flutter/material.dart';
+
+class ConfirmationDialog extends StatelessWidget {
+  const ConfirmationDialog({
+    super.key,
+    required this.contentText,
+    this.onCancel,
+    this.onConfirm,
+  });
+
+  final String contentText;
+  final VoidCallback? onCancel;
+  final VoidCallback? onConfirm;
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      constraints: BoxConstraints(
+        minWidth: MediaQuery.of(context).size.width * 0.8,
+      ),
+      backgroundColor: KColors.cardLight,
+      title: Row(
+        spacing: KPagePaddings.columnGroupedSpacing,
+        children: [
+          Icon(Icons.warning_rounded, color: KColors.grayLightText),
+          Text(
+            "Confirm Action",
+            style: KTextStyles.medium22.copyWith(color: KColors.grayLightText),
+          ),
+        ],
+      ),
+      content: Text(
+        contentText,
+        style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
+      ),
+      actions: [
+        FilledButton.icon(
+          onPressed: () {
+            onCancel?.call();
+            Navigator.of(context).pop();
+          },
+          style: FilledButton.styleFrom(backgroundColor: KColors.greenPrimary2),
+          icon: Icon(Icons.cancel_rounded),
+          label: Text("Cancel", style: KTextStyles.regular16),
+        ),
+        FilledButton.icon(
+          onPressed: () {
+            onConfirm?.call();
+            Navigator.of(context).pop();
+          },
+          style: FilledButton.styleFrom(backgroundColor: KColors.greenPrimary2),
+          icon: Icon(Icons.check_circle_rounded),
+          label: Text("Confirm", style: KTextStyles.regular16),
+        ),
+      ],
+      actionsAlignment: MainAxisAlignment.center,
+    );
+  }
+}
