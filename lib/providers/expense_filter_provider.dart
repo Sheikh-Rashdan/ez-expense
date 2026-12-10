@@ -5,12 +5,31 @@ class ExpenseFilterProvider with ChangeNotifier {
   DateTime? _filterDateStart;
   DateTime? _filterDateEnd;
 
+  final TextEditingController _filterAmountStartController =
+      TextEditingController();
+  final TextEditingController _filterAmountEndController =
+      TextEditingController();
+
   bool get isFiltering {
-    return !(filterDateStart == null && filterDateEnd == null);
+    return [
+      filterDateStart,
+      filterDateEnd,
+      filterAmountStartValue,
+      filterAmountEndValue,
+    ].any((value) => value != null);
   }
 
   DateTime? get filterDateStart => _filterDateStart;
   DateTime? get filterDateEnd => _filterDateEnd;
+
+  TextEditingController get filterAmountStartController =>
+      _filterAmountStartController;
+  TextEditingController get filterAmountEndController =>
+      _filterAmountEndController;
+  double? get filterAmountStartValue =>
+      double.tryParse(filterAmountStartController.text.trim());
+  double? get filterAmountEndValue =>
+      double.tryParse(filterAmountEndController.text.trim());
 
   set filterDateStart(DateTime? dateTime) {
     final DateTime? normalizedDateTime = normalizeDateTimeNullable(dateTime);
@@ -33,5 +52,9 @@ class ExpenseFilterProvider with ChangeNotifier {
     final filterDateStartCopy = _filterDateStart?.copyWith();
     _filterDateStart = _filterDateEnd?.copyWith();
     _filterDateEnd = filterDateStartCopy;
+  }
+
+  void onAmountRangeUpdate() {
+    notifyListeners();
   }
 }
