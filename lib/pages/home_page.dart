@@ -338,16 +338,22 @@ class _HomePageAppbarWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text("₹ 1,346/3,000", style: KTextStyles.medium36),
+              AutoSizeText(
+                "₹ ${formatCurrencyNoSymbol(3464.floor())}/${formatCurrencyNoSymbol(2000)}",
+                style: KTextStyles.medium36,
+                maxLines: 1,
+                minFontSize: KTextStyles.regular22.fontSize ?? 22,
+                overflow: TextOverflow.ellipsis,
               ),
               Text.rich(
                 TextSpan(
                   style: KTextStyles.light12,
                   children: [
                     TextSpan(text: "Spend up to "),
-                    TextSpan(text: "₹965", style: KTextStyles.bold12),
+                    TextSpan(
+                      text: formatCurrency(965),
+                      style: KTextStyles.bold12,
+                    ),
                     TextSpan(
                       text: " each week to stay within your expense target.",
                     ),
