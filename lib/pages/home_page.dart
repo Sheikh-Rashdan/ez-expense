@@ -77,6 +77,7 @@ class HomePage extends StatelessWidget {
                     Expanded(
                       flex: 3,
                       child: Container(
+                        height: 80,
                         decoration: BoxDecoration(
                           color: KColors.purpleSecondary2,
                           borderRadius: BorderRadius.circular(10),
@@ -86,14 +87,15 @@ class HomePage extends StatelessWidget {
                           vertical: 8,
                         ),
                         child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text("Last 7 Days", style: KTextStyles.regular16),
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                "₹ 550",
-                                style: KTextStyles.regular28,
-                              ),
+                            AutoSizeText(
+                              formatCurrency(592.3),
+                              style: KTextStyles.medium28,
+                              maxLines: 1,
+                              minFontSize: KTextStyles.regular12.fontSize ?? 12,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ],
                         ),
