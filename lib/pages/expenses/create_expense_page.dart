@@ -88,9 +88,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final String? categoryId = _selectedCategoryId;
     final String description = _descriptionController.text.trim();
     final String merchant = _merchantController.text.trim();
-    final DateTime? createdAt = _selectedDate != null
-        ? normalizeDateTime(_selectedDate!)
-        : null;
+    final DateTime? createdAt = normalizeDateTimeNullable(_selectedDate);
 
     final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
 
