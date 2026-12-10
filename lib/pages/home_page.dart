@@ -10,6 +10,7 @@ import 'package:ez_expense/pages/expenses/view_expense_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
+import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/container/outlined_labelled_column.dart';
@@ -278,13 +279,12 @@ class _WeekBarChartState extends State<_WeekBarChart> {
 
   @override
   Widget build(BuildContext context) {
-    final double maxY =
-        widget.weekExpenseAmounts.fold<double>(
-          0,
-          (previousValue, element) =>
-              previousValue > element ? previousValue : element,
-        ) *
-        1.2;
+    final double maxAmount = widget.weekExpenseAmounts.fold<double>(
+      0,
+      (previousValue, element) =>
+          previousValue > element ? previousValue : element,
+    );
+    final double maxY = maxAmount * 1.2;
 
     return SizedBox(
       height: 80,
@@ -306,10 +306,12 @@ class _WeekBarChartState extends State<_WeekBarChart> {
               sideTitles: SideTitles(
                 showTitles: true,
                 reservedSize: KTextStyles.regular12.fontSize ?? 12,
-                getTitlesWidget: (value, meta) => Text(
-                  value.toInt().toString(), // TODO: add day name logic
-                  style: KTextStyles.medium10.copyWith(
-                    color: KColors.grayLightText,
+                getTitlesWidget: (index, meta) => Text(
+                  getLast7DaysAbbreviations()[index.floor()],
+                  style: KTextStyles.bold10.copyWith(
+                    color: widget.weekExpenseAmounts[index.floor()] == maxAmount
+                        ? KColors.purpleSecondary3
+                        : KColors.grayLightText,
                   ),
                 ),
               ),
