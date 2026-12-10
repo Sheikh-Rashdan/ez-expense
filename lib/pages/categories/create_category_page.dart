@@ -3,6 +3,7 @@ import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
@@ -10,6 +11,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
+import 'package:text_autosize/text_autosize.dart';
 
 class CreateCategoryPage extends StatefulWidget {
   const CreateCategoryPage({super.key, this.isEditing = false});
@@ -205,16 +207,17 @@ class _CategorySpendingCard extends StatelessWidget {
             children: [
               SizedBox(
                 width: MediaQuery.of(context).size.width / 5,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    "₹ ${(categorySpendingRatio * 3000).round()}",
-                    style: KTextStyles.regular22.copyWith(
-                      color: categorySpendingRatioSet
-                          ? KColors.whiteText
-                          : KColors.orangePrimary3,
-                    ),
+                child: AutoSizeText(
+                  formatCurrency(categorySpendingRatio * 3000.round()),
+                  style: KTextStyles.regular22.copyWith(
+                    color: categorySpendingRatioSet
+                        ? KColors.whiteText
+                        : KColors.orangePrimary3,
                   ),
+                  maxLines: 1,
+                  minFontSize: KTextStyles.regular12.fontSize ?? 12,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
                 ),
               ),
               SliderTheme(
