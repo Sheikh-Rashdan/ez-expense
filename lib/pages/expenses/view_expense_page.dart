@@ -14,6 +14,7 @@ import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
+import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -153,6 +154,10 @@ class _FilterBottomSheet extends StatelessWidget {
     }
   }
 
+  void _onFilterClearPressed(BuildContext context) {
+    context.read<ExpenseFilterProvider>().clearAllFilters();
+  }
+
   @override
   Widget build(BuildContext context) {
     Widget amountTextFieldBuilder(bool isStart) {
@@ -280,6 +285,17 @@ class _FilterBottomSheet extends StatelessWidget {
                     ),
                   ],
                 ),
+                Spacer(),
+                TranslucentOutlinedButton(
+                  label: Text("Clear", style: KTextStyles.regular22),
+                  icon: Icon(
+                    Icons.filter_alt_off_rounded,
+                    size: KTextStyles.regular22.fontSize,
+                  ),
+                  color: KColors.pinkSecondary2,
+                  onPressed: () => _onFilterClearPressed(context),
+                ),
+                SizedBox(height: KPagePaddings.columnGroupedSpacing),
               ],
             ),
           );
