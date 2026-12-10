@@ -9,6 +9,7 @@ import 'package:ez_expense/pages/categories/create_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/utilities/field_update.dart';
+import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
@@ -87,7 +88,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final String? categoryId = _selectedCategoryId;
     final String description = _descriptionController.text.trim();
     final String merchant = _merchantController.text.trim();
-    final DateTime? createdAt = _selectedDate;
+    final DateTime? createdAt = _selectedDate != null
+        ? normalizeDateTime(_selectedDate!)
+        : null;
 
     final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
 
