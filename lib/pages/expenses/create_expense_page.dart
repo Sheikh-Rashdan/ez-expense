@@ -14,6 +14,7 @@ import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
+import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -172,34 +173,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
           firstDate: DateTime(0),
           lastDate: DateTime.now(),
           initialDate: _selectedDate,
-          builder: (context, child) => Theme(
-            data: Theme.of(context).copyWith(
-              textButtonTheme: TextButtonThemeData(
-                style: TextButton.styleFrom(
-                  foregroundColor: KColors.greenPrimary3,
-                ),
-              ),
-              inputDecorationTheme: InputDecorationThemeData(
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
-                ),
-                labelStyle: KTextStyles.regular16.copyWith(
-                  color: KColors.grayLightText,
-                ),
-              ),
-              textTheme: Theme.of(context).textTheme.copyWith(
-                bodyLarge: Theme.of(
-                  context,
-                ).textTheme.bodyLarge?.copyWith(color: KColors.grayLightText),
-              ),
-            ),
-            child: child!,
-          ),
+          builder: (context, child) => DatePickerBuilder(child: child!),
         ) ??
         _selectedDate;
     setState(() {});

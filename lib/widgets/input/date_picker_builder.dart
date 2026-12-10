@@ -1,0 +1,39 @@
+import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:flutter/material.dart';
+
+class DatePickerBuilder extends StatelessWidget {
+  const DatePickerBuilder({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Theme(
+      data: Theme.of(context).copyWith(
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(foregroundColor: KColors.greenPrimary3),
+        ),
+        inputDecorationTheme: InputDecorationThemeData(
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+          ),
+          labelStyle: KTextStyles.regular16.copyWith(
+            color: KColors.grayLightText,
+          ),
+        ),
+        textTheme: Theme.of(context).textTheme.copyWith(
+          bodyLarge: Theme.of(
+            context,
+          ).textTheme.bodyLarge?.copyWith(color: KColors.grayLightText),
+        ),
+      ),
+      child: child,
+    );
+  }
+}
