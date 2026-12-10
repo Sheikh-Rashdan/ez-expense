@@ -53,14 +53,18 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
   }
 
   void _onExpenseEditPressed() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) =>
-            CreateExpensePage(editingExpenseIdList: _selectedExpenseIds),
-      ),
-    );
+    final bool editComplete =
+        await Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) =>
+                CreateExpensePage(editingExpenseIdList: _selectedExpenseIds),
+          ),
+        ) ??
+        false;
 
-    _onExpenseDeselectPressed();
+    if (editComplete) {
+      _onExpenseDeselectPressed();
+    }
   }
 
   void _onExpenseDeselectPressed() {
