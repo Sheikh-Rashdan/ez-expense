@@ -4,6 +4,11 @@ DateTime normalizeDateTime(DateTime dateTime) {
   return DateTime(dateTime.year, dateTime.month, dateTime.day);
 }
 
+DateTime? normalizeDateTimeNullable(DateTime? dateTime) {
+  if (dateTime == null) return null;
+  return normalizeDateTime(dateTime);
+}
+
 String getDayAbbreviation(DateTime dateTime) {
   return dayAbbreviations[dateTime.weekday - 1];
 }
