@@ -29,7 +29,6 @@ class ViewExpensePage extends StatefulWidget {
 }
 
 class _ViewExpensePageState extends State<ViewExpensePage> {
-  bool _isFiltering = false;
   final List<String> _selectedExpenseIds = [];
 
   void _onExpensePressed(String expenseId) {
@@ -107,7 +106,6 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                 children: [
                   _ActionCard(
                     expenseGroups: expenseGroups,
-                    isFiltering: _isFiltering,
                     selectedExpenseIds: _selectedExpenseIds,
                     onExpenseFilterPressed: _onExpenseFilterPressed,
                     onExpenseDeletePressed: _onExpenseDeletePressed,
@@ -443,7 +441,6 @@ class _ExpenseMonthHeader extends StatelessWidget {
 class _ActionCard extends StatelessWidget {
   const _ActionCard({
     required this.expenseGroups,
-    required this.isFiltering,
     required this.selectedExpenseIds,
     required this.onExpenseFilterPressed,
     required this.onExpenseDeletePressed,
@@ -452,7 +449,6 @@ class _ActionCard extends StatelessWidget {
   });
 
   final Map<String, List<Expense>> expenseGroups;
-  final bool isFiltering;
   final List<String> selectedExpenseIds;
 
   final VoidCallback onExpenseFilterPressed;
@@ -462,6 +458,9 @@ class _ActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ExpenseFilterProvider expenseFilterProvider = context
+        .watch<ExpenseFilterProvider>();
+
     final OutlineInputBorder textFieldBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
       borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
@@ -514,7 +513,7 @@ class _ActionCard extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(
                         width: 1.5,
-                        color: isFiltering
+                        color: expenseFilterProvider.isFiltering
                             ? KColors.greenPrimary2
                             : KColors.grayLight,
                       ),
@@ -523,7 +522,7 @@ class _ActionCard extends StatelessWidget {
                       Icons.filter_alt_rounded,
                       size: KTextStyles.regular28.fontSize,
                     ),
-                    color: isFiltering
+                    color: expenseFilterProvider.isFiltering
                         ? KColors.greenPrimary2
                         : KColors.grayLightText,
                   ),
@@ -587,7 +586,8 @@ class _ActionCard extends StatelessWidget {
                       ),
                     ]
                   : [
-                      if (!expensesSelected && !isFiltering)
+                      if (!expensesSelected &&
+                          !expenseFilterProvider.isFiltering)
                         Text(
                           "Tap an expense below to select it",
                           style: KTextStyles.regular16.copyWith(
@@ -615,13 +615,13 @@ class _ActionCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                      if (expensesSelected && isFiltering)
+                      if (expensesSelected && expenseFilterProvider.isFiltering)
                         VerticalDivider(
                           width: 4,
                           thickness: 2,
                           color: KColors.grayLight,
                         ),
-                      if (isFiltering)
+                      if (expenseFilterProvider.isFiltering)
                         Expanded(
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
