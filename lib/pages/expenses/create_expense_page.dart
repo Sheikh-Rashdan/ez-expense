@@ -83,7 +83,6 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _selectedDate = commonValues.createdAt.value;
   }
 
-  // TODO: implement editing createdAt
   void _onAddEditExpensePressed() {
     final double? amount = double.tryParse(_amountController.text.trim());
     final String? categoryId = _selectedCategoryId;
