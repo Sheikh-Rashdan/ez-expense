@@ -256,73 +256,92 @@ class _WeekBarChartState extends State<_WeekBarChart> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 80,
-      child: BarChart(
-        BarChartData(
-          maxY: 7 * 1.2,
-          borderData: FlBorderData(show: false),
-          titlesData: FlTitlesData(
-            leftTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
-            ),
-            rightTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
-            ),
-            topTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
-            ),
-            bottomTitles: AxisTitles(
-              sideTitles: SideTitles(
-                showTitles: true,
-                reservedSize: KTextStyles.regular12.fontSize!,
-                getTitlesWidget: (value, meta) => Text(
-                  value.toInt().toString(), // TODO: add day name logic
-                  style: KTextStyles.medium10.copyWith(
-                    color: KColors.grayLightText,
+    return Consumer<ExpenseProvider>(
+      builder: (context, expenseProvider, child) {
+        final List<double> weekExpenseAmounts = expenseProvider
+            .getWeekExpenseAmounts();
+
+        final double maxY =
+            weekExpenseAmounts.fold<double>(
+              0,
+              (previousValue, element) =>
+                  previousValue > element ? previousValue : element,
+            ) *
+            1.2;
+
+        return SizedBox(
+          height: 80,
+          child: BarChart(
+            BarChartData(
+              maxY: maxY != 0 ? maxY : 1,
+              borderData: FlBorderData(show: false),
+              titlesData: FlTitlesData(
+                leftTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+                rightTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+                topTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+                bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(
+                    showTitles: true,
+                    reservedSize: KTextStyles.regular12.fontSize ?? 12,
+                    getTitlesWidget: (value, meta) => Text(
+                      value.toInt().toString(), // TODO: add day name logic
+                      style: KTextStyles.medium10.copyWith(
+                        color: KColors.grayLightText,
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
-          gridData: const FlGridData(show: false),
-          alignment: BarChartAlignment.spaceBetween,
-          barTouchData: BarTouchData(
-            handleBuiltInTouches: false,
-            touchCallback: _touchCallback,
-            touchTooltipData: BarTouchTooltipData(
-              getTooltipColor: (group) =>
-                  KColors.yellowSecondary2.withValues(alpha: 0.75),
-              getTooltipItem: (group, groupIndex, rod, rodIndex) =>
-                  BarTooltipItem(
-                    "₹ ${rod.toY.toStringAsFixed(2)}",
-                    KTextStyles.regular12,
+              gridData: const FlGridData(show: false),
+              alignment: BarChartAlignment.spaceBetween,
+              barTouchData: BarTouchData(
+                handleBuiltInTouches: false,
+                touchCallback: _touchCallback,
+                touchTooltipData: BarTouchTooltipData(
+                  getTooltipColor: (group) =>
+                      KColors.yellowSecondary2.withValues(alpha: 0.75),
+                  getTooltipItem: (group, groupIndex, rod, rodIndex) =>
+                      BarTooltipItem(
+                        formatCurrency(rod.toY),
+                        KTextStyles.regular12,
+                      ),
+                  tooltipPadding: const EdgeInsets.only(
+                    left: 4,
+                    right: 4,
+                    top: 2,
                   ),
-              tooltipPadding: const EdgeInsets.only(left: 4, right: 4, top: 2),
-            ),
-          ),
-          barGroups: <double>[3, 6, 1, 2, 4, 6, 7].asMap().entries.map((entry) {
-            final int index = entry.key;
-            final double value = entry.value;
-            return BarChartGroupData(
-              x: index,
-              barRods: [
-                BarChartRodData(
-                  toY: value,
-                  color: KColors.purpleSecondary2,
-                  backDrawRodData: BackgroundBarChartRodData(
-                    show: true,
-                    color: KColors.grayLight,
-                    toY: 7 * 1.15,
-                  ),
-                  width: 10,
                 ),
-              ],
-              showingTooltipIndicators: selectedGroup == index ? [0] : [1],
-            );
-          }).toList(),
-        ),
-      ),
+              ),
+              barGroups: weekExpenseAmounts.asMap().entries.map((entry) {
+                final int index = entry.key;
+                final double value = entry.value;
+                return BarChartGroupData(
+                  x: index,
+                  barRods: [
+                    BarChartRodData(
+                      toY: value,
+                      color: KColors.purpleSecondary2,
+                      backDrawRodData: BackgroundBarChartRodData(
+                        show: true,
+                        color: KColors.grayLight,
+                        toY: maxY != 0 ? maxY : 1,
+                      ),
+                      width: 10,
+                    ),
+                  ],
+                  showingTooltipIndicators: selectedGroup == index ? [0] : [1],
+                );
+              }).toList(),
+            ),
+          ),
+        );
+      },
     );
   }
 }
