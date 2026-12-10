@@ -2,6 +2,8 @@ import 'package:ez_expense/utilities/time.dart';
 import 'package:flutter/material.dart';
 
 class ExpenseFilterProvider with ChangeNotifier {
+  final List<String> _selectedExpenseIdList = [];
+
   DateTime? _filterDateStart;
   DateTime? _filterDateEnd;
 
@@ -10,6 +12,8 @@ class ExpenseFilterProvider with ChangeNotifier {
   final TextEditingController _filterAmountEndController =
       TextEditingController();
   bool _invalidAmountValues = false;
+
+  List<String> get selectedExpenseIdList => _selectedExpenseIdList;
 
   bool get isFiltering {
     return [
@@ -66,5 +70,23 @@ class ExpenseFilterProvider with ChangeNotifier {
     }
 
     notifyListeners();
+  }
+
+  void toggleSelectExpense(String expenseId) {
+    if (_selectedExpenseIdList.contains(expenseId)) {
+      _selectedExpenseIdList.remove(expenseId);
+    } else {
+      _selectedExpenseIdList.add(expenseId);
+    }
+    notifyListeners();
+  }
+
+  void clearSelectedExpenses() {
+    _selectedExpenseIdList.clear();
+    notifyListeners();
+  }
+
+  bool isExpenseIdSelected(String expenseId) {
+    return _selectedExpenseIdList.contains(expenseId);
   }
 }
