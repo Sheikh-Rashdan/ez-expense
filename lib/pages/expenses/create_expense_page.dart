@@ -138,6 +138,11 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         description: description.isEmpty ? null : description,
       );
     } else {
+      if (amount == null && commonValues.amount.value != null) {
+        _onAmountInputChanged(_amountController.text);
+        return;
+      }
+
       final ExpenseUpdate updateValues = ExpenseUpdate(
         amount: amount != commonValues.amount.value
             ? FieldUpdate.set(amount)
@@ -275,9 +280,21 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final double? numericValue = double.tryParse(amountText.trim());
     final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
 
-    _amountInputInvalid =
-        (!(isEditing || widget.isCreatingTemplate) && numericValue == null) ||
-        (numericValue != null && numericValue <= 0);
+    _amountInputInvalid = false;
+
+    if (numericValue == 0) {
+      _amountInputInvalid = true;
+    }
+    if (numericValue == null && !widget.isCreatingTemplate) {
+      if (!isEditing) {
+        _amountInputInvalid = true;
+      } else {
+        if (commonValues.amount.value != null) {
+          _amountInputInvalid = true;
+        }
+      }
+    }
+
     if (_amountInputInvalid) _amountFocusNode.requestFocus();
 
     setState(() {});
