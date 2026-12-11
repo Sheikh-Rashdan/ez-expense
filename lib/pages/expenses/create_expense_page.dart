@@ -23,7 +23,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
-enum _PageState { createExpense, editExpense, createTemplate }
+enum _PageState { createExpense, editExpense, createTemplate, editTemplate }
 
 class CreateExpensePage extends StatefulWidget {
   const CreateExpensePage({
@@ -31,11 +31,13 @@ class CreateExpensePage extends StatefulWidget {
     this.editingExpenseIdList,
     this.isCreatingTemplate = false,
     this.templateExpenseUpdateFromEdit,
+    this.editingExpenseTemplateId,
   });
 
   final List<String>? editingExpenseIdList;
   final bool isCreatingTemplate;
   final ExpenseUpdate? templateExpenseUpdateFromEdit;
+  final String? editingExpenseTemplateId;
 
   @override
   State<CreateExpensePage> createState() => _CreateExpensePageState();
@@ -191,6 +193,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final ExpenseUpdate expenseUpdate = _getCurrentFieldsAsExpenseUpdate();
     // TODO: implement saving template
   }
+
+  void _onEditTemplatePressed() {}
 
   void _onRepeatLastExpensePressed() {}
 
@@ -357,9 +361,17 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         primaryFunction = _onSaveTemplatePressed;
         secondaryFunction = null;
         break;
+      case _PageState.editTemplate:
+        appBarText = "Edit Template";
+        primaryButtonText = "Edit Template";
+        secondaryButtonText = null;
+        primaryColor = KColors.purpleSecondary2;
+        primaryColorDark = KColors.purpleSecondary3;
+        primaryFunction = _onEditTemplatePressed;
+        secondaryFunction = null;
+        break;
     }
 
-    // TODO:  implement filling from templates
     // TODO:  implement repeat last expense
     return Scaffold(
       appBar: AppBar(title: Text(appBarText)),
