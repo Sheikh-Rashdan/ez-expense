@@ -172,8 +172,9 @@ class ExpenseProvider with ChangeNotifier {
     );
   }
 
-  void deleteExpensesById(List<String> expenseIds) {
-    _expenseList.removeWhere((expense) => expenseIds.contains(expense.id));
+  void deleteExpensesById(List<String> expenseIdList) {
+    final Set<String> expenseIdSet = expenseIdList.toSet();
+    _expenseList.removeWhere((expense) => expenseIdSet.contains(expense.id));
     notifyListeners();
   }
 
