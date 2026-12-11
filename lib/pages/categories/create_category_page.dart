@@ -7,6 +7,7 @@ import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
+import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -108,9 +109,10 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
               child: Column(
                 spacing: KPagePaddings.columnGroupedSpacing,
                 children: [
-                  _NameTextField(
-                    nameController: _nameController,
-                    nameFocusNode: _nameFocusNode,
+                  NeutralTextField(
+                    labelText: "Category Name",
+                    controller: _nameController,
+                    focusNode: _nameFocusNode,
                   ),
                   _CategorySpendingCard(
                     categorySpendingRatioSet: _categorySpendingRatioSet,
@@ -394,38 +396,6 @@ class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
           child: Text(widget.labelString, style: KTextStyles.regular16),
         ),
       ],
-    );
-  }
-}
-
-class _NameTextField extends StatelessWidget {
-  const _NameTextField({
-    required this._nameController,
-    required this._nameFocusNode,
-  });
-
-  final TextEditingController _nameController;
-  final FocusNode _nameFocusNode;
-
-  @override
-  Widget build(BuildContext context) {
-    final OutlineInputBorder textFieldBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10),
-      borderSide: BorderSide(color: KColors.grayLight, width: 1.5),
-    );
-
-    return TextField(
-      controller: _nameController,
-      focusNode: _nameFocusNode,
-      style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
-      decoration: InputDecoration(
-        labelText: "Category Name",
-        labelStyle: KTextStyles.regular16.copyWith(
-          color: KColors.grayLightText,
-        ),
-        enabledBorder: textFieldBorder,
-        focusedBorder: textFieldBorder,
-      ),
     );
   }
 }
