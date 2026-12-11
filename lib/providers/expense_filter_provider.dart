@@ -72,6 +72,16 @@ class ExpenseFilterProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void selectAllExpenses() {
+    Iterable<String> expenseIdList = expenseProvider
+        .getFilteredExpenses(this)
+        .map((expense) => expense.id);
+
+    _selectedExpenseIdList.clear();
+    _selectedExpenseIdList.addAll(expenseIdList);
+    notifyListeners();
+  }
+
   void clearAllFilters() {
     filterDateStart = null;
     filterDateEnd = null;
