@@ -167,10 +167,8 @@ class ExpenseProvider with ChangeNotifier {
   }
 
   double getExpenseGroupSum(Map<String, List<Expense>> expenseGroupMap) {
-    return expenseGroupMap.values.fold(
-      0,
-      (previousValue, expenseList) =>
-          previousValue + getExpenseListSum(expenseList),
+    return getExpenseListSum(
+      expenseGroupMap.values.expand((expenses) => expenses),
     );
   }
 
