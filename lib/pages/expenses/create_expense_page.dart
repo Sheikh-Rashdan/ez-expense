@@ -398,10 +398,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                         _AmountField(
                           amountController: _amountController,
                           amountFocusNode: _amountFocusNode,
-                          isEditing: isEditing,
                           onChanged: _onAmountInputChanged,
                           amountInputInvalid: _amountInputInvalid,
-                          isCreatingTemplate: widget.isCreatingTemplate,
+                          primaryColorDark: primaryColorDark,
                         ),
                       ],
                     ),
@@ -760,18 +759,16 @@ class _AmountField extends StatefulWidget {
   const _AmountField({
     required this.amountController,
     required this.amountFocusNode,
-    required this.isEditing,
-    required this.isCreatingTemplate,
     required this.amountInputInvalid,
     required this.onChanged,
+    required this.primaryColorDark,
   });
 
   final TextEditingController amountController;
   final FocusNode amountFocusNode;
-  final bool isEditing;
-  final bool isCreatingTemplate;
   final bool amountInputInvalid;
   final ValueChanged<String> onChanged;
+  final Color primaryColorDark;
 
   @override
   State<_AmountField> createState() => _AmountFieldState();
@@ -794,9 +791,7 @@ class _AmountFieldState extends State<_AmountField> {
   @override
   Widget build(BuildContext context) {
     final Color activeColor = widget.amountController.text.isEmpty
-        ? (!widget.isCreatingTemplate
-              ? KColors.greenPrimary3
-              : KColors.purpleSecondary3)
+        ? (widget.primaryColorDark)
         : KColors.whiteText;
     final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
       borderSide: BorderSide(width: 2, color: activeColor),
@@ -816,9 +811,7 @@ class _AmountFieldState extends State<_AmountField> {
             prefixStyle: KTextStyles.regular36.copyWith(color: activeColor),
             hintText: "0",
             hintStyle: KTextStyles.regular36.copyWith(
-              color: !widget.isCreatingTemplate
-                  ? KColors.greenPrimary3
-                  : KColors.purpleSecondary3,
+              color: widget.primaryColorDark,
             ),
             floatingLabelBehavior: FloatingLabelBehavior.always,
             enabledBorder: textFieldBorder,
