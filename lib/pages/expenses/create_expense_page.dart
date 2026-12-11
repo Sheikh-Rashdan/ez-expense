@@ -141,6 +141,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     Navigator.of(context).pop<bool>(true);
   }
 
+  void _onRepeatLastExpensePressed() {}
+
+  void _onSaveAsTemplatePressed() {}
+
   void _setCategoryNull(String? categoryId) {
     setState(() {
       _selectedCategoryId = categoryId != "-" ? categoryId : null;
@@ -310,19 +314,22 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                     onPressed: _onAddEditExpensePressed,
                   ),
                 ),
-                if (!isEditing)
-                  PrimaryButton(
-                    label: Text(
-                      "Repeat Last Expense",
-                      style: KTextStyles.regular22,
-                    ),
-                    icon: Icon(
-                      Icons.reply_all_rounded,
-                      size: KTextStyles.regular22.fontSize,
-                    ),
-                    color: KColors.yellowSecondary2,
-                    onPressed: () {},
+                PrimaryButton(
+                  label: Text(
+                    isEditing ? "Save as Template" : "Repeat Last Expense",
+                    style: KTextStyles.regular22,
                   ),
+                  icon: Icon(
+                    isEditing
+                        ? Icons.bookmark_rounded
+                        : Icons.reply_all_rounded,
+                    size: KTextStyles.regular22.fontSize,
+                  ),
+                  color: KColors.yellowSecondary2,
+                  onPressed: isEditing
+                      ? _onSaveAsTemplatePressed
+                      : _onRepeatLastExpensePressed,
+                ),
               ],
             ),
           ],
