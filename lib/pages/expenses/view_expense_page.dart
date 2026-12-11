@@ -77,6 +77,10 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
     }
   }
 
+  void _onExpenseSelectAllPressed() {
+    context.read<ExpenseFilterProvider>().selectAllExpenses();
+  }
+
   void _onExpenseDeselectPressed() {
     context.read<ExpenseFilterProvider>().clearSelectedExpenses();
   }
@@ -107,6 +111,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                     onExpenseFilterPressed: _onExpenseFilterPressed,
                     onExpenseDeletePressed: _onExpenseDeletePressed,
                     onExpenseEditPressed: _onExpenseEditPressed,
+                    onExpenseSelectAllPressed: _onExpenseSelectAllPressed,
                     onExpenseDeselectPressed: _onExpenseDeselectPressed,
                   ),
                   _ExpenseViewColumn(
@@ -530,6 +535,7 @@ class _ActionCard extends StatelessWidget {
     required this.onExpenseFilterPressed,
     required this.onExpenseDeletePressed,
     required this.onExpenseEditPressed,
+    required this.onExpenseSelectAllPressed,
     required this.onExpenseDeselectPressed,
   });
 
@@ -538,6 +544,7 @@ class _ActionCard extends StatelessWidget {
   final VoidCallback onExpenseFilterPressed;
   final VoidCallback onExpenseDeletePressed;
   final VoidCallback onExpenseEditPressed;
+  final VoidCallback onExpenseSelectAllPressed;
   final VoidCallback onExpenseDeselectPressed;
 
   @override
@@ -552,6 +559,9 @@ class _ActionCard extends StatelessWidget {
 
     final bool expensesSelected =
         expenseFilterProvider.selectedExpenseIdList.isNotEmpty;
+    final bool allExpensesSelected =
+        expenseFilterProvider.selectedExpenseIdList.length ==
+        expenseGroups.values.expand<Expense>((expenses) => expenses).length;
 
     final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
     final double selectedExpenseSum = expenseProvider.getExpenseListSum(
@@ -639,6 +649,20 @@ class _ActionCard extends StatelessWidget {
                     iconData: Icons.edit_rounded,
                     onPressed: onExpenseEditPressed,
                     enabled: expensesSelected,
+                  ),
+                ),
+                VerticalDivider(
+                  width: 4,
+                  thickness: 2,
+                  indent: KPagePaddings.columnGroupedSpacing,
+                  endIndent: KPagePaddings.columnGroupedSpacing,
+                  color: KColors.grayLight,
+                ),
+                Expanded(
+                  child: _ActionCardButton(
+                    iconData: Icons.select_all_rounded,
+                    onPressed: onExpenseSelectAllPressed,
+                    enabled: !allExpensesSelected,
                   ),
                 ),
                 VerticalDivider(
