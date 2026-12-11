@@ -13,7 +13,7 @@ class Category {
   DateTime updatedAt;
 
   Color get color => KCategory.colors[colorIndex];
-  IconData get iconData => KCategory.icons[colorIndex];
+  IconData get iconData => KCategory.icons[iconIndex];
 
   Category({
     String? id,
