@@ -82,7 +82,7 @@ class HomePage extends StatelessWidget {
                       Container(
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: KColors.greenPrimary2.withAlpha(25),
+                          color: KColors.cardLight.withValues(alpha: 0.25),
                           borderRadius: BorderRadius.vertical(
                             bottom: Radius.circular(10),
                           ),
@@ -99,7 +99,8 @@ class HomePage extends StatelessWidget {
                                 },
                                 separatorBuilder: (context, index) =>
                                     const Divider(
-                                      color: KColors.dividerLight,
+                                      thickness: 1.5,
+                                      color: KColors.grayLightText,
                                       indent: 20,
                                       endIndent: 20,
                                     ),
