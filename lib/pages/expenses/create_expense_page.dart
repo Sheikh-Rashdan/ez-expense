@@ -23,7 +23,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
-enum _PageState { create, edit, template }
+enum _PageState { createExpense, editExpense, createTemplate }
 
 class CreateExpensePage extends StatefulWidget {
   const CreateExpensePage({
@@ -73,13 +73,13 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
     _setPageState();
 
-    if (_pageState == _PageState.edit) {
+    if (_pageState == _PageState.editExpense) {
       commonValues = context.read<ExpenseProvider>().findCommonValues(
         widget.editingExpenseIdList!,
       );
       _setFieldsUsingExpenseUpdate(commonValues);
     }
-    if (_pageState == _PageState.template &&
+    if (_pageState == _PageState.createTemplate &&
         widget.templateExpenseUpdate != null) {
       _setFieldsUsingExpenseUpdate(widget.templateExpenseUpdate!);
     }
@@ -103,11 +103,11 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   void _setPageState() {
     if (widget.editingExpenseIdList?.isNotEmpty ?? false) {
-      _pageState = _PageState.edit;
+      _pageState = _PageState.editExpense;
     } else if (widget.isCreatingTemplate) {
-      _pageState = _PageState.template;
+      _pageState = _PageState.createTemplate;
     } else {
-      _pageState = _PageState.create;
+      _pageState = _PageState.createExpense;
     }
   }
 
@@ -296,9 +296,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     }
 
     if (numericValue == null) {
-      if (_pageState == _PageState.create) {
+      if (_pageState == _PageState.createExpense) {
         _amountInputInvalid = true;
-      } else if (_pageState == _PageState.edit &&
+      } else if (_pageState == _PageState.editExpense &&
           commonValues.amount.value != null) {
         _amountInputInvalid = true;
       }
@@ -318,8 +318,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       "Mandify",
     ];
 
-    final bool isEditing = _pageState == _PageState.edit;
-    final bool isCreatingTemplate = _pageState == _PageState.template;
+    final bool isEditing = _pageState == _PageState.editExpense;
+    final bool isCreatingTemplate = _pageState == _PageState.createTemplate;
 
     final String appBarText;
     final String primaryButtonText;
@@ -330,7 +330,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final VoidCallback? secondaryFunction;
 
     switch (_pageState) {
-      case _PageState.create:
+      case _PageState.createExpense:
         appBarText = "Create Expense";
         primaryButtonText = "Add Expense";
         secondaryButtonText = "Repeat Last Expense";
@@ -339,7 +339,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         primaryFunction = _onAddExpensePressed;
         secondaryFunction = _onRepeatLastExpensePressed;
         break;
-      case _PageState.edit:
+      case _PageState.editExpense:
         appBarText = "Edit Expense";
         primaryButtonText = "Edit Expense";
         secondaryButtonText = "Save as Template";
@@ -348,7 +348,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         primaryFunction = _onEditExpensePressed;
         secondaryFunction = _onSaveAsTemplatePressed;
         break;
-      case _PageState.template:
+      case _PageState.createTemplate:
         appBarText = "Save Template";
         primaryButtonText = "Save Template";
         secondaryButtonText = null;
