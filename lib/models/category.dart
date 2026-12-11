@@ -24,7 +24,7 @@ class Category {
     DateTime? createdAt,
     DateTime? updatedAt,
   }) : createdAt = createdAt ?? normalizeDateTime(DateTime.now()),
-       updatedAt = updatedAt ?? createdAt ?? normalizeDateTime(DateTime.now()),
+       updatedAt = updatedAt ?? createdAt ?? DateTime.now(),
        id = id ?? Uuid().v4();
 
   factory Category.fromJson(Map<String, dynamic> json) {

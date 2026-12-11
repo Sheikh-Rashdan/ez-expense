@@ -21,7 +21,7 @@ class Expense {
     DateTime? createdAt,
     DateTime? updatedAt,
   }) : createdAt = createdAt ?? normalizeDateTime(DateTime.now()),
-       updatedAt = updatedAt ?? createdAt ?? normalizeDateTime(DateTime.now()),
+       updatedAt = updatedAt ?? createdAt ?? DateTime.now(),
        id = id ?? Uuid().v4();
 
   String get createdAtDDMMYY => DateFormat("dd-MM-yy").format(createdAt);
