@@ -20,10 +20,9 @@ class ExpenseProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Map<String, List<Expense>> getFilteredMonthwiseExpenses(
+  List<Expense> getFilteredExpenses(
     ExpenseFilterProvider expenseFilterProvider,
   ) {
-    final Map<String, List<Expense>> expenseGroups = {};
     List<Expense> resultingExpenseList = [..._expenseList];
 
     final DateTime? filterDateStart = expenseFilterProvider.filterDateStart;
@@ -48,7 +47,18 @@ class ExpenseProvider with ChangeNotifier {
       }
     }
 
-    for (Expense expense in resultingExpenseList) {
+    return resultingExpenseList;
+  }
+
+  Map<String, List<Expense>> getFilteredMonthwiseExpenses(
+    ExpenseFilterProvider expenseFilterProvider,
+  ) {
+    final Map<String, List<Expense>> expenseGroups = {};
+    final List<Expense> filteredExpenseList = getFilteredExpenses(
+      expenseFilterProvider,
+    );
+
+    for (Expense expense in filteredExpenseList) {
       final String key = getExpenseGroupKey(expense);
       if (expenseGroups.containsKey(key)) {
         expenseGroups[key]?.add(expense);
