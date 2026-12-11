@@ -8,12 +8,14 @@ class NeutralTextField extends StatelessWidget {
     required this.labelText,
     this.controller,
     this.focusNode,
+    this.onChanged,
     this.errorText,
   });
 
   final String labelText;
   final TextEditingController? controller;
   final FocusNode? focusNode;
+  final ValueChanged<String>? onChanged;
   final String? errorText;
 
   @override
@@ -44,6 +46,7 @@ class NeutralTextField extends StatelessWidget {
           color: KColors.pinkSecondary3,
         ),
       ),
+      onChanged: onChanged,
     );
   }
 }
