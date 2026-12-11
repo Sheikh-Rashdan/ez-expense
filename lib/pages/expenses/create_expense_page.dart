@@ -56,6 +56,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   String? _selectedCategoryId;
   DateTime? _selectedDate;
 
+  bool _amountInputInvalid = false;
   bool _templateNameInputInvalid = false;
 
   @override
@@ -120,13 +121,13 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
 
     if (amount == 0) {
-      _amountFocusNode.requestFocus();
+      _onAmountInputChanged(_amountController.text);
       return;
     }
 
     if (!isEditing) {
       if (amount == null) {
-        _amountFocusNode.requestFocus();
+        _onAmountInputChanged(_amountController.text);
         return;
       }
 
@@ -270,6 +271,18 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     }
   }
 
+  void _onAmountInputChanged(String amountText) {
+    final double? numericValue = double.tryParse(amountText.trim());
+    final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
+
+    _amountInputInvalid =
+        (!(isEditing || widget.isCreatingTemplate) && numericValue == null) ||
+        (numericValue != null && numericValue <= 0);
+    if (_amountInputInvalid) _amountFocusNode.requestFocus();
+
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     final tempMerchantNames = [
@@ -330,6 +343,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                           amountController: _amountController,
                           amountFocusNode: _amountFocusNode,
                           isEditing: isEditing,
+                          onChanged: _onAmountInputChanged,
+                          amountInputInvalid: _amountInputInvalid,
                           isCreatingTemplate: widget.isCreatingTemplate,
                         ),
                       ],
@@ -699,20 +714,22 @@ class _AmountField extends StatefulWidget {
     required this.amountFocusNode,
     required this.isEditing,
     required this.isCreatingTemplate,
+    required this.amountInputInvalid,
+    required this.onChanged,
   });
 
   final TextEditingController amountController;
   final FocusNode amountFocusNode;
   final bool isEditing;
   final bool isCreatingTemplate;
+  final bool amountInputInvalid;
+  final ValueChanged<String> onChanged;
 
   @override
   State<_AmountField> createState() => _AmountFieldState();
 }
 
 class _AmountFieldState extends State<_AmountField> {
-  bool _inputInvalid = false;
-
   double _getAmountWidth() {
     final String text = widget.amountController.text;
     final painter = TextPainter(
@@ -760,7 +777,7 @@ class _AmountFieldState extends State<_AmountField> {
             focusedBorder: textFieldBorder,
             errorBorder: errorTextFieldBorder,
             focusedErrorBorder: errorTextFieldBorder,
-            errorText: _inputInvalid ? "Invalid" : null,
+            errorText: widget.amountInputInvalid ? "Invalid" : null,
             errorStyle: KTextStyles.medium12.copyWith(color: KColors.whiteText),
           ),
           style: KTextStyles.regular36,
@@ -768,14 +785,7 @@ class _AmountFieldState extends State<_AmountField> {
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
           ],
-          onChanged: (value) {
-            double? numericValue = double.tryParse(value);
-            _inputInvalid =
-                (!(widget.isEditing || widget.isCreatingTemplate) &&
-                    numericValue == null) ||
-                (numericValue != null && numericValue <= 0);
-            setState(() {});
-          },
+          onChanged: widget.onChanged,
         ),
       ),
     );
