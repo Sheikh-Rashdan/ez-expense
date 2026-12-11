@@ -111,61 +111,61 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _selectedDate = expenseUpdate.createdAt.value;
   }
 
-  void _onAddEditExpensePressed() {
+  void _onAddExpensePressed() {
+    final double? amount = double.tryParse(_amountController.text.trim());
+    final String? categoryId = _selectedCategoryId;
+    final String description = _descriptionController.text.trim();
+    final String merchant = _merchantController.text.trim();
+
+    if (amount == 0 || amount == null) {
+      _onAmountInputChanged(_amountController.text);
+      return;
+    }
+
+    context.read<ExpenseProvider>().addExpense(
+      amount: amount,
+      categoryId: categoryId,
+      merchant: merchant.isEmpty ? null : merchant,
+      description: description.isEmpty ? null : description,
+    );
+
+    Navigator.of(context).pop();
+  }
+
+  void _onEditExpensePressed() {
     final double? amount = double.tryParse(_amountController.text.trim());
     final String? categoryId = _selectedCategoryId;
     final String description = _descriptionController.text.trim();
     final String merchant = _merchantController.text.trim();
     final DateTime? createdAt = normalizeDateTimeNullable(_selectedDate);
 
-    final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
-
-    if (amount == 0) {
+    if (amount == 0 || amount == null && commonValues.amount.value != null) {
       _onAmountInputChanged(_amountController.text);
       return;
     }
 
-    if (!isEditing) {
-      if (amount == null) {
-        _onAmountInputChanged(_amountController.text);
-        return;
-      }
+    final ExpenseUpdate updateValues = ExpenseUpdate(
+      amount: amount != commonValues.amount.value
+          ? FieldUpdate.set(amount)
+          : FieldUpdate.unset(),
+      categoryId: categoryId != commonValues.categoryId.value
+          ? FieldUpdate.set(categoryId)
+          : FieldUpdate.unset(),
+      description: description != commonValues.description.value
+          ? FieldUpdate.set(description.isEmpty ? null : description)
+          : FieldUpdate.unset(),
+      merchant: merchant != commonValues.merchant.value
+          ? FieldUpdate.set(merchant.isEmpty ? null : merchant)
+          : FieldUpdate.unset(),
+      createdAt: createdAt != commonValues.createdAt.value
+          ? FieldUpdate.set(createdAt)
+          : FieldUpdate.unset(),
+    );
 
-      context.read<ExpenseProvider>().addExpense(
-        amount: amount,
-        categoryId: categoryId,
-        merchant: merchant.isEmpty ? null : merchant,
-        description: description.isEmpty ? null : description,
-      );
-    } else {
-      if (amount == null && commonValues.amount.value != null) {
-        _onAmountInputChanged(_amountController.text);
-        return;
-      }
-
-      final ExpenseUpdate updateValues = ExpenseUpdate(
-        amount: amount != commonValues.amount.value
-            ? FieldUpdate.set(amount)
-            : FieldUpdate.unset(),
-        categoryId: categoryId != commonValues.categoryId.value
-            ? FieldUpdate.set(categoryId)
-            : FieldUpdate.unset(),
-        description: description != commonValues.description.value
-            ? FieldUpdate.set(description.isEmpty ? null : description)
-            : FieldUpdate.unset(),
-        merchant: merchant != commonValues.merchant.value
-            ? FieldUpdate.set(merchant.isEmpty ? null : merchant)
-            : FieldUpdate.unset(),
-        createdAt: createdAt != commonValues.createdAt.value
-            ? FieldUpdate.set(createdAt)
-            : FieldUpdate.unset(),
-      );
-
-      context.read<ExpenseProvider>().editExpenseListByIds(
-        widget.editingExpenseIdList!,
-        updateValues,
-      );
-    }
+    context.read<ExpenseProvider>().editExpenseListByIds(
+      widget.editingExpenseIdList!,
+      updateValues,
+    );
 
     Navigator.of(context).pop<bool>(true);
   }
