@@ -30,12 +30,12 @@ class CreateExpensePage extends StatefulWidget {
     super.key,
     this.editingExpenseIdList,
     this.isCreatingTemplate = false,
-    this.templateExpenseUpdate,
+    this.templateExpenseUpdateFromEdit,
   });
 
   final List<String>? editingExpenseIdList;
   final bool isCreatingTemplate;
-  final ExpenseUpdate? templateExpenseUpdate;
+  final ExpenseUpdate? templateExpenseUpdateFromEdit;
 
   @override
   State<CreateExpensePage> createState() => _CreateExpensePageState();
@@ -80,8 +80,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       _setFieldsUsingExpenseUpdate(commonValues);
     }
     if (_pageState == _PageState.createTemplate &&
-        widget.templateExpenseUpdate != null) {
-      _setFieldsUsingExpenseUpdate(widget.templateExpenseUpdate!);
+        widget.templateExpenseUpdateFromEdit != null) {
+      _setFieldsUsingExpenseUpdate(widget.templateExpenseUpdateFromEdit!);
     }
   }
 
@@ -199,7 +199,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       MaterialPageRoute(
         builder: (context) => CreateExpensePage(
           isCreatingTemplate: true,
-          templateExpenseUpdate: _getCurrentFieldsAsExpenseUpdate(),
+          templateExpenseUpdateFromEdit: _getCurrentFieldsAsExpenseUpdate(),
         ),
       ),
     );
