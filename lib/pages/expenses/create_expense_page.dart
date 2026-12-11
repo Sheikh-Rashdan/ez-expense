@@ -74,17 +74,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _merchantFocusNode.addListener(_onMerchantFocusChanged);
 
     _setPageState();
-
-    if (_pageState == _PageState.editExpense) {
-      commonValues = context.read<ExpenseProvider>().findCommonValues(
-        widget.editingExpenseIdList!,
-      );
-      _setFieldsUsingExpenseUpdate(commonValues);
-    }
-    if (_pageState == _PageState.createTemplate &&
-        widget.templateExpenseUpdateFromEdit != null) {
-      _setFieldsUsingExpenseUpdate(widget.templateExpenseUpdateFromEdit!);
-    }
+    _setFieldsForPageState();
   }
 
   @override
@@ -108,8 +98,36 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       _pageState = _PageState.editExpense;
     } else if (widget.isCreatingTemplate) {
       _pageState = _PageState.createTemplate;
+    } else if (widget.editingExpenseTemplateId != null) {
+      _pageState = _PageState.editTemplate;
     } else {
       _pageState = _PageState.createExpense;
+    }
+  }
+
+  void _setFieldsForPageState() {
+    switch (_pageState) {
+      case _PageState.createExpense:
+        break;
+      case _PageState.editExpense:
+        commonValues = context.read<ExpenseProvider>().findCommonValues(
+          widget.editingExpenseIdList!,
+        );
+        _setFieldsUsingExpenseUpdate(commonValues);
+        break;
+      case _PageState.createTemplate:
+        if (widget.templateExpenseUpdateFromEdit != null) {
+          _setFieldsUsingExpenseUpdate(widget.templateExpenseUpdateFromEdit!);
+        }
+        break;
+      case _PageState.editTemplate:
+        // TODO: implement loading expense template from provider by id
+        // final ExpenseTemplate expenseTemplate = context
+        //     .read<ExpenseTempalteProvider>()
+        //     .getExpenseTemplateById(widget.editingExpenseTemplateId);
+        // _templateNameController.text = expenseTemplate.name;
+        // _setFieldsUsingExpenseUpdate(expenseTemplate.expenseUpdate);
+        break;
     }
   }
 
