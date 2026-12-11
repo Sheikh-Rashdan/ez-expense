@@ -74,13 +74,17 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       widget.editingExpenseIdList!,
     );
 
-    _amountController.text = commonValues.amount.value != null
-        ? commonValues.amount.value.toString()
+    _setFieldsUsingExpenseUpdate(commonValues);
+  }
+
+  void _setFieldsUsingExpenseUpdate(ExpenseUpdate expenseUpdate) {
+    _amountController.text = expenseUpdate.amount.value != null
+        ? expenseUpdate.amount.value.toString()
         : "";
-    _selectedCategoryId = commonValues.categoryId.value;
-    _merchantController.text = commonValues.merchant.value ?? "";
-    _descriptionController.text = commonValues.description.value ?? "";
-    _selectedDate = commonValues.createdAt.value;
+    _selectedCategoryId = expenseUpdate.categoryId.value;
+    _merchantController.text = expenseUpdate.merchant.value ?? "";
+    _descriptionController.text = expenseUpdate.description.value ?? "";
+    _selectedDate = expenseUpdate.createdAt.value;
   }
 
   void _onAddEditExpensePressed() {
