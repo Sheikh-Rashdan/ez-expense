@@ -23,6 +23,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
+enum _PageState { create, edit, template }
+
 class CreateExpensePage extends StatefulWidget {
   const CreateExpensePage({
     super.key,
@@ -51,7 +53,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   final ScrollController _pageScrollControler = ScrollController();
 
-  late ExpenseUpdate commonValues;
+  late final ExpenseUpdate commonValues;
+  late final _PageState _pageState;
 
   String? _selectedCategoryId;
   DateTime? _selectedDate;
@@ -67,9 +70,18 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _templateNameFocusNode = FocusNode();
 
     _merchantFocusNode.addListener(_onMerchantFocusChanged);
-    if (widget.editingExpenseIdList != null) _setFieldsForEditing();
-    if (widget.isCreatingTemplate && widget.templateExpenseUpdate != null) {
-      _setFieldsForTemplateCreation();
+
+    _setPageState();
+
+    if (_pageState == _PageState.edit) {
+      commonValues = context.read<ExpenseProvider>().findCommonValues(
+        widget.editingExpenseIdList!,
+      );
+      _setFieldsUsingExpenseUpdate(commonValues);
+    }
+    if (_pageState == _PageState.template &&
+        widget.templateExpenseUpdate != null) {
+      _setFieldsUsingExpenseUpdate(widget.templateExpenseUpdate!);
     }
   }
 
@@ -89,16 +101,14 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     super.dispose();
   }
 
-  void _setFieldsForEditing() {
-    commonValues = context.read<ExpenseProvider>().findCommonValues(
-      widget.editingExpenseIdList!,
-    );
-
-    _setFieldsUsingExpenseUpdate(commonValues);
-  }
-
-  void _setFieldsForTemplateCreation() {
-    _setFieldsUsingExpenseUpdate(widget.templateExpenseUpdate!);
+  void _setPageState() {
+    if (widget.editingExpenseIdList?.isNotEmpty ?? false) {
+      _pageState = _PageState.edit;
+    } else if (widget.isCreatingTemplate) {
+      _pageState = _PageState.template;
+    } else {
+      _pageState = _PageState.create;
+    }
   }
 
   void _setFieldsUsingExpenseUpdate(ExpenseUpdate expenseUpdate) {
