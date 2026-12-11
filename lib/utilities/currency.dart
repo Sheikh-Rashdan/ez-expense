@@ -13,3 +13,7 @@ String formatCurrencyNoSymbol(num amount) {
   String formattedCurrency = formatCurrency(amount);
   return formattedCurrency.substring(1);
 }
+
+num truncateDoubleIfIntegral(num amount) {
+  return amount.toInt() == amount ? amount.toInt() : amount;
+}
