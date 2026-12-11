@@ -407,11 +407,16 @@ class _ExpenseCard extends StatelessWidget {
                 duration: 100.ms,
                 curve: Curves.easeOut,
                 margin: EdgeInsets.symmetric(horizontal: 10),
-                padding: EdgeInsets.all(10),
+                padding: EdgeInsets.only(
+                  top: 10,
+                  right: selected ? 7 : 10,
+                  bottom: 10,
+                  left: 10,
+                ),
                 decoration: BoxDecoration(
                   border: BorderDirectional(
                     start: BorderSide(
-                      width: selected ? 10 : 5,
+                      width: selected ? 8 : 5,
                       color: categoryColor,
                     ),
                   ),
