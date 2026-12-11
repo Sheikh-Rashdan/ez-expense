@@ -56,6 +56,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   String? _selectedCategoryId;
   DateTime? _selectedDate;
 
+  bool _templateNameInputInvalid = false;
+
   @override
   void initState() {
     super.initState();
@@ -166,7 +168,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final String templateName = _templateNameController.text.trim();
 
     if (templateName.isEmpty) {
-      _templateNameFocusNode.requestFocus();
+      _onTemplateNameInputChanged(templateName);
       return;
     }
 
@@ -251,6 +253,23 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     setState(() {});
   }
 
+  void _onTemplateNameInputChanged(String templateName) {
+    templateName = templateName.trim();
+    final bool previousValue = _templateNameInputInvalid;
+
+    if (_templateNameInputInvalid) {
+      _templateNameInputInvalid = false;
+    }
+    if (templateName.isEmpty) {
+      _templateNameInputInvalid = true;
+      _templateNameFocusNode.requestFocus();
+    }
+
+    if (_templateNameInputInvalid != previousValue) {
+      setState(() {});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final tempMerchantNames = [
@@ -287,9 +306,14 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                 spacing: KPagePaddings.columnGroupedSpacing,
                 children: [
                   if (widget.isCreatingTemplate)
-                    _TemplateNameInput(
-                      templateNameController: _templateNameController,
-                      templateNameFocusNode: _templateNameFocusNode,
+                    NeutralTextField(
+                      labelText: "Template Name",
+                      controller: _templateNameController,
+                      focusNode: _templateNameFocusNode,
+                      errorText: _templateNameInputInvalid
+                          ? "Template Name must be filled"
+                          : null,
+                      onChanged: _onTemplateNameInputChanged,
                     ),
                   Container(
                     decoration: BoxDecoration(
@@ -420,51 +444,6 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _TemplateNameInput extends StatefulWidget {
-  const _TemplateNameInput({
-    required this.templateNameController,
-    required this.templateNameFocusNode,
-  });
-
-  final TextEditingController templateNameController;
-  final FocusNode templateNameFocusNode;
-
-  @override
-  State<_TemplateNameInput> createState() => _TemplateNameInputState();
-}
-
-class _TemplateNameInputState extends State<_TemplateNameInput> {
-  bool _templateNameInputInvalid = false;
-
-  void _onTemplateNameInputChanged(String templateName) {
-    final bool previousValue = _templateNameInputInvalid;
-
-    if (_templateNameInputInvalid) {
-      _templateNameInputInvalid = false;
-    }
-    if (templateName.isEmpty) {
-      _templateNameInputInvalid = true;
-    }
-
-    if (_templateNameInputInvalid != previousValue) {
-      setState(() {});
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return NeutralTextField(
-      labelText: "Template Name",
-      controller: widget.templateNameController,
-      focusNode: widget.templateNameFocusNode,
-      errorText: _templateNameInputInvalid
-          ? "Template Name must be filled"
-          : null,
-      onChanged: _onTemplateNameInputChanged,
     );
   }
 }
