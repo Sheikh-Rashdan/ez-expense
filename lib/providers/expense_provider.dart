@@ -140,10 +140,10 @@ class ExpenseProvider with ChangeNotifier {
   }
 
   Expense? getExpenseById(String id) {
-    for (Expense expense in _expenseList) {
-      if (expense.id == id) return expense;
-    }
-    return null;
+    return _expenseList.cast<Expense?>().firstWhere(
+      (expense) => expense?.id == id,
+      orElse: () => null,
+    );
   }
 
   List<Expense> getExpenseListByIds(List<String> idList) {
