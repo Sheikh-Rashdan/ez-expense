@@ -13,6 +13,7 @@ import 'package:ez_expense/utilities/field_update.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
+import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
@@ -23,9 +24,14 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
 class CreateExpensePage extends StatefulWidget {
-  const CreateExpensePage({super.key, this.editingExpenseIdList});
+  const CreateExpensePage({
+    super.key,
+    this.editingExpenseIdList,
+    this.isCreatingTemplate = false,
+  });
 
   final List<String>? editingExpenseIdList;
+  final bool isCreatingTemplate;
 
   @override
   State<CreateExpensePage> createState() => _CreateExpensePageState();
@@ -35,6 +41,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _merchantController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
+  final TextEditingController _templateNameController = TextEditingController();
 
   late FocusNode _amountFocusNode;
   late FocusNode _merchantFocusNode;
@@ -142,9 +149,17 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     Navigator.of(context).pop<bool>(true);
   }
 
+  void _onSaveTemplatePressed() {}
+
   void _onRepeatLastExpensePressed() {}
 
-  void _onSaveAsTemplatePressed() {}
+  void _onSaveAsTemplatePressed() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => CreateExpensePage(isCreatingTemplate: true),
+      ),
+    );
+  }
 
   void _setCategoryNull(String? categoryId) {
     setState(() {
@@ -204,7 +219,13 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     // TODO:  implement filling from templates
     // TODO:  implement repeat last expense
     return Scaffold(
-      appBar: AppBar(title: Text("${isEditing ? "Edit" : "Create"} Expense")),
+      appBar: AppBar(
+        title: Text(
+          !widget.isCreatingTemplate
+              ? "${isEditing ? "Edit" : "Create"} Expense"
+              : "Save Template",
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsetsGeometry.symmetric(
           horizontal: KPagePaddings.horizontalMargin,
@@ -213,14 +234,21 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         child: ContentColumn(
           controller: _pageScrollControler,
           children: [
-            if (!isEditing) ExpenseTemplateCard(),
+            if (!(isEditing || widget.isCreatingTemplate))
+              ExpenseTemplateCard(),
             WhiteCard(
               child: Column(
                 spacing: KPagePaddings.columnGroupedSpacing,
                 children: [
+                  if (widget.isCreatingTemplate)
+                    _TemplateNameInput(
+                      templateNameController: _templateNameController,
+                    ),
                   Container(
                     decoration: BoxDecoration(
-                      color: KColors.greenPrimary2,
+                      color: !widget.isCreatingTemplate
+                          ? KColors.greenPrimary2
+                          : KColors.purpleSecondary2,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     padding: const EdgeInsets.all(20),
@@ -231,6 +259,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                           amountController: _amountController,
                           amountFocusNode: _amountFocusNode,
                           isEditing: isEditing,
+                          isCreatingTemplate: widget.isCreatingTemplate,
                         ),
                       ],
                     ),
@@ -305,37 +334,85 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                   tag: KHeroTags.addExpenseButton,
                   child: PrimaryButton(
                     label: Text(
-                      "${isEditing ? "Edit" : "Add"} Expense",
+                      !widget.isCreatingTemplate
+                          ? "${isEditing ? "Edit" : "Add"} Expense"
+                          : "Save Template",
                       style: KTextStyles.regular22,
                     ),
                     icon: Icon(
                       isEditing ? Icons.edit_rounded : Icons.add_circle_rounded,
                       size: KTextStyles.regular22.fontSize,
                     ),
-                    onPressed: _onAddEditExpensePressed,
+                    onPressed: !widget.isCreatingTemplate
+                        ? _onAddEditExpensePressed
+                        : _onSaveTemplatePressed,
+                    color: !widget.isCreatingTemplate
+                        ? KColors.greenPrimary2
+                        : KColors.purpleSecondary2,
                   ),
                 ),
-                PrimaryButton(
-                  label: Text(
-                    isEditing ? "Save as Template" : "Repeat Last Expense",
-                    style: KTextStyles.regular22,
+                if (!widget.isCreatingTemplate)
+                  PrimaryButton(
+                    label: Text(
+                      isEditing ? "Save as Template" : "Repeat Last Expense",
+                      style: KTextStyles.regular22,
+                    ),
+                    icon: Icon(
+                      isEditing
+                          ? Icons.bookmark_rounded
+                          : Icons.reply_all_rounded,
+                      size: KTextStyles.regular22.fontSize,
+                    ),
+                    color: KColors.yellowSecondary2,
+                    onPressed: isEditing
+                        ? _onSaveAsTemplatePressed
+                        : _onRepeatLastExpensePressed,
                   ),
-                  icon: Icon(
-                    isEditing
-                        ? Icons.bookmark_rounded
-                        : Icons.reply_all_rounded,
-                    size: KTextStyles.regular22.fontSize,
-                  ),
-                  color: KColors.yellowSecondary2,
-                  onPressed: isEditing
-                      ? _onSaveAsTemplatePressed
-                      : _onRepeatLastExpensePressed,
-                ),
               ],
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _TemplateNameInput extends StatefulWidget {
+  const _TemplateNameInput({required this._templateNameController});
+
+  final TextEditingController _templateNameController;
+
+  @override
+  State<_TemplateNameInput> createState() => _TemplateNameInputState();
+}
+
+class _TemplateNameInputState extends State<_TemplateNameInput> {
+  bool _templateNameInputInvalid = false;
+
+  void _onTemplateNameInputChanged(String templateName) {
+    final bool previousValue = _templateNameInputInvalid;
+
+    if (_templateNameInputInvalid) {
+      _templateNameInputInvalid = false;
+    }
+    if (templateName.isEmpty) {
+      _templateNameInputInvalid = true;
+    }
+
+    if (_templateNameInputInvalid != previousValue) {
+      setState(() {});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return NeutralTextField(
+      labelText: "Template Name",
+      controller: widget._templateNameController,
+      errorText: _templateNameInputInvalid
+          ? "Template Name must be filled"
+          : null,
+      onChanged: _onTemplateNameInputChanged,
     );
   }
 }
@@ -590,11 +667,13 @@ class _AmountField extends StatefulWidget {
     required this.amountController,
     required this.amountFocusNode,
     required this.isEditing,
+    required this.isCreatingTemplate,
   });
 
   final TextEditingController amountController;
   final FocusNode amountFocusNode;
   final bool isEditing;
+  final bool isCreatingTemplate;
 
   @override
   State<_AmountField> createState() => _AmountFieldState();
@@ -619,7 +698,9 @@ class _AmountFieldState extends State<_AmountField> {
   @override
   Widget build(BuildContext context) {
     final Color activeColor = widget.amountController.text.isEmpty
-        ? KColors.greenPrimary3
+        ? (!widget.isCreatingTemplate
+              ? KColors.greenPrimary3
+              : KColors.purpleSecondary3)
         : KColors.whiteText;
     final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
       borderSide: BorderSide(width: 2, color: activeColor),
@@ -639,7 +720,9 @@ class _AmountFieldState extends State<_AmountField> {
             prefixStyle: KTextStyles.regular36.copyWith(color: activeColor),
             hintText: "0",
             hintStyle: KTextStyles.regular36.copyWith(
-              color: KColors.greenPrimary3,
+              color: !widget.isCreatingTemplate
+                  ? KColors.greenPrimary3
+                  : KColors.purpleSecondary3,
             ),
             floatingLabelBehavior: FloatingLabelBehavior.always,
             enabledBorder: textFieldBorder,
@@ -659,7 +742,8 @@ class _AmountFieldState extends State<_AmountField> {
           onChanged: (value) {
             double? numericValue = double.tryParse(value);
             _inputInvalid =
-                (!widget.isEditing && numericValue == null) ||
+                (!(widget.isEditing || widget.isCreatingTemplate) &&
+                    numericValue == null) ||
                 (numericValue != null && numericValue <= 0);
             setState(() {});
           },
