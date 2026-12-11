@@ -288,20 +288,19 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   void _onAmountInputChanged(String amountText) {
     final double? numericValue = double.tryParse(amountText.trim());
-    final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
 
     _amountInputInvalid = false;
 
     if (numericValue == 0) {
       _amountInputInvalid = true;
     }
-    if (numericValue == null && !widget.isCreatingTemplate) {
-      if (!isEditing) {
+
+    if (numericValue == null) {
+      if (_pageState == _PageState.create) {
         _amountInputInvalid = true;
-      } else {
-        if (commonValues.amount.value != null) {
-          _amountInputInvalid = true;
-        }
+      } else if (_pageState == _PageState.edit &&
+          commonValues.amount.value != null) {
+        _amountInputInvalid = true;
       }
     }
 
