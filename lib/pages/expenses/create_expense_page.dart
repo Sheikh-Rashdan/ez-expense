@@ -8,6 +8,7 @@ import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/categories/create_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
+import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/field_update.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
@@ -79,7 +80,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   void _setFieldsUsingExpenseUpdate(ExpenseUpdate expenseUpdate) {
     _amountController.text = expenseUpdate.amount.value != null
-        ? expenseUpdate.amount.value.toString()
+        ? truncateDoubleIfIntegral(expenseUpdate.amount.value!).toString()
         : "";
     _selectedCategoryId = expenseUpdate.categoryId.value;
     _merchantController.text = expenseUpdate.merchant.value ?? "";
