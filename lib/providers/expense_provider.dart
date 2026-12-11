@@ -147,17 +147,8 @@ class ExpenseProvider with ChangeNotifier {
   }
 
   List<Expense> getExpenseListByIds(List<String> idList) {
-    final List<Expense> resultingExpenseList = [];
-    int totalRetrieved = 0;
-
-    for (Expense expense in _expenseList) {
-      if (idList.contains(expense.id)) {
-        resultingExpenseList.add(expense);
-        if (++totalRetrieved == idList.length) break;
-      }
-    }
-
-    return resultingExpenseList;
+    final Set<String> idSet = idList.toSet();
+    return _expenseList.where((expense) => idSet.contains(expense.id)).toList();
   }
 
   Category? getExpenseCategory(
