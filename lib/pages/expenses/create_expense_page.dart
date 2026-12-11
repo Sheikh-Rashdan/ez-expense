@@ -318,18 +318,51 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       "Mandify",
     ];
 
-    final bool isEditing = widget.editingExpenseIdList?.isNotEmpty ?? false;
+    final bool isEditing = _pageState == _PageState.edit;
+    final bool isCreatingTemplate = _pageState == _PageState.template;
+
+    final String appBarText;
+    final String primaryButtonText;
+    final String? secondaryButtonText;
+    final Color primaryColor;
+    final Color primaryColorDark;
+    final VoidCallback primaryFunction;
+    final VoidCallback? secondaryFunction;
+
+    switch (_pageState) {
+      case _PageState.create:
+        appBarText = "Create Expense";
+        primaryButtonText = "Add Expense";
+        secondaryButtonText = "Repeat Last Expense";
+        primaryColor = KColors.greenPrimary2;
+        primaryColorDark = KColors.greenPrimary3;
+        primaryFunction = _onAddExpensePressed;
+        secondaryFunction = _onRepeatLastExpensePressed;
+        break;
+      case _PageState.edit:
+        appBarText = "Edit Expense";
+        primaryButtonText = "Edit Expense";
+        secondaryButtonText = "Save as Template";
+        primaryColor = KColors.greenPrimary2;
+        primaryColorDark = KColors.greenPrimary3;
+        primaryFunction = _onEditExpensePressed;
+        secondaryFunction = _onSaveAsTemplatePressed;
+        break;
+      case _PageState.template:
+        appBarText = "Save Template";
+        primaryButtonText = "Save Template";
+        secondaryButtonText = null;
+        primaryColor = KColors.purpleSecondary2;
+        primaryColorDark = KColors.purpleSecondary3;
+        primaryFunction = _onSaveTemplatePressed;
+        secondaryFunction = null;
+        break;
+    }
 
     // TODO:  implement filling from templates
     // TODO:  implement repeat last expense
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          !widget.isCreatingTemplate
-              ? "${isEditing ? "Edit" : "Create"} Expense"
-              : "Save Template",
-        ),
-      ),
+      appBar: AppBar(title: Text(appBarText)),
       body: Padding(
         padding: const EdgeInsetsGeometry.symmetric(
           horizontal: KPagePaddings.horizontalMargin,
@@ -338,13 +371,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         child: ContentColumn(
           controller: _pageScrollControler,
           children: [
-            if (!(isEditing || widget.isCreatingTemplate))
-              ExpenseTemplateCard(),
+            if (!isCreatingTemplate) ExpenseTemplateCard(),
             WhiteCard(
               child: Column(
                 spacing: KPagePaddings.columnGroupedSpacing,
                 children: [
-                  if (widget.isCreatingTemplate)
+                  if (isCreatingTemplate)
                     NeutralTextField(
                       labelText: "Template Name",
                       controller: _templateNameController,
@@ -356,9 +388,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                     ),
                   Container(
                     decoration: BoxDecoration(
-                      color: !widget.isCreatingTemplate
-                          ? KColors.greenPrimary2
-                          : KColors.purpleSecondary2,
+                      color: primaryColor,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     padding: const EdgeInsets.all(20),
@@ -446,27 +476,21 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                   tag: KHeroTags.addExpenseButton,
                   child: PrimaryButton(
                     label: Text(
-                      !widget.isCreatingTemplate
-                          ? "${isEditing ? "Edit" : "Add"} Expense"
-                          : "Save Template",
+                      primaryButtonText,
                       style: KTextStyles.regular22,
                     ),
                     icon: Icon(
                       isEditing ? Icons.edit_rounded : Icons.add_circle_rounded,
                       size: KTextStyles.regular22.fontSize,
                     ),
-                    onPressed: !widget.isCreatingTemplate
-                        ? _onAddEditExpensePressed
-                        : _onSaveTemplatePressed,
-                    color: !widget.isCreatingTemplate
-                        ? KColors.greenPrimary2
-                        : KColors.purpleSecondary2,
+                    onPressed: primaryFunction,
+                    color: primaryColor,
                   ),
                 ),
                 if (!widget.isCreatingTemplate)
                   PrimaryButton(
                     label: Text(
-                      isEditing ? "Save as Template" : "Repeat Last Expense",
+                      secondaryButtonText!,
                       style: KTextStyles.regular22,
                     ),
                     icon: Icon(
@@ -476,9 +500,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                       size: KTextStyles.regular22.fontSize,
                     ),
                     color: KColors.yellowSecondary2,
-                    onPressed: isEditing
-                        ? _onSaveAsTemplatePressed
-                        : _onRepeatLastExpensePressed,
+                    onPressed: secondaryFunction,
                   ),
               ],
             ),
