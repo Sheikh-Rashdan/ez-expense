@@ -113,7 +113,7 @@ class ExpenseProvider with ChangeNotifier {
       expense.createdAt = update.createdAt.value!;
     }
 
-    expense.updatedAt = normalizeDateTime(DateTime.now());
+    expense.updatedAt = DateTime.now();
 
     if (doNotifyListeners) {
       notifyListeners();
