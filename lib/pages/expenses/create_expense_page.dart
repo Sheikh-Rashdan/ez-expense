@@ -28,10 +28,12 @@ class CreateExpensePage extends StatefulWidget {
     super.key,
     this.editingExpenseIdList,
     this.isCreatingTemplate = false,
+    this.templateExpenseUpdate,
   });
 
   final List<String>? editingExpenseIdList;
   final bool isCreatingTemplate;
+  final ExpenseUpdate? templateExpenseUpdate;
 
   @override
   State<CreateExpensePage> createState() => _CreateExpensePageState();
@@ -45,6 +47,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   late FocusNode _amountFocusNode;
   late FocusNode _merchantFocusNode;
+  late FocusNode _templateNameFocusNode;
 
   final ScrollController _pageScrollControler = ScrollController();
 
@@ -58,10 +61,13 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     super.initState();
     _amountFocusNode = FocusNode();
     _merchantFocusNode = FocusNode();
+    _templateNameFocusNode = FocusNode();
 
     _merchantFocusNode.addListener(_onMerchantFocusChanged);
-
-    _setFieldsForEditing();
+    if (widget.editingExpenseIdList != null) _setFieldsForEditing();
+    if (widget.isCreatingTemplate && widget.templateExpenseUpdate != null) {
+      _setFieldsForTemplateCreation();
+    }
   }
 
   @override
@@ -69,20 +75,27 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _amountController.dispose();
     _merchantController.dispose();
     _descriptionController.dispose();
+    _templateNameController.dispose();
+
     _amountFocusNode.dispose();
     _merchantFocusNode.dispose();
+    _templateNameFocusNode.dispose();
+
     _pageScrollControler.dispose();
+
     super.dispose();
   }
 
   void _setFieldsForEditing() {
-    if (widget.editingExpenseIdList == null) return;
-
     commonValues = context.read<ExpenseProvider>().findCommonValues(
       widget.editingExpenseIdList!,
     );
 
     _setFieldsUsingExpenseUpdate(commonValues);
+  }
+
+  void _setFieldsForTemplateCreation() {
+    _setFieldsUsingExpenseUpdate(widget.templateExpenseUpdate!);
   }
 
   void _setFieldsUsingExpenseUpdate(ExpenseUpdate expenseUpdate) {
@@ -149,15 +162,48 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     Navigator.of(context).pop<bool>(true);
   }
 
-  void _onSaveTemplatePressed() {}
+  void _onSaveTemplatePressed() {
+    final String templateName = _templateNameController.text.trim();
+
+    if (templateName.isEmpty) {
+      _templateNameFocusNode.requestFocus();
+      return;
+    }
+
+    final ExpenseUpdate templateUpdates = _getCurrentFieldsAsExpenseUpdate();
+    // TODO: implement saving template
+  }
 
   void _onRepeatLastExpensePressed() {}
 
   void _onSaveAsTemplatePressed() {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (context) => CreateExpensePage(isCreatingTemplate: true),
+        builder: (context) => CreateExpensePage(
+          isCreatingTemplate: true,
+          templateExpenseUpdate: _getCurrentFieldsAsExpenseUpdate(),
+        ),
       ),
+    );
+  }
+
+  ExpenseUpdate _getCurrentFieldsAsExpenseUpdate() {
+    final double? amount = double.tryParse(_amountController.text.trim());
+    final String? categoryId = _selectedCategoryId;
+    final String merchantName = _merchantController.text.trim();
+    final String description = _descriptionController.text.trim();
+
+    return ExpenseUpdate(
+      amount: FieldUpdate.set(amount),
+      categoryId: categoryId != null
+          ? FieldUpdate.set(categoryId)
+          : FieldUpdate.unset(),
+      merchant: merchantName.isNotEmpty
+          ? FieldUpdate.set(merchantName)
+          : FieldUpdate.unset(),
+      description: description.isNotEmpty
+          ? FieldUpdate.set(description)
+          : FieldUpdate.unset(),
     );
   }
 
@@ -243,6 +289,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                   if (widget.isCreatingTemplate)
                     _TemplateNameInput(
                       templateNameController: _templateNameController,
+                      templateNameFocusNode: _templateNameFocusNode,
                     ),
                   Container(
                     decoration: BoxDecoration(
@@ -378,9 +425,13 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 }
 
 class _TemplateNameInput extends StatefulWidget {
-  const _TemplateNameInput({required this._templateNameController});
+  const _TemplateNameInput({
+    required this.templateNameController,
+    required this.templateNameFocusNode,
+  });
 
-  final TextEditingController _templateNameController;
+  final TextEditingController templateNameController;
+  final FocusNode templateNameFocusNode;
 
   @override
   State<_TemplateNameInput> createState() => _TemplateNameInputState();
@@ -408,7 +459,8 @@ class _TemplateNameInputState extends State<_TemplateNameInput> {
   Widget build(BuildContext context) {
     return NeutralTextField(
       labelText: "Template Name",
-      controller: widget._templateNameController,
+      controller: widget.templateNameController,
+      focusNode: widget.templateNameFocusNode,
       errorText: _templateNameInputInvalid
           ? "Template Name must be filled"
           : null,
