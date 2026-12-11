@@ -447,8 +447,8 @@ class _ExpenseCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Flexible(
-                      flex: 2,
+                    Expanded(
+                      flex: 3,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
