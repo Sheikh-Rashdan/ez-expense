@@ -188,7 +188,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       return;
     }
 
-    final ExpenseUpdate templateUpdates = _getCurrentFieldsAsExpenseUpdate();
+    final ExpenseUpdate expenseUpdate = _getCurrentFieldsAsExpenseUpdate();
     // TODO: implement saving template
   }
 
