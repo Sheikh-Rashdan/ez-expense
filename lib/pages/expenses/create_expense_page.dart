@@ -322,8 +322,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       "Mandify",
     ];
 
-    final bool isEditing = _pageState == _PageState.editExpense;
+    final bool isCreatingExpense = _pageState == _PageState.createExpense;
+    final bool isEditingExpense = _pageState == _PageState.editExpense;
     final bool isCreatingTemplate = _pageState == _PageState.createTemplate;
+    final bool isEditingTemplate = _pageState == _PageState.editTemplate;
 
     final String appBarText;
     final String primaryButtonText;
@@ -383,12 +385,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         child: ContentColumn(
           controller: _pageScrollControler,
           children: [
-            if (!isCreatingTemplate) ExpenseTemplateCard(),
+            if (isCreatingExpense) ExpenseTemplateCard(),
             WhiteCard(
               child: Column(
                 spacing: KPagePaddings.columnGroupedSpacing,
                 children: [
-                  if (isCreatingTemplate)
+                  if (isCreatingTemplate || isEditingTemplate)
                     NeutralTextField(
                       labelText: "Template Name",
                       controller: _templateNameController,
@@ -466,7 +468,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                         _DescriptionTextbox(
                           descriptionController: _descriptionController,
                         ),
-                        if (isEditing) ...[
+                        if (isEditingExpense) ...[
                           SizedBox(height: KPagePaddings.columnGroupedSpacing),
                           DatePickerButton(
                             selectedDate: _selectedDate,
@@ -491,21 +493,23 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                       style: KTextStyles.regular22,
                     ),
                     icon: Icon(
-                      isEditing ? Icons.edit_rounded : Icons.add_circle_rounded,
+                      isEditingExpense
+                          ? Icons.edit_rounded
+                          : Icons.add_circle_rounded,
                       size: KTextStyles.regular22.fontSize,
                     ),
                     onPressed: primaryFunction,
                     color: primaryColor,
                   ),
                 ),
-                if (!widget.isCreatingTemplate)
+                if (isCreatingTemplate || isEditingTemplate)
                   PrimaryButton(
                     label: Text(
                       secondaryButtonText!,
                       style: KTextStyles.regular22,
                     ),
                     icon: Icon(
-                      isEditing
+                      isEditingExpense
                           ? Icons.bookmark_rounded
                           : Icons.reply_all_rounded,
                       size: KTextStyles.regular22.fontSize,
