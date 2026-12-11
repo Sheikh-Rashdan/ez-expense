@@ -198,7 +198,7 @@ class _FilterBottomSheet extends StatelessWidget {
           errorBorder: errorTextFieldBorder,
           focusedErrorBorder: errorTextFieldBorder,
           errorStyle: KTextStyles.medium12.copyWith(
-            color: KColors.pinkSecondary3,
+            color: KColors.pinkSecondary2,
           ),
         ),
         keyboardType: TextInputType.numberWithOptions(decimal: true),

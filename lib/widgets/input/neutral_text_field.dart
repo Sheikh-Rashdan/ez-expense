@@ -43,7 +43,7 @@ class NeutralTextField extends StatelessWidget {
         focusedErrorBorder: errorTextFieldBorder,
         errorText: errorText,
         errorStyle: KTextStyles.medium12.copyWith(
-          color: KColors.pinkSecondary3,
+          color: KColors.pinkSecondary2,
         ),
       ),
       onChanged: onChanged,
