@@ -624,7 +624,7 @@ class _ActionCard extends StatelessWidget {
                   child: _ActionCardButton(
                     iconData: Icons.delete_forever_rounded,
                     onPressed: onExpenseDeletePressed,
-                    expensesSelected: expensesSelected,
+                    enabled: expensesSelected,
                   ),
                 ),
                 VerticalDivider(
@@ -638,7 +638,7 @@ class _ActionCard extends StatelessWidget {
                   child: _ActionCardButton(
                     iconData: Icons.edit_rounded,
                     onPressed: onExpenseEditPressed,
-                    expensesSelected: expensesSelected,
+                    enabled: expensesSelected,
                   ),
                 ),
                 VerticalDivider(
@@ -652,7 +652,7 @@ class _ActionCard extends StatelessWidget {
                   child: _ActionCardButton(
                     iconData: Icons.deselect_rounded,
                     onPressed: onExpenseDeselectPressed,
-                    expensesSelected: expensesSelected,
+                    enabled: expensesSelected,
                   ),
                 ),
               ],
@@ -740,17 +740,17 @@ class _ActionCardButton extends StatelessWidget {
   const _ActionCardButton({
     required this.iconData,
     required this.onPressed,
-    required this.expensesSelected,
+    required this.enabled,
   });
 
   final IconData iconData;
   final VoidCallback onPressed;
-  final bool expensesSelected;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
     return IconButton.filled(
-      onPressed: expensesSelected ? onPressed : null,
+      onPressed: enabled ? onPressed : null,
       style: FilledButton.styleFrom(
         backgroundColor: KColors.greenPrimary2,
         disabledBackgroundColor: KColors.grayLight,
