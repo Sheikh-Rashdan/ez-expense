@@ -215,7 +215,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     }
 
     final ExpenseUpdate expenseUpdate = _getCurrentFieldsAsExpenseUpdate();
-    // TODO: implement saving template
+    context.read<ExpenseTemplateProvider>().addExpenseTemplate(
+      name: templateName,
+      expenseUpdate: expenseUpdate,
+    );
   }
 
   void _onEditTemplatePressed() {}
