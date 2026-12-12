@@ -12,6 +12,7 @@ class CategoryProvider with ChangeNotifier {
   }
 
   void _loadCategories() {
+    // MARK: temp
     _categoryList.addAll(KCategory.defaultCategories);
     notifyListeners();
   }
@@ -40,9 +41,9 @@ class CategoryProvider with ChangeNotifier {
   }
 
   Category? getCategoryById(String id) {
-    for (Category category in _categoryList) {
-      if (category.id == id) return category;
-    }
-    return null;
+    return _categoryList.cast<Category?>().firstWhere(
+      (category) => category?.id == id,
+      orElse: () => null,
+    );
   }
 }
