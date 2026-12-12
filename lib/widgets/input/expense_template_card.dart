@@ -28,13 +28,16 @@ class ExpenseTemplateCard extends StatelessWidget {
 
     return Consumer<ExpenseTemplateProvider>(
       builder: (context, expenseTemplateProvider, child) {
+        final bool expenseTemplatesExist =
+            expenseTemplateProvider.expenseTemplatesExist;
+
         return WhiteCard(
           padding: const EdgeInsets.symmetric(vertical: 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 10,
             children: [
-              if (expenseTemplateProvider.expenseTemplatesExist)
+              if (expenseTemplatesExist)
                 HorizontalListView(
                   height: 40,
                   itemCount: min(
@@ -53,7 +56,7 @@ class ExpenseTemplateCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: TranslucentOutlinedButton(
                   label: Text(
-                    "${expenseTemplateProvider.expenseTemplatesExist ? "More" : "Create"} Templates",
+                    "${expenseTemplatesExist ? "More" : "Create"} Templates",
                     style: KTextStyles.regular22,
                   ),
                   icon: Icon(
