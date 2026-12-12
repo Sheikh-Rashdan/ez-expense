@@ -12,4 +12,18 @@ class ExpenseTemplateProvider with ChangeNotifier {
       orElse: () => null,
     );
   }
+
+  String addExpenseTemplate({
+    String? id,
+    required String name,
+    required ExpenseUpdate expenseUpdate,
+  }) {
+    final ExpenseTemplate expenseTemplate = ExpenseTemplate(
+      name: name,
+      expenseUpdate: expenseUpdate,
+    );
+    _expenseTemplateList.insert(0, expenseTemplate);
+    notifyListeners();
+    return expenseTemplate.id;
+  }
 }
