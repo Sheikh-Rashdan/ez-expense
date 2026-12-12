@@ -14,7 +14,6 @@ class ExpenseTemplateProvider with ChangeNotifier {
   }
 
   String addExpenseTemplate({
-    String? id,
     required String name,
     required ExpenseUpdate expenseUpdate,
   }) {
