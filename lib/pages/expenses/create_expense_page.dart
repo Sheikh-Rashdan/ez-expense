@@ -165,6 +165,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       description: description.isEmpty ? null : description,
     );
 
+    context.read<ExpenseTemplateProvider>().saveLastExpense(
+      _getCurrentFieldsAsExpenseUpdate(),
+    );
+
     Navigator.of(context).pop();
   }
 
@@ -237,7 +241,13 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     );
   }
 
-  void _onRepeatLastExpensePressed() {}
+  void _onRepeatLastExpensePressed() {
+    final ExpenseTemplateProvider expenseTemplateProvider = context
+        .read<ExpenseTemplateProvider>();
+    if (expenseTemplateProvider.lastExpenseAvailable) {
+      _setFieldsUsingExpenseUpdate(expenseTemplateProvider.lastExpense!);
+    }
+  }
 
   void _onSaveAsTemplatePressed() {
     Navigator.of(context).push(
@@ -384,7 +394,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         primaryColor = KColors.greenPrimary2;
         primaryColorDark = KColors.greenPrimary3;
         primaryFunction = _onAddExpensePressed;
-        secondaryFunction = _onRepeatLastExpensePressed;
+        secondaryFunction =
+            context.read<ExpenseTemplateProvider>().lastExpenseAvailable
+            ? _onRepeatLastExpensePressed
+            : null;
         break;
       case _PageState.editExpense:
         appBarText = "Edit Expense";
