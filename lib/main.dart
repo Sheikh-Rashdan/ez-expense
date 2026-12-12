@@ -4,6 +4,7 @@ import 'package:ez_expense/pages/app_shell.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_filter_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
+import 'package:ez_expense/providers/expense_template_provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -32,6 +33,7 @@ Future<void> main() async {
         ChangeNotifierProvider(
           create: (_) => ExpenseFilterProvider(expenseProvider),
         ),
+        ChangeNotifierProvider(create: (_) => ExpenseTemplateProvider()),
       ],
       child: const MainApp(),
     ),
