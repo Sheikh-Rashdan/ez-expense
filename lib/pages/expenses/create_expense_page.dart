@@ -29,16 +29,16 @@ enum _PageState { createExpense, editExpense, createTemplate, editTemplate }
 class CreateExpensePage extends StatefulWidget {
   const CreateExpensePage({
     super.key,
-    this.editingExpenseIdList,
-    this.isCreatingTemplate = false,
-    this.templateExpenseUpdateFromEdit,
-    this.editingExpenseTemplateId,
+    this.editingExpenseIdList, // for _pageState.editExpense
+    this.isCreatingTemplate = false, // for _pageState.createTemplate
+    this.createTemplateFromExpenseUpdate, // for _pageState.createTemplate from _pageState.editExpense
+    this.editingTemplateId, // for _pageState.editTemplate
   });
 
   final List<String>? editingExpenseIdList;
   final bool isCreatingTemplate;
-  final ExpenseUpdate? templateExpenseUpdateFromEdit;
-  final String? editingExpenseTemplateId;
+  final ExpenseUpdate? createTemplateFromExpenseUpdate;
+  final String? editingTemplateId;
 
   @override
   State<CreateExpensePage> createState() => _CreateExpensePageState();
@@ -99,7 +99,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       _pageState = _PageState.editExpense;
     } else if (widget.isCreatingTemplate) {
       _pageState = _PageState.createTemplate;
-    } else if (widget.editingExpenseTemplateId != null) {
+    } else if (widget.editingTemplateId != null) {
       _pageState = _PageState.editTemplate;
     } else {
       _pageState = _PageState.createExpense;
@@ -117,14 +117,14 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         _setFieldsUsingExpenseUpdate(commonValues);
         break;
       case _PageState.createTemplate:
-        if (widget.templateExpenseUpdateFromEdit != null) {
-          _setFieldsUsingExpenseUpdate(widget.templateExpenseUpdateFromEdit!);
+        if (widget.createTemplateFromExpenseUpdate != null) {
+          _setFieldsUsingExpenseUpdate(widget.createTemplateFromExpenseUpdate!);
         }
         break;
       case _PageState.editTemplate:
         final ExpenseTemplate? expenseTemplate = context
             .read<ExpenseTemplateProvider>()
-            .getExpenseTemplateById(widget.editingExpenseTemplateId!);
+            .getExpenseTemplateById(widget.editingTemplateId!);
 
         if (expenseTemplate == null) {
           Navigator.of(context).pop();
@@ -239,7 +239,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
     final ExpenseUpdate expenseUpdate = _getCurrentFieldsAsExpenseUpdate();
     context.read<ExpenseTemplateProvider>().editExpenseTemplateById(
-      id: widget.editingExpenseTemplateId!,
+      id: widget.editingTemplateId!,
       name: templateName,
       expenseUpdate: expenseUpdate,
     );
@@ -260,7 +260,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       MaterialPageRoute(
         builder: (context) => CreateExpensePage(
           isCreatingTemplate: true,
-          templateExpenseUpdateFromEdit: _getCurrentFieldsAsExpenseUpdate(),
+          createTemplateFromExpenseUpdate: _getCurrentFieldsAsExpenseUpdate(),
         ),
       ),
     );
