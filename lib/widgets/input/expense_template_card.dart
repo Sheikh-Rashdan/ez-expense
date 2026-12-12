@@ -42,9 +42,9 @@ class ExpenseTemplateCard extends StatelessWidget {
                     maxExpenseTemplateDisplay,
                   ),
                   itemBuilder: (context, index) {
-                    return ExpenseTemplateChip(
-                      label: index.toString() * 5,
-                      color: Colors.pink,
+                    return _ExpenseTemplateChip(
+                      expenseTemplate:
+                          expenseTemplateProvider.expenseTemplateList[index],
                       onTap: () {},
                     );
                   },
@@ -67,6 +67,38 @@ class ExpenseTemplateCard extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _ExpenseTemplateChip extends StatelessWidget {
+  const _ExpenseTemplateChip({required this.expenseTemplate, this.onTap});
+
+  final ExpenseTemplate expenseTemplate;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
+    final String? categoryId = expenseTemplate.expenseUpdate.categoryId.value;
+    final Color categoryColor = categoryId != null
+        ? categoryProvider.getCategoryById(categoryId)?.color ??
+              KCategory.defaultColor
+        : KCategory.defaultColor;
+
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: ShapeDecoration(
+          color: categoryColor,
+          shape: StadiumBorder(
+            side: BorderSide(width: 3, color: KColors.highlight),
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        alignment: Alignment.center,
+        child: Text(expenseTemplate.name, style: KTextStyles.medium16),
+      ),
     );
   }
 }
