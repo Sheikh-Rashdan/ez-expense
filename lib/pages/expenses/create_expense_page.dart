@@ -8,6 +8,7 @@ import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/categories/create_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
+import 'package:ez_expense/providers/expense_template_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/field_update.dart';
 import 'package:ez_expense/utilities/time.dart';
@@ -121,12 +122,17 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         }
         break;
       case _PageState.editTemplate:
-        // TODO: implement loading expense template from provider by id
-        // final ExpenseTemplate expenseTemplate = context
-        //     .read<ExpenseTempalteProvider>()
-        //     .getExpenseTemplateById(widget.editingExpenseTemplateId);
-        // _templateNameController.text = expenseTemplate.name;
-        // _setFieldsUsingExpenseUpdate(expenseTemplate.expenseUpdate);
+        final ExpenseTemplate? expenseTemplate = context
+            .read<ExpenseTemplateProvider>()
+            .getExpenseTemplateById(widget.editingExpenseTemplateId!);
+
+        if (expenseTemplate == null) {
+          Navigator.of(context).pop();
+          return;
+        }
+
+        _templateNameController.text = expenseTemplate.name;
+        _setFieldsUsingExpenseUpdate(expenseTemplate.expenseUpdate);
         break;
     }
   }
