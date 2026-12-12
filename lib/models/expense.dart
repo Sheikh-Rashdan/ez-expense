@@ -65,6 +65,36 @@ class ExpenseUpdate {
     this.merchant = const FieldUpdate.unset(),
     this.createdAt = const FieldUpdate.unset(),
   });
+
+  factory ExpenseUpdate.fromJson(Map<String, dynamic> json) {
+    final double? amount = (json["amount"] as num?)?.toDouble();
+    final String? categoryId = json["categoryId"] as String?;
+    final String? description = json["description"] as String?;
+    final String? merchant = json["merchant"] as String?;
+
+    return ExpenseUpdate(
+      amount: amount != null ? FieldUpdate.set(amount) : FieldUpdate.unset(),
+      categoryId: categoryId != null
+          ? FieldUpdate.set(categoryId)
+          : FieldUpdate.unset(),
+      description: description != null
+          ? FieldUpdate.set(description)
+          : FieldUpdate.unset(),
+      merchant: merchant != null
+          ? FieldUpdate.set(merchant)
+          : FieldUpdate.unset(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "amount": amount,
+      "categoryId": categoryId,
+      "description": description,
+      "merchant": merchant,
+      // createdAt field is not saved on purpose
+    };
+  }
 }
 
 class ExpenseTemplate {
