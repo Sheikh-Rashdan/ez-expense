@@ -377,6 +377,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     setState(() {});
   }
 
+  void _onExpenseTemplatePressed(ExpenseTemplate expenseTemplate) {
+    _setFieldsUsingExpenseUpdate(expenseTemplate.expenseUpdate);
+  }
+
   @override
   Widget build(BuildContext context) {
     final tempMerchantNames = [
@@ -452,7 +456,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         child: ContentColumn(
           controller: _pageScrollControler,
           children: [
-            if (isCreatingExpense) ExpenseTemplateCard(),
+            if (isCreatingExpense)
+              ExpenseTemplateCard(onTapTemplate: _onExpenseTemplatePressed),
             WhiteCard(
               child: Column(
                 spacing: KPagePaddings.columnGroupedSpacing,
