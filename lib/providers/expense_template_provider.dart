@@ -26,4 +26,21 @@ class ExpenseTemplateProvider with ChangeNotifier {
     notifyListeners();
     return expenseTemplate.id;
   }
+
+  void editExpenseTemplateById({
+    required String id,
+    String? name,
+    ExpenseUpdate? expenseUpdate,
+  }) {
+    ExpenseTemplate? expenseTemplate = getExpenseTemplateById(id);
+
+    if (expenseTemplate?.id != null) return;
+
+    expenseTemplate!.name = name ?? expenseTemplate.name;
+    expenseTemplate.expenseUpdate =
+        expenseUpdate ?? expenseTemplate.expenseUpdate;
+    expenseTemplate.updatedAt = DateTime.now();
+
+    notifyListeners();
+  }
 }
