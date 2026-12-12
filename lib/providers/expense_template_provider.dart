@@ -6,6 +6,7 @@ class ExpenseTemplateProvider with ChangeNotifier {
   ExpenseUpdate? _lastExpense;
 
   List<ExpenseTemplate> get expenseTemplateList => _expenseTemplateList;
+  bool get expenseTemplatesExist => _expenseTemplateList.isNotEmpty;
 
   ExpenseUpdate? get lastExpense => _lastExpense;
   bool get lastExpenseAvailable => _lastExpense != null;
