@@ -16,11 +16,11 @@ class ExpenseTemplateCard extends StatelessWidget {
   const ExpenseTemplateCard({
     super.key,
     this.navigateToPage = false,
-    this.onTap,
+    this.onTapTemplate,
   });
 
   final bool navigateToPage;
-  final ValueChanged<ExpenseTemplate>? onTap;
+  final ValueChanged<ExpenseTemplate>? onTapTemplate;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +45,7 @@ class ExpenseTemplateCard extends StatelessWidget {
                     return _ExpenseTemplateChip(
                       expenseTemplate:
                           expenseTemplateProvider.expenseTemplateList[index],
-                      onTap: () {},
+                      onTapTemplate: onTapTemplate,
                     );
                   },
                 ),
@@ -72,10 +72,13 @@ class ExpenseTemplateCard extends StatelessWidget {
 }
 
 class _ExpenseTemplateChip extends StatelessWidget {
-  const _ExpenseTemplateChip({required this.expenseTemplate, this.onTap});
+  const _ExpenseTemplateChip({
+    required this.expenseTemplate,
+    this.onTapTemplate,
+  });
 
   final ExpenseTemplate expenseTemplate;
-  final VoidCallback? onTap;
+  final ValueChanged<ExpenseTemplate>? onTapTemplate;
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +90,7 @@ class _ExpenseTemplateChip extends StatelessWidget {
         : KCategory.defaultColor;
 
     return GestureDetector(
-      onTap: onTap,
+      onTap: () => onTapTemplate?.call(expenseTemplate),
       child: Container(
         decoration: ShapeDecoration(
           color: categoryColor,
