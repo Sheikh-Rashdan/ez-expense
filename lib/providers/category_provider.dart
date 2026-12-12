@@ -18,22 +18,16 @@ class CategoryProvider with ChangeNotifier {
   }
 
   String addCategory({
-    String? id,
     required String name,
     required int colorIndex,
     required int iconIndex,
     int? spendingGoal,
-    DateTime? createdAt,
-    DateTime? updatedAt,
   }) {
     final Category newCategory = Category(
-      id: id,
       name: name,
       colorIndex: colorIndex,
       iconIndex: iconIndex,
       spendingGoal: spendingGoal,
-      createdAt: createdAt,
-      updatedAt: updatedAt,
     );
     _categoryList.add(newCategory);
     notifyListeners();
