@@ -145,6 +145,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _merchantController.text = expenseUpdate.merchant.value ?? "";
     _descriptionController.text = expenseUpdate.description.value ?? "";
     _selectedDate = expenseUpdate.createdAt.value;
+
+    _onAmountInputChanged(_amountController.text);
   }
 
   void _onAddExpensePressed() {
