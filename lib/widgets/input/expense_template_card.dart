@@ -4,6 +4,7 @@ import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/expense.dart';
+import 'package:ez_expense/pages/expenses/create_expense_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_template_provider.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
@@ -21,6 +22,18 @@ class ExpenseTemplateCard extends StatelessWidget {
 
   final bool navigateToPage;
   final ValueChanged<ExpenseTemplate>? onTapTemplate;
+
+  void _onCreateTemplatesPressed(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => CreateExpensePage(isCreatingTemplate: true),
+      ),
+    );
+  }
+
+  void _onMoreTemplatesPressed(BuildContext context) {
+    // TODO: implement after creating expense template viewing page
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +76,9 @@ class ExpenseTemplateCard extends StatelessWidget {
                     Icons.dashboard_customize_rounded,
                     size: KTextStyles.regular22.fontSize,
                   ),
-                  onPressed: () {},
+                  onPressed: () => (expenseTemplatesExist
+                      ? _onMoreTemplatesPressed
+                      : _onCreateTemplatesPressed)(context),
                 ),
               ),
             ],
