@@ -112,45 +112,21 @@ class ExpenseTemplate {
        id = id ?? Uuid().v4();
 
   factory ExpenseTemplate.fromJson(Map<String, dynamic> json) {
-    final double? amount = (json["amount"] as num?)?.toDouble();
-    final String? categoryId = json["categoryId"] as String?;
-    final String? description = json["description"] as String?;
-    final String? merchant = json["merchant"] as String?;
-
-    final ExpenseUpdate expenseUpdate = ExpenseUpdate(
-      amount: amount != null ? FieldUpdate.set(amount) : FieldUpdate.unset(),
-      categoryId: categoryId != null
-          ? FieldUpdate.set(categoryId)
-          : FieldUpdate.unset(),
-      description: description != null
-          ? FieldUpdate.set(description)
-          : FieldUpdate.unset(),
-      merchant: merchant != null
-          ? FieldUpdate.set(merchant)
-          : FieldUpdate.unset(),
-    );
-
     return ExpenseTemplate(
       id: json["id"] as String,
       name: json["name"] as String,
-      expenseUpdate: expenseUpdate,
+      expenseUpdate: ExpenseUpdate.fromJson(
+        json["expenseUpdate"] as Map<String, dynamic>,
+      ),
       updatedAt: DateTime.parse(json["updatedAt"] as String),
     );
   }
 
   Map<String, dynamic> toJson() {
-    final double? amount = expenseUpdate.amount.value;
-    final String? categoryId = expenseUpdate.categoryId.value;
-    final String? description = expenseUpdate.description.value;
-    final String? merchant = expenseUpdate.merchant.value;
-
     return {
       "id": id,
       "name": name,
-      "amount": amount,
-      "categoryId": categoryId,
-      "description": description,
-      "merchant": merchant,
+      "expenseUpdate": expenseUpdate.toJson(),
       "updatedAt": updatedAt.toIso8601String(),
     };
   }
