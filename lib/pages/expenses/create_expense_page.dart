@@ -31,14 +31,16 @@ class CreateExpensePage extends StatefulWidget {
     super.key,
     this.editingExpenseIdList, // for _pageState.editExpense
     this.isCreatingTemplate = false, // for _pageState.createTemplate
-    this.createTemplateFromExpenseUpdate, // for _pageState.createTemplate from _pageState.editExpense
+    this.createTemplateFromExpenseUpdate, // for _pageState.createTemplate from ExpenseUpdate
     this.editingTemplateId, // for _pageState.editTemplate
+    this.createExpenseFromExpenseTemplate, // for _pageState.createExpense from ExpenseTemplate
   });
 
   final List<String>? editingExpenseIdList;
   final bool isCreatingTemplate;
   final ExpenseUpdate? createTemplateFromExpenseUpdate;
   final String? editingTemplateId;
+  final ExpenseTemplate? createExpenseFromExpenseTemplate;
 
   @override
   State<CreateExpensePage> createState() => _CreateExpensePageState();
@@ -109,6 +111,11 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   void _setFieldsForPageState() {
     switch (_pageState) {
       case _PageState.createExpense:
+        if (widget.createExpenseFromExpenseTemplate != null) {
+          _setFieldsUsingExpenseUpdate(
+            widget.createExpenseFromExpenseTemplate!.expenseUpdate,
+          );
+        }
         break;
       case _PageState.editExpense:
         commonValues = context.read<ExpenseProvider>().findCommonValues(
