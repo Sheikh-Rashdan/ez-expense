@@ -40,6 +40,19 @@ class HomePage extends StatelessWidget {
     ).push(MaterialPageRoute(builder: (context) => ViewExpensePage()));
   }
 
+  void _onExpenseTemplatePressed(
+    BuildContext context,
+    ExpenseTemplate expenseTemplate,
+  ) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => CreateExpensePage(
+          createExpenseFromExpenseTemplate: expenseTemplate,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return SliverPageColumn(
@@ -66,7 +79,10 @@ class HomePage extends StatelessWidget {
                   onPressed: () => _onAddExpensePressed(context),
                 ),
               ),
-              ExpenseTemplateCard(),
+              ExpenseTemplateCard(
+                onTapTemplate: (expenseTemplate) =>
+                    _onExpenseTemplatePressed(context, expenseTemplate),
+              ),
               _WeekStatisticsCard(),
               Consumer<ExpenseProvider>(
                 builder: (context, expenseProvider, child) {
