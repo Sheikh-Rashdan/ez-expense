@@ -225,6 +225,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       name: templateName,
       expenseUpdate: expenseUpdate,
     );
+
+    Navigator.of(context).pop();
   }
 
   void _onEditTemplatePressed() {
@@ -241,6 +243,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       name: templateName,
       expenseUpdate: expenseUpdate,
     );
+
+    Navigator.of(context).pop();
   }
 
   void _onRepeatLastExpensePressed() {
