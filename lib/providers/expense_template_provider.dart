@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 
 class ExpenseTemplateProvider with ChangeNotifier {
   final List<ExpenseTemplate> _expenseTemplateList = [];
+  ExpenseUpdate? _lastExpense;
 
   List<ExpenseTemplate> get expenseTemplateList => _expenseTemplateList;
+
+  ExpenseUpdate? get lastExpense => _lastExpense;
+  bool get lastExpenseAvailable => _lastExpense != null;
 
   ExpenseTemplate? getExpenseTemplateById(String id) {
     return _expenseTemplateList.cast<ExpenseTemplate?>().firstWhere(
@@ -40,6 +44,11 @@ class ExpenseTemplateProvider with ChangeNotifier {
         expenseUpdate ?? expenseTemplate.expenseUpdate;
     expenseTemplate.updatedAt = DateTime.now();
 
+    notifyListeners();
+  }
+
+  void saveLastExpense(ExpenseUpdate lastExpenseUpdate) {
+    _lastExpense = lastExpenseUpdate;
     notifyListeners();
   }
 }
