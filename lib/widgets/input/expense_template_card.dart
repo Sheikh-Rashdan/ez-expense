@@ -14,13 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class ExpenseTemplateCard extends StatelessWidget {
-  const ExpenseTemplateCard({
-    super.key,
-    this.navigateToPage = false,
-    this.onTapTemplate,
-  });
+  const ExpenseTemplateCard({super.key, this.onTapTemplate});
 
-  final bool navigateToPage;
   final ValueChanged<ExpenseTemplate>? onTapTemplate;
 
   void _onCreateTemplatesPressed(BuildContext context) {
