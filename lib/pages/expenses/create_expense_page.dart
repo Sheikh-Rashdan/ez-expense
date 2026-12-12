@@ -463,8 +463,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                     ),
                     padding: const EdgeInsets.all(20),
                     child: Column(
+                      spacing: 4,
                       children: [
-                        Text("Amount", style: KTextStyles.regular28),
+                        Padding(
+                          padding: EdgeInsets.only(top: 4),
+                          child: Text("Amount", style: KTextStyles.regular28),
+                        ),
                         _AmountField(
                           amountController: _amountController,
                           amountFocusNode: _amountFocusNode,
@@ -892,6 +896,7 @@ class _AmountFieldState extends State<_AmountField> {
             focusedErrorBorder: errorTextFieldBorder,
             errorText: widget.amountInputInvalid ? "Invalid" : null,
             errorStyle: KTextStyles.medium12.copyWith(color: KColors.whiteText),
+            contentPadding: EdgeInsets.fromLTRB(0, 8, 0, 0),
           ),
           style: KTextStyles.regular36,
           keyboardType: TextInputType.numberWithOptions(decimal: true),
