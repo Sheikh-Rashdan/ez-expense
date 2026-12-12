@@ -520,7 +520,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                     color: primaryColor,
                   ),
                 ),
-                if (isCreatingTemplate || isEditingTemplate)
+                if (isCreatingExpense || isEditingExpense)
                   PrimaryButton(
                     label: Text(
                       secondaryButtonText!,
