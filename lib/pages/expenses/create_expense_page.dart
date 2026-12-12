@@ -221,7 +221,21 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     );
   }
 
-  void _onEditTemplatePressed() {}
+  void _onEditTemplatePressed() {
+    final String templateName = _templateNameController.text.trim();
+
+    if (templateName.isEmpty) {
+      _onTemplateNameInputChanged(templateName);
+      return;
+    }
+
+    final ExpenseUpdate expenseUpdate = _getCurrentFieldsAsExpenseUpdate();
+    context.read<ExpenseTemplateProvider>().editExpenseTemplateById(
+      id: widget.editingExpenseTemplateId!,
+      name: templateName,
+      expenseUpdate: expenseUpdate,
+    );
+  }
 
   void _onRepeatLastExpensePressed() {}
 
