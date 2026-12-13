@@ -11,18 +11,20 @@ class CategoryDropdownButton extends StatelessWidget {
     required this.categoryList,
     required this.selectedCategoryId,
     this.onChanged,
+    this.filtering = false,
   });
 
   final List<Category> categoryList;
   final String? selectedCategoryId;
   final ValueChanged<String?>? onChanged;
+  final bool filtering;
 
   @override
   Widget build(BuildContext context) {
     return DropdownButton<String>(
       dropdownColor: KColors.cardLight,
       items: [
-        DropdownMenuItem(value: "-", child: Text("-")),
+        if (!filtering) DropdownMenuItem(value: "-", child: Text("-")),
         ...categoryList.map<DropdownMenuItem<String>>((category) {
           return DropdownMenuItem<String>(
             value: category.id,
@@ -40,16 +42,18 @@ class CategoryDropdownButton extends StatelessWidget {
         }),
       ],
       selectedItemBuilder: (context) => [
-        _CategoryDisplayWidget(
-          categoryName: "-",
-          categoryColorIndex: 0,
-          categoryIconIndex: 0,
-        ),
+        if (!filtering)
+          _CategoryDisplayWidget(
+            categoryName: "-",
+            categoryColorIndex: 0,
+            categoryIconIndex: 0,
+          ),
         ...categoryList.map<Widget>(
           (category) => _CategoryDisplayWidget(
             categoryName: category.name,
             categoryColorIndex: category.colorIndex,
             categoryIconIndex: category.iconIndex,
+            filtering: filtering,
           ),
         ),
       ],
@@ -60,8 +64,9 @@ class CategoryDropdownButton extends StatelessWidget {
       hint: Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: Text(
-          "Category",
-          style: KTextStyles.regular22.copyWith(color: KColors.grayLightText),
+          filtering ? "Select" : "Category",
+          style: (filtering ? KTextStyles.regular16 : KTextStyles.regular22)
+              .copyWith(color: KColors.grayLightText),
         ),
       ),
       alignment: AlignmentGeometry.center,
@@ -76,11 +81,13 @@ class _CategoryDisplayWidget extends StatelessWidget {
     required this.categoryName,
     required this.categoryColorIndex,
     required this.categoryIconIndex,
+    this.filtering = false,
   });
 
   final String categoryName;
   final int categoryColorIndex;
   final int categoryIconIndex;
+  final bool filtering;
 
   @override
   Widget build(BuildContext context) {
@@ -98,10 +105,11 @@ class _CategoryDisplayWidget extends StatelessWidget {
           Flexible(
             child: Text(
               categoryName,
-              style: KTextStyles.medium22.copyWith(
-                color: KCategory.colors[categoryColorIndex],
-                overflow: TextOverflow.ellipsis,
-              ),
+              style: (filtering ? KTextStyles.medium16 : KTextStyles.medium22)
+                  .copyWith(
+                    color: KCategory.colors[categoryColorIndex],
+                    overflow: TextOverflow.ellipsis,
+                  ),
             ),
           ),
         ],
