@@ -30,7 +30,8 @@ class ExpenseTemplateCard extends StatelessWidget {
   void _onMoreTemplatesPressed(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      builder: (context) => ViewExpenseTemplateBottomsheet(),
+      builder: (context) =>
+          ViewExpenseTemplateBottomsheet(onTapTemplate: onTapTemplate),
     );
   }
 

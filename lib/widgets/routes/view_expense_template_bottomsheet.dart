@@ -15,7 +15,9 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:provider/provider.dart';
 
 class ViewExpenseTemplateBottomsheet extends StatelessWidget {
-  const ViewExpenseTemplateBottomsheet({super.key});
+  const ViewExpenseTemplateBottomsheet({super.key, this.onTapTemplate});
+
+  final ValueChanged<ExpenseTemplate>? onTapTemplate;
 
   void _onCreateTemplatesPressed(BuildContext context) {
     Navigator.of(context).push(
@@ -78,6 +80,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                             expenseTemplateProvider.expenseTemplateList[index];
                         return _ExpenseTemplateCard(
                           expenseTemplate: expenseTemplate,
+                          onTapTemplate: onTapTemplate,
                         );
                       },
                     ),
@@ -105,9 +108,11 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
 class _ExpenseTemplateCard extends StatelessWidget {
   const _ExpenseTemplateCard({
     required this.expenseTemplate,
+    this.onTapTemplate,
   });
 
   final ExpenseTemplate expenseTemplate;
+  final ValueChanged<ExpenseTemplate>? onTapTemplate;
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +125,10 @@ class _ExpenseTemplateCard extends StatelessWidget {
         : KCategory.defaultColor;
 
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        Navigator.of(context).pop();
+        onTapTemplate?.call(expenseTemplate);
+      },
       child: Container(
         padding: EdgeInsets.all(10),
         decoration: ShapeDecoration(
