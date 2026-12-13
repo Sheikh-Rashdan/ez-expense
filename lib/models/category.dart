@@ -31,8 +31,8 @@ class Category {
     return Category(
       id: json["id"] as String,
       name: json["name"] as String,
-      colorIndex: (json["colorIndex"] as num).toInt(),
-      iconIndex: (json["iconIndex"] as num).toInt(),
+      colorIndex: json["colorIndex"] as int,
+      iconIndex: json["iconIndex"] as int,
       spendingGoal: json["spendingGoal"] as int,
       createdAt: DateTime.parse(json["createdAt"] as String),
       updatedAt: DateTime.parse(json["updatedAt"] as String),
