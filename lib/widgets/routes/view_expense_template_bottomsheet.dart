@@ -3,6 +3,7 @@ import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/pages/expenses/create_expense_page.dart';
 import 'package:ez_expense/providers/expense_template_provider.dart';
+import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -39,6 +40,18 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: KPagePaddings.columnSpacing),
+                NeutralTextField(
+                  labelText: "Search",
+                  prefixIconData: Icons.search_rounded,
+                ),
+                SizedBox(height: KPagePaddings.columnSpacing),
+                Text(
+                  "Tap and Hold to edit a template",
+                  style: KTextStyles.regular16.copyWith(
+                    color: KColors.grayLightText,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
                 Spacer(),
                 TranslucentOutlinedButton(
                   label: Text("Create Templates", style: KTextStyles.regular22),
