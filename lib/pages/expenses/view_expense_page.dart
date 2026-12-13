@@ -16,6 +16,7 @@ import 'package:ez_expense/widgets/input/category_dropdown_button.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
+import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:ez_expense/widgets/input/confirmation_dialog.dart';
 import 'package:flutter/material.dart';
@@ -381,19 +382,7 @@ class _ExpenseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ShaderMask(
-      blendMode: BlendMode.dstIn,
-      shaderCallback: (bounds) => LinearGradient(
-        colors: [
-          Colors.transparent,
-          Colors.black,
-          Colors.black,
-          Colors.transparent,
-        ],
-        stops: [0, 0.1, 0.9, 1],
-        begin: AlignmentGeometry.topCenter,
-        end: AlignmentGeometry.bottomCenter,
-      ).createShader(bounds),
+    return FadeShaderMask(
       child: Consumer<ExpenseFilterProvider>(
         builder: (context, expenseFilterProvider, child) => VerticalListView(
           height: maxMonthHeight,
