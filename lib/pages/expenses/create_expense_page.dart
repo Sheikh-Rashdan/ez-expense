@@ -260,6 +260,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     Navigator.of(context).pop();
   }
 
+  void _onDeleteTemplatePressed() {}
+
   void _onRepeatLastExpensePressed() {
     final ExpenseTemplateProvider expenseTemplateProvider = context
         .read<ExpenseTemplateProvider>();
@@ -445,13 +447,13 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       case _PageState.editTemplate:
         appBarText = "Edit Template";
         primaryButtonText = "Edit Template";
-        secondaryButtonText = null;
+        secondaryButtonText = "Delete Template";
         primaryButtonIconData = Icons.edit_rounded;
-        secondaryButtonIconData = null;
+        secondaryButtonIconData = Icons.delete_forever_rounded;
         primaryColor = KColors.purpleSecondary2;
         primaryColorDark = KColors.purpleSecondary3;
         primaryFunction = _onEditTemplatePressed;
-        secondaryFunction = null;
+        secondaryFunction = _onDeleteTemplatePressed;
         break;
     }
 
@@ -584,7 +586,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                     color: primaryColor,
                   ),
                 ),
-                if (isCreatingExpense || isEditingExpense)
+                if (!isCreatingTemplate)
                   PrimaryButton(
                     label: Text(
                       secondaryButtonText!,
