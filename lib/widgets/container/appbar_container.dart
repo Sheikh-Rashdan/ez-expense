@@ -19,6 +19,7 @@ class AppbarContainer extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: KColors.greenGradientList,
+          stops: [0, 0.7, 1],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
