@@ -76,6 +76,7 @@ class ExpenseTemplateProvider with ChangeNotifier {
     _expenseTemplateList.removeWhere(
       (expenseTemplate) => expenseTemplate.id == expenseTemplateId,
     );
+    notifyListeners();
   }
 
   void saveLastExpense(ExpenseUpdate lastExpenseUpdate) {
