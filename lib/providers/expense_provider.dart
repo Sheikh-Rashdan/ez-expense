@@ -11,6 +11,7 @@ class ExpenseProvider with ChangeNotifier {
   final List<Expense> _expenseList = [];
 
   List<Expense> get expenseList => _expenseList;
+  bool get expensesExist => _expenseList.isNotEmpty;
 
   ExpenseProvider() {
     _loadExpenses();
