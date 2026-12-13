@@ -1,9 +1,7 @@
-import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
-import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/categories/create_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
@@ -19,6 +17,7 @@ import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
+import 'package:ez_expense/widgets/input/category_dropdown_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -507,7 +506,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                               width: MediaQuery.of(context).size.width / 1.4,
                               child: Consumer<CategoryProvider>(
                                 builder: (context, categoryProvider, child) =>
-                                    _CategoryDropdownButton(
+                                    CategoryDropdownButton(
                                       categoryList:
                                           categoryProvider.categoryList,
                                       selectedCategoryId: _selectedCategoryId,
@@ -738,109 +737,6 @@ class _MerchantAutocompleteOptionsBuilder extends StatelessWidget {
             },
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _CategoryDropdownButton extends StatelessWidget {
-  const _CategoryDropdownButton({
-    required this.categoryList,
-    required this.selectedCategoryId,
-    this.onChanged,
-  });
-
-  final List<Category> categoryList;
-  final String? selectedCategoryId;
-  final ValueChanged<String?>? onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return DropdownButton<String>(
-      items: [
-        DropdownMenuItem(value: "-", child: Text("-")),
-        ...categoryList.map<DropdownMenuItem<String>>((category) {
-          return DropdownMenuItem<String>(
-            value: category.id,
-            child: Row(
-              spacing: KPagePaddings.columnGroupedSpacing,
-              children: [
-                Icon(category.iconData, color: category.color),
-                Text(
-                  category.name,
-                  style: KTextStyles.regular22.copyWith(color: category.color),
-                ),
-              ],
-            ),
-          );
-        }),
-      ],
-      selectedItemBuilder: (context) => [
-        _CategoryDisplayWidget(
-          categoryName: "-",
-          categoryColorIndex: 0,
-          categoryIconIndex: 0,
-        ),
-        ...categoryList.map<Widget>(
-          (category) => _CategoryDisplayWidget(
-            categoryName: category.name,
-            categoryColorIndex: category.colorIndex,
-            categoryIconIndex: category.iconIndex,
-          ),
-        ),
-      ],
-      value: selectedCategoryId,
-      style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
-      menuMaxHeight: 400,
-      isExpanded: true,
-      hint: Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Text(
-          "Category",
-          style: KTextStyles.regular22.copyWith(color: KColors.grayLightText),
-        ),
-      ),
-      alignment: AlignmentGeometry.center,
-      underline: Container(height: 1, color: KColors.grayLight),
-      onChanged: onChanged,
-    );
-  }
-}
-
-class _CategoryDisplayWidget extends StatelessWidget {
-  const _CategoryDisplayWidget({
-    required this.categoryName,
-    required this.categoryColorIndex,
-    required this.categoryIconIndex,
-  });
-
-  final String categoryName;
-  final int categoryColorIndex;
-  final int categoryIconIndex;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.center,
-      margin: EdgeInsets.only(bottom: 12),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        spacing: 10,
-        children: [
-          Icon(
-            KCategory.icons[categoryIconIndex],
-            color: KCategory.colors[categoryColorIndex],
-          ),
-          Flexible(
-            child: Text(
-              categoryName,
-              style: KTextStyles.medium22.copyWith(
-                color: KCategory.colors[categoryColorIndex],
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
