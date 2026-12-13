@@ -190,7 +190,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     String? description = _descriptionController.text.trim();
     description = description.isNotEmpty ? description : null;
     String? merchant = _merchantController.text.trim();
-    merchant = merchant.isNotEmpty ? description : null;
+    merchant = merchant.isNotEmpty ? merchant : null;
     final DateTime? createdAt = normalizeDateTimeNullable(_selectedDate);
 
     if (amount == 0 || amount == null && commonValues.amount.value != null) {
