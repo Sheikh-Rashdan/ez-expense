@@ -22,7 +22,9 @@ class ExpenseFilterProvider with ChangeNotifier {
               !expense.createdAt.isBefore(filterDateStart ?? DateTime(0)) &&
               !expense.createdAt.isAfter(
                 (filterDateEnd ?? normalizeDateTime(DateTime.now())),
-              ),
+              ) &&
+              (filterCategoryIdList.contains(expense.categoryId) ||
+                  filterCategoryIdList.isEmpty),
         )
         .map((expense) => expense!.id)
         .toList();
