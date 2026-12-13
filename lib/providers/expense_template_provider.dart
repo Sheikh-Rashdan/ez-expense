@@ -48,6 +48,12 @@ class ExpenseTemplateProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void deleteExpenseTemplateById(String expenseTemplateId) {
+    _expenseTemplateList.removeWhere(
+      (expenseTemplate) => expenseTemplate.id == expenseTemplateId,
+    );
+  }
+
   void saveLastExpense(ExpenseUpdate lastExpenseUpdate) {
     _lastExpense = lastExpenseUpdate;
     notifyListeners();
