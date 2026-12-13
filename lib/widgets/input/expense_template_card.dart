@@ -118,7 +118,14 @@ class _ExpenseTemplateChip extends StatelessWidget {
         ),
         padding: const EdgeInsets.symmetric(horizontal: 20),
         alignment: Alignment.center,
-        child: Text(expenseTemplate.name, style: KTextStyles.medium16),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 200),
+          child: Text(
+            expenseTemplate.name,
+            style: KTextStyles.medium16,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
       ),
     );
   }
