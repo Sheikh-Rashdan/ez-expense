@@ -168,6 +168,10 @@ class _FilterBottomSheet extends StatelessWidget {
     context.read<ExpenseFilterProvider>().addCategoryToFilter(categoryId);
   }
 
+  void _onFilterCategoryChipPressed(BuildContext context, String categoryId) {
+    context.read<ExpenseFilterProvider>().removeCategoryFromFilter(categoryId);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<ExpenseFilterProvider>(
