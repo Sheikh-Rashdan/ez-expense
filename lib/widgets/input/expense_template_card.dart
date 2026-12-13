@@ -10,6 +10,7 @@ import 'package:ez_expense/providers/expense_template_provider.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
+import 'package:ez_expense/widgets/routes/view_expense_template_bottomsheet.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -27,7 +28,10 @@ class ExpenseTemplateCard extends StatelessWidget {
   }
 
   void _onMoreTemplatesPressed(BuildContext context) {
-    // TODO: implement after creating expense template viewing page
+    showModalBottomSheet(
+      context: context,
+      builder: (context) => ViewExpenseTemplateBottomsheet(),
+    );
   }
 
   @override
