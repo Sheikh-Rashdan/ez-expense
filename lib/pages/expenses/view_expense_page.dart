@@ -409,7 +409,7 @@ class _ExpenseCard extends StatelessWidget {
             return GestureDetector(
               onTap: () => onExpensePressed(expense.id),
               child: AnimatedContainer(
-                duration: 100.ms,
+                duration: 150.ms,
                 curve: Curves.easeOut,
                 margin: EdgeInsets.symmetric(horizontal: 10),
                 padding: EdgeInsets.only(
