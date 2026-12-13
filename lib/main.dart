@@ -80,6 +80,7 @@ class MainApp extends StatelessWidget {
           centerTitle: true,
         ),
         tooltipTheme: TooltipThemeData(
+          textStyle: KTextStyles.bold12.copyWith(color: KColors.whiteText),
           decoration: ShapeDecoration(
             color: KColors.yellowSecondary2.withValues(alpha: 0.75),
             shape: StadiumBorder(),
