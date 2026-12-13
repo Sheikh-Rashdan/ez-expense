@@ -31,6 +31,11 @@ class ExpenseTemplateProvider with ChangeNotifier {
     return expenseTemplate.id;
   }
 
+  void onUseTemplate(ExpenseTemplate expenseTemplate) {
+    expenseTemplate.timesUsed++;
+    _reorderTemplates(expenseTemplate);
+  }
+
   void editExpenseTemplateById({
     required String id,
     String? name,
@@ -57,5 +62,9 @@ class ExpenseTemplateProvider with ChangeNotifier {
   void saveLastExpense(ExpenseUpdate lastExpenseUpdate) {
     _lastExpense = lastExpenseUpdate;
     notifyListeners();
+  }
+
+  void _reorderTemplates(ExpenseTemplate changedExpenseTemplate) {
+    _expenseTemplateList.sort((a, b) => b.timesUsed.compareTo(a.timesUsed));
   }
 }
