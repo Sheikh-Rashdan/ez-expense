@@ -5,11 +5,25 @@ class ExpenseTemplateProvider with ChangeNotifier {
   final List<ExpenseTemplate> _expenseTemplateList = [];
   ExpenseUpdate? _lastExpense;
 
+  final TextEditingController _searchController = TextEditingController();
+
+  ExpenseTemplateProvider() {
+    _searchController.addListener(notifyListeners);
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   List<ExpenseTemplate> get expenseTemplateList => _expenseTemplateList;
   bool get expenseTemplatesExist => _expenseTemplateList.isNotEmpty;
 
   ExpenseUpdate? get lastExpense => _lastExpense;
   bool get lastExpenseAvailable => _lastExpense != null;
+
+  TextEditingController get searchController => _searchController;
 
   ExpenseTemplate? getExpenseTemplateById(String id) {
     return _expenseTemplateList.cast<ExpenseTemplate?>().firstWhere(
