@@ -14,21 +14,16 @@ class ExpenseFilterProvider with ChangeNotifier {
   final Set<String> _selectedExpenseIdList = {};
 
   Set<String> get selectedExpenseIdList {
-    return _selectedExpenseIdList
-        .map<Expense?>((expenseId) => expenseProvider.getExpenseById(expenseId))
-        .where(
-          (expense) =>
-              expense != null &&
-              expense.amount >= (filterAmountStartValue ?? 0) &&
-              expense.amount <= (filterAmountEndValue ?? double.infinity) &&
-              !expense.createdAt.isBefore(filterDateStart ?? DateTime(0)) &&
-              !expense.createdAt.isAfter(
-                (filterDateEnd ?? normalizeDateTime(DateTime.now())),
-              ) &&
-              (filterCategoryIdList.contains(expense.categoryId) ||
-                  filterCategoryIdList.isEmpty),
+    return expenseProvider
+        .getFilteredExpenses(
+          this,
+          expenseList: _selectedExpenseIdList
+              .map<Expense?>(
+                (expenseId) => expenseProvider.getExpenseById(expenseId),
+              )
+              .cast<Expense>(),
         )
-        .map((expense) => expense!.id)
+        .map((expense) => expense.id)
         .toSet();
   }
 
