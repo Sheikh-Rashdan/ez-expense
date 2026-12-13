@@ -22,9 +22,10 @@ class ExpenseProvider with ChangeNotifier {
   }
 
   List<Expense> getFilteredExpenses(
-    ExpenseFilterProvider expenseFilterProvider,
-  ) {
-    List<Expense> resultingExpenseList = [..._expenseList];
+    ExpenseFilterProvider expenseFilterProvider, {
+    Iterable<Expense>? expenseList,
+  }) {
+    List<Expense> resultingExpenseList = [...(expenseList ?? _expenseList)];
 
     final DateTime? filterDateStart = expenseFilterProvider.filterDateStart;
     final DateTime? filterDateEnd = expenseFilterProvider.filterDateEnd;
