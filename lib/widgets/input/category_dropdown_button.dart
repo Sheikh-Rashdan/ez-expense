@@ -14,7 +14,7 @@ class CategoryDropdownButton extends StatelessWidget {
     this.filtering = false,
   });
 
-  final List<Category> categoryList;
+  final Iterable<Category> categoryList;
   final String? selectedCategoryId;
   final ValueChanged<String?>? onChanged;
   final bool filtering;
