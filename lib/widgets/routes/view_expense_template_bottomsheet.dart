@@ -1,9 +1,12 @@
+import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/expenses/create_expense_page.dart';
+import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_template_provider.dart';
+import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
 import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
@@ -73,7 +76,9 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                       itemBuilder: (context, index) {
                         final ExpenseTemplate expenseTemplate =
                             expenseTemplateProvider.expenseTemplateList[index];
-                        return const PlaceHolder();
+                        return _ExpenseTemplateCard(
+                          expenseTemplate: expenseTemplate,
+                        );
                       },
                     ),
                   ),
@@ -92,6 +97,56 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _ExpenseTemplateCard extends StatelessWidget {
+  const _ExpenseTemplateCard({
+    required this.expenseTemplate,
+  });
+
+  final ExpenseTemplate expenseTemplate;
+
+  @override
+  Widget build(BuildContext context) {
+    final String? categoryId = expenseTemplate.expenseUpdate.categoryId.value;
+    final double? amount = expenseTemplate.expenseUpdate.amount.value;
+
+    final Color categoryColor = categoryId != null
+        ? context.read<CategoryProvider>().getCategoryById(categoryId)?.color ??
+              KCategory.defaultColor
+        : KCategory.defaultColor;
+
+    return GestureDetector(
+      onTap: () {},
+      child: Container(
+        padding: EdgeInsets.all(10),
+        decoration: ShapeDecoration(
+          color: categoryColor,
+          shape: RoundedSuperellipseBorder(
+            side: BorderSide(width: 3, color: KColors.highlight),
+            borderRadius: BorderRadius.circular(8),
+          ),
+        ),
+        child: Column(
+          children: [
+            Text(
+              expenseTemplate.name,
+              style: KTextStyles.regular16.copyWith(height: 1.2),
+              textAlign: TextAlign.center,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+            if (amount != null)
+              Text(
+                formatCurrency(amount),
+                style: KTextStyles.medium12,
+                textAlign: TextAlign.center,
+              ),
+          ],
+        ),
       ),
     );
   }
