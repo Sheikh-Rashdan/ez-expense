@@ -66,7 +66,7 @@ class CategoryDropdownButton extends StatelessWidget {
       ),
       alignment: AlignmentGeometry.center,
       underline: Container(height: 1, color: KColors.grayLight),
-      onChanged: onChanged,
+      onChanged: onChanged ?? ((_) {}),
     );
   }
 }
