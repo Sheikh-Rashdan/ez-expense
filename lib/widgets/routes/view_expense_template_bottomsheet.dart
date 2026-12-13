@@ -27,6 +27,15 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
     );
   }
 
+  void _onHoldTemplate(BuildContext context, String expenseTemplateId) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) =>
+            CreateExpensePage(editingTemplateId: expenseTemplateId),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<ExpenseTemplateProvider>(
@@ -81,6 +90,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                         return _ExpenseTemplateCard(
                           expenseTemplate: expenseTemplate,
                           onTapTemplate: onTapTemplate,
+                          onHoldTemplate: _onHoldTemplate,
                         );
                       },
                     ),
@@ -109,10 +119,17 @@ class _ExpenseTemplateCard extends StatelessWidget {
   const _ExpenseTemplateCard({
     required this.expenseTemplate,
     this.onTapTemplate,
+    this.onHoldTemplate,
   });
 
   final ExpenseTemplate expenseTemplate;
   final ValueChanged<ExpenseTemplate>? onTapTemplate;
+  final Function(BuildContext, String)? onHoldTemplate;
+
+  void _closeSheetAndRunMethod(BuildContext context, Function method) {
+    Navigator.of(context).pop();
+    method();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -125,10 +142,14 @@ class _ExpenseTemplateCard extends StatelessWidget {
         : KCategory.defaultColor;
 
     return GestureDetector(
-      onTap: () {
-        Navigator.of(context).pop();
-        onTapTemplate?.call(expenseTemplate);
-      },
+      onTap: () => _closeSheetAndRunMethod(
+        context,
+        () => onTapTemplate?.call(expenseTemplate),
+      ),
+      onLongPress: () => _closeSheetAndRunMethod(
+        context,
+        () => onHoldTemplate?.call(context, expenseTemplate.id),
+      ),
       child: Container(
         padding: EdgeInsets.all(10),
         decoration: ShapeDecoration(
