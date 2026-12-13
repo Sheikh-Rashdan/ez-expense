@@ -43,8 +43,11 @@ class ConfirmationDialog extends StatelessWidget {
             Navigator.of(context).pop();
           },
           style: FilledButton.styleFrom(backgroundColor: KColors.greenPrimary2),
-          icon: Icon(Icons.cancel_rounded),
-          label: Text("Cancel", style: KTextStyles.regular16),
+          icon: Icon(Icons.cancel_rounded, color: KColors.whiteText),
+          label: Text(
+            "Cancel",
+            style: KTextStyles.regular16.copyWith(color: KColors.whiteText),
+          ),
         ),
         FilledButton.icon(
           onPressed: () {
@@ -52,8 +55,11 @@ class ConfirmationDialog extends StatelessWidget {
             Navigator.of(context).pop();
           },
           style: FilledButton.styleFrom(backgroundColor: KColors.greenPrimary2),
-          icon: Icon(Icons.check_circle_rounded),
-          label: Text("Confirm", style: KTextStyles.regular16),
+          icon: Icon(Icons.check_circle_rounded, color: KColors.whiteText),
+          label: Text(
+            "Confirm",
+            style: KTextStyles.regular16.copyWith(color: KColors.whiteText),
+          ),
         ),
       ],
       actionsAlignment: MainAxisAlignment.center,
