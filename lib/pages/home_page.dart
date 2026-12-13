@@ -390,8 +390,9 @@ class _HomePageAppbarWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // TODO: implement savings goal and monthly sum
               AutoSizeText(
-                "₹ ${formatCurrencyNoSymbol(3464.floor())}/${formatCurrencyNoSymbol(2000)}",
+                "₹ ${formatCurrencyNoSymbol(900.floor())}/${formatCurrencyNoSymbol(2000)}",
                 style: KTextStyles.medium36,
                 maxLines: 1,
                 minFontSize: KTextStyles.regular22.fontSize ?? 22,
