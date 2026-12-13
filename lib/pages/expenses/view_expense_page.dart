@@ -182,6 +182,12 @@ class _FilterBottomSheet extends StatelessWidget {
         backgroundColor: KColors.cardLight,
         onClosing: () {},
         builder: (context) {
+          final Iterable<Category> dropdownFilterCategories =
+              [...context.read<CategoryProvider>().categoryList]..removeWhere(
+                (category) => expenseFilterProvider.filterCategoryIdList
+                    .contains(category.id),
+              );
+
           return Padding(
             padding: EdgeInsetsGeometry.symmetric(horizontal: 24, vertical: 20),
             child: Column(
@@ -224,7 +230,7 @@ class _FilterBottomSheet extends StatelessWidget {
                 SizedBox(height: KPagePaddings.columnSpacing),
                 _FilterTitleText(title: "Category"),
                 CategoryDropdownButton(
-                  categoryList: context.read<CategoryProvider>().categoryList,
+                  categoryList: dropdownFilterCategories,
                   selectedCategoryId: null,
                   filtering: true,
                   onChanged: (categoryId) =>
