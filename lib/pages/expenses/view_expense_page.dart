@@ -17,6 +17,7 @@ import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
 import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
+import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:ez_expense/widgets/input/confirmation_dialog.dart';
 import 'package:flutter/material.dart';
@@ -228,6 +229,42 @@ class _FilterBottomSheet extends StatelessWidget {
                   filtering: true,
                   onChanged: (categoryId) =>
                       _onFilterCategorySelect(context, categoryId),
+                ),
+                FadeShaderMask(
+                  axis: Axis.horizontal,
+                  ratio: 0.025,
+                  child: HorizontalListView(
+                    height: 40,
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    itemCount:
+                        expenseFilterProvider.filterCategoryIdList.length,
+                    itemBuilder: (context, index) {
+                      final Category category = context
+                          .read<CategoryProvider>()
+                          .getCategoryById(
+                            expenseFilterProvider.filterCategoryIdList
+                                .elementAt(index),
+                          )!;
+                      return Chip(
+                        label: Text(category.name),
+                        labelStyle: KTextStyles.medium12.copyWith(
+                          color: KColors.whiteText,
+                        ),
+                        labelPadding: EdgeInsets.symmetric(horizontal: 4),
+                        deleteIcon: Icon(
+                          Icons.close_rounded,
+                          color: KColors.whiteText,
+                          size: KTextStyles.regular16.fontSize,
+                        ),
+                        backgroundColor: category.color,
+                        shape: StadiumBorder(),
+                        side: BorderSide.none,
+                        onDeleted: () =>
+                            _onFilterCategoryChipPressed(context, category.id),
+                      );
+                    },
+                    separatorBuilder: (context, index) => SizedBox(width: 6),
+                  ),
                 ),
                 Spacer(),
                 TranslucentOutlinedButton(
