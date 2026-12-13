@@ -693,7 +693,9 @@ class _ActionCard extends StatelessWidget {
               children: expenseGroups.isEmpty
                   ? [
                       Text(
-                        "Create an expense to get started",
+                        !expenseProvider.expensesExist
+                            ? "Create an expense to get started"
+                            : "No expenses match your filters",
                         style: KTextStyles.regular16.copyWith(
                           color: KColors.grayLightText,
                         ),
