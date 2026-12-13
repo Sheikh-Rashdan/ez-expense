@@ -594,15 +594,16 @@ class _ActionCard extends StatelessWidget {
     final ExpenseFilterProvider expenseFilterProvider = context
         .watch<ExpenseFilterProvider>();
 
-    final bool expensesSelected =
-        expenseFilterProvider.selectedExpenseIdList.isNotEmpty;
+    final Set<String> selectedExpenseIdList =
+        expenseFilterProvider.selectedExpenseIdList;
+    final bool expensesSelected = selectedExpenseIdList.isNotEmpty;
     final bool allExpensesSelected =
-        expenseFilterProvider.selectedExpenseIdList.length ==
+        selectedExpenseIdList.length ==
         expenseGroups.values.expand<Expense>((expenses) => expenses).length;
 
     final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
     final double selectedExpenseSum = expenseProvider.getExpenseListSum(
-      expenseFilterProvider.selectedExpenseIdList.map<Expense>(
+      selectedExpenseIdList.map<Expense>(
         (id) => expenseProvider.getExpenseById(id)!,
       ),
     );
