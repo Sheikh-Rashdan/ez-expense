@@ -20,6 +20,7 @@ class CategoryDropdownButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButton<String>(
+      dropdownColor: KColors.cardLight,
       items: [
         DropdownMenuItem(value: "-", child: Text("-")),
         ...categoryList.map<DropdownMenuItem<String>>((category) {
