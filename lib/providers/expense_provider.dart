@@ -122,7 +122,7 @@ class ExpenseProvider with ChangeNotifier {
     }
   }
 
-  void editExpenseListByIds(List<String> idList, ExpenseUpdate update) {
+  void editExpenseListByIds(Set<String> idList, ExpenseUpdate update) {
     List<Expense> resultingExpenseList = getExpenseListByIds(idList);
 
     for (Expense expense in resultingExpenseList) {
@@ -148,9 +148,10 @@ class ExpenseProvider with ChangeNotifier {
     );
   }
 
-  List<Expense> getExpenseListByIds(List<String> idList) {
-    final Set<String> idSet = idList.toSet();
-    return _expenseList.where((expense) => idSet.contains(expense.id)).toList();
+  List<Expense> getExpenseListByIds(Set<String> idList) {
+    return _expenseList
+        .where((expense) => idList.contains(expense.id))
+        .toList();
   }
 
   Category? getExpenseCategory(
@@ -174,13 +175,12 @@ class ExpenseProvider with ChangeNotifier {
     );
   }
 
-  void deleteExpensesById(List<String> expenseIdList) {
-    final Set<String> expenseIdSet = expenseIdList.toSet();
-    _expenseList.removeWhere((expense) => expenseIdSet.contains(expense.id));
+  void deleteExpensesById(Set<String> expenseIdList) {
+    _expenseList.removeWhere((expense) => expenseIdList.contains(expense.id));
     notifyListeners();
   }
 
-  ExpenseUpdate findCommonValues(List<String> idList) {
+  ExpenseUpdate findCommonValues(Set<String> idList) {
     FieldUpdate<T> getCommonValue<T>(
       List<Expense> expenses,
       T? Function(Expense expense) selector,
