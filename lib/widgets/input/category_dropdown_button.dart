@@ -64,7 +64,9 @@ class CategoryDropdownButton extends StatelessWidget {
       hint: Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: Text(
-          filtering ? "Select" : "Category",
+          categoryList.isNotEmpty
+              ? (filtering ? "Select" : "Category")
+              : "No Categories",
           style: (filtering ? KTextStyles.regular16 : KTextStyles.regular22)
               .copyWith(color: KColors.grayLightText),
         ),
