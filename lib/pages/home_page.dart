@@ -140,7 +140,7 @@ class HomePage extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 12),
+        SizedBox(height: KPagePaddings.columnSpacing * 2),
       ],
     );
   }
