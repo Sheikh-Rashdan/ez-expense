@@ -40,9 +40,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
   void _onExpenseFilterPressed() {
     showModalBottomSheet(
       context: context,
-      builder: (context) {
-        return _FilterBottomSheet();
-      },
+      builder: (context) => _FilterBottomSheet(),
     );
   }
 
