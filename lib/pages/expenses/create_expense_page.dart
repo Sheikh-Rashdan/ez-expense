@@ -11,6 +11,7 @@ import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/field_update.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
+import 'package:ez_expense/widgets/input/confirmation_dialog.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
@@ -260,7 +261,20 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     Navigator.of(context).pop();
   }
 
-  void _onDeleteTemplatePressed() {}
+  void _onDeleteTemplatePressed() {
+    showDialog(
+      context: context,
+      builder: (context) => ConfirmationDialog(
+        contentText: "Delete expense template?",
+        onConfirm: () {
+          context.read<ExpenseTemplateProvider>().deleteExpenseTemplateById(
+            widget.editingTemplateId!,
+          );
+          Navigator.of(context).pop();
+        },
+      ),
+    );
+  }
 
   void _onRepeatLastExpensePressed() {
     final ExpenseTemplateProvider expenseTemplateProvider = context
