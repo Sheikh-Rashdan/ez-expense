@@ -11,7 +11,7 @@ class ExpenseFilterProvider with ChangeNotifier {
   // SELECTING
   final Set<String> _selectedExpenseIdList = {};
 
-  List<String> get selectedExpenseIdList {
+  Set<String> get selectedExpenseIdList {
     return _selectedExpenseIdList
         .map<Expense?>((expenseId) => expenseProvider.getExpenseById(expenseId))
         .where(
@@ -27,7 +27,7 @@ class ExpenseFilterProvider with ChangeNotifier {
                   filterCategoryIdList.isEmpty),
         )
         .map((expense) => expense!.id)
-        .toList();
+        .toSet();
   }
 
   void toggleSelectExpense(String expenseId) {
