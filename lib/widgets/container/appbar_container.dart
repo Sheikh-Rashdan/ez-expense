@@ -16,18 +16,14 @@ class AppbarContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: ShapeDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: KColors.greenGradientList,
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
-        shape: RoundedSuperellipseBorder(
-          borderRadius: BorderRadius.vertical(
-            bottom: Radius.elliptical(50, 30),
-          ),
-        ),
-        shadows: [
+        borderRadius: BorderRadius.vertical(bottom: Radius.elliptical(60, 30)),
+        boxShadow: [
           BoxShadow(
             offset: Offset(0, 4),
             blurRadius: 10,
