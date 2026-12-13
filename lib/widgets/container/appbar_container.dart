@@ -5,8 +5,8 @@ class AppbarContainer extends StatelessWidget {
   const AppbarContainer({
     super.key,
     this.child,
-    this.topPadding = 10,
-    this.bottomPadding = 30,
+    this.topPadding = 8,
+    this.bottomPadding = 32,
   });
 
   final Widget? child;
