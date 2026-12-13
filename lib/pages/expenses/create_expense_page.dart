@@ -35,7 +35,7 @@ class CreateExpensePage extends StatefulWidget {
     this.createExpenseFromExpenseTemplate, // for _pageState.createExpense from ExpenseTemplate
   });
 
-  final List<String>? editingExpenseIdList;
+  final Set<String>? editingExpenseIdList;
   final bool isCreatingTemplate;
   final ExpenseUpdate? createTemplateFromExpenseUpdate;
   final String? editingTemplateId;
