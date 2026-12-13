@@ -445,7 +445,6 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         break;
     }
 
-    // TODO:  implement repeat last expense
     return Scaffold(
       appBar: AppBar(title: Text(appBarText)),
       body: Padding(
