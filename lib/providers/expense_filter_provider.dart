@@ -133,4 +133,19 @@ class ExpenseFilterProvider with ChangeNotifier {
 
     notifyListeners();
   }
+
+  // category filtering
+  final List<String> _filterCategoryIdList = [];
+
+  List<String> get filterCategoryIdList => _filterCategoryIdList;
+
+  void addCategoryToFilter(String id) {
+    _filterCategoryIdList.add(id);
+    notifyListeners();
+  }
+
+  void removeCategoryFromFilter(String id) {
+    _filterCategoryIdList.remove(id);
+    notifyListeners();
+  }
 }
