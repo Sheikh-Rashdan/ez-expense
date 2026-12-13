@@ -186,8 +186,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   void _onEditExpensePressed() {
     final double? amount = double.tryParse(_amountController.text.trim());
     final String? categoryId = _selectedCategoryId;
-    final String description = _descriptionController.text.trim();
-    final String merchant = _merchantController.text.trim();
+    String? description = _descriptionController.text.trim();
+    description = description.isNotEmpty ? description : null;
+    String? merchant = _merchantController.text.trim();
+    merchant = merchant.isNotEmpty ? description : null;
     final DateTime? createdAt = normalizeDateTimeNullable(_selectedDate);
 
     if (amount == 0 || amount == null && commonValues.amount.value != null) {
@@ -203,10 +205,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
           ? FieldUpdate.set(categoryId)
           : FieldUpdate.unset(),
       description: description != commonValues.description.value
-          ? FieldUpdate.set(description.isEmpty ? null : description)
+          ? FieldUpdate.set(
+              (description?.isEmpty ?? false) ? null : description,
+            )
           : FieldUpdate.unset(),
       merchant: merchant != commonValues.merchant.value
-          ? FieldUpdate.set(merchant.isEmpty ? null : merchant)
+          ? FieldUpdate.set((merchant?.isEmpty ?? false) ? null : merchant)
           : FieldUpdate.unset(),
       createdAt: createdAt != commonValues.createdAt.value
           ? FieldUpdate.set(createdAt)
