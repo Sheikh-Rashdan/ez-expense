@@ -6,6 +6,7 @@ class NeutralTextField extends StatelessWidget {
   const NeutralTextField({
     super.key,
     required this.labelText,
+    this.prefixIconData,
     this.controller,
     this.focusNode,
     this.onChanged,
@@ -13,6 +14,7 @@ class NeutralTextField extends StatelessWidget {
   });
 
   final String labelText;
+  final IconData? prefixIconData;
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final ValueChanged<String>? onChanged;
@@ -37,6 +39,9 @@ class NeutralTextField extends StatelessWidget {
         labelStyle: KTextStyles.regular16.copyWith(
           color: KColors.grayLightText,
         ),
+        prefixIcon: prefixIconData != null
+            ? Icon(prefixIconData, color: KColors.grayLightText)
+            : null,
         enabledBorder: textFieldBorder,
         focusedBorder: textFieldBorder,
         errorBorder: errorTextFieldBorder,
