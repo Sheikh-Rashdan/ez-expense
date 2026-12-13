@@ -635,6 +635,7 @@ class _ActionCard extends StatelessWidget {
                     iconData: Icons.delete_forever_rounded,
                     onPressed: onExpenseDeletePressed,
                     enabled: expensesSelected,
+                    tooltipText: "Delete",
                   ),
                 ),
                 VerticalDivider(
@@ -649,6 +650,7 @@ class _ActionCard extends StatelessWidget {
                     iconData: Icons.edit_rounded,
                     onPressed: onExpenseEditPressed,
                     enabled: expensesSelected,
+                    tooltipText: "Edit",
                   ),
                 ),
                 VerticalDivider(
@@ -663,6 +665,7 @@ class _ActionCard extends StatelessWidget {
                     iconData: Icons.select_all_rounded,
                     onPressed: onExpenseSelectAllPressed,
                     enabled: !allExpensesSelected,
+                    tooltipText: "Select All",
                   ),
                 ),
                 VerticalDivider(
@@ -677,6 +680,7 @@ class _ActionCard extends StatelessWidget {
                     iconData: Icons.deselect_rounded,
                     onPressed: onExpenseDeselectPressed,
                     enabled: expensesSelected,
+                    tooltipText: "Deselect All",
                   ),
                 ),
               ],
@@ -765,26 +769,31 @@ class _ActionCardButton extends StatelessWidget {
     required this.iconData,
     required this.onPressed,
     required this.enabled,
+    required this.tooltipText,
   });
 
   final IconData iconData;
   final VoidCallback onPressed;
   final bool enabled;
+  final String tooltipText;
 
   @override
   Widget build(BuildContext context) {
-    return IconButton.filled(
-      onPressed: enabled ? onPressed : null,
-      style: FilledButton.styleFrom(
-        backgroundColor: KColors.greenPrimary2,
-        disabledBackgroundColor: KColors.grayLight,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(8),
+    return Tooltip(
+      richMessage: WidgetSpan(child: Text(tooltipText)),
+      child: IconButton.filled(
+        onPressed: enabled ? onPressed : null,
+        style: FilledButton.styleFrom(
+          backgroundColor: KColors.greenPrimary2,
+          disabledBackgroundColor: KColors.grayLight,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadiusGeometry.circular(8),
+          ),
         ),
+        icon: Icon(iconData),
+        color: KColors.whiteText,
+        disabledColor: KColors.grayLightText,
       ),
-      icon: Icon(iconData),
-      color: KColors.whiteText,
-      disabledColor: KColors.grayLightText,
     );
   }
 }
