@@ -398,6 +398,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final String appBarText;
     final String primaryButtonText;
     final String? secondaryButtonText;
+    final IconData primaryButtonIconData;
+    final IconData? secondaryButtonIconData;
     final Color primaryColor;
     final Color primaryColorDark;
     final VoidCallback primaryFunction;
@@ -408,6 +410,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         appBarText = "Create Expense";
         primaryButtonText = "Add Expense";
         secondaryButtonText = "Repeat Last Expense";
+        primaryButtonIconData = Icons.add_circle_rounded;
+        secondaryButtonIconData = Icons.reply_all_rounded;
         primaryColor = KColors.greenPrimary2;
         primaryColorDark = KColors.greenPrimary3;
         primaryFunction = _onAddExpensePressed;
@@ -420,6 +424,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         appBarText = "Edit Expense";
         primaryButtonText = "Edit Expense";
         secondaryButtonText = "Save as Template";
+        primaryButtonIconData = Icons.edit_rounded;
+        secondaryButtonIconData = Icons.bookmark_rounded;
         primaryColor = KColors.greenPrimary2;
         primaryColorDark = KColors.greenPrimary3;
         primaryFunction = _onEditExpensePressed;
@@ -429,6 +435,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         appBarText = "Save Template";
         primaryButtonText = "Save Template";
         secondaryButtonText = null;
+        primaryButtonIconData = Icons.bookmark_rounded;
+        secondaryButtonIconData = null;
         primaryColor = KColors.purpleSecondary2;
         primaryColorDark = KColors.purpleSecondary3;
         primaryFunction = _onSaveTemplatePressed;
@@ -438,6 +446,8 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         appBarText = "Edit Template";
         primaryButtonText = "Edit Template";
         secondaryButtonText = null;
+        primaryButtonIconData = Icons.edit_rounded;
+        secondaryButtonIconData = null;
         primaryColor = KColors.purpleSecondary2;
         primaryColorDark = KColors.purpleSecondary3;
         primaryFunction = _onEditTemplatePressed;
@@ -567,9 +577,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                       style: KTextStyles.regular22,
                     ),
                     icon: Icon(
-                      isEditingExpense
-                          ? Icons.edit_rounded
-                          : Icons.add_circle_rounded,
+                      primaryButtonIconData,
                       size: KTextStyles.regular22.fontSize,
                     ),
                     onPressed: primaryFunction,
@@ -583,9 +591,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                       style: KTextStyles.regular22,
                     ),
                     icon: Icon(
-                      isEditingExpense
-                          ? Icons.bookmark_rounded
-                          : Icons.reply_all_rounded,
+                      secondaryButtonIconData,
                       size: KTextStyles.regular22.fontSize,
                     ),
                     color: KColors.yellowSecondary2,
