@@ -210,6 +210,7 @@ class _CategorySpendingCard extends StatelessWidget {
               SizedBox(
                 width: MediaQuery.of(context).size.width / 5,
                 child: AutoSizeText(
+                  // TODO: replace constant
                   formatCurrency(categorySpendingRatio * 3000.round()),
                   style: KTextStyles.regular22.copyWith(
                     color: categorySpendingRatioSet
@@ -227,14 +228,17 @@ class _CategorySpendingCard extends StatelessWidget {
                   thumbShape: categorySpendingRatioSet
                       ? null
                       : SliderComponentShape.noThumb,
+                  showValueIndicator: ShowValueIndicator.onDrag,
+                  activeTrackColor: KColors.orangePrimary1,
+                  valueIndicatorColor: KColors.orangePrimary3,
                 ),
                 child: Slider(
                   value: categorySpendingRatio,
+                  label: "  ${(categorySpendingRatio * 100).toInt()}%  ",
                   onChanged: categorySpendingRatioSet
                       ? onCategorySpendingRatioSliderChange
                       : null,
                   thumbColor: KColors.whiteText,
-                  activeColor: KColors.orangePrimary1,
                   inactiveColor: KColors.orangePrimary3,
                   padding: EdgeInsets.symmetric(vertical: 4, horizontal: 20),
                   divisions: 100,
