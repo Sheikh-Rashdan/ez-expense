@@ -10,6 +10,15 @@ class ExpenseFilterProvider with ChangeNotifier {
     _filterSearchController.addListener(notifyListeners);
   }
 
+  @override
+  void dispose() {
+    _filterAmountStartController.dispose();
+    _filterAmountEndController.dispose();
+    _filterSearchController.dispose();
+
+    super.dispose();
+  }
+
   // SELECTING
   final Set<String> _selectedExpenseIdList = {};
 
