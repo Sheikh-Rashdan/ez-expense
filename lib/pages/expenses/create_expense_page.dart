@@ -114,6 +114,9 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
           _setFieldsUsingExpenseUpdate(
             widget.createExpenseFromExpenseTemplate!.expenseUpdate,
           );
+          context.read<ExpenseTemplateProvider>().onUseTemplate(
+            widget.createExpenseFromExpenseTemplate!,
+          );
         }
         break;
       case _PageState.editExpense:
@@ -378,6 +381,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   void _onExpenseTemplatePressed(ExpenseTemplate expenseTemplate) {
     _setFieldsUsingExpenseUpdate(expenseTemplate.expenseUpdate);
+    context.read<ExpenseTemplateProvider>().onUseTemplate(expenseTemplate);
   }
 
   @override
