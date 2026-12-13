@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 class ExpenseFilterProvider with ChangeNotifier {
   final ExpenseProvider expenseProvider;
 
-  ExpenseFilterProvider(this.expenseProvider);
+  ExpenseFilterProvider(this.expenseProvider) {
+    _filterSearchController.addListener(notifyListeners);
+  }
 
   // SELECTING
   final Set<String> _selectedExpenseIdList = {};
@@ -60,13 +62,14 @@ class ExpenseFilterProvider with ChangeNotifier {
 
   // FILTERING
   bool get isFiltering {
-    return [
-      filterDateStart,
-      filterDateEnd,
-      filterAmountStartValue,
-      filterAmountEndValue,
-      _filterCategoryIdList.firstOrNull,
-    ].any((value) => value != null);
+    return filterSearchText.isNotEmpty ||
+        [
+          filterDateStart,
+          filterDateEnd,
+          filterAmountStartValue,
+          filterAmountEndValue,
+          filterCategoryIdList.firstOrNull,
+        ].any((value) => value != null);
   }
 
   void clearAllFilters() {
@@ -75,6 +78,7 @@ class ExpenseFilterProvider with ChangeNotifier {
     filterAmountStartController.text = "";
     filterAmountEndController.text = "";
     _filterCategoryIdList.clear();
+    _filterSearchController.clear();
 
     notifyListeners();
   }
@@ -152,4 +156,10 @@ class ExpenseFilterProvider with ChangeNotifier {
     _filterCategoryIdList.remove(id);
     notifyListeners();
   }
+
+  // searching
+  final TextEditingController _filterSearchController = TextEditingController();
+
+  TextEditingController get filterSearchController => _filterSearchController;
+  String get filterSearchText => _filterSearchController.text.toLowerCase();
 }

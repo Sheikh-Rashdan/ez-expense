@@ -621,6 +621,7 @@ class _ActionCard extends StatelessWidget {
                 child: NeutralTextField(
                   labelText: "Search",
                   prefixIconData: Icons.search_rounded,
+                  controller: expenseFilterProvider.filterSearchController,
                 ),
               ),
               IntrinsicHeight(
