@@ -396,7 +396,7 @@ class _ExpenseViewColumn extends StatelessWidget {
                 expenseGroupKey: expenseGroupKey,
                 expenseGroupValue: expenseGroupValue,
               ),
-              _ExpenseCard(
+              _ExpenseContainer(
                 maxMonthHeight: maxMonthHeight,
                 expenseGroupValue: expenseGroupValue,
                 onExpensePressed: onExpensePressed,
@@ -411,8 +411,8 @@ class _ExpenseViewColumn extends StatelessWidget {
   }
 }
 
-class _ExpenseCard extends StatelessWidget {
-  const _ExpenseCard({
+class _ExpenseContainer extends StatelessWidget {
+  const _ExpenseContainer({
     required this.maxMonthHeight,
     required this.expenseGroupValue,
     required this.onExpensePressed,
@@ -448,84 +448,111 @@ class _ExpenseCard extends StatelessWidget {
               expense.id,
             );
 
-            return GestureDetector(
-              onTap: () => onExpensePressed(expense.id),
-              child: AnimatedContainer(
-                duration: 150.ms,
-                curve: Curves.easeOut,
-                margin: EdgeInsets.symmetric(horizontal: 10),
-                padding: EdgeInsets.only(
-                  top: 10,
-                  right: selected ? 7 : 10,
-                  bottom: 10,
-                  left: 10,
-                ),
-                decoration: BoxDecoration(
-                  border: BorderDirectional(
-                    start: BorderSide(
-                      width: selected ? 8 : 5,
-                      color: categoryColor,
-                    ),
-                  ),
-                  borderRadius: BorderRadius.circular(6),
-                  color: categoryColor.withValues(alpha: 0.25),
-                ),
-                child: Row(
-                  spacing: KPagePaddings.columnGroupedSpacing,
-                  children: [
-                    Icon(
-                      categoryIconData,
-                      color: categoryColor,
-                      size: KTextStyles.regular28.fontSize,
-                    ),
-                    Expanded(
-                      flex: 5,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "$categoryName${expense.merchant != null ? " • ${expense.merchant}" : ""}",
-                            style: KTextStyles.regular16.copyWith(
-                              color: KColors.grayLightText,
-                            ),
-                          ),
-                          if (expense.description != null)
-                            Text(
-                              expense.description!,
-                              style: KTextStyles.regular12.copyWith(
-                                color: KColors.grayLightText,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            formatCurrency(expense.amount),
-                            style: KTextStyles.medium16.copyWith(
-                              color: KColors.grayLightText,
-                            ),
-                            textAlign: TextAlign.end,
-                          ),
-                          Text(
-                            expense.createdAtDDMMYY,
-                            style: KTextStyles.regular12.copyWith(
-                              color: KColors.grayLightText,
-                            ),
-                            textAlign: TextAlign.end,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            return _ExpenseCard(
+              onExpensePressed: onExpensePressed,
+              expense: expense,
+              selected: selected,
+              categoryColor: categoryColor,
+              categoryIconData: categoryIconData,
+              categoryName: categoryName,
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+class _ExpenseCard extends StatelessWidget {
+  const _ExpenseCard({
+    required this.onExpensePressed,
+    required this.expense,
+    required this.selected,
+    required this.categoryColor,
+    required this.categoryIconData,
+    required this.categoryName,
+  });
+
+  final ValueChanged<String> onExpensePressed;
+  final Expense expense;
+  final bool selected;
+  final Color categoryColor;
+  final IconData categoryIconData;
+  final String categoryName;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => onExpensePressed(expense.id),
+      child: AnimatedContainer(
+        duration: 150.ms,
+        curve: Curves.easeOut,
+        margin: EdgeInsets.symmetric(horizontal: 10),
+        padding: EdgeInsets.only(
+          top: 10,
+          right: selected ? 7 : 10,
+          bottom: 10,
+          left: 10,
+        ),
+        decoration: BoxDecoration(
+          border: BorderDirectional(
+            start: BorderSide(width: selected ? 8 : 5, color: categoryColor),
+          ),
+          borderRadius: BorderRadius.circular(6),
+          color: categoryColor.withValues(alpha: 0.25),
+        ),
+        child: Row(
+          spacing: KPagePaddings.columnGroupedSpacing,
+          children: [
+            Icon(
+              categoryIconData,
+              color: categoryColor,
+              size: KTextStyles.regular28.fontSize,
+            ),
+            Expanded(
+              flex: 5,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "$categoryName${expense.merchant != null ? " • ${expense.merchant}" : ""}",
+                    style: KTextStyles.regular16.copyWith(
+                      color: KColors.grayLightText,
+                    ),
+                  ),
+                  if (expense.description != null)
+                    Text(
+                      expense.description!,
+                      style: KTextStyles.regular12.copyWith(
+                        color: KColors.grayLightText,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Expanded(
+              flex: 3,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    formatCurrency(expense.amount),
+                    style: KTextStyles.medium16.copyWith(
+                      color: KColors.grayLightText,
+                    ),
+                    textAlign: TextAlign.end,
+                  ),
+                  Text(
+                    expense.createdAtDDMMYY,
+                    style: KTextStyles.regular12.copyWith(
+                      color: KColors.grayLightText,
+                    ),
+                    textAlign: TextAlign.end,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
