@@ -645,7 +645,7 @@ class _MerchantAutocompleteField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
-      borderSide: BorderSide(color: KColors.grayLight),
+      borderSide: BorderSide(color: KColors.grayLight, width: 1.5),
     );
 
     return Autocomplete<String>(
