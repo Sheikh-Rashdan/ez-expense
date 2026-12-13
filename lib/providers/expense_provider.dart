@@ -31,6 +31,8 @@ class ExpenseProvider with ChangeNotifier {
     final double? filterAmountStart =
         expenseFilterProvider.filterAmountStartValue;
     final double? filterAmountEnd = expenseFilterProvider.filterAmountEndValue;
+    final Set<String> filterCategoryIdList =
+        expenseFilterProvider.filterCategoryIdList;
 
     if (expenseFilterProvider.isFiltering) {
       if (filterDateStart != null || filterDateEnd != null) {
@@ -44,6 +46,11 @@ class ExpenseProvider with ChangeNotifier {
           (expense) =>
               expense.amount >= (filterAmountStart ?? 0) &&
               expense.amount <= (filterAmountEnd ?? double.infinity),
+        );
+      }
+      if (filterCategoryIdList.isNotEmpty) {
+        resultingExpenseList.retainWhere(
+          (expense) => filterCategoryIdList.contains(expense.categoryId),
         );
       }
     }
