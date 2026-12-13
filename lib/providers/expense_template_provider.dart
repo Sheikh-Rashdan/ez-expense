@@ -24,6 +24,12 @@ class ExpenseTemplateProvider with ChangeNotifier {
   bool get lastExpenseAvailable => _lastExpense != null;
 
   TextEditingController get searchController => _searchController;
+  Iterable<ExpenseTemplate> get filteredExpenseTemplateList =>
+      _expenseTemplateList.where(
+        (expenseTemplate) => expenseTemplate.name.toLowerCase().contains(
+          _searchController.text.toLowerCase(),
+        ),
+      );
 
   ExpenseTemplate? getExpenseTemplateById(String id) {
     return _expenseTemplateList.cast<ExpenseTemplate?>().firstWhere(
