@@ -60,6 +60,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                 NeutralTextField(
                   labelText: "Search",
                   prefixIconData: Icons.search_rounded,
+                  controller: expenseTemplateProvider.searchController,
                 ),
                 SizedBox(height: KPagePaddings.columnSpacing),
                 Text(
