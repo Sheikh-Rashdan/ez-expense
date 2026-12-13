@@ -9,7 +9,7 @@ class ExpenseFilterProvider with ChangeNotifier {
   ExpenseFilterProvider(this.expenseProvider);
 
   // SELECTING
-  final List<String> _selectedExpenseIdList = [];
+  final Set<String> _selectedExpenseIdList = {};
 
   List<String> get selectedExpenseIdList {
     return _selectedExpenseIdList
