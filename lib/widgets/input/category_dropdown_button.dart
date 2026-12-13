@@ -32,7 +32,7 @@ class CategoryDropdownButton extends StatelessWidget {
                 Icon(category.iconData, color: category.color),
                 Text(
                   category.name,
-                  style: KTextStyles.regular22.copyWith(color: category.color),
+                  style: KTextStyles.regular16.copyWith(color: category.color),
                 ),
               ],
             ),
