@@ -8,7 +8,7 @@ class Category {
   String name;
   int colorIndex;
   int iconIndex;
-  int? spendingGoal;
+  double? spendingRatio;
   DateTime createdAt;
   DateTime updatedAt;
 
@@ -20,7 +20,7 @@ class Category {
     required this.name,
     required this.colorIndex,
     required this.iconIndex,
-    this.spendingGoal,
+    this.spendingRatio,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) : createdAt = createdAt ?? normalizeDateTime(DateTime.now()),
@@ -33,7 +33,7 @@ class Category {
       name: json["name"] as String,
       colorIndex: json["colorIndex"] as int,
       iconIndex: json["iconIndex"] as int,
-      spendingGoal: json["spendingGoal"] as int,
+      spendingRatio: (json["spendingRatio"] as num).toDouble(),
       createdAt: DateTime.parse(json["createdAt"] as String),
       updatedAt: DateTime.parse(json["updatedAt"] as String),
     );
@@ -45,7 +45,7 @@ class Category {
       "name": name,
       "colorIndex": colorIndex,
       "iconIndex": iconIndex,
-      "spendingGoal": spendingGoal,
+      "spendingRatio": spendingRatio,
       "createdAt": createdAt.toIso8601String(),
       "updatedAt": updatedAt.toIso8601String(),
     };

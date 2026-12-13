@@ -49,9 +49,8 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     final String categoryName = _nameController.text.trim();
     final int colorIndex = _categoryColorIndex;
     final int iconIndex = _categoryIconIndex;
-    final int? spendingGoal = _categorySpendingRatioSet
-        ? (_categorySpendingRatio * 3000)
-              .round() // TODO: replace constant
+    final double? spendingGoal = _categorySpendingRatioSet
+        ? _categorySpendingRatio // TODO: replace constant
         : null;
 
     if (categoryName.isEmpty) {
@@ -63,7 +62,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
       name: categoryName,
       colorIndex: colorIndex,
       iconIndex: iconIndex,
-      spendingGoal: spendingGoal,
+      spendingRatio: spendingGoal,
     );
     Navigator.of(context).pop<String>(categoryId);
   }

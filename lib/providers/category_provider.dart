@@ -21,13 +21,13 @@ class CategoryProvider with ChangeNotifier {
     required String name,
     required int colorIndex,
     required int iconIndex,
-    int? spendingGoal,
+    double? spendingRatio,
   }) {
     final Category newCategory = Category(
       name: name,
       colorIndex: colorIndex,
       iconIndex: iconIndex,
-      spendingGoal: spendingGoal,
+      spendingRatio: spendingRatio,
     );
     _categoryList.add(newCategory);
     notifyListeners();
