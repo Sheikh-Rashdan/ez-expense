@@ -26,7 +26,7 @@ class ExpenseTemplateProvider with ChangeNotifier {
       name: name,
       expenseUpdate: expenseUpdate,
     );
-    _expenseTemplateList.insert(0, expenseTemplate);
+    _expenseTemplateList.add(expenseTemplate);
     notifyListeners();
     return expenseTemplate.id;
   }
