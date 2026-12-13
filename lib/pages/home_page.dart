@@ -21,6 +21,7 @@ import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:text_autosize/text_autosize.dart';
@@ -234,6 +235,7 @@ class _RecentExpenseCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         ),
+        showDuration: 5.seconds,
         verticalOffset: 10,
         preferBelow: false,
         triggerMode: TooltipTriggerMode.tap,
