@@ -14,20 +14,29 @@ class KColors {
   static const Color greenPrimary1 = Color(0xFF90D977);
   static const Color greenPrimary2 = Color(0xFF65A555);
   static const Color greenPrimary3 = Color(0xFF35712D);
-  static const List<Color> greenGradientList = [greenPrimary1, greenPrimary3];
+  static const List<Color> greenGradientList = [
+    greenPrimary1,
+    greenPrimary2,
+    greenPrimary3,
+  ];
 
   static const Color orangePrimary1 = Color(0xFFF0A85D);
   static const Color orangePrimary2 = Color(0xFFC97A33);
   static const Color orangePrimary3 = Color(0xFF8A4F18);
   static const List<Color> orangeGradientList = [
     orangePrimary1,
+    orangePrimary2,
     orangePrimary3,
   ];
 
   static const Color redPrimary1 = Color(0xFFE86E6E);
   static const Color redPrimary2 = Color(0xFFB84B4B);
   static const Color redPrimary3 = Color(0xFF7E2A2A);
-  static const List<Color> redGradientList = [redPrimary1, redPrimary3];
+  static const List<Color> redGradientList = [
+    redPrimary1,
+    redPrimary2,
+    redPrimary3,
+  ];
 
   // secondary
   static const Color purpleSecondary1 = Color(0xFFBA98E3);
