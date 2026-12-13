@@ -44,6 +44,9 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
         backgroundColor: KColors.cardLight,
         onClosing: () {},
         builder: (context) {
+          Iterable<ExpenseTemplate> filteredExpenseTemplateList =
+              expenseTemplateProvider.filteredExpenseTemplateList;
+
           return Padding(
             padding: EdgeInsetsGeometry.symmetric(horizontal: 24, vertical: 20),
             child: Column(
@@ -64,7 +67,9 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                 ),
                 SizedBox(height: KPagePaddings.columnSpacing),
                 Text(
-                  "Tap and Hold to edit a template",
+                  filteredExpenseTemplateList.isNotEmpty
+                      ? "Tap and Hold to edit a template"
+                      : "No templates match your search",
                   style: KTextStyles.regular16.copyWith(
                     color: KColors.grayLightText,
                   ),
@@ -83,11 +88,10 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                           SliverSimpleGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 3,
                           ),
-                      itemCount:
-                          expenseTemplateProvider.expenseTemplateList.length,
+                      itemCount: filteredExpenseTemplateList.length,
                       itemBuilder: (context, index) {
                         final ExpenseTemplate expenseTemplate =
-                            expenseTemplateProvider.expenseTemplateList[index];
+                            filteredExpenseTemplateList.elementAt(index);
                         return _ExpenseTemplateCard(
                           expenseTemplate: expenseTemplate,
                           onTapTemplate: onTapTemplate,
