@@ -164,54 +164,6 @@ class _FilterBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget amountTextFieldBuilder(bool isStart) {
-      final ExpenseFilterProvider expenseFilterProvider = context
-          .read<ExpenseFilterProvider>();
-
-      final OutlineInputBorder textFieldBorder = OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
-      );
-      final OutlineInputBorder errorTextFieldBorder = textFieldBorder.copyWith(
-        borderSide: BorderSide(width: 3, color: KColors.pinkSecondary2),
-      );
-
-      return TextField(
-        controller: isStart
-            ? expenseFilterProvider.filterAmountStartController
-            : expenseFilterProvider.filterAmountEndController,
-        onChanged: (value) => expenseFilterProvider.onAmountRangeUpdate(),
-        textAlign: TextAlign.center,
-        style: KTextStyles.medium16.copyWith(
-          color: expenseFilterProvider.invalidAmountValues
-              ? KColors.pinkSecondary3
-              : KColors.grayLightText,
-        ),
-        decoration: InputDecoration(
-          label: Center(child: Text("₹ ${isStart ? "Start" : "End"}")),
-          labelStyle: KTextStyles.regular16.copyWith(
-            color: KColors.grayLightText,
-          ),
-          errorText: expenseFilterProvider.invalidAmountValues
-              ? "Invalid Range"
-              : null,
-          floatingLabelBehavior: FloatingLabelBehavior.never,
-          visualDensity: VisualDensity(vertical: VisualDensity.minimumDensity),
-          enabledBorder: textFieldBorder,
-          focusedBorder: textFieldBorder,
-          errorBorder: errorTextFieldBorder,
-          focusedErrorBorder: errorTextFieldBorder,
-          errorStyle: KTextStyles.medium12.copyWith(
-            color: KColors.pinkSecondary2,
-          ),
-        ),
-        keyboardType: TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
-        ],
-      );
-    }
-
     return Consumer<ExpenseFilterProvider>(
       builder: (context, expenseFilterProvider, child) => BottomSheet(
         enableDrag: false,
@@ -221,72 +173,40 @@ class _FilterBottomSheet extends StatelessWidget {
           return Padding(
             padding: EdgeInsetsGeometry.symmetric(horizontal: 24, vertical: 20),
             child: Column(
-              spacing: KPagePaddings.columnSpacing,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  "Filters",
-                  style: KTextStyles.regular22.copyWith(
-                    color: KColors.grayLightText,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                Column(
+                _FilterTitleText(title: "Filters", center: true),
+                SizedBox(height: KPagePaddings.columnSpacing),
+                _FilterTitleText(title: "Date"),
+                Row(
+                  spacing: KPagePaddings.columnGroupedSpacing,
                   children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        "Date",
-                        style: KTextStyles.medium16.copyWith(
-                          color: KColors.grayLightText,
-                        ),
+                    Expanded(
+                      child: DatePickerButton(
+                        selectedDate: expenseFilterProvider.filterDateStart,
+                        onPressed: () => _onFilterDatePressed(context, true),
+                        compact: true,
+                        missingDateText: "Start",
                       ),
                     ),
-                    SizedBox(height: KPagePaddings.columnGroupedSpacing - 6),
-                    Row(
-                      spacing: KPagePaddings.columnGroupedSpacing,
-                      children: [
-                        Expanded(
-                          child: DatePickerButton(
-                            selectedDate: expenseFilterProvider.filterDateStart,
-                            onPressed: () =>
-                                _onFilterDatePressed(context, true),
-                            compact: true,
-                            missingDateText: "Start",
-                          ),
-                        ),
-                        Expanded(
-                          child: DatePickerButton(
-                            selectedDate: expenseFilterProvider.filterDateEnd,
-                            onPressed: () =>
-                                _onFilterDatePressed(context, false),
-                            compact: true,
-                            missingDateText: "End",
-                          ),
-                        ),
-                      ],
+                    Expanded(
+                      child: DatePickerButton(
+                        selectedDate: expenseFilterProvider.filterDateEnd,
+                        onPressed: () => _onFilterDatePressed(context, false),
+                        compact: true,
+                        missingDateText: "End",
+                      ),
                     ),
                   ],
                 ),
-                Column(
+                SizedBox(height: KPagePaddings.columnSpacing),
+                _FilterTitleText(title: "Amount"),
+                SizedBox(height: KPagePaddings.columnGroupedSpacing),
+                Row(
+                  spacing: KPagePaddings.columnGroupedSpacing,
                   children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        "Amount",
-                        style: KTextStyles.medium16.copyWith(
-                          color: KColors.grayLightText,
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: KPagePaddings.columnGroupedSpacing),
-                    Row(
-                      spacing: KPagePaddings.columnGroupedSpacing,
-                      children: [
-                        Expanded(child: amountTextFieldBuilder(true)),
-                        Expanded(child: amountTextFieldBuilder(false)),
-                      ],
-                    ),
+                    Expanded(child: _FilterAmountTextField(isStart: true)),
+                    Expanded(child: _FilterAmountTextField(isStart: false)),
                   ],
                 ),
                 Spacer(),
@@ -305,6 +225,79 @@ class _FilterBottomSheet extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _FilterTitleText extends StatelessWidget {
+  const _FilterTitleText({required this.title, this.center = false});
+
+  final String title;
+  final bool center;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      title,
+      style: (center ? KTextStyles.regular22 : KTextStyles.regular16).copyWith(
+        color: KColors.grayLightText,
+      ),
+      textAlign: center ? TextAlign.center : TextAlign.left,
+    );
+  }
+}
+
+class _FilterAmountTextField extends StatelessWidget {
+  const _FilterAmountTextField({required this.isStart});
+
+  final bool isStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final ExpenseFilterProvider expenseFilterProvider = context
+        .read<ExpenseFilterProvider>();
+
+    final OutlineInputBorder textFieldBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(10),
+      borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+    );
+    final OutlineInputBorder errorTextFieldBorder = textFieldBorder.copyWith(
+      borderSide: BorderSide(width: 3, color: KColors.pinkSecondary2),
+    );
+
+    return TextField(
+      controller: isStart
+          ? expenseFilterProvider.filterAmountStartController
+          : expenseFilterProvider.filterAmountEndController,
+      onChanged: (value) => expenseFilterProvider.onAmountRangeUpdate(),
+      textAlign: TextAlign.center,
+      style: KTextStyles.medium16.copyWith(
+        color: expenseFilterProvider.invalidAmountValues
+            ? KColors.pinkSecondary3
+            : KColors.grayLightText,
+      ),
+      decoration: InputDecoration(
+        label: Center(child: Text("₹ ${isStart ? "Start" : "End"}")),
+        labelStyle: KTextStyles.regular16.copyWith(
+          color: KColors.grayLightText,
+        ),
+        errorText: expenseFilterProvider.invalidAmountValues
+            ? "Invalid Range"
+            : null,
+        floatingLabelBehavior: FloatingLabelBehavior.never,
+        visualDensity: VisualDensity(vertical: VisualDensity.minimumDensity),
+        enabledBorder: textFieldBorder,
+        focusedBorder: textFieldBorder,
+        errorBorder: errorTextFieldBorder,
+        focusedErrorBorder: errorTextFieldBorder,
+        errorStyle: KTextStyles.medium12.copyWith(
+          color: KColors.pinkSecondary2,
+        ),
+      ),
+      keyboardType: TextInputType.numberWithOptions(decimal: true),
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+      ],
     );
   }
 }
