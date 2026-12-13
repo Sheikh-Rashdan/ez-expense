@@ -1,0 +1,59 @@
+import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_page_paddings.dart';
+import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/pages/expenses/create_expense_page.dart';
+import 'package:ez_expense/providers/expense_template_provider.dart';
+import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class ViewExpenseTemplateBottomsheet extends StatelessWidget {
+  const ViewExpenseTemplateBottomsheet({super.key});
+
+  void _onCreateTemplatesPressed(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => CreateExpensePage(isCreatingTemplate: true),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<ExpenseTemplateProvider>(
+      builder: (context, expenseTemplateProvider, child) => BottomSheet(
+        enableDrag: false,
+        backgroundColor: KColors.cardLight,
+        onClosing: () {},
+        builder: (context) {
+          return Padding(
+            padding: EdgeInsetsGeometry.symmetric(horizontal: 24, vertical: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  "Expense Templates",
+                  style: KTextStyles.regular22.copyWith(
+                    color: KColors.grayLightText,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: KPagePaddings.columnSpacing),
+                Spacer(),
+                TranslucentOutlinedButton(
+                  label: Text("Create Templates", style: KTextStyles.regular22),
+                  icon: Icon(
+                    Icons.dashboard_customize_rounded,
+                    size: KTextStyles.regular22.fontSize,
+                  ),
+                  onPressed: () => _onCreateTemplatesPressed(context),
+                ),
+                SizedBox(height: KPagePaddings.columnGroupedSpacing),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
