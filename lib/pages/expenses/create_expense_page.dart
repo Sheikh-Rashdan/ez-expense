@@ -390,13 +390,6 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   @override
   Widget build(BuildContext context) {
-    final tempMerchantNames = [
-      "Hungry House",
-      "Taco House",
-      "Butterfly Cafe",
-      "Mandify",
-    ];
-
     final bool isCreatingExpense = _pageState == _PageState.createExpense;
     final bool isEditingExpense = _pageState == _PageState.editExpense;
     final bool isCreatingTemplate = _pageState == _PageState.createTemplate;
@@ -543,7 +536,6 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                           ],
                         ),
                         _MerchantAutocompleteField(
-                          tempMerchantNames: tempMerchantNames,
                           textEditingController: _merchantController,
                           focusNode: _merchantFocusNode,
                         ),
@@ -641,12 +633,10 @@ class _DescriptionTextbox extends StatelessWidget {
 
 class _MerchantAutocompleteField extends StatelessWidget {
   const _MerchantAutocompleteField({
-    required this.tempMerchantNames,
     required this.textEditingController,
     required this.focusNode,
   });
 
-  final List<String> tempMerchantNames;
   final TextEditingController textEditingController;
   final FocusNode focusNode;
 
@@ -655,6 +645,7 @@ class _MerchantAutocompleteField extends StatelessWidget {
     final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
       borderSide: BorderSide(color: KColors.grayLight, width: 1.5),
     );
+    Set<String> merchantNames = context.read<ExpenseProvider>().merchantNames;
 
     return Autocomplete<String>(
       textEditingController: textEditingController,
@@ -664,7 +655,7 @@ class _MerchantAutocompleteField extends StatelessWidget {
         if (lowerCaseText.isEmpty) {
           return const Iterable<String>.empty();
         }
-        return tempMerchantNames.where(
+        return merchantNames.where(
           (String name) => name.toLowerCase().contains(lowerCaseText),
         );
       },
