@@ -63,6 +63,7 @@ class ExpenseFilterProvider with ChangeNotifier {
       filterDateEnd,
       filterAmountStartValue,
       filterAmountEndValue,
+      _filterCategoryIdList.firstOrNull,
     ].any((value) => value != null);
   }
 
@@ -71,6 +72,7 @@ class ExpenseFilterProvider with ChangeNotifier {
     filterDateEnd = null;
     filterAmountStartController.text = "";
     filterAmountEndController.text = "";
+    _filterCategoryIdList.clear();
 
     notifyListeners();
   }
