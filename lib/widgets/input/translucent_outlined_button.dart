@@ -7,7 +7,7 @@ class TranslucentOutlinedButton extends StatelessWidget {
     required this.label,
     this.icon,
     this.color = KColors.purpleSecondary2,
-    this.onPressed,
+    required this.onPressed,
   });
 
   final Widget label;
