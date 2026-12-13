@@ -15,6 +15,7 @@ import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/category_dropdown_button.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
+import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
 import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
@@ -593,11 +594,6 @@ class _ActionCard extends StatelessWidget {
     final ExpenseFilterProvider expenseFilterProvider = context
         .watch<ExpenseFilterProvider>();
 
-    final OutlineInputBorder textFieldBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10),
-      borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
-    );
-
     final bool expensesSelected =
         expenseFilterProvider.selectedExpenseIdList.isNotEmpty;
     final bool allExpensesSelected =
@@ -619,26 +615,12 @@ class _ActionCard extends StatelessWidget {
         spacing: KPagePaddings.columnGroupedSpacing,
         children: [
           Row(
-            // crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: KPagePaddings.columnGroupedSpacing,
             children: [
               Flexible(
-                child: TextField(
-                  style: KTextStyles.regular16.copyWith(
-                    color: KColors.grayLightText,
-                  ),
-                  decoration: InputDecoration(
-                    enabledBorder: textFieldBorder,
-                    focusedBorder: textFieldBorder,
-                    prefixIcon: Icon(
-                      Icons.search_rounded,
-                      color: KColors.grayLightText,
-                    ),
-                    labelText: "Search",
-                    labelStyle: KTextStyles.regular16.copyWith(
-                      color: KColors.grayLightText,
-                    ),
-                  ),
+                child: NeutralTextField(
+                  labelText: "Search",
+                  prefixIconData: Icons.search_rounded,
                 ),
               ),
               IntrinsicHeight(
