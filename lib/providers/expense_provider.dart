@@ -9,12 +9,16 @@ import 'package:flutter/cupertino.dart';
 
 class ExpenseProvider with ChangeNotifier {
   final List<Expense> _expenseList = [];
+  Set<String> _merchantNames = {};
 
   List<Expense> get expenseList => _expenseList;
   bool get expensesExist => _expenseList.isNotEmpty;
 
+  Set<String> get merchantNames => _merchantNames;
+
   ExpenseProvider() {
     _loadExpenses();
+    _loadMerchantNames();
   }
 
   void _loadExpenses() {
@@ -297,5 +301,12 @@ class ExpenseProvider with ChangeNotifier {
     }
 
     return weekExpenseAmounts;
+  }
+
+  void _loadMerchantNames() {
+    _merchantNames = _expenseList
+        .map((expense) => expense.merchant)
+        .cast<String>()
+        .toSet();
   }
 }
