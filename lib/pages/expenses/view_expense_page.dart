@@ -12,6 +12,7 @@ import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/expense_month_year.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
+import 'package:ez_expense/widgets/input/category_dropdown_button.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
@@ -162,6 +163,11 @@ class _FilterBottomSheet extends StatelessWidget {
     context.read<ExpenseFilterProvider>().clearAllFilters();
   }
 
+  void _onFilterCategorySelect(BuildContext context, String? categoryId) {
+    if (categoryId == null) return;
+    context.read<ExpenseFilterProvider>().addCategoryToFilter(categoryId);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<ExpenseFilterProvider>(
@@ -208,6 +214,15 @@ class _FilterBottomSheet extends StatelessWidget {
                     Expanded(child: _FilterAmountTextField(isStart: true)),
                     Expanded(child: _FilterAmountTextField(isStart: false)),
                   ],
+                ),
+                SizedBox(height: KPagePaddings.columnSpacing),
+                _FilterTitleText(title: "Category"),
+                CategoryDropdownButton(
+                  categoryList: context.read<CategoryProvider>().categoryList,
+                  selectedCategoryId: null,
+                  filtering: true,
+                  onChanged: (categoryId) =>
+                      _onFilterCategorySelect(context, categoryId),
                 ),
                 Spacer(),
                 TranslucentOutlinedButton(
