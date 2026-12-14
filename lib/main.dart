@@ -148,6 +148,10 @@ class MainApp extends StatelessWidget {
           selectionColor: KColors.shadow,
         ),
       ),
+      builder: (context, child) {
+        // ignore: deprecated_member_use
+        return MaterialUiCompatibilityBridge(child: child!);
+      },
       home: AppShell(),
     );
   }
