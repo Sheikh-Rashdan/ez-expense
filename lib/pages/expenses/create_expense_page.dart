@@ -307,7 +307,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
           DefaultAnimatedSnackbar(
             text: "Template Deleted",
             iconData: Icons.check_rounded,
-            backgroundColor: KColors.yellowSecondary2,
+            backgroundColor: KColors.redPrimary2,
           ).show(context);
         },
       ),
@@ -456,6 +456,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final IconData? secondaryButtonIconData;
     final Color primaryColor;
     final Color primaryColorDark;
+    final Color? secondaryColor;
     final VoidCallback primaryFunction;
     final VoidCallback? secondaryFunction;
 
@@ -468,6 +469,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         secondaryButtonIconData = Icons.reply_all_rounded;
         primaryColor = KColors.greenPrimary2;
         primaryColorDark = KColors.greenPrimary3;
+        secondaryColor = KColors.yellowSecondary2;
         primaryFunction = _onAddExpensePressed;
         secondaryFunction =
             context.read<ExpenseTemplateProvider>().lastExpenseAvailable
@@ -482,6 +484,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         secondaryButtonIconData = Icons.bookmark_rounded;
         primaryColor = KColors.greenPrimary2;
         primaryColorDark = KColors.greenPrimary3;
+        secondaryColor = KColors.yellowSecondary2;
         primaryFunction = _onEditExpensePressed;
         secondaryFunction = _onSaveAsTemplatePressed;
         break;
@@ -493,6 +496,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         secondaryButtonIconData = null;
         primaryColor = KColors.purpleSecondary2;
         primaryColorDark = KColors.purpleSecondary3;
+        secondaryColor = null;
         primaryFunction = _onSaveTemplatePressed;
         secondaryFunction = null;
         break;
@@ -504,6 +508,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
         secondaryButtonIconData = Icons.delete_forever_rounded;
         primaryColor = KColors.purpleSecondary2;
         primaryColorDark = KColors.purpleSecondary3;
+        secondaryColor = KColors.redPrimary2;
         primaryFunction = _onEditTemplatePressed;
         secondaryFunction = _onDeleteTemplatePressed;
         break;
@@ -648,7 +653,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                       secondaryButtonIconData,
                       size: KTextStyles.regular22.fontSize,
                     ),
-                    color: KColors.yellowSecondary2,
+                    color: secondaryColor!,
                     onPressed: secondaryFunction,
                   ),
               ],
