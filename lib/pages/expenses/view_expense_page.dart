@@ -61,7 +61,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
           DefaultAnimatedSnackbar(
             text: "Expenses Deleted",
             iconData: Icons.check_rounded,
-            backgroundColor: KColors.greenPrimary2,
+            backgroundColor: KColors.redPrimary2,
           ).show(context);
         },
       ),
