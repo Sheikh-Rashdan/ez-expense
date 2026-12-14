@@ -2,10 +2,16 @@ import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 class ContentColumn extends StatelessWidget {
-  const ContentColumn({super.key, required this.children, this.controller});
+  const ContentColumn({
+    super.key,
+    required this.children,
+    this.controller,
+    this.spacing = KPagePaddings.columnSpacing,
+  });
 
   final List<Widget> children;
   final ScrollController? controller;
+  final double spacing;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +26,7 @@ class ContentColumn extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: KPagePaddings.columnSpacing,
+          spacing: spacing,
           children: children,
         ),
       ),
