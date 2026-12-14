@@ -2,12 +2,18 @@ import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/pages/categories/create_category_page.dart';
+import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
+import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class ViewCategoryPage extends StatefulWidget {
   const ViewCategoryPage({super.key});
@@ -68,6 +74,10 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
                     ),
                     textAlign: TextAlign.center,
                   ),
+                  _CategoryMasonryGrid(
+                    searchText: searchText,
+                    onTap: _onCategoryPressed,
+                  ),
                 ],
               ),
             ),
@@ -86,6 +96,100 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _CategoryMasonryGrid extends StatelessWidget {
+  const _CategoryMasonryGrid({required this._searchText, required this.onTap});
+
+  final String _searchText;
+  final ValueChanged<String> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<CategoryProvider>(
+      builder: (context, categoryProvider, child) {
+        final Iterable<Category> filteredCategoryList = categoryProvider
+            .getFilteredCategoryList(_searchText);
+
+        return ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: 400),
+          child: FadeShaderMask(
+            ratio: 0.025,
+            child: MasonryGridView.builder(
+              padding: EdgeInsets.symmetric(vertical: 10),
+              physics: BouncingScrollPhysics(),
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 6,
+              gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+              ),
+              itemCount: filteredCategoryList.length,
+              itemBuilder: (context, index) {
+                final Category category = filteredCategoryList.elementAt(index);
+                return GestureDetector(
+                  onTap: () => onTap(category.id),
+                  child: Container(
+                    padding: EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: category.color,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(color: category.color, offset: Offset(0, 4)),
+                        BoxShadow(color: KColors.depth, offset: Offset(0, 4)),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Icon(
+                          category.iconData,
+                          color: KColors.whiteText,
+                          size: 50,
+                          shadows: [
+                            BoxShadow(
+                              color: KColors.shadow,
+                              offset: Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 6),
+                        Text(
+                          category.name,
+                          style: KTextStyles.regular16.copyWith(
+                            color: KColors.whiteText,
+                            height: 1.2,
+                            shadows: [
+                              BoxShadow(
+                                color: KColors.shadow,
+                                offset: Offset(0, 1),
+                              ),
+                            ],
+                          ),
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 2,
+                        ),
+                        SizedBox(height: 2),
+                        if (category.spendingRatio != null)
+                          Text(
+                            formatCurrency(category.spendingRatio! * 3000),
+                            style: KTextStyles.medium12.copyWith(
+                              color: KColors.whiteText,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                          ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+      },
     );
   }
 }
