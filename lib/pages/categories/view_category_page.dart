@@ -33,6 +33,14 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
     ).push(MaterialPageRoute(builder: (context) => CreateCategoryPage()));
   }
 
+  void _onCategoryPressed(String categoryId) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => CreateCategoryPage(editingCategoryId: categoryId),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
