@@ -11,6 +11,7 @@ import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/field_update.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
+import 'package:ez_expense/widgets/display/default_animated_snackbar.dart';
 import 'package:ez_expense/widgets/input/confirmation_dialog.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
@@ -190,6 +191,11 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     );
 
     _clearFields();
+
+    DefaultAnimatedSnackbar(
+      text: "Expense Added",
+      iconData: Icons.check_rounded,
+    ).show(context);
   }
 
   void _onEditExpensePressed() {
