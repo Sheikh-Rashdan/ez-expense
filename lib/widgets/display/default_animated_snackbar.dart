@@ -1,0 +1,63 @@
+import 'package:animated_snack_bar/animated_snack_bar.dart';
+import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:material_ui/material_ui.dart';
+
+class DefaultAnimatedSnackbar {
+  DefaultAnimatedSnackbar({
+    required String text,
+    IconData? iconData,
+    Color backgroundColor = KColors.greenPrimary2,
+  }) {
+    _animatedSnackBar = AnimatedSnackBar(
+      builder: (context) {
+        return Container(
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          decoration: ShapeDecoration(
+            color: backgroundColor,
+            shape: StadiumBorder(),
+            shadows: [
+              BoxShadow(
+                blurRadius: 4,
+                offset: Offset(0, 2),
+                color: KColors.shadow,
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 6,
+            children: [
+              if (iconData != null) Icon(iconData, color: KColors.whiteText),
+              Flexible(
+                child: Text(
+                  text,
+                  style: KTextStyles.medium16.copyWith(
+                    color: KColors.whiteText,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+      mobileSnackBarPosition: MobileSnackBarPosition.bottom,
+      mobilePositionSettings: MobilePositionSettings(bottomOnAppearance: 30),
+      animationCurve: Curves.easeOutQuad,
+      animationDuration: 250.ms,
+      duration: 3.seconds,
+      snackBarStrategy: RemoveSnackBarStrategy(),
+    );
+  }
+
+  late AnimatedSnackBar _animatedSnackBar;
+
+  void show(BuildContext context) {
+    _animatedSnackBar.show(context);
+  }
+
+  void remove() {
+    _animatedSnackBar.remove();
+  }
+}
