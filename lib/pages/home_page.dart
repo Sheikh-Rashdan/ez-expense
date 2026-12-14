@@ -70,7 +70,7 @@ class HomePage extends StatelessWidget {
             spacing: KPagePaddings.columnSpacing,
             children: [
               Hero(
-                tag: KHeroTags.addExpenseButton,
+                tag: KHeroTags.primaryCreateEditButton,
                 child: PrimaryButton(
                   label: Text("Add Expense", style: KTextStyles.regular22),
                   icon: Icon(

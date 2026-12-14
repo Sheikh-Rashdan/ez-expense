@@ -624,7 +624,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
               spacing: KPagePaddings.columnGroupedSpacing,
               children: [
                 Hero(
-                  tag: KHeroTags.addExpenseButton,
+                  tag: KHeroTags.primaryCreateEditButton,
                   child: PrimaryButton(
                     label: Text(
                       primaryButtonText,

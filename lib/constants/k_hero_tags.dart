@@ -1,3 +1,3 @@
 class KHeroTags {
-  static const String addExpenseButton = "ADD_EXPENSE";
+  static const String primaryCreateEditButton = "PRIMARY_CREATE_EDIT_BUTTON";
 }
