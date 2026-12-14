@@ -21,7 +21,7 @@ import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:ez_expense/widgets/input/confirmation_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';

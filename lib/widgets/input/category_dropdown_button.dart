@@ -3,7 +3,7 @@ import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CategoryDropdownButton extends StatelessWidget {
   const CategoryDropdownButton({

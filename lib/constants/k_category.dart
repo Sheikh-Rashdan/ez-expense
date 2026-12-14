@@ -1,5 +1,5 @@
 import 'package:ez_expense/models/category.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class KCategory {
   static const String defaultName = "No Category";

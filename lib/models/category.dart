@@ -1,6 +1,6 @@
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/utilities/time.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 class Category {

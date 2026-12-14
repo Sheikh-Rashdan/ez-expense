@@ -1,5 +1,5 @@
 import 'package:ez_expense/constants/k_page_paddings.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 class ContentColumn extends StatelessWidget {
   const ContentColumn({super.key, required this.children, this.controller});

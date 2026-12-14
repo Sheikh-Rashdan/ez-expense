@@ -1,7 +1,7 @@
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/utilities/time.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ExpenseFilterProvider with ChangeNotifier {
   final ExpenseProvider expenseProvider;
