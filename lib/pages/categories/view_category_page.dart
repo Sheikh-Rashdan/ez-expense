@@ -14,10 +14,14 @@ class ViewCategoryPage extends StatefulWidget {
 }
 
 class _ViewCategoryPageState extends State<ViewCategoryPage> {
+  final TextEditingController _searchController = TextEditingController();
+
+  String get searchText => _searchController.text.toLowerCase();
 
   @override
   void dispose() {
     super.dispose();
+    _searchController.dispose();
   }
 
   @override
