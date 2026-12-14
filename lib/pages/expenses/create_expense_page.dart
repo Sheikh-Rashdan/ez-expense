@@ -301,7 +301,14 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
           context.read<ExpenseTemplateProvider>().deleteExpenseTemplateById(
             widget.editingTemplateId!,
           );
+
           Navigator.of(context).pop();
+
+          DefaultAnimatedSnackbar(
+            text: "Template Deleted",
+            iconData: Icons.check_rounded,
+            backgroundColor: KColors.yellowSecondary2,
+          ).show(context);
         },
       ),
     );
