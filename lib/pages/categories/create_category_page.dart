@@ -113,7 +113,35 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
   }
 
   void _onEditCategoryPressed() {
-    // TODO: implement editing category
+    final String categoryName = _nameController.text.trim();
+    final int colorIndex = _categoryColorIndex;
+    final int iconIndex = _categoryIconIndex;
+    final bool spendingRatioSet = _categorySpendingRatioSet;
+    final double? spendingRatio = _categorySpendingRatioSet
+        ? _categorySpendingRatio // TODO: replace constant
+        : null;
+
+    if (categoryName.isEmpty) {
+      _onNameInputChanged(categoryName);
+      return;
+    }
+
+    context.read<CategoryProvider>().editCategoryById(
+      widget.editingCategoryId!,
+      name: categoryName,
+      spendingRatioSet: spendingRatioSet,
+      spendingRatio: spendingRatio,
+      colorIndex: colorIndex,
+      iconIndex: iconIndex,
+    );
+
+    Navigator.of(context).pop();
+
+    DefaultAnimatedSnackbar(
+      text: "Category Edited",
+      iconData: Icons.check_rounded,
+      backgroundColor: KColors.purpleSecondary2,
+    ).show(context);
   }
 
   void _onDeleteCategoryPressed() {
