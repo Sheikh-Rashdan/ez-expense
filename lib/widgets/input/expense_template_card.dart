@@ -100,7 +100,7 @@ class _ExpenseTemplateChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
+    final CategoryProvider categoryProvider = context.watch<CategoryProvider>();
     final String? categoryId = expenseTemplate.expenseUpdate.categoryId.value;
     final Color categoryColor = categoryId != null
         ? categoryProvider.getCategoryById(categoryId)?.color ??
