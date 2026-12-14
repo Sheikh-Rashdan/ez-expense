@@ -94,6 +94,8 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
 
   void _onEditCategoryPressed() {}
 
+  void _onDeleteCategoryPressed() {}
+
   void _onCategorySpendingRatioCheckboxPressed() {
     setState(() {
       _categorySpendingRatioSet = !_categorySpendingRatioSet;
@@ -131,23 +133,34 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isEditing = _pageState == _PageState.edit;
+
     String appBarText;
     String primaryButtonText;
+    String? secondaryButtonText;
     IconData primaryButtonIconData;
+    IconData? secondaryButtonIconData;
     final VoidCallback primaryFunction;
+    final VoidCallback? secondaryFunction;
 
     switch (_pageState) {
       case _PageState.create:
         appBarText = "Create Category";
         primaryButtonText = "Create Category";
+        secondaryButtonText = null;
         primaryButtonIconData = Icons.add_circle_rounded;
+        secondaryButtonIconData = null;
         primaryFunction = _onAddCategoryPressed;
+        secondaryFunction = null;
         break;
       case _PageState.edit:
         appBarText = "Edit Category";
         primaryButtonText = "Edit Category";
+        secondaryButtonText = "Delete Category";
         primaryButtonIconData = Icons.edit_rounded;
+        secondaryButtonIconData = Icons.delete_forever_rounded;
         primaryFunction = _onEditCategoryPressed;
+        secondaryFunction = _onDeleteCategoryPressed;
         break;
     }
 
@@ -199,17 +212,39 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
               activeColor: KCategory.colors[_categoryColorIndex],
               onPressed: _onCategoryIconGridPressed,
             ),
-            Hero(
-              tag: KHeroTags.primaryCreateEditButton,
-              child: PrimaryButton(
-                label: Text(primaryButtonText, style: KTextStyles.regular22),
-                icon: Icon(
-                  primaryButtonIconData,
-                  size: KTextStyles.regular22.fontSize,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KPagePaddings.columnGroupedSpacing,
+              children: [
+                Hero(
+                  tag: KHeroTags.primaryCreateEditButton,
+                  child: PrimaryButton(
+                    label: Text(
+                      primaryButtonText,
+                      style: KTextStyles.regular22,
+                    ),
+                    icon: Icon(
+                      primaryButtonIconData,
+                      size: KTextStyles.regular22.fontSize,
+                    ),
+                    onPressed: primaryFunction,
+                    color: KColors.purpleSecondary2,
+                  ),
                 ),
-                onPressed: primaryFunction,
-                color: KColors.purpleSecondary2,
-              ),
+                if (isEditing)
+                  PrimaryButton(
+                    label: Text(
+                      secondaryButtonText!,
+                      style: KTextStyles.regular22,
+                    ),
+                    icon: Icon(
+                      secondaryButtonIconData,
+                      size: KTextStyles.regular22.fontSize,
+                    ),
+                    onPressed: secondaryFunction,
+                    color: KColors.yellowSecondary2,
+                  ),
+              ],
             ),
           ],
         ),
