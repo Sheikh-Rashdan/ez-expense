@@ -18,6 +18,7 @@ import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
+import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
@@ -110,25 +111,22 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
               horizontal: KPagePaddings.horizontalMargin,
               vertical: KPagePaddings.columnSpacing,
             ),
-            child: SingleChildScrollView(
-              clipBehavior: Clip.none,
-              physics: BouncingScrollPhysics(),
-              child: Column(
-                children: [
-                  _ActionCard(
-                    expenseGroups: expenseGroups,
-                    onExpenseFilterPressed: _onExpenseFilterPressed,
-                    onExpenseDeletePressed: _onExpenseDeletePressed,
-                    onExpenseEditPressed: _onExpenseEditPressed,
-                    onExpenseSelectAllPressed: _onExpenseSelectAllPressed,
-                    onExpenseDeselectPressed: _onExpenseDeselectPressed,
-                  ),
-                  _ExpenseViewColumn(
-                    onExpensePressed: _onExpensePressed,
-                    expenseGroups: expenseGroups,
-                  ),
-                ],
-              ),
+            child: ContentColumn(
+              spacing: 6,
+              children: [
+                _ActionCard(
+                  expenseGroups: expenseGroups,
+                  onExpenseFilterPressed: _onExpenseFilterPressed,
+                  onExpenseDeletePressed: _onExpenseDeletePressed,
+                  onExpenseEditPressed: _onExpenseEditPressed,
+                  onExpenseSelectAllPressed: _onExpenseSelectAllPressed,
+                  onExpenseDeselectPressed: _onExpenseDeselectPressed,
+                ),
+                _ExpenseViewColumn(
+                  onExpensePressed: _onExpensePressed,
+                  expenseGroups: expenseGroups,
+                ),
+              ],
             ),
           ),
         );
