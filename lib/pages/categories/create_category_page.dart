@@ -16,6 +16,8 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import 'package:text_autosize/text_autosize.dart';
 
+enum _PageState { create, edit }
+
 class CreateCategoryPage extends StatefulWidget {
   const CreateCategoryPage({super.key, this.isEditing = false});
 
@@ -35,6 +37,8 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
   int _categoryIconIndex = 0;
 
   bool _nameInputInvalid = false;
+
+  late final _PageState _pageState;
 
   @override
   void initState() {
@@ -78,6 +82,8 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     ).show(context);
   }
 
+  void _onEditCategoryPressed() {}
+
   void _onCategorySpendingRatioCheckboxPressed() {
     setState(() {
       _categorySpendingRatioSet = !_categorySpendingRatioSet;
@@ -115,10 +121,28 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
 
   @override
   Widget build(BuildContext context) {
+    String appBarText;
+    String primaryButtonText;
+    IconData primaryButtonIconData;
+    final VoidCallback primaryFunction;
+
+    switch (_pageState) {
+      case _PageState.create:
+        appBarText = "Create Category";
+        primaryButtonText = "Create Category";
+        primaryButtonIconData = Icons.add_circle_rounded;
+        primaryFunction = _onAddCategoryPage;
+        break;
+      case _PageState.edit:
+        appBarText = "Edit Category";
+        primaryButtonText = "Edit Category";
+        primaryButtonIconData = Icons.edit_rounded;
+        primaryFunction = _onEditCategoryPressed;
+        break;
+    }
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text("${widget.isEditing ? "Edit" : "Create"} Category"),
-      ),
+      appBar: AppBar(title: Text(appBarText)),
       body: Padding(
         padding: EdgeInsetsGeometry.symmetric(
           horizontal: KPagePaddings.horizontalMargin,
@@ -168,15 +192,12 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
             Hero(
               tag: KHeroTags.primaryCreateEditButton,
               child: PrimaryButton(
-                label: Text(
-                  "${widget.isEditing ? "Edit" : "Create"} Category",
-                  style: KTextStyles.regular22,
-                ),
+                label: Text(primaryButtonText, style: KTextStyles.regular22),
                 icon: Icon(
-                  Icons.add_circle_rounded,
+                  primaryButtonIconData,
                   size: KTextStyles.regular22.fontSize,
                 ),
-                onPressed: _onAddCategoryPage,
+                onPressed: primaryFunction,
                 color: KColors.purpleSecondary2,
               ),
             ),
