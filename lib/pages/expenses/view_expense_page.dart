@@ -381,38 +381,40 @@ class _ExpenseViewColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return VerticalListView(
-      height: MediaQuery.of(context).size.height * 0.64,
-      itemCount: expenseGroups.length,
-      itemBuilder: (context, index) {
-        final MapEntry<String, List<Expense>> expenseGroupEntry = expenseGroups
-            .entries
-            .elementAt(index);
-        final String expenseGroupKey = expenseGroupEntry.key;
-        final List<Expense> expenseGroupValue = expenseGroupEntry.value;
+    return FadeShaderMask(
+      ratio: 0.025,
+      child: VerticalListView(
+        height: MediaQuery.of(context).size.height * 0.64,
+        itemCount: expenseGroups.length,
+        itemBuilder: (context, index) {
+          final MapEntry<String, List<Expense>> expenseGroupEntry =
+              expenseGroups.entries.elementAt(index);
+          final String expenseGroupKey = expenseGroupEntry.key;
+          final List<Expense> expenseGroupValue = expenseGroupEntry.value;
 
-        final double maxMonthHeight = 250;
+          final double maxMonthHeight = 250;
 
-        return WhiteCard(
-          padding: EdgeInsets.only(top: 10, left: 10, right: 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _ExpenseMonthHeader(
-                expenseGroupKey: expenseGroupKey,
-                expenseGroupValue: expenseGroupValue,
-              ),
-              _ExpenseContainer(
-                maxMonthHeight: maxMonthHeight,
-                expenseGroupValue: expenseGroupValue,
-                onExpensePressed: onExpensePressed,
-              ),
-            ],
-          ),
-        );
-      },
-      separatorBuilder: (context, index) =>
-          SizedBox(height: KPagePaddings.columnSpacing),
+          return WhiteCard(
+            padding: EdgeInsets.only(top: 10, left: 10, right: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _ExpenseMonthHeader(
+                  expenseGroupKey: expenseGroupKey,
+                  expenseGroupValue: expenseGroupValue,
+                ),
+                _ExpenseContainer(
+                  maxMonthHeight: maxMonthHeight,
+                  expenseGroupValue: expenseGroupValue,
+                  onExpensePressed: onExpensePressed,
+                ),
+              ],
+            ),
+          );
+        },
+        separatorBuilder: (context, index) =>
+            SizedBox(height: KPagePaddings.columnSpacing),
+      ),
     );
   }
 }
