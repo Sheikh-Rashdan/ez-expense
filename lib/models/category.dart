@@ -9,6 +9,7 @@ class Category {
   int colorIndex;
   int iconIndex;
   double? spendingRatio;
+  bool isDeleted;
   DateTime createdAt;
   DateTime updatedAt;
 
@@ -21,6 +22,7 @@ class Category {
     required this.colorIndex,
     required this.iconIndex,
     this.spendingRatio,
+    this.isDeleted = false,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) : createdAt = createdAt ?? normalizeDateTime(DateTime.now()),
@@ -34,6 +36,7 @@ class Category {
       colorIndex: json["colorIndex"] as int,
       iconIndex: json["iconIndex"] as int,
       spendingRatio: (json["spendingRatio"] as num).toDouble(),
+      isDeleted: json["isDeleted"] as bool,
       createdAt: DateTime.parse(json["createdAt"] as String),
       updatedAt: DateTime.parse(json["updatedAt"] as String),
     );
@@ -46,6 +49,7 @@ class Category {
       "colorIndex": colorIndex,
       "iconIndex": iconIndex,
       "spendingRatio": spendingRatio,
+      "isDeleted": isDeleted,
       "createdAt": createdAt.toIso8601String(),
       "updatedAt": updatedAt.toIso8601String(),
     };
