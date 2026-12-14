@@ -238,6 +238,11 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     );
 
     Navigator.of(context).pop<bool>(true);
+
+    DefaultAnimatedSnackbar(
+      text: "Expense Edited",
+      iconData: Icons.check_rounded,
+    ).show(context);
   }
 
   void _onSaveTemplatePressed() {
