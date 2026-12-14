@@ -32,6 +32,8 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
   int _categoryColorIndex = 0;
   int _categoryIconIndex = 0;
 
+  bool _nameInputInvalid = false;
+
   @override
   void initState() {
     super.initState();
@@ -54,7 +56,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
         : null;
 
     if (categoryName.isEmpty) {
-      _nameFocusNode.requestFocus();
+      _onNameInputChanged(categoryName);
       return;
     }
 
@@ -91,6 +93,17 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     });
   }
 
+  void _onNameInputChanged(String categoryName) {
+    setState(() {
+      if (categoryName.isEmpty) {
+        _nameInputInvalid = true;
+        _nameFocusNode.requestFocus();
+      } else {
+        _nameInputInvalid = false;
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -112,6 +125,10 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
                     labelText: "Category Name",
                     controller: _nameController,
                     focusNode: _nameFocusNode,
+                    onChanged: _onNameInputChanged,
+                    errorText: _nameInputInvalid
+                        ? "Category name must be filled"
+                        : null,
                   ),
                   _CategorySpendingCard(
                     categorySpendingRatioSet: _categorySpendingRatioSet,
