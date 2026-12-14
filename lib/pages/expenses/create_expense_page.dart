@@ -189,7 +189,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
       _getCurrentFieldsAsExpenseUpdate(),
     );
 
-    Navigator.of(context).pop();
+    _clearFields();
   }
 
   void _onEditExpensePressed() {
