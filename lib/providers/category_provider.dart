@@ -67,4 +67,14 @@ class CategoryProvider with ChangeNotifier {
 
     notifyListeners();
   }
+
+  void deleteCategoryById(String id) {
+    final Category? category = getCategoryById(id);
+
+    if (category == null) return;
+
+    category.isDeleted = true;
+
+    notifyListeners();
+  }
 }
