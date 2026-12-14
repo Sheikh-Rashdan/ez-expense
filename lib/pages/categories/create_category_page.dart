@@ -8,6 +8,7 @@ import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/display/default_animated_snackbar.dart';
+import 'package:ez_expense/widgets/input/confirmation_dialog.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
@@ -145,7 +146,25 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
   }
 
   void _onDeleteCategoryPressed() {
-    // TODO: implement deleting category
+    showDialog(
+      context: context,
+      builder: (context) => ConfirmationDialog(
+        contentText: "Delete category?",
+        onConfirm: () {
+          context.read<CategoryProvider>().deleteCategoryById(
+            widget.editingCategoryId!,
+          );
+
+          Navigator.of(context).pop();
+
+          DefaultAnimatedSnackbar(
+            text: "Category Deleted",
+            iconData: Icons.check_rounded,
+            backgroundColor: KColors.redPrimary2,
+          ).show(context);
+        },
+      ),
+    );
   }
 
   void _onCategorySpendingRatioCheckboxPressed() {
