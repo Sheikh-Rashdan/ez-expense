@@ -40,4 +40,31 @@ class CategoryProvider with ChangeNotifier {
       orElse: () => null,
     );
   }
+
+  void editCategoryById(
+    String id, {
+    String? name,
+    bool? spendingRatioSet,
+    double? spendingRatio,
+    int? colorIndex,
+    int? iconIndex,
+  }) {
+    final Category? category = getCategoryById(id);
+
+    if (category == null) return;
+
+    category.name = name ?? category.name;
+    category.colorIndex = colorIndex ?? category.colorIndex;
+    category.iconIndex = iconIndex ?? category.iconIndex;
+
+    if (spendingRatioSet != null) {
+      if (spendingRatioSet) {
+        category.spendingRatio = spendingRatio ?? category.spendingRatio;
+      } else {
+        category.spendingRatio = null;
+      }
+    }
+
+    notifyListeners();
+  }
 }
