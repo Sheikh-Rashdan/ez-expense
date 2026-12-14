@@ -88,7 +88,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     final int colorIndex = _categoryColorIndex;
     final int iconIndex = _categoryIconIndex;
     final double? spendingRatio = _categorySpendingRatioSet
-        ? _categorySpendingRatio // TODO: replace constant
+        ? _categorySpendingRatio
         : null;
 
     if (categoryName.isEmpty) {
@@ -118,7 +118,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     final int iconIndex = _categoryIconIndex;
     final bool spendingRatioSet = _categorySpendingRatioSet;
     final double? spendingRatio = _categorySpendingRatioSet
-        ? _categorySpendingRatio // TODO: replace constant
+        ? _categorySpendingRatio
         : null;
 
     if (categoryName.isEmpty) {
@@ -294,7 +294,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
                       size: KTextStyles.regular22.fontSize,
                     ),
                     onPressed: secondaryFunction,
-                    color: KColors.yellowSecondary2,
+                    color: KColors.redPrimary2,
                   ),
               ],
             ),
