@@ -3,6 +3,7 @@ import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
@@ -46,6 +47,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     _nameFocusNode = FocusNode();
 
     _setPageState();
+    _setFieldsForPageState();
   }
 
   @override
@@ -61,6 +63,24 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     } else {
       _pageState = _PageState.create;
     }
+  }
+
+  void _setFieldsForPageState() {
+    if (_pageState != _PageState.edit) return;
+
+    final Category? category = context.read<CategoryProvider>().getCategoryById(
+      widget.editingCategoryId!,
+    );
+
+    if (category == null) return;
+
+    setState(() {
+      _nameController.text = category.name;
+      _categorySpendingRatioSet = category.spendingRatio != null;
+      _categorySpendingRatio = category.spendingRatio ?? 0;
+      _categoryColorIndex = category.colorIndex;
+      _categoryIconIndex = category.iconIndex;
+    });
   }
 
   void _onAddCategoryPressed() {
