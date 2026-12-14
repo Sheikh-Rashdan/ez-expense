@@ -284,6 +284,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     );
 
     Navigator.of(context).pop();
+
+    DefaultAnimatedSnackbar(
+      text: "Template Edited",
+      iconData: Icons.check_rounded,
+      backgroundColor: KColors.purpleSecondary2,
+    ).show(context);
   }
 
   void _onDeleteTemplatePressed() {
