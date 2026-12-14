@@ -78,4 +78,10 @@ class CategoryProvider with ChangeNotifier {
 
     notifyListeners();
   }
+
+  Iterable<Category> getFilteredCategoryList(String searchText) {
+    return categoryList.where(
+      (category) => category.name.toLowerCase().contains(searchText),
+    );
+  }
 }
