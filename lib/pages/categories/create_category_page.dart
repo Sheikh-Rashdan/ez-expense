@@ -336,6 +336,7 @@ class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
                                             Icons.check_rounded,
                                             size:
                                                 KTextStyles.regular36.fontSize,
+                                            color: KColors.whiteText,
                                           ).animate().fadeIn(
                                             duration: 300.ms,
                                             curve: Curves.easeOut,
