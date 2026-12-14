@@ -60,4 +60,5 @@ class KColors {
 
   static const Color shadow = Color(0x40000000);
   static const Color highlight = Color(0x40FFFFFF);
+  static const Color depth = Color(0x26000000);
 }
