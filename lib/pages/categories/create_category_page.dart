@@ -53,7 +53,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     super.dispose();
   }
 
-  void _onAddCategoryPage() {
+  void _onAddCategoryPressed() {
     final String categoryName = _nameController.text.trim();
     final int colorIndex = _categoryColorIndex;
     final int iconIndex = _categoryIconIndex;
@@ -131,7 +131,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
         appBarText = "Create Category";
         primaryButtonText = "Create Category";
         primaryButtonIconData = Icons.add_circle_rounded;
-        primaryFunction = _onAddCategoryPage;
+        primaryFunction = _onAddCategoryPressed;
         break;
       case _PageState.edit:
         appBarText = "Edit Category";
