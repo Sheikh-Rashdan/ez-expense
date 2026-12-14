@@ -1,5 +1,6 @@
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/providers/category_provider.dart';
@@ -164,17 +165,20 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
               activeColor: KCategory.colors[_categoryColorIndex],
               onPressed: _onCategoryIconGridPressed,
             ),
-            PrimaryButton(
-              label: Text(
-                "${widget.isEditing ? "Edit" : "Create"} Category",
-                style: KTextStyles.regular22,
+            Hero(
+              tag: KHeroTags.primaryCreateEditButton,
+              child: PrimaryButton(
+                label: Text(
+                  "${widget.isEditing ? "Edit" : "Create"} Category",
+                  style: KTextStyles.regular22,
+                ),
+                icon: Icon(
+                  Icons.add_circle_rounded,
+                  size: KTextStyles.regular22.fontSize,
+                ),
+                onPressed: _onAddCategoryPage,
+                color: KColors.purpleSecondary2,
               ),
-              icon: Icon(
-                Icons.add_circle_rounded,
-                size: KTextStyles.regular22.fontSize,
-              ),
-              onPressed: _onAddCategoryPage,
-              color: KColors.purpleSecondary2,
             ),
           ],
         ),
