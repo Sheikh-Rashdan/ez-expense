@@ -19,9 +19,9 @@ import 'package:text_autosize/text_autosize.dart';
 enum _PageState { create, edit }
 
 class CreateCategoryPage extends StatefulWidget {
-  const CreateCategoryPage({super.key, this.isEditing = false});
+  const CreateCategoryPage({super.key, this.editingCategoryId});
 
-  final bool isEditing;
+  final String? editingCategoryId;
 
   @override
   State<CreateCategoryPage> createState() => _CreateCategoryPageState();
