@@ -12,6 +12,7 @@ import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/expense_month_year.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
+import 'package:ez_expense/widgets/display/default_animated_snackbar.dart';
 import 'package:ez_expense/widgets/input/category_dropdown_button.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
@@ -54,7 +55,14 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
           context.read<ExpenseProvider>().deleteExpensesById(
             context.read<ExpenseFilterProvider>().selectedExpenseIdList,
           );
+
           _onExpenseDeselectPressed();
+
+          DefaultAnimatedSnackbar(
+            text: "Expenses Deleted",
+            iconData: Icons.check_rounded,
+            backgroundColor: KColors.greenPrimary2,
+          ).show(context);
         },
       ),
     );
