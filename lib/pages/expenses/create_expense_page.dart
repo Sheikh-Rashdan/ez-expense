@@ -147,7 +147,10 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     }
   }
 
-  void _setFieldsUsingExpenseUpdate(ExpenseUpdate expenseUpdate) {
+  void _setFieldsUsingExpenseUpdate(
+    ExpenseUpdate expenseUpdate, {
+    bool checkFields = true,
+  }) {
     _amountController.text = expenseUpdate.amount.value != null
         ? truncateDoubleIfIntegral(expenseUpdate.amount.value!).toString()
         : "";
@@ -156,7 +159,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _descriptionController.text = expenseUpdate.description.value ?? "";
     _selectedDate = expenseUpdate.createdAt.value;
 
-    _onAmountInputChanged(_amountController.text);
+    if (checkFields) _onAmountInputChanged(_amountController.text);
+  }
+
+  void _clearFields() {
+    _setFieldsUsingExpenseUpdate(ExpenseUpdate(), checkFields: false);
+    setState(() {});
   }
 
   void _onAddExpensePressed() {
