@@ -5,6 +5,7 @@ import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
+import 'package:ez_expense/widgets/display/default_animated_snackbar.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
@@ -66,7 +67,14 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
       iconIndex: iconIndex,
       spendingRatio: spendingGoal,
     );
+
     Navigator.of(context).pop<String>(categoryId);
+
+    DefaultAnimatedSnackbar(
+      text: "Category Created",
+      iconData: Icons.check_rounded,
+      backgroundColor: KColors.purpleSecondary2,
+    ).show(context);
   }
 
   void _onCategorySpendingRatioCheckboxPressed() {
