@@ -1,0 +1,58 @@
+import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_page_paddings.dart';
+import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/widgets/container/white_card.dart';
+import 'package:ez_expense/widgets/input/neutral_text_field.dart';
+import 'package:ez_expense/widgets/layout/content_column.dart';
+import 'package:material_ui/material_ui.dart';
+
+class ViewCategoryPage extends StatefulWidget {
+  const ViewCategoryPage({super.key});
+
+  @override
+  State<ViewCategoryPage> createState() => _ViewCategoryPageState();
+}
+
+class _ViewCategoryPageState extends State<ViewCategoryPage> {
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Your Categories")),
+      body: Padding(
+        padding: EdgeInsetsGeometry.symmetric(
+          horizontal: KPagePaddings.horizontalMargin,
+          vertical: KPagePaddings.columnSpacing,
+        ),
+        child: ContentColumn(
+          children: [
+            WhiteCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  NeutralTextField(
+                    labelText: "Search",
+                    prefixIconData: Icons.search_rounded,
+                  ),
+                  SizedBox(height: KPagePaddings.columnGroupedSpacing),
+                  Text(
+                    "Tap a category below to edit it",
+                    style: KTextStyles.regular16.copyWith(
+                      color: KColors.grayLightText,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
