@@ -44,6 +44,8 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
   void initState() {
     super.initState();
     _nameFocusNode = FocusNode();
+
+    _setPageState();
   }
 
   @override
@@ -51,6 +53,14 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     _nameController.dispose();
     _nameFocusNode.dispose();
     super.dispose();
+  }
+
+  void _setPageState() {
+    if (widget.editingCategoryId != null) {
+      _pageState = _PageState.edit;
+    } else {
+      _pageState = _PageState.create;
+    }
   }
 
   void _onAddCategoryPressed() {
