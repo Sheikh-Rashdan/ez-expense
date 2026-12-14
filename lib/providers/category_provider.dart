@@ -5,7 +5,8 @@ import 'package:material_ui/material_ui.dart';
 class CategoryProvider with ChangeNotifier {
   static final List<Category> _categoryList = [];
 
-  List<Category> get categoryList => _categoryList;
+  List<Category> get categoryList =>
+      _categoryList.where((category) => !category.isDeleted).toList();
 
   CategoryProvider() {
     _loadCategories();
