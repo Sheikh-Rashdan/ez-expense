@@ -44,7 +44,11 @@ class OutlinedLabelledColumn extends StatelessWidget {
                 children: [
                   Text(label, style: KTextStyles.regular22),
                   if (iconData != null)
-                    Icon(iconData, size: KTextStyles.regular28.fontSize),
+                    Icon(
+                      iconData,
+                      size: KTextStyles.regular28.fontSize,
+                      color: KColors.whiteText,
+                    ),
                   Spacer(),
                   if (onTap != null)
                     Container(
@@ -56,7 +60,10 @@ class OutlinedLabelledColumn extends StatelessWidget {
                         horizontal: 6,
                         vertical: 2,
                       ),
-                      child: Icon(Icons.chevron_right_rounded),
+                      child: Icon(
+                        Icons.chevron_right_rounded,
+                        color: KColors.whiteText,
+                      ),
                     ),
                 ],
               ),
