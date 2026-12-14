@@ -112,9 +112,13 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     ).show(context);
   }
 
-  void _onEditCategoryPressed() {}
+  void _onEditCategoryPressed() {
+    // TODO: implement editing category
+  }
 
-  void _onDeleteCategoryPressed() {}
+  void _onDeleteCategoryPressed() {
+    // TODO: implement deleting category
+  }
 
   void _onCategorySpendingRatioCheckboxPressed() {
     setState(() {
