@@ -843,6 +843,9 @@ class _ActionCardButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Tooltip(
       richMessage: WidgetSpan(child: Text(tooltipText)),
+      triggerMode: enabled
+          ? TooltipTriggerMode.longPress
+          : TooltipTriggerMode.tap,
       child: IconButton.filled(
         onPressed: enabled ? onPressed : null,
         style: FilledButton.styleFrom(
