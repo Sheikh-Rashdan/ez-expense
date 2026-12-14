@@ -1,8 +1,11 @@
 import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/pages/categories/create_category_page.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
+import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,6 +25,12 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
   void dispose() {
     super.dispose();
     _searchController.dispose();
+  }
+
+  void _onCreateCategoryPressed() {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => CreateCategoryPage()));
   }
 
   @override
@@ -52,6 +61,18 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
                     textAlign: TextAlign.center,
                   ),
                 ],
+              ),
+            ),
+            Hero(
+              tag: KHeroTags.primaryCreateEditButton,
+              child: PrimaryButton(
+                label: Text("Create Category", style: KTextStyles.regular22),
+                icon: Icon(
+                  Icons.add_circle_rounded,
+                  size: KTextStyles.regular22.fontSize,
+                ),
+                onPressed: _onCreateCategoryPressed,
+                color: KColors.purpleSecondary2,
               ),
             ),
           ],
