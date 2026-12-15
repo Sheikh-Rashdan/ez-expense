@@ -62,6 +62,8 @@ class KCategory {
     Category(name: "Food", colorIndex: 0, iconIndex: 0),
     Category(name: "Travel", colorIndex: 2, iconIndex: 4),
     Category(name: "Groceries", colorIndex: 5, iconIndex: 2),
-    Category(name: "Fun", colorIndex: 14, iconIndex: 12),
+    Category(name: "Fun", colorIndex: 13, iconIndex: 9),
+    Category(name: "Work", colorIndex: 7, iconIndex: 6),
+    Category(name: "Sports", colorIndex: 6, iconIndex: 10),
   ];
 }
