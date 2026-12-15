@@ -4,8 +4,10 @@ import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/pages/categories/view_category_page.dart';
 import 'package:ez_expense/pages/expenses/view_expense_page.dart';
 import 'package:ez_expense/pages/home_page.dart';
+import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:provider/provider.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key});
@@ -110,6 +112,8 @@ class _NavigationDrawerFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
+
     return FutureBuilder<PackageInfo>(
       future: PackageInfo.fromPlatform(),
       builder: (context, snapshot) {
@@ -117,6 +121,39 @@ class _NavigationDrawerFooter extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
+              Row(
+                spacing: 4,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    settingsProvider.isDarkMode
+                        ? Icons.dark_mode_rounded
+                        : Icons.light_mode_rounded,
+                    color: context.kColors.grayText,
+                  ),
+                  SwitchTheme(
+                    data: Theme.of(context).switchTheme.copyWith(
+                      thumbColor: WidgetStateColor.resolveWith((states) {
+                        if (states.contains(WidgetState.selected)) {
+                          return KColors.whiteText;
+                        }
+                        return context.kColors.grayText;
+                      }),
+                      trackColor: WidgetStateColor.resolveWith((states) {
+                        if (states.contains(WidgetState.selected)) {
+                          return KColors.greenPrimary2;
+                        }
+                        return context.kColors.gray;
+                      }),
+                    ),
+                    child: Switch(
+                      value: settingsProvider.isDarkMode,
+                      onChanged: (_) => settingsProvider.toggleDarkMode(),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 10),
               if (snapshot.hasData)
                 Text(
                   "EzExpense v.${snapshot.data!.version}",
