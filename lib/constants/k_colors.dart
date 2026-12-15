@@ -1,5 +1,65 @@
 import 'package:material_ui/material_ui.dart';
 
+@immutable
+class KThemeColors extends ThemeExtension<KThemeColors> {
+  final Color scaffold;
+  final Color card;
+  final Color gray;
+  final Color grayText;
+
+  const KThemeColors({
+    required this.scaffold,
+    required this.card,
+    required this.gray,
+    required this.grayText,
+  });
+
+  static const light = KThemeColors(
+    scaffold: KColors.scaffoldLight,
+    card: KColors.cardLight,
+    gray: KColors.grayLight,
+    grayText: KColors.grayTextLight,
+  );
+
+  static const dark = KThemeColors(
+    scaffold: KColors.scaffoldDark,
+    card: KColors.cardDark,
+    gray: KColors.grayDark,
+    grayText: KColors.grayTextDark,
+  );
+
+  @override
+  KThemeColors copyWith({
+    Color? scaffold,
+    Color? card,
+    Color? gray,
+    Color? grayText,
+  }) {
+    return KThemeColors(
+      scaffold: scaffold ?? this.scaffold,
+      card: card ?? this.card,
+      gray: gray ?? this.gray,
+      grayText: grayText ?? this.grayText,
+    );
+  }
+
+  @override
+  KThemeColors lerp(ThemeExtension<KThemeColors>? other, double t) {
+    if (other is! KThemeColors) return this;
+    return KThemeColors(
+      scaffold: Color.lerp(scaffold, other.scaffold, t)!,
+      card: Color.lerp(card, other.card, t)!,
+      gray: Color.lerp(gray, other.gray, t)!,
+      grayText: Color.lerp(grayText, other.grayText, t)!,
+    );
+  }
+}
+
+// Shorthand: context.kColors.scaffold
+extension KThemeContext on BuildContext {
+  KThemeColors get kColors => Theme.of(this).extension<KThemeColors>()!;
+}
+
 class KColors {
   static const Color seedColor = Color(0xFF00FF00);
 
