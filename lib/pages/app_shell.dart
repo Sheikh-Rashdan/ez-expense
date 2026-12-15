@@ -12,6 +12,7 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: NavigationDrawer(
+        backgroundColor: KColors.cardLight,
         header: _NavigationDrawerHeader(),
         footer: _NavigationDrawerFooter(),
         // MARK: temp destinations
