@@ -22,7 +22,7 @@ class ExpenseTemplateCard extends StatelessWidget {
   void _onCreateTemplatesPressed(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (context) => CreateExpensePage(isCreatingTemplate: true),
+        builder: (context) => InputExpensePage(isCreatingTemplate: true),
       ),
     );
   }

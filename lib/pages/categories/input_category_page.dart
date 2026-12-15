@@ -20,16 +20,16 @@ import 'package:text_autosize/text_autosize.dart';
 
 enum _PageState { create, edit }
 
-class CreateCategoryPage extends StatefulWidget {
-  const CreateCategoryPage({super.key, this.editingCategoryId});
+class InputCategoryPage extends StatefulWidget {
+  const InputCategoryPage({super.key, this.editingCategoryId});
 
   final String? editingCategoryId;
 
   @override
-  State<CreateCategoryPage> createState() => _CreateCategoryPageState();
+  State<InputCategoryPage> createState() => _InputCategoryPageState();
 }
 
-class _CreateCategoryPageState extends State<CreateCategoryPage> {
+class _InputCategoryPageState extends State<InputCategoryPage> {
   final TextEditingController _nameController = TextEditingController();
   late FocusNode _nameFocusNode;
 

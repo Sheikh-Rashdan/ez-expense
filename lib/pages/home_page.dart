@@ -32,7 +32,7 @@ class HomePage extends StatelessWidget {
   void _onAddExpensePressed(BuildContext context) {
     Navigator.of(
       context,
-    ).push(MaterialPageRoute(builder: (context) => CreateExpensePage()));
+    ).push(MaterialPageRoute(builder: (context) => InputExpensePage()));
   }
 
   void _onRecentExpensesArrowPressed(BuildContext context) {
@@ -47,9 +47,8 @@ class HomePage extends StatelessWidget {
   ) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (context) => CreateExpensePage(
-          createExpenseFromExpenseTemplate: expenseTemplate,
-        ),
+        builder: (context) =>
+            InputExpensePage(createExpenseFromExpenseTemplate: expenseTemplate),
       ),
     );
   }

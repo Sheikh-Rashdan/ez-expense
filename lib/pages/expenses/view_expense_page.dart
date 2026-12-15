@@ -73,7 +73,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
     final bool editComplete =
         await Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (context) => CreateExpensePage(
+            builder: (context) => InputExpensePage(
               editingExpenseIdList: context
                   .read<ExpenseFilterProvider>()
                   .selectedExpenseIdList,

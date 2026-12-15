@@ -27,8 +27,8 @@ import 'package:provider/provider.dart';
 
 enum _PageState { createExpense, editExpense, createTemplate, editTemplate }
 
-class CreateExpensePage extends StatefulWidget {
-  const CreateExpensePage({
+class InputExpensePage extends StatefulWidget {
+  const InputExpensePage({
     super.key,
     this.editingExpenseIdList, // for _pageState.editExpense
     this.isCreatingTemplate = false, // for _pageState.createTemplate
@@ -44,10 +44,10 @@ class CreateExpensePage extends StatefulWidget {
   final ExpenseTemplate? createExpenseFromExpenseTemplate;
 
   @override
-  State<CreateExpensePage> createState() => _CreateExpensePageState();
+  State<InputExpensePage> createState() => _InputExpensePageState();
 }
 
-class _CreateExpensePageState extends State<CreateExpensePage> {
+class _InputExpensePageState extends State<InputExpensePage> {
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _merchantController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
@@ -317,7 +317,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   void _onSaveAsTemplatePressed() {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (context) => CreateExpensePage(
+        builder: (context) => InputExpensePage(
           isCreatingTemplate: true,
           createTemplateFromExpenseUpdate: _getCurrentFieldsAsExpenseUpdate(),
         ),
@@ -353,7 +353,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
 
   void _onCategoryPlusPressed() async {
     String? newCategoryId = await Navigator.of(context).push<String?>(
-      MaterialPageRoute(builder: (context) => CreateCategoryPage()),
+      MaterialPageRoute(builder: (context) => InputCategoryPage()),
     );
 
     if (newCategoryId == null) return;

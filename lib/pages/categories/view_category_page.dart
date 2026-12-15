@@ -38,13 +38,13 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
   void _onCreateCategoryPressed() {
     Navigator.of(
       context,
-    ).push(MaterialPageRoute(builder: (context) => CreateCategoryPage()));
+    ).push(MaterialPageRoute(builder: (context) => InputCategoryPage()));
   }
 
   void _onCategoryPressed(String categoryId) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (context) => CreateCategoryPage(editingCategoryId: categoryId),
+        builder: (context) => InputCategoryPage(editingCategoryId: categoryId),
       ),
     );
   }

@@ -22,7 +22,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
   void _onCreateTemplatesPressed(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (context) => CreateExpensePage(isCreatingTemplate: true),
+        builder: (context) => InputExpensePage(isCreatingTemplate: true),
       ),
     );
   }
@@ -31,7 +31,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) =>
-            CreateExpensePage(editingTemplateId: expenseTemplateId),
+            InputExpensePage(editingTemplateId: expenseTemplateId),
       ),
     );
   }
