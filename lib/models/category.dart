@@ -54,4 +54,14 @@ class Category {
       "updatedAt": updatedAt.toIso8601String(),
     };
   }
+
+  Map<String, dynamic> toUpdateJson() {
+    return {
+      "name": name,
+      "colorIndex": colorIndex,
+      "iconIndex": iconIndex,
+      "spendingRatio": spendingRatio,
+      "updatedAt": updatedAt.toIso8601String(),
+    };
+  }
 }
