@@ -9,4 +9,9 @@ class CategoryDatabaseHelper {
     final Database db = await DatabaseManager.instance.database;
     await db.insert(_tableName, category.toJson());
   }
+
+  static Future<Iterable<Category>> loadCategories() async {
+    final Database db = await DatabaseManager.instance.database;
+    return (await db.query(_tableName)).map((json) => Category.fromJson(json));
+  }
 }
