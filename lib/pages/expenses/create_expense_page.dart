@@ -395,21 +395,16 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     setState(() {});
   }
 
-  void _onTemplateNameInputChanged(String templateName) {
+  bool _verifyTemplateNameInput(String templateName) {
     templateName = templateName.trim();
-    final bool previousValue = _templateNameInputInvalid;
+    final bool inputInvalid = templateName.isEmpty;
 
-    if (_templateNameInputInvalid) {
-      _templateNameInputInvalid = false;
-    }
-    if (templateName.isEmpty) {
-      _templateNameInputInvalid = true;
-      _templateNameFocusNode.requestFocus();
-    }
+    setState(() {
+      _templateNameInputInvalid = inputInvalid;
+      if (inputInvalid) _templateNameFocusNode.requestFocus();
+    });
 
-    if (_templateNameInputInvalid != previousValue) {
-      setState(() {});
-    }
+    return inputInvalid;
   }
 
   bool _verifyAmountInput(String amountText) {
@@ -535,7 +530,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                       errorText: _templateNameInputInvalid
                           ? "Template Name must be filled"
                           : null,
-                      onChanged: _onTemplateNameInputChanged,
+                      onChanged: _verifyTemplateNameInput,
                     ),
                   Container(
                     decoration: BoxDecoration(
