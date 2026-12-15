@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
@@ -183,6 +185,33 @@ class _CategoryMasonryGrid extends StatefulWidget {
 }
 
 class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
+  static const double edgeZone = 80;
+  static const double maxSpeed = 18;
+
+  final ScrollController _gridScrollController = ScrollController();
+  final GlobalKey _gridKey = GlobalKey();
+
+  Timer? _autoScrollTimer;
+  double? _pointerY;
+
+  @override
+  void dispose() {
+    _autoScrollTimer?.cancel();
+    _gridScrollController.dispose();
+    super.dispose();
+  }
+
+  void _onDragUpdate(Offset globalPosition) {
+    _pointerY = globalPosition.dy;
+    _autoScrollTimer ??= Timer.periodic(16.ms, (_) => _tick());
+  }
+
+  void _onDragEnd() {
+    _pointerY = null;
+    _autoScrollTimer?.cancel();
+    _autoScrollTimer = null;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<CategoryProvider>(
@@ -202,6 +231,8 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
             ratio: 0.05,
             child: HeroHereSwitcher(
               child: MasonryGridView.builder(
+                key: _gridKey,
+                controller: _gridScrollController,
                 padding: EdgeInsets.fromLTRB(10, 10, 10, 20),
                 physics: BouncingScrollPhysics(),
                 mainAxisSpacing: 10,
@@ -260,6 +291,9 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
                         );
                       },
                     ),
+                    onDragUpdate: (detail) =>
+                        _onDragUpdate(detail.globalPosition),
+                    onDragEnd: (detail) => _onDragEnd(),
                   );
                 },
               ),
