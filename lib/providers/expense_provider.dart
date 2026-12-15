@@ -303,6 +303,17 @@ class ExpenseProvider with ChangeNotifier {
     return weekExpenseAmounts;
   }
 
+  double getMonthTotalExpense() {
+    final DateTime now = DateTime.now();
+    final DateTime thisMonth = DateTime(now.year, now.month);
+    final DateTime nextMonth = DateTime(
+      now.year + now.month ~/ 12,
+      now.month % 12 + 1,
+    );
+
+    return getExpenseListSum(getExpenseWithinDateRange(thisMonth, nextMonth));
+  }
+
   void _loadMerchantNames() {
     _merchantNames = _expenseList
         .map((expense) => expense.merchant)
