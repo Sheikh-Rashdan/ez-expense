@@ -198,7 +198,6 @@ class _NavigationDrawerHeader extends StatelessWidget {
       child: Column(
         spacing: KPagePaddings.columnGroupedSpacing,
         children: [
-          // TODO: open profile page
           GestureDetector(
             onTap: () {},
             child: Container(
