@@ -130,66 +130,80 @@ class _CategoryMasonryGrid extends StatelessWidget {
                 final Category category = filteredCategoryList.elementAt(index);
                 return GestureDetector(
                   onTap: () => onTap(category.id),
-                  child: Container(
-                    padding: EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: category.color,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(color: category.color, offset: Offset(0, 4)),
-                        BoxShadow(color: KColors.depth, offset: Offset(0, 4)),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Icon(
-                          category.iconData,
-                          color: KColors.whiteText,
-                          size: 50,
-                          shadows: [
-                            BoxShadow(
-                              color: KColors.shadow,
-                              offset: Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 6),
-                        Text(
-                          category.name,
-                          style: KTextStyles.regular16.copyWith(
-                            color: KColors.whiteText,
-                            height: 1.2,
-                            shadows: [
-                              BoxShadow(
-                                color: KColors.shadow,
-                                offset: Offset(0, 1),
-                              ),
-                            ],
-                          ),
-                          textAlign: TextAlign.center,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 2,
-                        ),
-                        SizedBox(height: 2),
-                        if (category.spendingRatio != null)
-                          Text(
-                            formatCurrency(category.spendingRatio! * 3000),
-                            style: KTextStyles.medium12.copyWith(
-                              color: KColors.whiteText,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                          ),
-                      ],
-                    ),
-                  ),
+                  child: _CategoryCard(category: category),
                 );
               },
             ),
           ),
         );
       },
+    );
+  }
+}
+
+class _CategoryCard extends StatelessWidget {
+  const _CategoryCard({required this.category});
+
+  final Category category;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: category.color,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(color: category.color, offset: Offset(0, 4)),
+          BoxShadow(color: KColors.depth, offset: Offset(0, 4)),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(
+            category.iconData,
+            color: KColors.whiteText,
+            size: 50,
+            shadows: [BoxShadow(color: KColors.shadow, offset: Offset(0, 3))],
+          ),
+          SizedBox(height: 6),
+          Text(
+            category.name,
+            style: TextStyle(
+              fontFamily: "Stack Sans Text",
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
+              color: KColors.whiteText,
+              decoration: TextDecoration.none,
+              decorationColor: Colors.transparent,
+              height: 1.2,
+              shadows: [BoxShadow(color: KColors.shadow, offset: Offset(0, 1))],
+            ),
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 2,
+          ),
+          SizedBox(height: 2),
+          if (category.spendingRatio != null)
+            Text(
+              formatCurrency(category.spendingRatio! * 3000),
+              style: TextStyle(
+                fontFamily: "Stack Sans Text",
+                fontSize: 12,
+                fontWeight: FontWeight.w400,
+                color: KColors.whiteText,
+                decoration: TextDecoration.none,
+                decorationColor: Colors.transparent,
+                shadows: [
+                  BoxShadow(color: KColors.shadow, offset: Offset(0, 1)),
+                ],
+              ),
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+            ),
+        ],
+      ),
     );
   }
 }
