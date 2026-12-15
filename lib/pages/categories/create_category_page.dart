@@ -289,6 +289,8 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
                         _onCategorySpendingRatioCheckboxPressed,
                     onCategorySpendingRatioSliderChange:
                         _onCategorySpendingRatioSliderChange,
+                    shakeTarget: _categorySpendingErrorAnimationTarget,
+                    resetAnimation: _resetCategorySpendingErrorAnimation,
                   ),
                 ],
               ),
@@ -355,12 +357,16 @@ class _CategorySpendingCard extends StatelessWidget {
     required this.categorySpendingRatio,
     required this.onCategorySpendingRatioCheckboxClick,
     required this.onCategorySpendingRatioSliderChange,
+    required this.shakeTarget,
+    required this.resetAnimation,
   });
 
   final bool categorySpendingRatioSet;
   final double categorySpendingRatio;
   final VoidCallback onCategorySpendingRatioCheckboxClick;
   final ValueChanged<double> onCategorySpendingRatioSliderChange;
+  final double shakeTarget;
+  final VoidCallback resetAnimation;
 
   @override
   Widget build(BuildContext context) {
@@ -378,82 +384,91 @@ class _CategorySpendingCard extends StatelessWidget {
         : KColors.orangePrimary1;
 
     return AnimatedContainer(
-      duration: 150.ms,
-      curve: Curves.easeOut,
-      padding: EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: primaryColor,
-        boxShadow: const [
-          BoxShadow(blurRadius: 8, offset: Offset(0, 2), color: KColors.shadow),
-        ],
-      ),
-      child: Column(
-        children: [
-          GestureDetector(
-            onTap: onCategorySpendingRatioCheckboxClick,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Checkbox(
-                  value: categorySpendingRatioSet,
-                  onChanged: (bool? _) =>
-                      onCategorySpendingRatioCheckboxClick(),
-                  activeColor: primaryColorLight,
-                  visualDensity: VisualDensity.compact,
-                ),
-                Text(
-                  "Set Category Spending Ratio",
-                  style: KTextStyles.regular16,
-                ),
-              ],
-            ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(
-                width: MediaQuery.of(context).size.width / 5,
-                child: AutoSizeText(
-                  // TODO: replace constant
-                  formatCurrency(categorySpendingRatio * 3000.round()),
-                  style: KTextStyles.regular22.copyWith(
-                    color: categorySpendingRatioSet
-                        ? KColors.whiteText
-                        : primaryColorDark,
-                  ),
-                  maxLines: 1,
-                  minFontSize: KTextStyles.regular12.fontSize ?? 12,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              SliderTheme(
-                data: Theme.of(context).sliderTheme.copyWith(
-                  thumbShape: categorySpendingRatioSet
-                      ? null
-                      : SliderComponentShape.noThumb,
-                  showValueIndicator: ShowValueIndicator.onDrag,
-                  activeTrackColor: primaryColorLight,
-                  valueIndicatorColor: primaryColorDark,
-                ),
-                child: Slider(
-                  value: categorySpendingRatio,
-                  label: "  ${(categorySpendingRatio * 100).toInt()}%  ",
-                  onChanged: categorySpendingRatioSet
-                      ? onCategorySpendingRatioSliderChange
-                      : null,
-                  thumbColor: KColors.whiteText,
-                  inactiveColor: primaryColorDark,
-                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 20),
-                  divisions: 100,
-                ),
+          duration: 150.ms,
+          curve: Curves.easeOut,
+          padding: EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: primaryColor,
+            boxShadow: const [
+              BoxShadow(
+                blurRadius: 8,
+                offset: Offset(0, 2),
+                color: KColors.shadow,
               ),
             ],
           ),
-        ],
-      ),
-    );
+          child: Column(
+            children: [
+              GestureDetector(
+                onTap: onCategorySpendingRatioCheckboxClick,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Checkbox(
+                      value: categorySpendingRatioSet,
+                      onChanged: (bool? _) =>
+                          onCategorySpendingRatioCheckboxClick(),
+                      activeColor: primaryColorLight,
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    Text(
+                      "Set Category Spending Ratio",
+                      style: KTextStyles.regular16,
+                    ),
+                  ],
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width / 5,
+                    child: AutoSizeText(
+                      // TODO: replace constant
+                      formatCurrency(categorySpendingRatio * 3000.round()),
+                      style: KTextStyles.regular22.copyWith(
+                        color: categorySpendingRatioSet
+                            ? KColors.whiteText
+                            : primaryColorDark,
+                      ),
+                      maxLines: 1,
+                      minFontSize: KTextStyles.regular12.fontSize ?? 12,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  SliderTheme(
+                    data: Theme.of(context).sliderTheme.copyWith(
+                      thumbShape: categorySpendingRatioSet
+                          ? null
+                          : SliderComponentShape.noThumb,
+                      showValueIndicator: ShowValueIndicator.onDrag,
+                      activeTrackColor: primaryColorLight,
+                      valueIndicatorColor: primaryColorDark,
+                    ),
+                    child: Slider(
+                      value: categorySpendingRatio,
+                      label: "  ${(categorySpendingRatio * 100).toInt()}%  ",
+                      onChanged: categorySpendingRatioSet
+                          ? onCategorySpendingRatioSliderChange
+                          : null,
+                      thumbColor: KColors.whiteText,
+                      inactiveColor: primaryColorDark,
+                      padding: EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 20,
+                      ),
+                      divisions: 100,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        )
+        .animate(target: shakeTarget, onComplete: (_) => resetAnimation())
+        .shakeX(duration: 50.ms, curve: Curves.easeInOut, hz: 10, amount: 5);
   }
 }
 
