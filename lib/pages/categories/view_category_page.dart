@@ -199,7 +199,7 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
         return ConstrainedBox(
           constraints: BoxConstraints(maxHeight: 400),
           child: FadeShaderMask(
-            ratio: 0.025,
+            ratio: 0.05,
             child: HeroHereSwitcher(
               child: MasonryGridView.builder(
                 padding: EdgeInsets.fromLTRB(10, 10, 10, 20),
