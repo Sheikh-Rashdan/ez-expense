@@ -13,5 +13,8 @@ class SettingsProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  set monthlyGoal(int monthlyGoal) => _monthlyGoal = monthlyGoal;
+  void setMonthlyGoal(int monthlyGoal) {
+    _monthlyGoal = monthlyGoal;
+    notifyListeners();
+  }
 }
