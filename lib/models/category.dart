@@ -35,7 +35,7 @@ class Category {
       name: json["name"] as String,
       colorIndex: json["colorIndex"] as int,
       iconIndex: json["iconIndex"] as int,
-      spendingRatio: (json["spendingRatio"] as num).toDouble(),
+      spendingRatio: (json["spendingRatio"] as num?)?.toDouble(),
       isDeleted: (json["isDeleted"] as int) == 1 ? true : false,
       createdAt: DateTime.parse(json["createdAt"] as String),
       updatedAt: DateTime.parse(json["updatedAt"] as String),
