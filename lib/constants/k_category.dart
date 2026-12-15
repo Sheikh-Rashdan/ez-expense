@@ -9,21 +9,22 @@ class KCategory {
     Color(0xFFE06528), // Orange
     Color(0xFFE29E0A), // Yellow
     Color(0xFFB9BE34), // Olive
-    Color(0xFF7CB342), // Lime
+    Color(0xFF7CB342), // Limes
     Color(0xFF389E47), // Green
     Color(0xFF1B998B), // Teal
     Color(0xFF2B7DE9), // Blue
-    Color(0xFF2255A8), // Navy
-    Color(0xFF4D617C), // Gray
-    Color(0xFF8090A3), // Slate
     Color(0xFF6878D6), // Periwinkle
+    Color(0xFF225BB6), // Navy
     Color(0xFF8E54E9), // Purple
-    Color(0xFFB238AA), // Magenta
-    Color(0xFFD63E8A), // Pink
+    Color(0xFFD337C8), // Magenta
     Color(0xFFE477A5), // Rose
-    Color(0xFFA65F3F), // Terracotta
+    Color(0xFFD63E8A), // Pink
+    Color(0xFF8090A3), // Slate
+    Color(0xFF4D617C), // Gray
     Color(0xFFC77F45), // Brown
+    Color(0xFFA65F3F), // Terracotta
     Color(0xFF9C8A78), // Taupe
+    Color(0xFF63594F), // Walnut
   ];
   static const Color defaultColor = Color(0xFF8090A3); // Slate
 
