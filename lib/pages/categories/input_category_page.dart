@@ -252,6 +252,13 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
         break;
     }
 
+    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
+    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
+
+    final double maxSpendingRatio = categoryProvider
+        .getMaxSpendingRatioExcluding(id: widget.editingCategoryId);
+    final int? monthlyGoal = settingsProvider.monthlyGoal;
+
     return Scaffold(
       appBar: AppBar(title: Text(appBarText)),
       body: Padding(
@@ -276,6 +283,8 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
                   ),
                   _CategorySpendingCard(
                     editingCategoryId: widget.editingCategoryId,
+                    maxSpendingRatio: maxSpendingRatio,
+                    monthlyGoal: monthlyGoal!,
                     categorySpendingRatioSet: _categorySpendingRatioSet,
                     categorySpendingRatio: _categorySpendingRatio,
                     onCategorySpendingRatioCheckboxClick:
@@ -347,6 +356,8 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
 class _CategorySpendingCard extends StatelessWidget {
   const _CategorySpendingCard({
     required this.editingCategoryId,
+    required this.maxSpendingRatio,
+    required this.monthlyGoal,
     required this.categorySpendingRatioSet,
     required this.categorySpendingRatio,
     required this.onCategorySpendingRatioCheckboxClick,
@@ -356,6 +367,8 @@ class _CategorySpendingCard extends StatelessWidget {
   });
 
   final String? editingCategoryId;
+  final double maxSpendingRatio;
+  final int monthlyGoal;
   final bool categorySpendingRatioSet;
   final double categorySpendingRatio;
   final ValueChanged<bool?> onCategorySpendingRatioCheckboxClick;
@@ -377,12 +390,6 @@ class _CategorySpendingCard extends StatelessWidget {
     final Color primaryColorLight = categorySpendingRatioInputInvalid
         ? KColors.redPrimary1
         : KColors.orangePrimary1;
-
-    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
-    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
-
-    final double maxSpendingRatio = categoryProvider
-        .getMaxSpendingRatioExcluding(id: editingCategoryId);
 
     return AnimatedContainer(
           duration: 150.ms,
@@ -427,10 +434,7 @@ class _CategorySpendingCard extends StatelessWidget {
                   SizedBox(
                     width: MediaQuery.of(context).size.width / 5,
                     child: AutoSizeText(
-                      formatCurrency(
-                        categorySpendingRatio *
-                            (settingsProvider.monthlyGoal ?? 0),
-                      ),
+                      formatCurrency(categorySpendingRatio * (monthlyGoal)),
                       style: KTextStyles.regular22.copyWith(
                         color: categorySpendingRatioSet
                             ? KColors.whiteText
