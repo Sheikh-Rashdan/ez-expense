@@ -24,6 +24,16 @@ class CategoryDatabaseHelper {
     await batch.commit(noResult: true);
   }
 
+  static void deleteCategoryById(String categoryId) async {
+    final Database db = await DatabaseManager.instance.database;
+    db.update(
+      _tableName,
+      {"isDeleted": 1},
+      where: "id = ?",
+      whereArgs: [categoryId],
+    );
+  }
+
   static Future<Iterable<Category>> loadCategories() async {
     final Database db = await DatabaseManager.instance.database;
     return (await db.query(_tableName)).map((json) => Category.fromJson(json));
