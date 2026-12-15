@@ -179,23 +179,19 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
   }
 
   void _onCategorySpendingRatioCheckboxPressed() {
-    setState(() {
-      _categorySpendingRatioSet = !_categorySpendingRatioSet;
-
-      if (_categorySpendingRatioSet && _categorySpendingRatio == 0) {
-        _categorySpendingErrorAnimationTarget = 1;
-      }
-    });
+    _categorySpendingRatioSet = !_categorySpendingRatioSet;
+    _verifyCategorySpendingRatio(_categorySpendingRatio);
   }
 
-  void _onCategorySpendingRatioSliderChange(double value) {
+  bool _verifyCategorySpendingRatio(double value) {
+    final bool inputInvalid = value == 0;
+
     setState(() {
       _categorySpendingRatio = value;
-
-      if (_categorySpendingRatio == 0) {
-        _categorySpendingErrorAnimationTarget = 1;
-      }
+      if (inputInvalid) _categorySpendingErrorAnimationTarget = 1;
     });
+
+    return inputInvalid;
   }
 
   void _resetCategorySpendingErrorAnimation() {
@@ -216,15 +212,15 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     });
   }
 
-  void _onNameInputChanged(String categoryName) {
+  bool _verifyNameInput(String categoryName) {
+    final bool inputInvalid = categoryName.isEmpty;
+
     setState(() {
-      if (categoryName.isEmpty) {
-        _nameInputInvalid = true;
-        _nameFocusNode.requestFocus();
-      } else {
-        _nameInputInvalid = false;
-      }
+      _nameInputInvalid = inputInvalid;
+      if (inputInvalid) _nameFocusNode.requestFocus();
     });
+
+    return inputInvalid;
   }
 
   @override
@@ -277,7 +273,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
                     labelText: "Category Name",
                     controller: _nameController,
                     focusNode: _nameFocusNode,
-                    onChanged: _onNameInputChanged,
+                    onChanged: _verifyNameInput,
                     errorText: _nameInputInvalid
                         ? "Category name must be filled"
                         : null,
@@ -288,7 +284,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
                     onCategorySpendingRatioCheckboxClick:
                         _onCategorySpendingRatioCheckboxPressed,
                     onCategorySpendingRatioSliderChange:
-                        _onCategorySpendingRatioSliderChange,
+                        _verifyCategorySpendingRatio,
                     shakeTarget: _categorySpendingErrorAnimationTarget,
                     resetAnimation: _resetCategorySpendingErrorAnimation,
                   ),
