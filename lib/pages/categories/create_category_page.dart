@@ -39,6 +39,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
   int _categoryIconIndex = 0;
 
   bool _nameInputInvalid = false;
+  double _categorySpendingErrorAnimationTarget = 0;
 
   late final _PageState _pageState;
 
@@ -97,6 +98,11 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
       return;
     }
 
+    if (spendingRatio == 0) {
+      _onCategorySpendingRatioSliderChange(spendingRatio!);
+      return;
+    }
+
     final String categoryId = context.read<CategoryProvider>().addCategory(
       name: categoryName,
       colorIndex: colorIndex,
@@ -124,6 +130,11 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
 
     if (categoryName.isEmpty) {
       _onNameInputChanged(categoryName);
+      return;
+    }
+
+    if (spendingRatio == 0) {
+      _onCategorySpendingRatioSliderChange(spendingRatio!);
       return;
     }
 
@@ -170,12 +181,26 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
   void _onCategorySpendingRatioCheckboxPressed() {
     setState(() {
       _categorySpendingRatioSet = !_categorySpendingRatioSet;
+
+      if (_categorySpendingRatioSet && _categorySpendingRatio == 0) {
+        _categorySpendingErrorAnimationTarget = 1;
+      }
     });
   }
 
   void _onCategorySpendingRatioSliderChange(double value) {
     setState(() {
       _categorySpendingRatio = value;
+
+      if (_categorySpendingRatio == 0) {
+        _categorySpendingErrorAnimationTarget = 1;
+      }
+    });
+  }
+
+  void _resetCategorySpendingErrorAnimation() {
+    setState(() {
+      _categorySpendingErrorAnimationTarget = 0;
     });
   }
 
