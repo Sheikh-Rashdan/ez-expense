@@ -1,4 +1,4 @@
-import 'package:ez_expense/constants/k_category.dart';
+import 'package:ez_expense/database/category_database_helper.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,8 +14,8 @@ class CategoryProvider with ChangeNotifier {
     _loadCategories();
   }
 
-  void _loadCategories() {
-    _categoryList.addAll(KCategory.defaultCategories);
+  void _loadCategories() async {
+    _categoryList.addAll(await CategoryDatabaseHelper.loadCategories());
     notifyListeners();
   }
 
@@ -32,6 +32,9 @@ class CategoryProvider with ChangeNotifier {
       spendingRatio: spendingRatio,
     );
     _categoryList.add(newCategory);
+
+    CategoryDatabaseHelper.addCategory(newCategory);
+
     notifyListeners();
     return newCategory.id;
   }
