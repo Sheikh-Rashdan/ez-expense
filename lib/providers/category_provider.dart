@@ -102,4 +102,16 @@ class CategoryProvider with ChangeNotifier {
 
     notifyListeners();
   }
+
+  double getMaxSpendingRatioExcluding({String? id}) {
+    final Category? category = id != null ? getCategoryById(id) : null;
+    final double excludingValue = category?.spendingRatio ?? 0;
+
+    return categoryList.fold(
+      1 + excludingValue,
+      (previousValue, category) => (category.spendingRatio != null)
+          ? previousValue - category.spendingRatio!
+          : previousValue,
+    );
+  }
 }
