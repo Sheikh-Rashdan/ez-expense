@@ -44,6 +44,9 @@ class CategoryDatabaseHelper {
 
   static Future<Iterable<Category>> loadCategories() async {
     final Database db = await DatabaseManager.instance.database;
-    return (await db.query(_tableName)).map((json) => Category.fromJson(json));
+    return (await db.query(
+      _tableName,
+      orderBy: "position ASC, id ASC",
+    )).map((json) => Category.fromJson(json));
   }
 }
