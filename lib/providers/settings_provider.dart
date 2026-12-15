@@ -12,4 +12,6 @@ class SettingsProvider with ChangeNotifier {
     _isDarkMode = !isDarkMode;
     notifyListeners();
   }
+
+  set monthlyGoal(int monthlyGoal) => _monthlyGoal = monthlyGoal;
 }
