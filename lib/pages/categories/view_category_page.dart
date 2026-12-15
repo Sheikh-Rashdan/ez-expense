@@ -129,9 +129,30 @@ class _CategoryMasonryGrid extends StatelessWidget {
               itemCount: filteredCategoryList.length,
               itemBuilder: (context, index) {
                 final Category category = filteredCategoryList.elementAt(index);
-                return GestureDetector(
-                  onTap: () => onTap(category.id),
-                  child: _CategoryCard(category: category),
+                return Draggable<String>(
+                  data: category.id,
+                  rootOverlay: true,
+                  childWhenDragging: _CategoryCard(
+                    category: category,
+                    grayedOut: true,
+                  ),
+                  feedback: Material(
+                    type: MaterialType.transparency,
+                    child: _CategoryCard(category: category, fixWidth: true),
+                  ),
+                  child: DragTarget<String>(
+                    onAcceptWithDetails: (details) => categoryProvider
+                        .swapCategoriesInList(details.data, category.id),
+                    builder: (context, acceptedData, rejectedData) {
+                      return GestureDetector(
+                        onTap: () => onTap(category.id),
+                        child: _CategoryCard(
+                          category: category,
+                          highlight: acceptedData.isNotEmpty,
+                        ),
+                      );
+                    },
+                  ),
                 );
               },
             ),
