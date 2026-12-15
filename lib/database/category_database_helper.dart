@@ -34,6 +34,14 @@ class CategoryDatabaseHelper {
     );
   }
 
+  static void editCategoryById(
+    String categoryId,
+    Map<String, dynamic> json,
+  ) async {
+    final Database db = await DatabaseManager.instance.database;
+    db.update(_tableName, json, where: "id = ?", whereArgs: [categoryId]);
+  }
+
   static Future<Iterable<Category>> loadCategories() async {
     final Database db = await DatabaseManager.instance.database;
     return (await db.query(_tableName)).map((json) => Category.fromJson(json));
