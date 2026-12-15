@@ -402,6 +402,9 @@ class _HomePageAppbar extends StatelessWidget {
               .getWeeklyAverageCanSpendThisMonth(monthlyGoal!)
               .floor()
         : 0;
+    final int weeklyAverageExpenseSpent = expenseProvider
+        .getWeeklyAverageSpentThisMonth()
+        .floor();
 
     return Row(
       children: [
@@ -409,27 +412,54 @@ class _HomePageAppbar extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (monthlyGoalSet)
-                AutoSizeText(
-                  "₹ ${formatCurrencyNoSymbol(monthTotalExpenseInt)}/${formatCurrencyNoSymbol(monthlyGoal!)}",
-                  style: KTextStyles.medium36,
-                  maxLines: 1,
-                  minFontSize: KTextStyles.regular22.fontSize ?? 22,
-                  overflow: TextOverflow.ellipsis,
+              AutoSizeText.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: "₹ ${formatCurrencyNoSymbol(monthTotalExpenseInt)}",
+                    ),
+                    if (monthlyGoalSet)
+                      TextSpan(
+                        text: "/${formatCurrencyNoSymbol(monthlyGoal!)}",
+                      ),
+                    if (!monthlyGoalSet)
+                      TextSpan(
+                        text:
+                            " spent in ${DateFormat("MMM").format(DateTime.now())}",
+                        style: KTextStyles.medium22,
+                      ),
+                  ],
                 ),
+                style: KTextStyles.medium36,
+                maxLines: 1,
+                minFontSize: KTextStyles.regular22.fontSize ?? 22,
+                overflow: TextOverflow.ellipsis,
+              ),
               Text.rich(
                 TextSpan(
                   style: KTextStyles.light12,
-                  children: [
-                    TextSpan(text: "Spend up to "),
-                    TextSpan(
-                      text: formatCurrency(weeklyAverageExpenseCanSpend),
-                      style: KTextStyles.bold12,
-                    ),
-                    TextSpan(
-                      text: " each week to stay within your expense target.",
-                    ),
-                  ],
+                  children: monthlyGoalSet
+                      ? [
+                          TextSpan(text: "Spend up to "),
+                          TextSpan(
+                            text: formatCurrency(weeklyAverageExpenseCanSpend),
+                            style: KTextStyles.bold12,
+                          ),
+                          TextSpan(
+                            text:
+                                " each week to stay within your expense target.",
+                          ),
+                        ]
+                      : [
+                          TextSpan(text: "Currently spending "),
+                          TextSpan(
+                            text: formatCurrency(weeklyAverageExpenseSpent),
+                            style: KTextStyles.bold12,
+                          ),
+                          TextSpan(
+                            text: " each week.\nAdd monthly expense goal?",
+                          ),
+                        ],
                 ),
               ),
             ],
@@ -445,13 +475,28 @@ class _HomePageAppbar extends StatelessWidget {
               SingleValueDonutChart(
                 fraction: min(monthExpenseLimitPercentage, 1),
               ),
-              Align(
-                alignment: Alignment.center,
-                child: Text(
-                  "${(monthExpenseLimitPercentage * 100).floor()}%",
-                  style: KTextStyles.regular16,
-                ),
-              ),
+              monthlyGoalSet
+                  ? Positioned.fill(
+                      child: Padding(
+                        padding: EdgeInsets.all(14),
+                        child: Center(
+                          child: AutoSizeText(
+                            "${(monthExpenseLimitPercentage * 100).floor()}%",
+                            style: KTextStyles.medium22,
+                            maxLines: 1,
+                            minFontSize: KTextStyles.regular12.fontSize ?? 12,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    )
+                  : Center(
+                      child: Icon(
+                        Icons.edit_rounded,
+                        color: KColors.whiteText,
+                        size: KTextStyles.regular28.fontSize,
+                      ),
+                    ),
             ],
           ),
         ),
