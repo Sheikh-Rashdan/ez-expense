@@ -11,6 +11,7 @@ import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -146,72 +147,84 @@ class _CategoryCard extends StatelessWidget {
     required this.category,
     this.fixWidth = false,
     this.grayedOut = false,
+    this.highlight = false,
   });
 
   final Category category;
   final bool fixWidth;
   final bool grayedOut;
+  final bool highlight;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width:
-          (MediaQuery.of(context).size.width -
-                  KPagePaddings.horizontalMargin * 2 -
-                  10 * 2) /
-              3 -
-          6,
-      padding: EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: grayedOut ? KColors.grayLight : category.color,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: grayedOut ? KColors.grayLight : category.color,
-            offset: Offset(0, 4),
-          ),
-          BoxShadow(color: KColors.depth, offset: Offset(0, 4)),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Icon(
-            category.iconData,
-            color: grayedOut ? Colors.transparent : KColors.whiteText,
-            size: 50,
-            shadows: grayedOut
-                ? null
-                : [BoxShadow(color: KColors.shadow, offset: Offset(0, 3))],
-          ),
-          SizedBox(height: 6),
-          Text(
-            category.name,
-            style: KTextStyles.regular16.copyWith(
+    return AnimatedScale(
+      scale: highlight ? 1.025 : 1,
+      duration: 150.ms,
+      curve: Curves.easeOut,
+      child: Container(
+        width:
+            (MediaQuery.of(context).size.width -
+                    KPagePaddings.horizontalMargin * 2 -
+                    10 * 2) /
+                3 -
+            6,
+        padding: EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: grayedOut ? KColors.grayLight : category.color,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: grayedOut ? KColors.grayLight : category.color,
+              offset: Offset(0, 4),
+            ),
+            BoxShadow(color: KColors.depth, offset: Offset(0, 4)),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Icon(
+              category.iconData,
               color: grayedOut ? Colors.transparent : KColors.whiteText,
-              height: 1.2,
+              size: 50,
               shadows: grayedOut
                   ? null
-                  : [BoxShadow(color: KColors.shadow, offset: Offset(0, 1))],
+                  : [BoxShadow(color: KColors.shadow, offset: Offset(0, 3))],
             ),
-            textAlign: TextAlign.center,
-            overflow: TextOverflow.ellipsis,
-            maxLines: 2,
-          ),
-          SizedBox(height: 2),
-          if (category.spendingRatio != null)
+            SizedBox(height: 6),
             Text(
-              formatCurrency(category.spendingRatio! * 3000),
-              style: KTextStyles.medium12.copyWith(
+              category.name,
+              style: KTextStyles.regular16.copyWith(
                 color: grayedOut ? Colors.transparent : KColors.whiteText,
+                height: 1.2,
                 shadows: grayedOut
                     ? null
                     : [BoxShadow(color: KColors.shadow, offset: Offset(0, 1))],
               ),
+              textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
-              maxLines: 1,
+              maxLines: 2,
             ),
-        ],
+            SizedBox(height: 2),
+            if (category.spendingRatio != null)
+              Text(
+                formatCurrency(category.spendingRatio! * 3000),
+                style: KTextStyles.medium12.copyWith(
+                  color: grayedOut ? Colors.transparent : KColors.whiteText,
+                  shadows: grayedOut
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: KColors.shadow,
+                            offset: Offset(0, 1),
+                          ),
+                        ],
+                ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
+          ],
+        ),
       ),
     );
   }
