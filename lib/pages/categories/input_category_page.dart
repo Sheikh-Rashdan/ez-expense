@@ -436,8 +436,8 @@ class _CategorySpendingCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width / 5,
+                  Expanded(
+                    flex: 1,
                     child: AutoSizeText(
                       formatCurrency(categorySpendingRatio * (monthlyGoal)),
                       style: KTextStyles.regular22.copyWith(
@@ -451,30 +451,33 @@ class _CategorySpendingCard extends StatelessWidget {
                       textAlign: TextAlign.center,
                     ),
                   ),
-                  SliderTheme(
-                    data: Theme.of(context).sliderTheme.copyWith(
-                      thumbShape: categorySpendingRatioSet
-                          ? null
-                          : SliderComponentShape.noThumb,
-                      showValueIndicator: ShowValueIndicator.onDrag,
-                      activeTrackColor: primaryColorLight,
-                      valueIndicatorColor: primaryColorDark,
-                    ),
-                    child: Slider(
-                      value: categorySpendingRatioSet
-                          ? categorySpendingRatio
-                          : 0,
-                      label: "  ${(categorySpendingRatio * 100).toInt()}%  ",
-                      onChanged: categorySpendingRatioSet
-                          ? onCategorySpendingRatioSliderChange
-                          : null,
-                      thumbColor: KColors.whiteText,
-                      inactiveColor: primaryColorDark,
-                      padding: EdgeInsets.symmetric(
-                        vertical: 4,
-                        horizontal: 20,
+                  Expanded(
+                    flex: 2,
+                    child: SliderTheme(
+                      data: Theme.of(context).sliderTheme.copyWith(
+                        thumbShape: categorySpendingRatioSet
+                            ? null
+                            : SliderComponentShape.noThumb,
+                        showValueIndicator: ShowValueIndicator.onDrag,
+                        activeTrackColor: primaryColorLight,
+                        valueIndicatorColor: primaryColorDark,
                       ),
-                      divisions: 100,
+                      child: Slider(
+                        value: categorySpendingRatioSet
+                            ? categorySpendingRatio
+                            : 0,
+                        label: "  ${(categorySpendingRatio * 100).toInt()}%  ",
+                        onChanged: categorySpendingRatioSet
+                            ? onCategorySpendingRatioSliderChange
+                            : null,
+                        thumbColor: KColors.whiteText,
+                        inactiveColor: primaryColorDark,
+                        padding: EdgeInsets.symmetric(
+                          vertical: 4,
+                          horizontal: 10,
+                        ),
+                        divisions: 100,
+                      ),
                     ),
                   ),
                 ],
