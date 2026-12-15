@@ -258,6 +258,8 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
     final double maxSpendingRatio = categoryProvider
         .getMaxSpendingRatioExcluding(id: widget.editingCategoryId);
     final int? monthlyGoal = settingsProvider.monthlyGoal;
+    final disableCategorySpendingCard =
+        !settingsProvider.monthlyGoalSet || maxSpendingRatio <= 0;
 
     return Scaffold(
       appBar: AppBar(title: Text(appBarText)),
@@ -281,19 +283,20 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
                         ? "Category name must be filled"
                         : null,
                   ),
-                  _CategorySpendingCard(
-                    editingCategoryId: widget.editingCategoryId,
-                    maxSpendingRatio: maxSpendingRatio,
-                    monthlyGoal: monthlyGoal!,
-                    categorySpendingRatioSet: _categorySpendingRatioSet,
-                    categorySpendingRatio: _categorySpendingRatio,
-                    onCategorySpendingRatioCheckboxClick:
-                        _onCategorySpendingRatioCheckboxClick,
-                    onCategorySpendingRatioSliderChange:
-                        _verifyCategorySpendingRatio,
-                    shakeTarget: _categorySpendingErrorAnimationTarget,
-                    resetAnimation: _resetCategorySpendingErrorAnimation,
-                  ),
+                  if (!disableCategorySpendingCard)
+                    _CategorySpendingCard(
+                      editingCategoryId: widget.editingCategoryId,
+                      maxSpendingRatio: maxSpendingRatio,
+                      monthlyGoal: monthlyGoal!,
+                      categorySpendingRatioSet: _categorySpendingRatioSet,
+                      categorySpendingRatio: _categorySpendingRatio,
+                      onCategorySpendingRatioCheckboxClick:
+                          _onCategorySpendingRatioCheckboxClick,
+                      onCategorySpendingRatioSliderChange:
+                          _verifyCategorySpendingRatio,
+                      shakeTarget: _categorySpendingErrorAnimationTarget,
+                      resetAnimation: _resetCategorySpendingErrorAnimation,
+                    ),
                 ],
               ),
             ),
