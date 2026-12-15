@@ -84,7 +84,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     });
   }
 
-  void _onAddCategoryPressed() {
+  void _onCreateCategoryPressed() {
     final String categoryName = _nameController.text.trim();
     final int colorIndex = _categoryColorIndex;
     final int iconIndex = _categoryIconIndex;
@@ -221,7 +221,7 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
         secondaryButtonText = null;
         primaryButtonIconData = Icons.add_circle_rounded;
         secondaryButtonIconData = null;
-        primaryFunction = _onAddCategoryPressed;
+        primaryFunction = _onCreateCategoryPressed;
         secondaryFunction = null;
         break;
       case _PageState.edit:
