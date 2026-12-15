@@ -71,10 +71,30 @@ class HomePage extends StatelessWidget {
         ? (monthTotalExpenseInt / monthlyGoal!)
         : 0;
 
+    final Color primaryColor;
+    final Color primaryColorLight;
+    final List<Color> primaryGradient;
+
+    if (monthExpenseLimitPercentage < 0.75) {
+      primaryColor = KColors.greenPrimary2;
+      primaryColorLight = KColors.greenPrimary1;
+      primaryGradient = KColors.greenGradientList;
+    } else if (monthExpenseLimitPercentage < 1) {
+      primaryColor = KColors.orangePrimary2;
+      primaryColorLight = KColors.orangePrimary1;
+      primaryGradient = KColors.orangeGradientList;
+    } else {
+      primaryColor = KColors.redPrimary2;
+      primaryColorLight = KColors.redPrimary1;
+      primaryGradient = KColors.redGradientList;
+    }
+
     return SliverPageColumn(
       title: "Ez Expense",
+      color: primaryColorLight,
       children: [
         AppbarContainer(
+          colors: primaryGradient,
           child: _HomePageAppbar(
             monthlyGoalSet: monthlyGoalSet,
             monthlyGoal: monthlyGoal,
@@ -99,6 +119,7 @@ class HomePage extends StatelessWidget {
                     Icons.add_circle_rounded,
                     size: KTextStyles.regular22.fontSize,
                   ),
+                  color: primaryColor,
                   onPressed: () => _onAddExpensePressed(context),
                 ),
               ),
@@ -117,6 +138,7 @@ class HomePage extends StatelessWidget {
                   return OutlinedLabelledColumn(
                     label: "Recent Expenses",
                     iconData: Icons.history_rounded,
+                    color: primaryColor,
                     onTap: () => _onRecentExpensesArrowPressed(context),
                     children: [
                       Container(
