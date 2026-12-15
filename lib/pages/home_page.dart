@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
@@ -392,6 +394,9 @@ class _HomePageAppbar extends StatelessWidget {
     final int monthTotalExpenseInt = expenseProvider
         .getMonthTotalExpense()
         .floor();
+    final double monthExpenseLimitPercentage = monthlyGoalSet
+        ? (monthTotalExpenseInt / monthlyGoal!)
+        : 0;
 
     return Row(
       children: [
@@ -432,10 +437,15 @@ class _HomePageAppbar extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              SingleValueDonutChart(fraction: 0.45),
+              SingleValueDonutChart(
+                fraction: min(monthExpenseLimitPercentage, 1),
+              ),
               Align(
                 alignment: Alignment.center,
-                child: Text("45%", style: KTextStyles.regular16),
+                child: Text(
+                  "${(monthExpenseLimitPercentage * 100).floor()}%",
+                  style: KTextStyles.regular16,
+                ),
               ),
             ],
           ),
