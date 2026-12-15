@@ -171,6 +171,7 @@ class _CategoryCard extends StatelessWidget {
         padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: grayedOut ? KColors.grayLight : category.color,
+          border: BoxBorder.all(color: KColors.highlight, width: 4),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
