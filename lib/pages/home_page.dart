@@ -397,14 +397,7 @@ class _HomePageAppbar extends StatelessWidget {
     final double monthExpenseLimitPercentage = monthlyGoalSet
         ? (monthTotalExpenseInt / monthlyGoal!)
         : 0;
-    final int weeklyAverageExpenseCanSpend = monthlyGoalSet
-        ? expenseProvider
-              .getWeeklyAverageCanSpendThisMonth(monthlyGoal!)
-              .floor()
-        : 0;
-    final int weeklyAverageExpenseSpent = expenseProvider
-        .getWeeklyAverageSpentThisMonth()
-        .floor();
+    final bool overSpent = monthExpenseLimitPercentage >= 1;
 
     return Row(
       children: [
@@ -440,20 +433,35 @@ class _HomePageAppbar extends StatelessWidget {
                   style: KTextStyles.light12,
                   children: monthlyGoalSet
                       ? [
-                          TextSpan(text: "Spend up to "),
                           TextSpan(
-                            text: formatCurrency(weeklyAverageExpenseCanSpend),
+                            text: overSpent ? "You've spent " : "Spend up to ",
+                          ),
+                          TextSpan(
+                            text: formatCurrency(
+                              overSpent
+                                  ? (monthTotalExpenseInt - monthlyGoal!)
+                                  : expenseProvider
+                                        .getWeeklyAverageCanSpendThisMonth(
+                                          monthlyGoal!,
+                                        )
+                                        .floor(),
+                            ),
                             style: KTextStyles.bold12,
                           ),
                           TextSpan(
-                            text:
-                                " each week to stay within your expense target.",
+                            text: overSpent
+                                ? " more than your expense target. Limit further expenses."
+                                : " each week to stay within your expense target.",
                           ),
                         ]
                       : [
                           TextSpan(text: "Currently spending "),
                           TextSpan(
-                            text: formatCurrency(weeklyAverageExpenseSpent),
+                            text: formatCurrency(
+                              expenseProvider
+                                  .getWeeklyAverageSpentThisMonth()
+                                  .floor(),
+                            ),
                             style: KTextStyles.bold12,
                           ),
                           TextSpan(
