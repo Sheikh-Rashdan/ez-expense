@@ -36,7 +36,7 @@ class Category {
       colorIndex: json["colorIndex"] as int,
       iconIndex: json["iconIndex"] as int,
       spendingRatio: (json["spendingRatio"] as num).toDouble(),
-      isDeleted: json["isDeleted"] as bool,
+      isDeleted: (json["isDeleted"] as int) == 1 ? true : false,
       createdAt: DateTime.parse(json["createdAt"] as String),
       updatedAt: DateTime.parse(json["updatedAt"] as String),
     );
@@ -49,7 +49,7 @@ class Category {
       "colorIndex": colorIndex,
       "iconIndex": iconIndex,
       "spendingRatio": spendingRatio,
-      "isDeleted": isDeleted,
+      "isDeleted": isDeleted ? 1 : 0,
       "createdAt": createdAt.toIso8601String(),
       "updatedAt": updatedAt.toIso8601String(),
     };
