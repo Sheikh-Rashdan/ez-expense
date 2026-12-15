@@ -142,19 +142,23 @@ class _CategoryMasonryGrid extends StatelessWidget {
 }
 
 class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({required this.category});
+  const _CategoryCard({required this.category, this.grayedOut = false});
 
   final Category category;
+  final bool grayedOut;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: category.color,
+        color: grayedOut ? KColors.grayLight : category.color,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
-          BoxShadow(color: category.color, offset: Offset(0, 4)),
+          BoxShadow(
+            color: grayedOut ? KColors.grayLight : category.color,
+            offset: Offset(0, 4),
+          ),
           BoxShadow(color: KColors.depth, offset: Offset(0, 4)),
         ],
       ),
@@ -163,9 +167,11 @@ class _CategoryCard extends StatelessWidget {
         children: [
           Icon(
             category.iconData,
-            color: KColors.whiteText,
+            color: grayedOut ? Colors.transparent : KColors.whiteText,
             size: 50,
-            shadows: [BoxShadow(color: KColors.shadow, offset: Offset(0, 3))],
+            shadows: grayedOut
+                ? null
+                : [BoxShadow(color: KColors.shadow, offset: Offset(0, 3))],
           ),
           SizedBox(height: 6),
           Text(
@@ -174,11 +180,13 @@ class _CategoryCard extends StatelessWidget {
               fontFamily: "Stack Sans Text",
               fontSize: 16,
               fontWeight: FontWeight.w400,
-              color: KColors.whiteText,
+              color: grayedOut ? Colors.transparent : KColors.whiteText,
               decoration: TextDecoration.none,
               decorationColor: Colors.transparent,
               height: 1.2,
-              shadows: [BoxShadow(color: KColors.shadow, offset: Offset(0, 1))],
+              shadows: grayedOut
+                  ? null
+                  : [BoxShadow(color: KColors.shadow, offset: Offset(0, 1))],
             ),
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
@@ -192,12 +200,12 @@ class _CategoryCard extends StatelessWidget {
                 fontFamily: "Stack Sans Text",
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
-                color: KColors.whiteText,
+                color: grayedOut ? Colors.transparent : KColors.whiteText,
                 decoration: TextDecoration.none,
                 decorationColor: Colors.transparent,
-                shadows: [
-                  BoxShadow(color: KColors.shadow, offset: Offset(0, 1)),
-                ],
+                shadows: grayedOut
+                    ? null
+                    : [BoxShadow(color: KColors.shadow, offset: Offset(0, 1))],
               ),
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
