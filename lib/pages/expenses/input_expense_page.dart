@@ -558,8 +558,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            SizedBox(
-                              width: MediaQuery.of(context).size.width / 1.4,
+                            Expanded(
                               child: Consumer<CategoryProvider>(
                                 builder: (context, categoryProvider, child) =>
                                     CategoryDropdownButton(
@@ -570,6 +569,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
                                     ),
                               ),
                             ),
+                            SizedBox(width: KPagePaddings.columnSpacing),
                             Padding(
                               padding: EdgeInsetsGeometry.only(
                                 bottom: 12,
