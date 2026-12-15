@@ -115,6 +115,8 @@ class CategoryProvider with ChangeNotifier {
     _categoryList[firstIndex] = secondCategory;
     _categoryList[secondIndex] = firstCategory;
 
+    CategoryDatabaseHelper.updateCategoryPositions(_categoryList);
+
     notifyListeners();
   }
 
