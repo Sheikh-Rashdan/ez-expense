@@ -306,10 +306,7 @@ class ExpenseProvider with ChangeNotifier {
   double getMonthTotalExpense() {
     final DateTime now = DateTime.now();
     final DateTime thisMonth = DateTime(now.year, now.month);
-    final DateTime nextMonth = DateTime(
-      now.year + now.month ~/ 12,
-      now.month % 12 + 1,
-    );
+    final DateTime nextMonth = DateTime(now.year, now.month + 1, 0);
 
     return getExpenseListSum(getExpenseWithinDateRange(thisMonth, nextMonth));
   }
