@@ -5,6 +5,7 @@ import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/display/default_animated_snackbar.dart';
@@ -173,9 +174,25 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
     );
   }
 
-  void _onCategorySpendingRatioCheckboxPressed() {
-    _categorySpendingRatioSet = !_categorySpendingRatioSet;
-    _verifyCategorySpendingRatio(_categorySpendingRatio);
+  bool _verifyCategorySpendingRatioSet(bool? value) {
+    value = value ?? false;
+    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
+    final double maxSpendingRatio = categoryProvider
+        .getMaxSpendingRatioExcluding(id: widget.editingCategoryId);
+
+    final bool inputInvalid = (value) && maxSpendingRatio <= 0;
+
+    setState(() {
+      _categorySpendingRatioSet = value!;
+      if (inputInvalid) {
+        _categorySpendingRatioSet = false;
+        _categorySpendingErrorAnimationTarget = 1;
+      } else {
+        _verifyCategorySpendingRatio(_categorySpendingRatio);
+      }
+    });
+
+    return inputInvalid;
   }
 
   bool _verifyCategorySpendingRatio(double value) {
@@ -277,7 +294,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
                     categorySpendingRatioSet: _categorySpendingRatioSet,
                     categorySpendingRatio: _categorySpendingRatio,
                     onCategorySpendingRatioCheckboxClick:
-                        _onCategorySpendingRatioCheckboxPressed,
+                        _verifyCategorySpendingRatioSet,
                     onCategorySpendingRatioSliderChange:
                         _verifyCategorySpendingRatio,
                     shakeTarget: _categorySpendingErrorAnimationTarget,
@@ -354,7 +371,7 @@ class _CategorySpendingCard extends StatelessWidget {
 
   final bool categorySpendingRatioSet;
   final double categorySpendingRatio;
-  final VoidCallback onCategorySpendingRatioCheckboxClick;
+  final ValueChanged<bool?> onCategorySpendingRatioCheckboxClick;
   final ValueChanged<double> onCategorySpendingRatioSliderChange;
   final double shakeTarget;
   final VoidCallback resetAnimation;
@@ -392,14 +409,15 @@ class _CategorySpendingCard extends StatelessWidget {
           child: Column(
             children: [
               GestureDetector(
-                onTap: onCategorySpendingRatioCheckboxClick,
+                onTap: () => onCategorySpendingRatioCheckboxClick(
+                  categorySpendingRatioSet,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Checkbox(
                       value: categorySpendingRatioSet,
-                      onChanged: (bool? _) =>
-                          onCategorySpendingRatioCheckboxClick(),
+                      onChanged: onCategorySpendingRatioCheckboxClick,
                       activeColor: primaryColorLight,
                       visualDensity: VisualDensity.compact,
                     ),
