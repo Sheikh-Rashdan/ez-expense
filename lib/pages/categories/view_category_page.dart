@@ -13,6 +13,7 @@ import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:hero_here/hero_here.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -101,60 +102,84 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
   }
 }
 
-class _CategoryMasonryGrid extends StatelessWidget {
+class _CategoryMasonryGrid extends StatefulWidget {
   const _CategoryMasonryGrid({required this._searchText, required this.onTap});
 
   final String _searchText;
   final ValueChanged<String> onTap;
 
   @override
+  State<_CategoryMasonryGrid> createState() => _CategoryMasonryGridState();
+}
+
+class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
+  @override
   Widget build(BuildContext context) {
     return Consumer<CategoryProvider>(
       builder: (context, categoryProvider, child) {
         final Iterable<Category> filteredCategoryList = categoryProvider
-            .getFilteredCategoryList(_searchText);
+            .getFilteredCategoryList(widget._searchText);
 
         return ConstrainedBox(
           constraints: BoxConstraints(maxHeight: 400),
           child: FadeShaderMask(
             ratio: 0.025,
-            child: MasonryGridView.builder(
-              padding: EdgeInsets.symmetric(vertical: 10),
-              physics: BouncingScrollPhysics(),
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 6,
-              gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-              ),
-              itemCount: filteredCategoryList.length,
-              itemBuilder: (context, index) {
-                final Category category = filteredCategoryList.elementAt(index);
-                return Draggable<String>(
-                  data: category.id,
-                  rootOverlay: true,
-                  childWhenDragging: _CategoryCard(
-                    category: category,
-                    grayedOut: true,
-                  ),
-                  feedback: Material(
-                    type: MaterialType.transparency,
-                    child: _CategoryCard(category: category, fixWidth: true),
-                  ),
-                  child: DragTarget<String>(
-                    onAcceptWithDetails: (details) => categoryProvider
-                        .swapCategoriesInList(details.data, category.id),
-                    builder: (context, acceptedData, rejectedData) {
-                      return GestureDetector(
-                        onTap: () => onTap(category.id),
+            child: HeroHereSwitcher(
+              child: MasonryGridView.builder(
+                padding: EdgeInsets.symmetric(vertical: 10),
+                physics: BouncingScrollPhysics(),
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 6,
+                gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                ),
+                itemCount: filteredCategoryList.length,
+                itemBuilder: (context, index) {
+                  final Category category = filteredCategoryList.elementAt(
+                    index,
+                  );
+                  return Draggable<String>(
+                    data: category.id,
+                    rootOverlay: true,
+                    childWhenDragging: _CategoryCard(
+                      category: category,
+                      grayedOut: true,
+                    ),
+                    feedback: Material(
+                      type: MaterialType.transparency,
+                      child: Transform.scale(
+                        scale: 1.05,
                         child: _CategoryCard(
                           category: category,
-                          highlight: acceptedData.isNotEmpty,
+                          fixWidth: true,
                         ),
-                      );
-                    },
-                  ),
-                );
-              },
+                      ),
+                    ),
+                    child: DragTarget<String>(
+                      onAcceptWithDetails: (details) => categoryProvider
+                          .swapCategoriesInList(details.data, category.id),
+                      builder: (context, acceptedData, rejectedData) {
+                        return HeroHere(
+                          key: ValueKey("${index}_${category.id}"),
+                          tag: category.id,
+                          flightAnimationDuration: 150.ms,
+                          child: GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                widget.onTap(category.id);
+                              });
+                            },
+                            child: _CategoryCard(
+                              category: category,
+                              highlight: acceptedData.isNotEmpty,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
             ),
           ),
         );
