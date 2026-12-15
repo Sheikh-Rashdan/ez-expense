@@ -2,13 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 class KColors {
   static const Color seedColor = Color(0xFF00FF00);
+
   static const Color scaffoldLight = Color(0xFFDFEEE1);
   static const Color scaffoldDark = Color(0xFF313A32);
 
   // text
   static const Color whiteText = Color(0xFFFFFFFF);
-  static const Color grayLightText = Color(0xFF7A7A7A);
-  static const Color grayDarkText = Color(0xFFACACAC);
+  static const Color grayTextLight = Color(0xFF7A7A7A);
+  static const Color grayTextDark = Color(0xFFACACAC);
 
   // primary
   static const Color greenPrimary1 = Color(0xFF90D977);

@@ -30,14 +30,14 @@ class DatePickerButton extends StatelessWidget {
           vertical: VisualDensity.maximumDensity * (compact ? 0.4 : 0.75),
         ),
       ),
-      icon: Icon(Icons.calendar_today_rounded, color: KColors.grayLightText),
+      icon: Icon(Icons.calendar_today_rounded, color: KColors.grayTextLight),
       label: Text(
         selectedDate == null
             ? missingDateText
             : DateFormat(
                 compact ? "dd-MM-yy" : "dd MMMM yyyy",
               ).format(selectedDate!),
-        style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
+        style: KTextStyles.regular16.copyWith(color: KColors.grayTextLight),
       ),
     );
   }

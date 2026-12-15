@@ -87,12 +87,12 @@ class _NavigationDrawerButton extends StatelessWidget {
               Icon(
                 destinationIconData,
                 size: KTextStyles.regular22.fontSize,
-                color: selected ? KColors.whiteText : KColors.grayLightText,
+                color: selected ? KColors.whiteText : KColors.grayTextLight,
               ),
               Text(
                 destinationName,
                 style: KTextStyles.medium16.copyWith(
-                  color: selected ? KColors.whiteText : KColors.grayLightText,
+                  color: selected ? KColors.whiteText : KColors.grayTextLight,
                 ),
               ),
             ],
@@ -119,13 +119,13 @@ class _NavigationDrawerFooter extends StatelessWidget {
                 Text(
                   "EzExpense v.${snapshot.data!.version}",
                   style: KTextStyles.medium16.copyWith(
-                    color: KColors.grayLightText,
+                    color: KColors.grayTextLight,
                   ),
                 ),
               Text(
                 "Contact Developer",
                 style: KTextStyles.regular10.copyWith(
-                  color: KColors.grayLightText,
+                  color: KColors.grayTextLight,
                 ),
               ),
               SizedBox(height: 16),
@@ -168,14 +168,14 @@ class _NavigationDrawerHeader extends StatelessWidget {
               Text(
                 "User Name",
                 style: KTextStyles.regular16.copyWith(
-                  color: KColors.grayLightText,
+                  color: KColors.grayTextLight,
                 ),
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
                 "usermail@service.com",
                 style: KTextStyles.regular10.copyWith(
-                  color: KColors.grayLightText,
+                  color: KColors.grayTextLight,
                 ),
                 overflow: TextOverflow.ellipsis,
               ),

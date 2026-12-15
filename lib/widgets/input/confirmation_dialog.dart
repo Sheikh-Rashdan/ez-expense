@@ -25,16 +25,16 @@ class ConfirmationDialog extends StatelessWidget {
       title: Row(
         spacing: KPagePaddings.columnGroupedSpacing,
         children: [
-          Icon(Icons.warning_rounded, color: KColors.grayLightText),
+          Icon(Icons.warning_rounded, color: KColors.grayTextLight),
           Text(
             "Confirm Action",
-            style: KTextStyles.medium22.copyWith(color: KColors.grayLightText),
+            style: KTextStyles.medium22.copyWith(color: KColors.grayTextLight),
           ),
         ],
       ),
       content: Text(
         contentText,
-        style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
+        style: KTextStyles.regular16.copyWith(color: KColors.grayTextLight),
       ),
       actions: [
         FilledButton.icon(

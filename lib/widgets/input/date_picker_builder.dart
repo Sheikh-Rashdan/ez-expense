@@ -29,13 +29,13 @@ class DatePickerBuilder extends StatelessWidget {
             borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
           ),
           labelStyle: KTextStyles.regular16.copyWith(
-            color: KColors.grayLightText,
+            color: KColors.grayTextLight,
           ),
         ),
         textTheme: Theme.of(context).textTheme.copyWith(
           bodyLarge: Theme.of(
             context,
-          ).textTheme.bodyLarge?.copyWith(color: KColors.grayLightText),
+          ).textTheme.bodyLarge?.copyWith(color: KColors.grayTextLight),
         ),
       ),
       child: child,

@@ -578,7 +578,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                               child: IconButton.filled(
                                 style: FilledButton.styleFrom(
                                   foregroundColor: KColors.whiteText,
-                                  backgroundColor: KColors.grayLightText,
+                                  backgroundColor: KColors.grayTextLight,
                                   tapTargetSize:
                                       MaterialTapTargetSize.shrinkWrap,
                                 ),
@@ -667,12 +667,12 @@ class _DescriptionTextbox extends StatelessWidget {
       padding: EdgeInsetsGeometry.directional(top: 15),
       child: TextField(
         controller: descriptionController,
-        style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
+        style: KTextStyles.regular16.copyWith(color: KColors.grayTextLight),
         maxLines: 2,
         decoration: InputDecoration(
           labelText: "Description",
           labelStyle: KTextStyles.regular16.copyWith(
-            color: KColors.grayLightText,
+            color: KColors.grayTextLight,
           ),
           enabledBorder: textFieldBorder,
           focusedBorder: textFieldBorder,
@@ -719,12 +719,12 @@ class _MerchantAutocompleteField extends StatelessWidget {
           ) => TextField(
             controller: controller,
             focusNode: focusNode,
-            style: KTextStyles.regular22.copyWith(color: KColors.grayLightText),
+            style: KTextStyles.regular22.copyWith(color: KColors.grayTextLight),
             textAlign: TextAlign.center,
             decoration: InputDecoration(
               hintText: "Merchant",
               hintStyle: KTextStyles.regular22.copyWith(
-                color: KColors.grayLightText,
+                color: KColors.grayTextLight,
               ),
               enabledBorder: textFieldBorder,
               focusedBorder: textFieldBorder,
@@ -777,7 +777,7 @@ class _MerchantAutocompleteOptionsBuilder extends StatelessWidget {
                       Text(
                         merchantName,
                         style: KTextStyles.regular16.copyWith(
-                          color: KColors.grayLightText,
+                          color: KColors.grayTextLight,
                         ),
                       ),
                     ],

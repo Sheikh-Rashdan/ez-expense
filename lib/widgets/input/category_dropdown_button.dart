@@ -58,7 +58,7 @@ class CategoryDropdownButton extends StatelessWidget {
         ),
       ],
       value: selectedCategoryId,
-      style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
+      style: KTextStyles.regular16.copyWith(color: KColors.grayTextLight),
       menuMaxHeight: 400,
       isExpanded: true,
       hint: Padding(
@@ -68,7 +68,7 @@ class CategoryDropdownButton extends StatelessWidget {
               ? (filtering ? "Select" : "Category")
               : "No Categories",
           style: (filtering ? KTextStyles.regular16 : KTextStyles.regular22)
-              .copyWith(color: KColors.grayLightText),
+              .copyWith(color: KColors.grayTextLight),
         ),
       ),
       alignment: AlignmentGeometry.center,

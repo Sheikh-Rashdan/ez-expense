@@ -55,7 +55,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                 Text(
                   "Expense Templates",
                   style: KTextStyles.regular22.copyWith(
-                    color: KColors.grayLightText,
+                    color: KColors.grayTextLight,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -71,7 +71,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                       ? "Tap and Hold to edit a template"
                       : "No templates match your search",
                   style: KTextStyles.regular16.copyWith(
-                    color: KColors.grayLightText,
+                    color: KColors.grayTextLight,
                   ),
                   textAlign: TextAlign.center,
                 ),

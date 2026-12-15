@@ -559,7 +559,7 @@ class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
                                       size: KTextStyles.regular36.fontSize,
                                       color: selected
                                           ? KColors.whiteText
-                                          : KColors.grayLightText,
+                                          : KColors.grayTextLight,
                                     ),
                             ),
                           );
@@ -585,7 +585,7 @@ class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
                       decoration: ShapeDecoration(
                         shape: CircleBorder(),
                         color: index == _pageIndex
-                            ? KColors.grayLightText
+                            ? KColors.grayTextLight
                             : KColors.grayLight,
                       ),
                     ),

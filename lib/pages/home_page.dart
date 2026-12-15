@@ -118,7 +118,7 @@ class HomePage extends StatelessWidget {
                                 separatorBuilder: (context, index) =>
                                     const Divider(
                                       thickness: 1.5,
-                                      color: KColors.grayLightText,
+                                      color: KColors.grayTextLight,
                                       indent: 20,
                                       endIndent: 20,
                                     ),
@@ -128,7 +128,7 @@ class HomePage extends StatelessWidget {
                                 child: Text(
                                   "Add an expense to see it here",
                                   style: KTextStyles.regular16.copyWith(
-                                    color: KColors.grayLightText,
+                                    color: KColors.grayTextLight,
                                   ),
                                 ),
                               ),
@@ -242,7 +242,7 @@ class _RecentExpenseCard extends StatelessWidget {
         child: SizedBox(
           height: 50,
           child: ListTile(
-            textColor: KColors.grayLightText,
+            textColor: KColors.grayTextLight,
             title: AutoSizeText.rich(
               TextSpan(
                 children: [
@@ -331,7 +331,7 @@ class _WeekBarChartState extends State<_WeekBarChart> {
                   style: KTextStyles.bold10.copyWith(
                     color: widget.weekExpenseAmounts[index.floor()] == maxAmount
                         ? KColors.purpleSecondary3
-                        : KColors.grayLightText,
+                        : KColors.grayTextLight,
                   ),
                 ),
               ),

@@ -72,7 +72,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
                   Text(
                     "Tap a category below to edit it",
                     style: KTextStyles.regular16.copyWith(
-                      color: KColors.grayLightText,
+                      color: KColors.grayTextLight,
                     ),
                     textAlign: TextAlign.center,
                   ),

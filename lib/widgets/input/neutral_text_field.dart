@@ -33,14 +33,14 @@ class NeutralTextField extends StatelessWidget {
     return TextField(
       controller: controller,
       focusNode: focusNode,
-      style: KTextStyles.regular16.copyWith(color: KColors.grayLightText),
+      style: KTextStyles.regular16.copyWith(color: KColors.grayTextLight),
       decoration: InputDecoration(
         labelText: labelText,
         labelStyle: KTextStyles.regular16.copyWith(
-          color: KColors.grayLightText,
+          color: KColors.grayTextLight,
         ),
         prefixIcon: prefixIconData != null
-            ? Icon(prefixIconData, color: KColors.grayLightText)
+            ? Icon(prefixIconData, color: KColors.grayTextLight)
             : null,
         enabledBorder: textFieldBorder,
         focusedBorder: textFieldBorder,

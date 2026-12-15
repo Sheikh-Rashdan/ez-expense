@@ -108,7 +108,7 @@ class MainApp extends StatelessWidget {
             if (states.contains(WidgetState.selected)) {
               return KColors.whiteText;
             }
-            return KColors.grayLightText;
+            return KColors.grayTextLight;
           }),
           todayBackgroundColor: WidgetStateProperty.resolveWith<Color?>((
             states,
@@ -131,7 +131,7 @@ class MainApp extends StatelessWidget {
             if (states.contains(WidgetState.disabled)) {
               return KColors.grayLight;
             }
-            return KColors.grayLightText;
+            return KColors.grayTextLight;
           }),
           yearBackgroundColor: WidgetStateProperty.resolveWith<Color?>((
             states,
