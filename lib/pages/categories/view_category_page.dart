@@ -72,7 +72,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
                   ),
                   SizedBox(height: KPagePaddings.columnGroupedSpacing),
                   Text(
-                    "Tap a category below to edit it",
+                    "Tap and Drag to reorder categories",
                     style: KTextStyles.regular16.copyWith(
                       color: context.kColors.grayText,
                     ),
@@ -206,7 +206,8 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
                   final Category category = filteredCategoryList.elementAt(
                     index,
                   );
-                  return Draggable<String>(
+                  return LongPressDraggable<String>(
+                    delay: 150.ms,
                     data: category.id,
                     rootOverlay: true,
                     childWhenDragging: _CategoryCard(
