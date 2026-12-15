@@ -97,7 +97,6 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
 
     if (<bool>[
       _verifyNameInput(categoryName),
-      _verifyCategorySpendingRatioSet(spendingRatioSet),
       if (spendingRatioSet) _verifyCategorySpendingRatio(spendingRatio ?? 0),
     ].any((x) => x)) {
       return;
@@ -130,7 +129,6 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
 
     if (<bool>[
       _verifyNameInput(categoryName),
-      _verifyCategorySpendingRatioSet(spendingRatioSet),
       if (spendingRatioSet) _verifyCategorySpendingRatio(spendingRatio ?? 0),
     ].any((x) => x)) {
       return;
@@ -176,25 +174,9 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
     );
   }
 
-  bool _verifyCategorySpendingRatioSet(bool? value) {
-    value = value ?? false;
-    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
-    final double maxSpendingRatio = categoryProvider
-        .getMaxSpendingRatioExcluding(id: widget.editingCategoryId);
-
-    final bool inputInvalid = (value) && maxSpendingRatio <= 0;
-
-    setState(() {
-      _categorySpendingRatioSet = value!;
-      if (inputInvalid) {
-        _categorySpendingRatioSet = false;
-        _categorySpendingErrorAnimationTarget = 1;
-      } else {
-        _verifyCategorySpendingRatio(_categorySpendingRatio);
-      }
-    });
-
-    return inputInvalid;
+  void _onCategorySpendingRatioCheckboxClick(bool? value) {
+    _categorySpendingRatioSet = value ?? false;
+    _verifyCategorySpendingRatio(_categorySpendingRatio);
   }
 
   bool _verifyCategorySpendingRatio(double value) {
@@ -297,7 +279,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
                     categorySpendingRatioSet: _categorySpendingRatioSet,
                     categorySpendingRatio: _categorySpendingRatio,
                     onCategorySpendingRatioCheckboxClick:
-                        _verifyCategorySpendingRatioSet,
+                        _onCategorySpendingRatioCheckboxClick,
                     onCategorySpendingRatioSliderChange:
                         _verifyCategorySpendingRatio,
                     shakeTarget: _categorySpendingErrorAnimationTarget,
