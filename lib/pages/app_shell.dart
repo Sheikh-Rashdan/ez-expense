@@ -33,6 +33,66 @@ class AppShell extends StatelessWidget {
   }
 }
 
+class _NavigationDrawerButton extends StatelessWidget {
+  const _NavigationDrawerButton({
+    required this.destinationName,
+    required this.destinationIconData,
+    this.pageBuilder,
+    required this.selected,
+  });
+
+  final String destinationName;
+  final IconData destinationIconData;
+  final WidgetBuilder? pageBuilder;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsetsGeometry.symmetric(horizontal: 20, vertical: 4),
+      child: InkWell(
+        onTap: () {
+          Navigator.of(context).pop();
+          if (pageBuilder != null) {
+            Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: pageBuilder!));
+          }
+        },
+        customBorder: StadiumBorder(),
+        child: Container(
+          padding: EdgeInsetsGeometry.symmetric(vertical: 12, horizontal: 16),
+          decoration: ShapeDecoration(
+            color: selected ? KColors.greenPrimary2 : null,
+            shape: StadiumBorder(
+              side: BorderSide(
+                width: selected ? 4 : 2,
+                color: selected ? KColors.highlight : KColors.grayLight,
+              ),
+            ),
+          ),
+          child: Row(
+            spacing: 12,
+            children: [
+              Icon(
+                destinationIconData,
+                size: KTextStyles.regular22.fontSize,
+                color: selected ? KColors.whiteText : KColors.grayLightText,
+              ),
+              Text(
+                destinationName,
+                style: KTextStyles.medium16.copyWith(
+                  color: selected ? KColors.whiteText : KColors.grayLightText,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _NavigationDrawerFooter extends StatelessWidget {
   const _NavigationDrawerFooter();
 
