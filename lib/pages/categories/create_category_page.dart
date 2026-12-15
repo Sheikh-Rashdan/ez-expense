@@ -89,17 +89,15 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
     final String categoryName = _nameController.text.trim();
     final int colorIndex = _categoryColorIndex;
     final int iconIndex = _categoryIconIndex;
+    final bool spendingRatioSet = _categorySpendingRatioSet;
     final double? spendingRatio = _categorySpendingRatioSet
         ? _categorySpendingRatio
         : null;
 
-    if (categoryName.isEmpty) {
-      _onNameInputChanged(categoryName);
-      return;
-    }
-
-    if (spendingRatio == 0) {
-      _onCategorySpendingRatioSliderChange(spendingRatio!);
+    if (<bool>[
+      _verifyNameInput(categoryName),
+      if (spendingRatioSet) _verifyCategorySpendingRatio(spendingRatio ?? 0),
+    ].any((x) => x)) {
       return;
     }
 
@@ -128,13 +126,10 @@ class _CreateCategoryPageState extends State<CreateCategoryPage> {
         ? _categorySpendingRatio
         : null;
 
-    if (categoryName.isEmpty) {
-      _onNameInputChanged(categoryName);
-      return;
-    }
-
-    if (spendingRatio == 0) {
-      _onCategorySpendingRatioSliderChange(spendingRatio!);
+    if (<bool>[
+      _verifyNameInput(categoryName),
+      if (spendingRatioSet) _verifyCategorySpendingRatio(spendingRatio ?? 0),
+    ].any((x) => x)) {
       return;
     }
 
