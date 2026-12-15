@@ -23,11 +23,14 @@ class ContentColumn extends StatelessWidget {
         constraints: BoxConstraints(
           minHeight: MediaQuery.sizeOf(context).height * 0.83,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: spacing,
-          children: children,
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: spacing,
+            children: children,
+          ),
         ),
       ),
     );
