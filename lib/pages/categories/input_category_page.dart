@@ -286,7 +286,6 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
                   if (!disableCategorySpendingCard)
                     _CategorySpendingCard(
                       editingCategoryId: widget.editingCategoryId,
-                      maxSpendingRatio: maxSpendingRatio,
                       monthlyGoal: monthlyGoal!,
                       categorySpendingRatioSet: _categorySpendingRatioSet,
                       categorySpendingRatio: _categorySpendingRatio,
@@ -359,7 +358,6 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
 class _CategorySpendingCard extends StatelessWidget {
   const _CategorySpendingCard({
     required this.editingCategoryId,
-    required this.maxSpendingRatio,
     required this.monthlyGoal,
     required this.categorySpendingRatioSet,
     required this.categorySpendingRatio,
@@ -370,7 +368,6 @@ class _CategorySpendingCard extends StatelessWidget {
   });
 
   final String? editingCategoryId;
-  final double maxSpendingRatio;
   final int monthlyGoal;
   final bool categorySpendingRatioSet;
   final double categorySpendingRatio;
@@ -472,10 +469,7 @@ class _CategorySpendingCard extends StatelessWidget {
                         vertical: 4,
                         horizontal: 20,
                       ),
-                      divisions: categorySpendingRatioSet
-                          ? (maxSpendingRatio * 100).toInt()
-                          : 100,
-                      max: categorySpendingRatioSet ? maxSpendingRatio : 1,
+                      divisions: 100,
                     ),
                   ),
                 ],
