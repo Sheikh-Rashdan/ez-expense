@@ -3,7 +3,7 @@ import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
-import 'package:ez_expense/pages/categories/create_category_page.dart';
+import 'package:ez_expense/pages/categories/input_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';

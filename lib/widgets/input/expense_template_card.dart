@@ -4,7 +4,7 @@ import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/expense.dart';
-import 'package:ez_expense/pages/expenses/create_expense_page.dart';
+import 'package:ez_expense/pages/expenses/input_expense_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_template_provider.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
