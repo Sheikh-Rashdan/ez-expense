@@ -5,6 +5,7 @@ import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/pages/categories/input_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
@@ -117,8 +118,14 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
   Widget build(BuildContext context) {
     return Consumer<CategoryProvider>(
       builder: (context, categoryProvider, child) {
+        final SettingsProvider settingsProvider = context
+            .read<SettingsProvider>();
+
         final Iterable<Category> filteredCategoryList = categoryProvider
             .getFilteredCategoryList(widget._searchText);
+
+        final bool monthlyGoalSet = settingsProvider.monthlyGoalSet;
+        final int? monthlyGoal = settingsProvider.monthlyGoal;
 
         return ConstrainedBox(
           constraints: BoxConstraints(maxHeight: 400),
@@ -144,6 +151,8 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
                     childWhenDragging: _CategoryCard(
                       category: category,
                       grayedOut: true,
+                      monthlyGoalSet: monthlyGoalSet,
+                      monthlyGoal: monthlyGoal,
                     ),
                     feedback: Material(
                       type: MaterialType.transparency,
@@ -152,6 +161,8 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
                         child: _CategoryCard(
                           category: category,
                           fixWidth: true,
+                          monthlyGoalSet: monthlyGoalSet,
+                          monthlyGoal: monthlyGoal,
                         ),
                       ),
                     ),
@@ -172,6 +183,8 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
                             child: _CategoryCard(
                               category: category,
                               highlight: acceptedData.isNotEmpty,
+                              monthlyGoalSet: monthlyGoalSet,
+                              monthlyGoal: monthlyGoal,
                             ),
                           ),
                         );
@@ -194,12 +207,16 @@ class _CategoryCard extends StatelessWidget {
     this.fixWidth = false,
     this.grayedOut = false,
     this.highlight = false,
+    required this.monthlyGoalSet,
+    required this.monthlyGoal,
   });
 
   final Category category;
   final bool fixWidth;
   final bool grayedOut;
   final bool highlight;
+  final bool monthlyGoalSet;
+  final int? monthlyGoal;
 
   @override
   Widget build(BuildContext context) {
@@ -253,9 +270,9 @@ class _CategoryCard extends StatelessWidget {
               maxLines: 2,
             ),
             SizedBox(height: 2),
-            if (category.spendingRatio != null)
+            if (category.spendingRatio != null && monthlyGoalSet)
               Text(
-                formatCurrency(category.spendingRatio! * 3000),
+                formatCurrency(category.spendingRatio! * monthlyGoal!),
                 style: KTextStyles.medium12.copyWith(
                   color: grayedOut ? Colors.transparent : KColors.whiteText,
                   shadows: grayedOut
