@@ -71,15 +71,27 @@ class HomePage extends StatelessWidget {
         ? (monthTotalExpenseInt / monthlyGoal!)
         : 0;
 
+    final int weeklyAverageSpent = expenseProvider
+        .getWeeklyAverageSpentThisMonth()
+        .floor();
+    final int weeklyAverageShouldSpend = monthlyGoalSet
+        ? expenseProvider
+              .getWeeklyAverageShouldSpendThisMonth(monthlyGoal!)
+              .floor()
+        : 0;
+
+    final bool onTrack = weeklyAverageSpent <= weeklyAverageShouldSpend;
+    final bool overSpending = monthExpenseLimitPercentage >= 1;
+
     final Color primaryColor;
     final Color primaryColorLight;
     final List<Color> primaryGradient;
 
-    if (monthExpenseLimitPercentage < 0.75) {
+    if (onTrack) {
       primaryColor = KColors.greenPrimary2;
       primaryColorLight = KColors.greenPrimary1;
       primaryGradient = KColors.greenGradientList;
-    } else if (monthExpenseLimitPercentage < 1) {
+    } else if (!overSpending) {
       primaryColor = KColors.orangePrimary2;
       primaryColorLight = KColors.orangePrimary1;
       primaryGradient = KColors.orangeGradientList;
