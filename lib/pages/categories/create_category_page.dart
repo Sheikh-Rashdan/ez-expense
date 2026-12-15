@@ -339,11 +339,26 @@ class _CategorySpendingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final bool categorySpendingRatioInputInvalid =
+        categorySpendingRatioSet && categorySpendingRatio == 0;
+
+    final Color primaryColor = categorySpendingRatioInputInvalid
+        ? KColors.redPrimary2
+        : KColors.orangePrimary2;
+    final Color primaryColorDark = categorySpendingRatioInputInvalid
+        ? KColors.redPrimary3
+        : KColors.orangePrimary3;
+    final Color primaryColorLight = categorySpendingRatioInputInvalid
+        ? KColors.redPrimary1
+        : KColors.orangePrimary1;
+
+    return AnimatedContainer(
+      duration: 150.ms,
+      curve: Curves.easeOut,
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        color: KColors.orangePrimary2,
+        color: primaryColor,
         boxShadow: const [
           BoxShadow(blurRadius: 8, offset: Offset(0, 2), color: KColors.shadow),
         ],
@@ -359,7 +374,7 @@ class _CategorySpendingCard extends StatelessWidget {
                   value: categorySpendingRatioSet,
                   onChanged: (bool? _) =>
                       onCategorySpendingRatioCheckboxClick(),
-                  activeColor: KColors.orangePrimary1,
+                  activeColor: primaryColorLight,
                   visualDensity: VisualDensity.compact,
                 ),
                 Text(
@@ -380,7 +395,7 @@ class _CategorySpendingCard extends StatelessWidget {
                   style: KTextStyles.regular22.copyWith(
                     color: categorySpendingRatioSet
                         ? KColors.whiteText
-                        : KColors.orangePrimary3,
+                        : primaryColorDark,
                   ),
                   maxLines: 1,
                   minFontSize: KTextStyles.regular12.fontSize ?? 12,
@@ -394,8 +409,8 @@ class _CategorySpendingCard extends StatelessWidget {
                       ? null
                       : SliderComponentShape.noThumb,
                   showValueIndicator: ShowValueIndicator.onDrag,
-                  activeTrackColor: KColors.orangePrimary1,
-                  valueIndicatorColor: KColors.orangePrimary3,
+                  activeTrackColor: primaryColorLight,
+                  valueIndicatorColor: primaryColorDark,
                 ),
                 child: Slider(
                   value: categorySpendingRatio,
@@ -404,7 +419,7 @@ class _CategorySpendingCard extends StatelessWidget {
                       ? onCategorySpendingRatioSliderChange
                       : null,
                   thumbColor: KColors.whiteText,
-                  inactiveColor: KColors.orangePrimary3,
+                  inactiveColor: primaryColorDark,
                   padding: EdgeInsets.symmetric(vertical: 4, horizontal: 20),
                   divisions: 100,
                 ),
