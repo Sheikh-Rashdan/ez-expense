@@ -1,6 +1,8 @@
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/pages/categories/view_category_page.dart';
+import 'package:ez_expense/pages/expenses/view_expense_page.dart';
 import 'package:ez_expense/pages/home_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -15,17 +17,24 @@ class AppShell extends StatelessWidget {
         backgroundColor: KColors.cardLight,
         header: _NavigationDrawerHeader(),
         footer: _NavigationDrawerFooter(),
-        // MARK: temp destinations
         children: [
           SizedBox(height: 4),
-          NavigationDrawerDestination(
-            icon: Icon(Icons.home_rounded),
-            label: Text("Home"),
+          _NavigationDrawerButton(
+            destinationName: "Home",
+            destinationIconData: Icons.home_rounded,
+            selected: true,
           ),
-          SizedBox(height: 4),
-          NavigationDrawerDestination(
-            icon: Icon(Icons.account_balance_wallet_rounded),
-            label: Text("Expenses"),
+          _NavigationDrawerButton(
+            destinationName: "Expenses",
+            destinationIconData: Icons.wallet_rounded,
+            pageBuilder: (context) => ViewExpensePage(),
+            selected: false,
+          ),
+          _NavigationDrawerButton(
+            destinationName: "Categories",
+            destinationIconData: Icons.grid_view_rounded,
+            pageBuilder: (context) => ViewCategoryPage(),
+            selected: false,
           ),
         ],
       ),
