@@ -13,7 +13,6 @@ class CategoryProvider with ChangeNotifier {
   }
 
   void _loadCategories() {
-    // MARK: temp
     _categoryList.addAll(KCategory.defaultCategories);
     notifyListeners();
   }
