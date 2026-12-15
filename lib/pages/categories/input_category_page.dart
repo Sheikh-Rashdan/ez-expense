@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
@@ -180,10 +182,13 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
   }
 
   bool _verifyCategorySpendingRatio(double value) {
+    final double maxSpendingRatio = context
+        .read<CategoryProvider>()
+        .getMaxSpendingRatioExcluding(id: widget.editingCategoryId);
     final bool inputInvalid = value == 0;
 
     setState(() {
-      _categorySpendingRatio = value;
+      _categorySpendingRatio = min(maxSpendingRatio, value);
       if (inputInvalid) _categorySpendingErrorAnimationTarget = 1;
     });
 
