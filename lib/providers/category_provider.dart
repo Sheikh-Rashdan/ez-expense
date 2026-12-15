@@ -80,6 +80,8 @@ class CategoryProvider with ChangeNotifier {
 
     category.isDeleted = true;
 
+    CategoryDatabaseHelper.deleteCategoryById(id);
+
     notifyListeners();
   }
 
