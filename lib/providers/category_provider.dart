@@ -84,4 +84,23 @@ class CategoryProvider with ChangeNotifier {
       (category) => category.name.toLowerCase().contains(searchText),
     );
   }
+
+  void swapCategoriesInList(String firstId, String secondId) {
+    final Category? firstCategory = getCategoryById(firstId);
+    final Category? secondCategory = getCategoryById(secondId);
+
+    if (firstCategory == null || secondCategory == null) return;
+
+    final int firstIndex = _categoryList.indexWhere(
+      (category) => category.id == firstId,
+    );
+    final int secondIndex = _categoryList.indexWhere(
+      (category) => category.id == secondId,
+    );
+
+    _categoryList[firstIndex] = secondCategory;
+    _categoryList[secondIndex] = firstCategory;
+
+    notifyListeners();
+  }
 }
