@@ -293,6 +293,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
                         : null,
                   ),
                   _CategorySpendingCard(
+                    editingCategoryId: widget.editingCategoryId,
                     categorySpendingRatioSet: _categorySpendingRatioSet,
                     categorySpendingRatio: _categorySpendingRatio,
                     onCategorySpendingRatioCheckboxClick:
@@ -363,6 +364,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
 
 class _CategorySpendingCard extends StatelessWidget {
   const _CategorySpendingCard({
+    required this.editingCategoryId,
     required this.categorySpendingRatioSet,
     required this.categorySpendingRatio,
     required this.onCategorySpendingRatioCheckboxClick,
@@ -371,6 +373,7 @@ class _CategorySpendingCard extends StatelessWidget {
     required this.resetAnimation,
   });
 
+  final String? editingCategoryId;
   final bool categorySpendingRatioSet;
   final double categorySpendingRatio;
   final ValueChanged<bool?> onCategorySpendingRatioCheckboxClick;
@@ -459,7 +462,9 @@ class _CategorySpendingCard extends StatelessWidget {
                       valueIndicatorColor: primaryColorDark,
                     ),
                     child: Slider(
-                      value: categorySpendingRatio,
+                      value: categorySpendingRatioSet
+                          ? categorySpendingRatio
+                          : 0,
                       label: "  ${(categorySpendingRatio * 100).toInt()}%  ",
                       onChanged: categorySpendingRatioSet
                           ? onCategorySpendingRatioSliderChange
