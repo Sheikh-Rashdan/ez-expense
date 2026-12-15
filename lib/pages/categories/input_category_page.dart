@@ -97,6 +97,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
 
     if (<bool>[
       _verifyNameInput(categoryName),
+      _verifyCategorySpendingRatioSet(spendingRatioSet),
       if (spendingRatioSet) _verifyCategorySpendingRatio(spendingRatio ?? 0),
     ].any((x) => x)) {
       return;
@@ -129,6 +130,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
 
     if (<bool>[
       _verifyNameInput(categoryName),
+      _verifyCategorySpendingRatioSet(spendingRatioSet),
       if (spendingRatioSet) _verifyCategorySpendingRatio(spendingRatio ?? 0),
     ].any((x) => x)) {
       return;
