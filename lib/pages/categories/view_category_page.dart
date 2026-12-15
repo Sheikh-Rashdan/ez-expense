@@ -212,6 +212,37 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
     _autoScrollTimer = null;
   }
 
+  void _tick() {
+    final double? pointerY = _pointerY;
+    final RenderBox? box =
+        _gridKey.currentContext?.findRenderObject() as RenderBox?;
+
+    if (pointerY == null || box == null || !_gridScrollController.hasClients) {
+      return;
+    }
+
+    final double top = box.localToGlobal(Offset.zero).dy;
+    final double bottom = top + box.size.height;
+
+    final double distanceFromTop = pointerY - top;
+    final double distanceFromBottom = bottom - pointerY;
+
+    double speed = 0;
+    if (distanceFromTop >= 0 && distanceFromTop < edgeZone) {
+      speed = -maxSpeed * (1 - distanceFromTop / edgeZone);
+    } else if (distanceFromBottom >= 0 && distanceFromBottom < edgeZone) {
+      speed = maxSpeed * (1 - distanceFromBottom / edgeZone);
+    }
+
+    if (speed == 0) return;
+
+    final double target = (_gridScrollController.offset + speed).clamp(
+      _gridScrollController.position.minScrollExtent,
+      _gridScrollController.position.maxScrollExtent,
+    );
+    _gridScrollController.jumpTo(target);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<CategoryProvider>(
