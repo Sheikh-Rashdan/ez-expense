@@ -80,7 +80,10 @@ class CategoryProvider with ChangeNotifier {
 
     category.isDeleted = true;
 
-    CategoryDatabaseHelper.deleteCategoryById(id);
+    final DateTime now = DateTime.now();
+    category.updatedAt = now;
+
+    CategoryDatabaseHelper.deleteCategoryById(id, now);
 
     notifyListeners();
   }

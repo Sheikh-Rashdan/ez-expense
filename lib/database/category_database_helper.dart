@@ -24,11 +24,11 @@ class CategoryDatabaseHelper {
     await batch.commit(noResult: true);
   }
 
-  static void deleteCategoryById(String categoryId) async {
+  static void deleteCategoryById(String categoryId, DateTime now) async {
     final Database db = await DatabaseManager.instance.database;
     db.update(
       _tableName,
-      {"isDeleted": 1},
+      {"isDeleted": 1, "updatedAt": now.toIso8601String()},
       where: "id = ?",
       whereArgs: [categoryId],
     );
