@@ -396,6 +396,11 @@ class _CategorySpendingCard extends StatelessWidget {
         ? KColors.redPrimary1
         : KColors.orangePrimary1;
 
+    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
+
+    final double maxSpendingRatio = categoryProvider
+        .getMaxSpendingRatioExcluding(id: editingCategoryId);
+
     return AnimatedContainer(
           duration: 150.ms,
           curve: Curves.easeOut,
@@ -475,7 +480,10 @@ class _CategorySpendingCard extends StatelessWidget {
                         vertical: 4,
                         horizontal: 20,
                       ),
-                      divisions: 100,
+                      divisions: categorySpendingRatioSet
+                          ? (maxSpendingRatio * 100).toInt()
+                          : 100,
+                      max: categorySpendingRatioSet ? maxSpendingRatio : 1,
                     ),
                   ),
                 ],
