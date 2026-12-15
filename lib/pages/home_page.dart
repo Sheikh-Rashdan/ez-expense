@@ -59,7 +59,7 @@ class HomePage extends StatelessWidget {
     return SliverPageColumn(
       title: "Ez Expense",
       children: [
-        AppbarContainer(child: _HomePageAppbarWidget()),
+        AppbarContainer(child: _HomePageAppbar()),
         SizedBox(height: KPagePaddings.columnSpacing),
         Padding(
           padding: const EdgeInsetsGeometry.symmetric(
@@ -378,8 +378,8 @@ class _WeekBarChartState extends State<_WeekBarChart> {
   }
 }
 
-class _HomePageAppbarWidget extends StatelessWidget {
-  const _HomePageAppbarWidget();
+class _HomePageAppbar extends StatelessWidget {
+  const _HomePageAppbar();
 
   @override
   Widget build(BuildContext context) {
