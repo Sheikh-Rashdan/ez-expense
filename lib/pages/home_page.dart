@@ -79,6 +79,11 @@ class HomePage extends StatelessWidget {
               .getWeeklyAverageShouldSpendThisMonth(monthlyGoal!)
               .floor()
         : 0;
+    final int weeklyAverageCanSpend = monthlyGoalSet
+        ? expenseProvider
+              .getWeeklyAverageCanSpendThisMonth(monthlyGoal!)
+              .floor()
+        : 0;
 
     final bool onTrack = weeklyAverageSpent <= weeklyAverageShouldSpend;
     final bool overSpending = monthExpenseLimitPercentage >= 1;
@@ -112,6 +117,10 @@ class HomePage extends StatelessWidget {
             monthlyGoal: monthlyGoal,
             monthTotalExpenseInt: monthTotalExpenseInt,
             monthExpenseLimitPercentage: monthExpenseLimitPercentage,
+            weeklyAverageSpent: weeklyAverageSpent,
+            weeklyAverageCanSpend: weeklyAverageCanSpend,
+            onTrack: onTrack,
+            overSpending: overSpending,
           ),
         ),
         SizedBox(height: KPagePaddings.columnSpacing),
@@ -440,18 +449,57 @@ class _HomePageAppbar extends StatelessWidget {
     required this.monthlyGoal,
     required this.monthTotalExpenseInt,
     required this.monthExpenseLimitPercentage,
+    required this.weeklyAverageSpent,
+    required this.weeklyAverageCanSpend,
+    required this.onTrack,
+    required this.overSpending,
   });
 
   final bool monthlyGoalSet;
   final int? monthlyGoal;
   final int monthTotalExpenseInt;
   final double monthExpenseLimitPercentage;
+  final int weeklyAverageSpent;
+  final int weeklyAverageCanSpend;
+  final bool onTrack;
+  final bool overSpending;
 
   @override
   Widget build(BuildContext context) {
-    final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+    TextSpan titleSecondTextSpan;
+    String subtitleFirstText;
+    num subtitleAmount;
+    String subtitleSecondText;
 
-    final bool overSpent = monthExpenseLimitPercentage >= 1;
+    if (monthlyGoalSet) {
+      titleSecondTextSpan = TextSpan(
+        text: "/${formatCurrencyNoSymbol(monthlyGoal!)}",
+      );
+
+      if (overSpending) {
+        subtitleFirstText = "You've spent ";
+        subtitleAmount = monthTotalExpenseInt - monthlyGoal!;
+        subtitleSecondText =
+            " more than your expense target. Limit further expenses.";
+      } else if (!onTrack) {
+        subtitleFirstText =
+            "You're predicted to exceed your target. Spend less than ";
+        subtitleAmount = weeklyAverageCanSpend;
+        subtitleSecondText = " each week.";
+      } else {
+        subtitleFirstText = "You can spend up to ";
+        subtitleAmount = weeklyAverageCanSpend;
+        subtitleSecondText = " each week to stay within your expense target.";
+      }
+    } else {
+      titleSecondTextSpan = TextSpan(
+        text: "  spent in ${DateFormat("MMM").format(DateTime.now())}",
+        style: KTextStyles.medium22,
+      );
+      subtitleFirstText = "Currently spending ";
+      subtitleAmount = weeklyAverageSpent;
+      subtitleSecondText = " each week.\nAdd monthly expense goal?";
+    }
 
     return Row(
       children: [
@@ -465,16 +513,7 @@ class _HomePageAppbar extends StatelessWidget {
                     TextSpan(
                       text: "₹ ${formatCurrencyNoSymbol(monthTotalExpenseInt)}",
                     ),
-                    if (monthlyGoalSet)
-                      TextSpan(
-                        text: "/${formatCurrencyNoSymbol(monthlyGoal!)}",
-                      ),
-                    if (!monthlyGoalSet)
-                      TextSpan(
-                        text:
-                            " spent in ${DateFormat("MMM").format(DateTime.now())}",
-                        style: KTextStyles.medium22,
-                      ),
+                    titleSecondTextSpan,
                   ],
                 ),
                 style: KTextStyles.medium36,
@@ -485,43 +524,14 @@ class _HomePageAppbar extends StatelessWidget {
               Text.rich(
                 TextSpan(
                   style: KTextStyles.light12,
-                  children: monthlyGoalSet
-                      ? [
-                          TextSpan(
-                            text: overSpent ? "You've spent " : "Spend up to ",
-                          ),
-                          TextSpan(
-                            text: formatCurrency(
-                              overSpent
-                                  ? (monthTotalExpenseInt - monthlyGoal!)
-                                  : expenseProvider
-                                        .getWeeklyAverageCanSpendThisMonth(
-                                          monthlyGoal!,
-                                        )
-                                        .floor(),
-                            ),
-                            style: KTextStyles.bold12,
-                          ),
-                          TextSpan(
-                            text: overSpent
-                                ? " more than your expense target. Limit further expenses."
-                                : " each week to stay within your expense target.",
-                          ),
-                        ]
-                      : [
-                          TextSpan(text: "Currently spending "),
-                          TextSpan(
-                            text: formatCurrency(
-                              expenseProvider
-                                  .getWeeklyAverageSpentThisMonth()
-                                  .floor(),
-                            ),
-                            style: KTextStyles.bold12,
-                          ),
-                          TextSpan(
-                            text: " each week.\nAdd monthly expense goal?",
-                          ),
-                        ],
+                  children: [
+                    TextSpan(text: subtitleFirstText),
+                    TextSpan(
+                      text: formatCurrency(subtitleAmount.floor()),
+                      style: KTextStyles.bold12,
+                    ),
+                    TextSpan(text: subtitleSecondText),
+                  ],
                 ),
               ),
             ],
