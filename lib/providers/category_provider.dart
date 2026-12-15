@@ -70,6 +70,10 @@ class CategoryProvider with ChangeNotifier {
       }
     }
 
+    category.updatedAt = DateTime.now();
+
+    CategoryDatabaseHelper.editCategoryById(id, category.toUpdateJson());
+
     notifyListeners();
   }
 
