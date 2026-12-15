@@ -9,6 +9,7 @@ import 'package:ez_expense/pages/expenses/input_expense_page.dart';
 import 'package:ez_expense/pages/expenses/view_expense_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
+import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
@@ -382,20 +383,30 @@ class _HomePageAppbarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ExpenseProvider expenseProvider = context.watch<ExpenseProvider>();
+    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
+
+    final bool monthlyGoalSet = settingsProvider.monthlyGoalSet;
+    final int? monthlyGoal = settingsProvider.monthlyGoal;
+
+    final int monthTotalExpenseInt = expenseProvider
+        .getMonthTotalExpense()
+        .floor();
+
     return Row(
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // TODO: implement savings goal and monthly sum
-              AutoSizeText(
-                "₹ ${formatCurrencyNoSymbol(900.floor())}/${formatCurrencyNoSymbol(2000)}",
-                style: KTextStyles.medium36,
-                maxLines: 1,
-                minFontSize: KTextStyles.regular22.fontSize ?? 22,
-                overflow: TextOverflow.ellipsis,
-              ),
+              if (monthlyGoalSet)
+                AutoSizeText(
+                  "₹ ${formatCurrencyNoSymbol(monthTotalExpenseInt)}/${formatCurrencyNoSymbol(monthlyGoal!)}",
+                  style: KTextStyles.medium36,
+                  maxLines: 1,
+                  minFontSize: KTextStyles.regular22.fontSize ?? 22,
+                  overflow: TextOverflow.ellipsis,
+                ),
               Text.rich(
                 TextSpan(
                   style: KTextStyles.light12,
