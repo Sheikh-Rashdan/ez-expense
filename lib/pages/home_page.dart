@@ -58,10 +58,30 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ExpenseProvider expenseProvider = context.watch<ExpenseProvider>();
+    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
+
+    final bool monthlyGoalSet = settingsProvider.monthlyGoalSet;
+    final int? monthlyGoal = settingsProvider.monthlyGoal;
+
+    final int monthTotalExpenseInt = expenseProvider
+        .getMonthTotalExpense()
+        .floor();
+    final double monthExpenseLimitPercentage = monthlyGoalSet
+        ? (monthTotalExpenseInt / monthlyGoal!)
+        : 0;
+
     return SliverPageColumn(
       title: "Ez Expense",
       children: [
-        AppbarContainer(child: _HomePageAppbar()),
+        AppbarContainer(
+          child: _HomePageAppbar(
+            monthlyGoalSet: monthlyGoalSet,
+            monthlyGoal: monthlyGoal,
+            monthTotalExpenseInt: monthTotalExpenseInt,
+            monthExpenseLimitPercentage: monthExpenseLimitPercentage,
+          ),
+        ),
         SizedBox(height: KPagePaddings.columnSpacing),
         Padding(
           padding: const EdgeInsetsGeometry.symmetric(
@@ -381,22 +401,22 @@ class _WeekBarChartState extends State<_WeekBarChart> {
 }
 
 class _HomePageAppbar extends StatelessWidget {
-  const _HomePageAppbar();
+  const _HomePageAppbar({
+    required this.monthlyGoalSet,
+    required this.monthlyGoal,
+    required this.monthTotalExpenseInt,
+    required this.monthExpenseLimitPercentage,
+  });
+
+  final bool monthlyGoalSet;
+  final int? monthlyGoal;
+  final int monthTotalExpenseInt;
+  final double monthExpenseLimitPercentage;
 
   @override
   Widget build(BuildContext context) {
-    final ExpenseProvider expenseProvider = context.watch<ExpenseProvider>();
-    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
+    final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
 
-    final bool monthlyGoalSet = settingsProvider.monthlyGoalSet;
-    final int? monthlyGoal = settingsProvider.monthlyGoal;
-
-    final int monthTotalExpenseInt = expenseProvider
-        .getMonthTotalExpense()
-        .floor();
-    final double monthExpenseLimitPercentage = monthlyGoalSet
-        ? (monthTotalExpenseInt / monthlyGoal!)
-        : 0;
     final bool overSpent = monthExpenseLimitPercentage >= 1;
 
     return Row(
