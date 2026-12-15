@@ -24,5 +24,30 @@ class DatabaseManager {
     return openDatabase(path, version: _databaseVersion, onCreate: _onCreate);
   }
 
-  void _onCreate(Database db, int version) async {}
+  void _onCreate(Database db, int version) async {
+    await db.execute(
+      "CREATE TABLE $categoryTableName ("
+      "id TEXT PRIMARY KEY,"
+      "name TEXT NOT NULL,"
+      "colorIndex INTEGER NOT NULL,"
+      "iconIndex INTEGER NOT NULL,"
+      "spendingRatio REAL,"
+      "isDeleted INTEGER NOT NULL,"
+      "createdAt TEXT NOT NULL,"
+      "updatedAt TEXT NOT NULL"
+      ")",
+    );
+
+    await db.execute(
+      "CREATE TABLE $expenseTableName ("
+      "id TEXT PRIMARY KEY,"
+      "amount REAL NOT NULL,"
+      "categoryId TEXT,"
+      "description TEXT,"
+      "merchant TEXT,"
+      "createdAt TEXT NOT NULL,"
+      "updatedAt TEXT NOT NULL"
+      ")",
+    );
+  }
 }
