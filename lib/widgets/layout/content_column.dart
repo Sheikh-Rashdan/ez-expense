@@ -21,7 +21,7 @@ class ContentColumn extends StatelessWidget {
       controller: controller,
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          minHeight: MediaQuery.sizeOf(context).height * 0.8,
+          minHeight: MediaQuery.sizeOf(context).height * 0.83,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
