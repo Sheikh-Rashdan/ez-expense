@@ -63,20 +63,28 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
           children: [
             _CategoryRatioDisplay(),
             WhiteCard(
+              padding: EdgeInsets.zero,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  NeutralTextField(
-                    labelText: "Search",
-                    prefixIconData: Icons.search_rounded,
-                  ),
-                  SizedBox(height: KPagePaddings.columnGroupedSpacing),
-                  Text(
-                    "Tap and Drag to reorder categories",
-                    style: KTextStyles.regular16.copyWith(
-                      color: context.kColors.grayText,
+                  Padding(
+                    padding: EdgeInsetsGeometry.fromLTRB(10, 10, 10, 0),
+                    child: Column(
+                      spacing: KPagePaddings.columnGroupedSpacing,
+                      children: [
+                        NeutralTextField(
+                          labelText: "Search",
+                          prefixIconData: Icons.search_rounded,
+                        ),
+                        Text(
+                          "Tap and Drag to reorder categories",
+                          style: KTextStyles.regular16.copyWith(
+                            color: context.kColors.grayText,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
                     ),
-                    textAlign: TextAlign.center,
                   ),
                   _CategoryMasonryGrid(
                     searchText: searchText,
@@ -194,7 +202,7 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
             ratio: 0.025,
             child: HeroHereSwitcher(
               child: MasonryGridView.builder(
-                padding: EdgeInsets.symmetric(vertical: 10),
+                padding: EdgeInsets.fromLTRB(10, 10, 10, 20),
                 physics: BouncingScrollPhysics(),
                 mainAxisSpacing: 10,
                 crossAxisSpacing: 6,
