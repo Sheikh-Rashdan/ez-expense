@@ -1,3 +1,5 @@
+import 'package:ez_expense/constants/k_category.dart';
+import 'package:ez_expense/database/category_database_helper.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -49,6 +51,12 @@ class DatabaseManager {
       "updatedAt TEXT NOT NULL"
       ")",
     );
+
+    _insertDefaultCategories(db);
+  }
+
+  void _insertDefaultCategories(Database db) {
+    CategoryDatabaseHelper.addCategories(KCategory.defaultCategories, db: db);
   }
 
   void debugDeleteDatabase() async {
