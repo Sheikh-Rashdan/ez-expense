@@ -174,13 +174,12 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     final String description = _descriptionController.text.trim();
     final String merchant = _merchantController.text.trim();
 
-    if (amount == 0 || amount == null) {
-      _onAmountInputChanged(_amountController.text);
+    if (<bool>[_verifyAmountInput(_amountController.text)].any((x) => x)) {
       return;
     }
 
     context.read<ExpenseProvider>().addExpense(
-      amount: amount,
+      amount: amount!,
       categoryId: categoryId,
       merchant: merchant.isEmpty ? null : merchant,
       description: description.isEmpty ? null : description,
@@ -207,8 +206,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     merchant = merchant.isNotEmpty ? merchant : null;
     final DateTime? createdAt = normalizeDateTimeNullable(_selectedDate);
 
-    if (amount == 0 || amount == null && commonValues.amount.value != null) {
-      _onAmountInputChanged(_amountController.text);
+    if (<bool>[_verifyAmountInput(_amountController.text)].any((x) => x)) {
       return;
     }
 
