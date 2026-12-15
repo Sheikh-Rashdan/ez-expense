@@ -160,7 +160,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     _descriptionController.text = expenseUpdate.description.value ?? "";
     _selectedDate = expenseUpdate.createdAt.value;
 
-    if (checkFields) _onAmountInputChanged(_amountController.text);
+    if (checkFields) _verifyAmountInput(_amountController.text);
   }
 
   void _clearFields() {
@@ -414,27 +414,26 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
     }
   }
 
-  void _onAmountInputChanged(String amountText) {
+  bool _verifyAmountInput(String amountText) {
     final double? numericValue = double.tryParse(amountText.trim());
+    bool inputInvalid = false;
 
-    _amountInputInvalid = false;
-
-    if (numericValue == 0) {
-      _amountInputInvalid = true;
-    }
-
-    if (numericValue == null) {
-      if (_pageState == _PageState.createExpense) {
-        _amountInputInvalid = true;
-      } else if (_pageState == _PageState.editExpense &&
-          commonValues.amount.value != null) {
-        _amountInputInvalid = true;
+    setState(() {
+      if (numericValue == 0) inputInvalid = true;
+      if (numericValue == null) {
+        if (_pageState == _PageState.createExpense) {
+          inputInvalid = true;
+        } else if (_pageState == _PageState.editExpense &&
+            commonValues.amount.value != null) {
+          inputInvalid = true;
+        }
       }
-    }
+      _amountInputInvalid = inputInvalid;
 
-    if (_amountInputInvalid) _amountFocusNode.requestFocus();
+      if (inputInvalid) _amountFocusNode.requestFocus();
+    });
 
-    setState(() {});
+    return inputInvalid;
   }
 
   void _onExpenseTemplatePressed(ExpenseTemplate expenseTemplate) {
@@ -556,7 +555,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                         _AmountField(
                           amountController: _amountController,
                           amountFocusNode: _amountFocusNode,
-                          onChanged: _onAmountInputChanged,
+                          onChanged: _verifyAmountInput,
                           amountInputInvalid: _amountInputInvalid,
                           primaryColorDark: primaryColorDark,
                         ),
