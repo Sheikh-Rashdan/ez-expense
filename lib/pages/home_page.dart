@@ -329,7 +329,7 @@ class _WeekBarChartState extends State<_WeekBarChart> {
                   getLast7DaysAbbreviations()[index.floor()],
                   style: KTextStyles.bold10.copyWith(
                     color: widget.weekExpenseAmounts[index.floor()] == maxAmount
-                        ? KColors.purpleSecondary3
+                        ? KColors.purpleSecondary2
                         : context.kColors.grayText,
                   ),
                 ),
