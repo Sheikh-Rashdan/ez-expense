@@ -396,6 +396,7 @@ class _CategorySpendingCard extends StatelessWidget {
         ? KColors.redPrimary1
         : KColors.orangePrimary1;
 
+    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
     final CategoryProvider categoryProvider = context.read<CategoryProvider>();
 
     final double maxSpendingRatio = categoryProvider
@@ -444,8 +445,10 @@ class _CategorySpendingCard extends StatelessWidget {
                   SizedBox(
                     width: MediaQuery.of(context).size.width / 5,
                     child: AutoSizeText(
-                      // TODO: replace constant
-                      formatCurrency(categorySpendingRatio * 3000.round()),
+                      formatCurrency(
+                        categorySpendingRatio *
+                            (settingsProvider.monthlyGoal ?? 0),
+                      ),
                       style: KTextStyles.regular22.copyWith(
                         color: categorySpendingRatioSet
                             ? KColors.whiteText
