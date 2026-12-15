@@ -311,6 +311,12 @@ class ExpenseProvider with ChangeNotifier {
     return getExpenseListSum(getExpenseWithinDateRange(thisMonth, nextMonth));
   }
 
+  double getWeeklyAverageSpentThisMonth() {
+    final int days = DateTime.now().day;
+    final double monthTotal = getMonthTotalExpense();
+    return monthTotal / days * 7;
+  }
+
   double getWeeklyAverageCanSpendThisMonth(int monthlyGoal) {
     final DateTime now = DateTime.now();
     final int days = DateTime(now.year, now.month + 1, 0).day - now.day;
