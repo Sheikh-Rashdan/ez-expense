@@ -27,6 +27,7 @@ class CategoryProvider with ChangeNotifier {
   }) {
     final Category newCategory = Category(
       name: name,
+      position: _categoryList.length,
       colorIndex: colorIndex,
       iconIndex: iconIndex,
       spendingRatio: spendingRatio,

@@ -5,6 +5,7 @@ import 'package:uuid/uuid.dart';
 
 class Category {
   final String id;
+  int position;
   String name;
   int colorIndex;
   int iconIndex;
@@ -18,6 +19,7 @@ class Category {
 
   Category({
     String? id,
+    required this.position,
     required this.name,
     required this.colorIndex,
     required this.iconIndex,
@@ -32,6 +34,7 @@ class Category {
   factory Category.fromJson(Map<String, dynamic> json) {
     return Category(
       id: json["id"] as String,
+      position: json["position"] as int,
       name: json["name"] as String,
       colorIndex: json["colorIndex"] as int,
       iconIndex: json["iconIndex"] as int,
@@ -45,6 +48,7 @@ class Category {
   Map<String, dynamic> toJson() {
     return {
       "id": id,
+      "position": position,
       "name": name,
       "colorIndex": colorIndex,
       "iconIndex": iconIndex,

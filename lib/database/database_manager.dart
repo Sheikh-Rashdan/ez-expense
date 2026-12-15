@@ -30,6 +30,7 @@ class DatabaseManager {
     await db.execute(
       "CREATE TABLE $categoryTableName ("
       "id TEXT PRIMARY KEY,"
+      "position INTEGER NOT NULL DEFAULT 0,"
       "name TEXT NOT NULL,"
       "colorIndex INTEGER NOT NULL,"
       "iconIndex INTEGER NOT NULL,"
