@@ -1,4 +1,5 @@
 import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_information.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/pages/categories/view_category_page.dart';
@@ -8,6 +9,7 @@ import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key});
@@ -110,6 +112,14 @@ class _NavigationDrawerButton extends StatelessWidget {
 class _NavigationDrawerFooter extends StatelessWidget {
   const _NavigationDrawerFooter();
 
+  void _onContactDevPressed(String version) async {
+    await launchUrl(
+      Uri.parse(
+        "mailto:${KInformation.devEmailid}?subject=\"My thoughts on EzExpense v.$version\"",
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final SettingsProvider settingsProvider = context.read<SettingsProvider>();
@@ -161,10 +171,13 @@ class _NavigationDrawerFooter extends StatelessWidget {
                     color: context.kColors.grayText,
                   ),
                 ),
-              Text(
-                "Contact Developer",
-                style: KTextStyles.regular10.copyWith(
-                  color: context.kColors.grayText,
+              GestureDetector(
+                onTap: () => _onContactDevPressed(snapshot.data!.version),
+                child: Text(
+                  "Contact Developer",
+                  style: KTextStyles.regular10.copyWith(
+                    color: context.kColors.grayText,
+                  ),
                 ),
               ),
               SizedBox(height: 16),
