@@ -8,11 +8,13 @@ class SliverPageColumn extends StatelessWidget {
     required this.title,
     required this.children,
     this.scrollable = true,
+    this.color = KColors.greenPrimary1,
   });
 
   final String title;
   final List<Widget> children;
   final bool scrollable;
+  final Color color;
 
   void _onNavigationMenuPressed(BuildContext context) {
     if (!context.mounted) return;
@@ -28,7 +30,7 @@ class SliverPageColumn extends StatelessWidget {
       slivers: [
         SliverAppBar(
           title: Text(title),
-          backgroundColor: KColors.greenPrimary1,
+          backgroundColor: color,
           leading: IconButton(
             onPressed: () => _onNavigationMenuPressed(context),
             icon: Icon(
