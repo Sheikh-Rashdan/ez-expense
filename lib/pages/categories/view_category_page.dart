@@ -142,14 +142,25 @@ class _CategoryMasonryGrid extends StatelessWidget {
 }
 
 class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({required this.category, this.grayedOut = false});
+  const _CategoryCard({
+    required this.category,
+    this.fixWidth = false,
+    this.grayedOut = false,
+  });
 
   final Category category;
+  final bool fixWidth;
   final bool grayedOut;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      width:
+          (MediaQuery.of(context).size.width -
+                  KPagePaddings.horizontalMargin * 2 -
+                  10 * 2) /
+              3 -
+          6,
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: grayedOut ? KColors.grayLight : category.color,
@@ -176,13 +187,8 @@ class _CategoryCard extends StatelessWidget {
           SizedBox(height: 6),
           Text(
             category.name,
-            style: TextStyle(
-              fontFamily: "Stack Sans Text",
-              fontSize: 16,
-              fontWeight: FontWeight.w400,
+            style: KTextStyles.regular16.copyWith(
               color: grayedOut ? Colors.transparent : KColors.whiteText,
-              decoration: TextDecoration.none,
-              decorationColor: Colors.transparent,
               height: 1.2,
               shadows: grayedOut
                   ? null
@@ -196,13 +202,8 @@ class _CategoryCard extends StatelessWidget {
           if (category.spendingRatio != null)
             Text(
               formatCurrency(category.spendingRatio! * 3000),
-              style: TextStyle(
-                fontFamily: "Stack Sans Text",
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
+              style: KTextStyles.medium12.copyWith(
                 color: grayedOut ? Colors.transparent : KColors.whiteText,
-                decoration: TextDecoration.none,
-                decorationColor: Colors.transparent,
                 shadows: grayedOut
                     ? null
                     : [BoxShadow(color: KColors.shadow, offset: Offset(0, 1))],
