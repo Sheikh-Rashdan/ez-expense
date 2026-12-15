@@ -56,6 +56,10 @@ class HomePage extends StatelessWidget {
     );
   }
 
+  void _onMonthlySpendingEditPressed() {
+    throw UnimplementedError();
+  }
+
   @override
   Widget build(BuildContext context) {
     final ExpenseProvider expenseProvider = context.watch<ExpenseProvider>();
@@ -121,6 +125,7 @@ class HomePage extends StatelessWidget {
             weeklyAverageCanSpend: weeklyAverageCanSpend,
             onTrack: onTrack,
             overSpending: overSpending,
+            onMonthlySpendingEditPressed: _onMonthlySpendingEditPressed,
           ),
         ),
         SizedBox(height: KPagePaddings.columnSpacing),
@@ -453,6 +458,7 @@ class _HomePageAppbar extends StatelessWidget {
     required this.weeklyAverageCanSpend,
     required this.onTrack,
     required this.overSpending,
+    required this.onMonthlySpendingEditPressed,
   });
 
   final bool monthlyGoalSet;
@@ -463,6 +469,7 @@ class _HomePageAppbar extends StatelessWidget {
   final int weeklyAverageCanSpend;
   final bool onTrack;
   final bool overSpending;
+  final VoidCallback onMonthlySpendingEditPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -562,11 +569,14 @@ class _HomePageAppbar extends StatelessWidget {
                         ),
                       ),
                     )
-                  : Center(
-                      child: Icon(
-                        Icons.edit_rounded,
-                        color: KColors.whiteText,
-                        size: KTextStyles.regular28.fontSize,
+                  : GestureDetector(
+                      onTap: onMonthlySpendingEditPressed,
+                      child: Center(
+                        child: Icon(
+                          Icons.edit_rounded,
+                          color: KColors.whiteText,
+                          size: KTextStyles.regular28.fontSize,
+                        ),
                       ),
                     ),
             ],
