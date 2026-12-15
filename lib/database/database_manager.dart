@@ -50,4 +50,9 @@ class DatabaseManager {
       ")",
     );
   }
+
+  void debugDeleteDatabase() async {
+    final String path = join(await getDatabasesPath(), _databaseName);
+    await deleteDatabase(path);
+  }
 }
