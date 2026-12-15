@@ -324,6 +324,12 @@ class ExpenseProvider with ChangeNotifier {
     return monthTotalCanSpend / days * 7;
   }
 
+  double getWeeklyAverageShouldSpendThisMonth(int monthlyGoal) {
+    final DateTime now = DateTime.now();
+    final int days = DateTime(now.year, now.month + 1, 0).day;
+    return monthlyGoal / days * 7;
+  }
+
   void _loadMerchantNames() {
     _merchantNames = _expenseList
         .map((expense) => expense.merchant)
