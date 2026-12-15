@@ -61,6 +61,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
         ),
         child: ContentColumn(
           children: [
+            _CategoryRatioDisplay(),
             WhiteCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -99,6 +100,66 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _CategoryRatioDisplay extends StatelessWidget {
+  const _CategoryRatioDisplay();
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<CategoryProvider>(
+      builder: (context, categoryProvider, child) {
+        final categoryList = categoryProvider.categoryListWithSpendingRatio;
+
+        return Container(
+          height: 24,
+          decoration: ShapeDecoration(
+            shape: StadiumBorder(
+              side: BorderSide(width: 2, color: KColors.depth),
+            ),
+            color: KColors.depth,
+          ),
+          child: LayoutBuilder(
+            builder: (context, constraints) => ListView.separated(
+              scrollDirection: Axis.horizontal,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: categoryList.length,
+              itemBuilder: (context, index) {
+                final Category category = categoryList.elementAt(index);
+
+                return AnimatedContainer(
+                  duration: 300.ms,
+                  curve: Curves.easeOut,
+                  width:
+                      (constraints.maxWidth - (categoryList.length - 1) * 2) *
+                      (category.spendingRatio!),
+                  decoration: BoxDecoration(
+                    color: category.color,
+                    border: BoxBorder.symmetric(
+                      horizontal: BorderSide(
+                        width: 2,
+                        color: KColors.highlight,
+                      ),
+                    ),
+                    borderRadius: BorderRadius.horizontal(
+                      left: index == 0
+                          ? Radius.circular(constraints.maxHeight / 2)
+                          : Radius.zero,
+                      right: index == categoryList.length - 1
+                          ? Radius.circular(constraints.maxHeight / 2)
+                          : Radius.zero,
+                    ),
+                  ),
+                );
+              },
+              separatorBuilder: (context, index) =>
+                  Container(width: 2, color: KColors.highlight),
+            ),
+          ),
+        );
+      },
     );
   }
 }
