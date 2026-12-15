@@ -7,18 +7,20 @@ class AppbarContainer extends StatelessWidget {
     this.child,
     this.topPadding = 8,
     this.bottomPadding = 32,
+    this.colors = KColors.greenGradientList,
   });
 
   final Widget? child;
   final double topPadding;
   final double bottomPadding;
+  final List<Color> colors;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: KColors.greenGradientList,
+          colors: colors,
           stops: [0, 0.7, 1],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
