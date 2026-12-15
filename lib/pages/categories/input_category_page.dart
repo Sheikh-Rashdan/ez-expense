@@ -529,7 +529,7 @@ class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
             child: Column(
               children: [
                 SizedBox(
-                  height: MediaQuery.of(context).size.height / 6.4,
+                  height: MediaQuery.of(context).size.height / 6.42,
                   child: PageView.builder(
                     scrollBehavior: CupertinoScrollBehavior(),
                     itemCount: outerItemCount,
