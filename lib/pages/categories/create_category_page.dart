@@ -539,7 +539,7 @@ class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
                                 color: widget.activeColor != null
                                     ? selected
                                           ? widget.activeColor
-                                          : KColors.grayLight
+                                          : context.kColors.gray
                                     : KCategory.colors[currentIndex],
                               ),
                               child: widget.checkWhenSelected
@@ -559,7 +559,7 @@ class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
                                       size: KTextStyles.regular36.fontSize,
                                       color: selected
                                           ? KColors.whiteText
-                                          : KColors.grayTextLight,
+                                          : context.kColors.grayText,
                                     ),
                             ),
                           );
@@ -585,8 +585,8 @@ class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
                       decoration: ShapeDecoration(
                         shape: CircleBorder(),
                         color: index == _pageIndex
-                            ? KColors.grayTextLight
-                            : KColors.grayLight,
+                            ? context.kColors.grayText
+                            : context.kColors.gray,
                       ),
                     ),
                   ),

@@ -22,20 +22,20 @@ class DatePickerBuilder extends StatelessWidget {
         inputDecorationTheme: InputDecorationThemeData(
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+            borderSide: BorderSide(width: 1.5, color: context.kColors.gray),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+            borderSide: BorderSide(width: 1.5, color: context.kColors.gray),
           ),
           labelStyle: KTextStyles.regular16.copyWith(
-            color: KColors.grayTextLight,
+            color: context.kColors.grayText,
           ),
         ),
         textTheme: Theme.of(context).textTheme.copyWith(
           bodyLarge: Theme.of(
             context,
-          ).textTheme.bodyLarge?.copyWith(color: KColors.grayTextLight),
+          ).textTheme.bodyLarge?.copyWith(color: context.kColors.grayText),
         ),
       ),
       child: child,

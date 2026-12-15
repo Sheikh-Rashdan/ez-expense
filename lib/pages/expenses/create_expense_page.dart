@@ -578,7 +578,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
                               child: IconButton.filled(
                                 style: FilledButton.styleFrom(
                                   foregroundColor: KColors.whiteText,
-                                  backgroundColor: KColors.grayTextLight,
+                                  backgroundColor: context.kColors.grayText,
                                   tapTargetSize:
                                       MaterialTapTargetSize.shrinkWrap,
                                 ),
@@ -660,19 +660,19 @@ class _DescriptionTextbox extends StatelessWidget {
   Widget build(BuildContext context) {
     final OutlineInputBorder textFieldBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
-      borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+      borderSide: BorderSide(width: 1.5, color: context.kColors.gray),
     );
 
     return Padding(
       padding: EdgeInsetsGeometry.directional(top: 15),
       child: TextField(
         controller: descriptionController,
-        style: KTextStyles.regular16.copyWith(color: KColors.grayTextLight),
+        style: KTextStyles.regular16.copyWith(color: context.kColors.grayText),
         maxLines: 2,
         decoration: InputDecoration(
           labelText: "Description",
           labelStyle: KTextStyles.regular16.copyWith(
-            color: KColors.grayTextLight,
+            color: context.kColors.grayText,
           ),
           enabledBorder: textFieldBorder,
           focusedBorder: textFieldBorder,
@@ -694,7 +694,7 @@ class _MerchantAutocompleteField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
-      borderSide: BorderSide(color: KColors.grayLight, width: 1.5),
+      borderSide: BorderSide(color: context.kColors.gray, width: 1.5),
     );
     Set<String> merchantNames = context.read<ExpenseProvider>().merchantNames;
 
@@ -719,12 +719,14 @@ class _MerchantAutocompleteField extends StatelessWidget {
           ) => TextField(
             controller: controller,
             focusNode: focusNode,
-            style: KTextStyles.regular22.copyWith(color: KColors.grayTextLight),
+            style: KTextStyles.regular22.copyWith(
+              color: context.kColors.grayText,
+            ),
             textAlign: TextAlign.center,
             decoration: InputDecoration(
               hintText: "Merchant",
               hintStyle: KTextStyles.regular22.copyWith(
-                color: KColors.grayTextLight,
+                color: context.kColors.grayText,
               ),
               enabledBorder: textFieldBorder,
               focusedBorder: textFieldBorder,
@@ -777,7 +779,7 @@ class _MerchantAutocompleteOptionsBuilder extends StatelessWidget {
                       Text(
                         merchantName,
                         style: KTextStyles.regular16.copyWith(
-                          color: KColors.grayTextLight,
+                          color: context.kColors.grayText,
                         ),
                       ),
                     ],

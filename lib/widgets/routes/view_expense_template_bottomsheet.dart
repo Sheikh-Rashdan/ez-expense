@@ -41,7 +41,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
     return Consumer<ExpenseTemplateProvider>(
       builder: (context, expenseTemplateProvider, child) => BottomSheet(
         enableDrag: false,
-        backgroundColor: KColors.cardLight,
+        backgroundColor: context.kColors.card,
         onClosing: () {},
         builder: (context) {
           Iterable<ExpenseTemplate> filteredExpenseTemplateList =
@@ -55,7 +55,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                 Text(
                   "Expense Templates",
                   style: KTextStyles.regular22.copyWith(
-                    color: KColors.grayTextLight,
+                    color: context.kColors.grayText,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -71,7 +71,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                       ? "Tap and Hold to edit a template"
                       : "No templates match your search",
                   style: KTextStyles.regular16.copyWith(
-                    color: KColors.grayTextLight,
+                    color: context.kColors.grayText,
                   ),
                   textAlign: TextAlign.center,
                 ),

@@ -72,7 +72,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
                   Text(
                     "Tap a category below to edit it",
                     style: KTextStyles.regular16.copyWith(
-                      color: KColors.grayTextLight,
+                      color: context.kColors.grayText,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -216,12 +216,12 @@ class _CategoryCard extends StatelessWidget {
             6,
         padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: grayedOut ? KColors.grayLight : category.color,
+          color: grayedOut ? context.kColors.gray : category.color,
           border: BoxBorder.all(color: KColors.highlight, width: 4),
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: grayedOut ? KColors.grayLight : category.color,
+              color: grayedOut ? context.kColors.gray : category.color,
               offset: Offset(0, 4),
             ),
             BoxShadow(color: KColors.depth, offset: Offset(0, 4)),

@@ -14,7 +14,7 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       drawer: NavigationDrawer(
-        backgroundColor: KColors.cardLight,
+        backgroundColor: context.kColors.card,
         header: _NavigationDrawerHeader(),
         footer: _NavigationDrawerFooter(),
         children: [
@@ -77,7 +77,7 @@ class _NavigationDrawerButton extends StatelessWidget {
             shape: StadiumBorder(
               side: BorderSide(
                 width: selected ? 4 : 2,
-                color: selected ? KColors.highlight : KColors.grayLight,
+                color: selected ? KColors.highlight : context.kColors.gray,
               ),
             ),
           ),
@@ -87,12 +87,14 @@ class _NavigationDrawerButton extends StatelessWidget {
               Icon(
                 destinationIconData,
                 size: KTextStyles.regular22.fontSize,
-                color: selected ? KColors.whiteText : KColors.grayTextLight,
+                color: selected ? KColors.whiteText : context.kColors.grayText,
               ),
               Text(
                 destinationName,
                 style: KTextStyles.medium16.copyWith(
-                  color: selected ? KColors.whiteText : KColors.grayTextLight,
+                  color: selected
+                      ? KColors.whiteText
+                      : context.kColors.grayText,
                 ),
               ),
             ],
@@ -119,13 +121,13 @@ class _NavigationDrawerFooter extends StatelessWidget {
                 Text(
                   "EzExpense v.${snapshot.data!.version}",
                   style: KTextStyles.medium16.copyWith(
-                    color: KColors.grayTextLight,
+                    color: context.kColors.grayText,
                   ),
                 ),
               Text(
                 "Contact Developer",
                 style: KTextStyles.regular10.copyWith(
-                  color: KColors.grayTextLight,
+                  color: context.kColors.grayText,
                 ),
               ),
               SizedBox(height: 16),
@@ -168,14 +170,14 @@ class _NavigationDrawerHeader extends StatelessWidget {
               Text(
                 "User Name",
                 style: KTextStyles.regular16.copyWith(
-                  color: KColors.grayTextLight,
+                  color: context.kColors.grayText,
                 ),
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
                 "usermail@service.com",
                 style: KTextStyles.regular10.copyWith(
-                  color: KColors.grayTextLight,
+                  color: context.kColors.grayText,
                 ),
                 overflow: TextOverflow.ellipsis,
               ),

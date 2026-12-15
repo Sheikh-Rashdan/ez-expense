@@ -24,7 +24,7 @@ class NeutralTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     final OutlineInputBorder textFieldBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
-      borderSide: BorderSide(color: KColors.grayLight, width: 1.5),
+      borderSide: BorderSide(color: context.kColors.gray, width: 1.5),
     );
     final OutlineInputBorder errorTextFieldBorder = textFieldBorder.copyWith(
       borderSide: BorderSide(color: KColors.pinkSecondary2, width: 3),
@@ -33,14 +33,14 @@ class NeutralTextField extends StatelessWidget {
     return TextField(
       controller: controller,
       focusNode: focusNode,
-      style: KTextStyles.regular16.copyWith(color: KColors.grayTextLight),
+      style: KTextStyles.regular16.copyWith(color: context.kColors.grayText),
       decoration: InputDecoration(
         labelText: labelText,
         labelStyle: KTextStyles.regular16.copyWith(
-          color: KColors.grayTextLight,
+          color: context.kColors.grayText,
         ),
         prefixIcon: prefixIconData != null
-            ? Icon(prefixIconData, color: KColors.grayTextLight)
+            ? Icon(prefixIconData, color: context.kColors.grayText)
             : null,
         enabledBorder: textFieldBorder,
         focusedBorder: textFieldBorder,

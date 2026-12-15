@@ -184,7 +184,7 @@ class _FilterBottomSheet extends StatelessWidget {
     return Consumer<ExpenseFilterProvider>(
       builder: (context, expenseFilterProvider, child) => BottomSheet(
         enableDrag: false,
-        backgroundColor: KColors.cardLight,
+        backgroundColor: context.kColors.card,
         onClosing: () {},
         builder: (context) {
           final Iterable<Category> dropdownFilterCategories =
@@ -308,7 +308,7 @@ class _FilterTitleText extends StatelessWidget {
     return Text(
       title,
       style: (center ? KTextStyles.regular22 : KTextStyles.regular16).copyWith(
-        color: KColors.grayTextLight,
+        color: context.kColors.grayText,
       ),
       textAlign: center ? TextAlign.center : TextAlign.left,
     );
@@ -327,7 +327,7 @@ class _FilterAmountTextField extends StatelessWidget {
 
     final OutlineInputBorder textFieldBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
-      borderSide: BorderSide(width: 1.5, color: KColors.grayLight),
+      borderSide: BorderSide(width: 1.5, color: context.kColors.gray),
     );
     final OutlineInputBorder errorTextFieldBorder = textFieldBorder.copyWith(
       borderSide: BorderSide(width: 3, color: KColors.pinkSecondary2),
@@ -342,12 +342,12 @@ class _FilterAmountTextField extends StatelessWidget {
       style: KTextStyles.medium16.copyWith(
         color: expenseFilterProvider.invalidAmountValues
             ? KColors.pinkSecondary3
-            : KColors.grayTextLight,
+            : context.kColors.grayText,
       ),
       decoration: InputDecoration(
         label: Center(child: Text("₹ ${isStart ? "Start" : "End"}")),
         labelStyle: KTextStyles.regular16.copyWith(
-          color: KColors.grayTextLight,
+          color: context.kColors.grayText,
         ),
         errorText: expenseFilterProvider.invalidAmountValues
             ? "Invalid Range"
@@ -525,14 +525,14 @@ class _ExpenseCard extends StatelessWidget {
                   Text(
                     "$categoryName${expense.merchant != null ? " • ${expense.merchant}" : ""}",
                     style: KTextStyles.regular16.copyWith(
-                      color: KColors.grayTextLight,
+                      color: context.kColors.grayText,
                     ),
                   ),
                   if (expense.description != null)
                     Text(
                       expense.description!,
                       style: KTextStyles.regular12.copyWith(
-                        color: KColors.grayTextLight,
+                        color: context.kColors.grayText,
                       ),
                     ),
                 ],
@@ -546,14 +546,14 @@ class _ExpenseCard extends StatelessWidget {
                   Text(
                     formatCurrency(expense.amount),
                     style: KTextStyles.medium16.copyWith(
-                      color: KColors.grayTextLight,
+                      color: context.kColors.grayText,
                     ),
                     textAlign: TextAlign.end,
                   ),
                   Text(
                     expense.createdAtDDMMYY,
                     style: KTextStyles.regular12.copyWith(
-                      color: KColors.grayTextLight,
+                      color: context.kColors.grayText,
                     ),
                     textAlign: TextAlign.end,
                   ),
@@ -671,7 +671,7 @@ class _ActionCard extends StatelessWidget {
                           : Colors.transparent,
                       side: BorderSide(
                         width: expenseFilterProvider.isFiltering ? 0 : 1.5,
-                        color: KColors.grayLight,
+                        color: context.kColors.gray,
                       ),
                     ),
                     icon: Icon(
@@ -680,7 +680,7 @@ class _ActionCard extends StatelessWidget {
                     ),
                     color: expenseFilterProvider.isFiltering
                         ? KColors.whiteText
-                        : KColors.grayTextLight,
+                        : context.kColors.grayText,
                   ),
                 ),
               ),
@@ -703,7 +703,7 @@ class _ActionCard extends StatelessWidget {
                   thickness: 2,
                   indent: KPagePaddings.columnGroupedSpacing,
                   endIndent: KPagePaddings.columnGroupedSpacing,
-                  color: KColors.grayLight,
+                  color: context.kColors.gray,
                 ),
                 Expanded(
                   child: _ActionCardButton(
@@ -718,7 +718,7 @@ class _ActionCard extends StatelessWidget {
                   thickness: 2,
                   indent: KPagePaddings.columnGroupedSpacing,
                   endIndent: KPagePaddings.columnGroupedSpacing,
-                  color: KColors.grayLight,
+                  color: context.kColors.gray,
                 ),
                 Expanded(
                   child: _ActionCardButton(
@@ -733,7 +733,7 @@ class _ActionCard extends StatelessWidget {
                   thickness: 2,
                   indent: KPagePaddings.columnGroupedSpacing,
                   endIndent: KPagePaddings.columnGroupedSpacing,
-                  color: KColors.grayLight,
+                  color: context.kColors.gray,
                 ),
                 Expanded(
                   child: _ActionCardButton(
@@ -757,7 +757,7 @@ class _ActionCard extends StatelessWidget {
                             ? "Create an expense to get started"
                             : "No expenses match your filters",
                         style: KTextStyles.regular16.copyWith(
-                          color: KColors.grayTextLight,
+                          color: context.kColors.grayText,
                         ),
                       ),
                     ]
@@ -767,7 +767,7 @@ class _ActionCard extends StatelessWidget {
                         Text(
                           "Tap an expense below to select it",
                           style: KTextStyles.regular16.copyWith(
-                            color: KColors.grayTextLight,
+                            color: context.kColors.grayText,
                           ),
                         ),
 
@@ -779,13 +779,13 @@ class _ActionCard extends StatelessWidget {
                               Text(
                                 "Selected: ",
                                 style: KTextStyles.regular16.copyWith(
-                                  color: KColors.grayTextLight,
+                                  color: context.kColors.grayText,
                                 ),
                               ),
                               Text(
                                 formatCurrency(selectedExpenseSum),
                                 style: KTextStyles.medium16.copyWith(
-                                  color: KColors.grayTextLight,
+                                  color: context.kColors.grayText,
                                 ),
                               ),
                             ],
@@ -795,7 +795,7 @@ class _ActionCard extends StatelessWidget {
                         VerticalDivider(
                           width: 4,
                           thickness: 2,
-                          color: KColors.grayLight,
+                          color: context.kColors.gray,
                         ),
                       if (expenseFilterProvider.isFiltering)
                         Expanded(
@@ -805,13 +805,13 @@ class _ActionCard extends StatelessWidget {
                               Text(
                                 "Filtered: ",
                                 style: KTextStyles.regular16.copyWith(
-                                  color: KColors.grayTextLight,
+                                  color: context.kColors.grayText,
                                 ),
                               ),
                               Text(
                                 formatCurrency(filteredExpenseSum),
                                 style: KTextStyles.medium16.copyWith(
-                                  color: KColors.grayTextLight,
+                                  color: context.kColors.grayText,
                                 ),
                               ),
                             ],
@@ -850,14 +850,14 @@ class _ActionCardButton extends StatelessWidget {
         onPressed: enabled ? onPressed : null,
         style: FilledButton.styleFrom(
           backgroundColor: KColors.greenPrimary2,
-          disabledBackgroundColor: KColors.grayLight,
+          disabledBackgroundColor: context.kColors.gray,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadiusGeometry.circular(8),
           ),
         ),
         icon: Icon(iconData),
         color: KColors.whiteText,
-        disabledColor: KColors.grayTextLight,
+        disabledColor: context.kColors.grayText,
       ),
     );
   }

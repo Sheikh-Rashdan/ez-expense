@@ -17,7 +17,7 @@ class WhiteCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: KColors.cardLight,
+        color: context.kColors.card,
         borderRadius: BorderRadius.circular(borderRadius),
         boxShadow: const [
           BoxShadow(blurRadius: 8, offset: Offset(0, 2), color: KColors.shadow),

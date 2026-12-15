@@ -22,7 +22,7 @@ class CategoryDropdownButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButton<String>(
-      dropdownColor: KColors.cardLight,
+      dropdownColor: context.kColors.card,
       items: [
         if (!filtering) DropdownMenuItem(value: "-", child: Text("-")),
         ...categoryList.map<DropdownMenuItem<String>>((category) {
@@ -58,7 +58,7 @@ class CategoryDropdownButton extends StatelessWidget {
         ),
       ],
       value: selectedCategoryId,
-      style: KTextStyles.regular16.copyWith(color: KColors.grayTextLight),
+      style: KTextStyles.regular16.copyWith(color: context.kColors.grayText),
       menuMaxHeight: 400,
       isExpanded: true,
       hint: Padding(
@@ -68,11 +68,11 @@ class CategoryDropdownButton extends StatelessWidget {
               ? (filtering ? "Select" : "Category")
               : "No Categories",
           style: (filtering ? KTextStyles.regular16 : KTextStyles.regular22)
-              .copyWith(color: KColors.grayTextLight),
+              .copyWith(color: context.kColors.grayText),
         ),
       ),
       alignment: AlignmentGeometry.center,
-      underline: Container(height: 1.5, color: KColors.grayLight),
+      underline: Container(height: 1.5, color: context.kColors.gray),
       onChanged: onChanged ?? ((_) {}),
     );
   }
