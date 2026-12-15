@@ -397,6 +397,11 @@ class _HomePageAppbar extends StatelessWidget {
     final double monthExpenseLimitPercentage = monthlyGoalSet
         ? (monthTotalExpenseInt / monthlyGoal!)
         : 0;
+    final int weeklyAverageExpenseCanSpend = monthlyGoalSet
+        ? expenseProvider
+              .getWeeklyAverageCanSpendThisMonth(monthlyGoal!)
+              .floor()
+        : 0;
 
     return Row(
       children: [
@@ -418,7 +423,7 @@ class _HomePageAppbar extends StatelessWidget {
                   children: [
                     TextSpan(text: "Spend up to "),
                     TextSpan(
-                      text: formatCurrency(965),
+                      text: formatCurrency(weeklyAverageExpenseCanSpend),
                       style: KTextStyles.bold12,
                     ),
                     TextSpan(
