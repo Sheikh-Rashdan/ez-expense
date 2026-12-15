@@ -246,10 +246,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   void _onSaveTemplatePressed() {
     final String templateName = _templateNameController.text.trim();
 
-    if (templateName.isEmpty) {
-      _onTemplateNameInputChanged(templateName);
-      return;
-    }
+    if (<bool>[_verifyTemplateNameInput(templateName)].any((x) => x)) return;
 
     final ExpenseUpdate expenseUpdate = _getCurrentFieldsAsExpenseUpdate();
     context.read<ExpenseTemplateProvider>().addExpenseTemplate(
@@ -269,10 +266,7 @@ class _CreateExpensePageState extends State<CreateExpensePage> {
   void _onEditTemplatePressed() {
     final String templateName = _templateNameController.text.trim();
 
-    if (templateName.isEmpty) {
-      _onTemplateNameInputChanged(templateName);
-      return;
-    }
+    if (<bool>[_verifyTemplateNameInput(templateName)].any((x) => x)) return;
 
     final ExpenseUpdate expenseUpdate = _getCurrentFieldsAsExpenseUpdate();
     context.read<ExpenseTemplateProvider>().editExpenseTemplateById(
