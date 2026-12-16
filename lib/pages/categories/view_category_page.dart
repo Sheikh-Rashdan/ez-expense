@@ -77,6 +77,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
                         NeutralTextField(
                           labelText: "Search",
                           prefixIconData: Icons.search_rounded,
+                          controller: _searchController,
                         ),
                         Text(
                           "Tap and Drag to reorder categories",
