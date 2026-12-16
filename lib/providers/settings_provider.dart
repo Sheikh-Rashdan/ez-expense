@@ -8,8 +8,12 @@ class SettingsProvider with ChangeNotifier {
   bool get monthlyGoalSet => _monthlyGoal != null;
   bool get isDarkMode => _isDarkMode;
 
+  SettingsProvider({required bool isDarkMode}) {
+    _isDarkMode = isDarkMode;
+  }
+
   void toggleDarkMode() {
-    _isDarkMode = !isDarkMode;
+    _isDarkMode = !_isDarkMode;
     notifyListeners();
   }
 
