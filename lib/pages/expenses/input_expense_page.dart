@@ -2,6 +2,7 @@ import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/categories/input_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
@@ -611,13 +612,27 @@ class _InputExpensePageState extends State<InputExpensePage> {
                           children: [
                             Expanded(
                               child: Consumer<CategoryProvider>(
-                                builder: (context, categoryProvider, child) =>
-                                    CategoryDropdownButton(
-                                      categoryList:
-                                          categoryProvider.categoryList,
-                                      selectedCategoryId: _selectedCategoryId,
-                                      onChanged: _setCategoryNull,
-                                    ),
+                                builder: (context, categoryProvider, child) {
+                                  List<Category> categoryList = categoryProvider
+                                      .categoryList
+                                      .toList();
+
+                                  if (_deletedCategoryId != null) {
+                                    categoryList =
+                                        categoryList +
+                                        [
+                                          categoryProvider.getCategoryById(
+                                            _deletedCategoryId!,
+                                          )!,
+                                        ];
+                                  }
+
+                                  return CategoryDropdownButton(
+                                    categoryList: categoryList,
+                                    selectedCategoryId: _selectedCategoryId,
+                                    onChanged: _setCategoryNull,
+                                  );
+                                },
                               ),
                             ),
                             SizedBox(width: KPagePaddings.columnSpacing),
