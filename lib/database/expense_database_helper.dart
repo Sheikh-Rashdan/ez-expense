@@ -12,4 +12,9 @@ class ExpenseDatabaseHelper {
       orderBy: "createdAt DESC",
     )).map((json) => Expense.fromJson(json));
   }
+
+  static void addExpense(Expense expense) async {
+    final Database db = await DatabaseManager.instance.database;
+    db.insert(_tableName, expense.toJson());
+  }
 }
