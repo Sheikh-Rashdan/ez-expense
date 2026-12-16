@@ -17,4 +17,9 @@ class ExpenseTemplateDatabaseHelper {
     final Database db = await DatabaseManager.instance.database;
     db.insert(_tableName, template.toJson());
   }
+
+  static void deleteTemplateById(String templateId) async {
+    final Database db = await DatabaseManager.instance.database;
+    db.delete(_tableName, where: "id = ?", whereArgs: [templateId]);
+  }
 }
