@@ -110,19 +110,23 @@ class _InputExpensePageState extends State<InputExpensePage> {
   }
 
   void _setFieldsForPageState() {
+    final ExpenseTemplateProvider expenseTemplateProvider = context
+        .read<ExpenseTemplateProvider>();
+    final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+
     switch (_pageState) {
       case _PageState.createExpense:
         if (widget.createExpenseFromExpenseTemplate != null) {
           _setFieldsUsingExpenseUpdate(
             widget.createExpenseFromExpenseTemplate!.expenseUpdate,
           );
-          context.read<ExpenseTemplateProvider>().onUseTemplate(
+          expenseTemplateProvider.onUseTemplate(
             widget.createExpenseFromExpenseTemplate!,
           );
         }
         break;
       case _PageState.editExpense:
-        commonValues = context.read<ExpenseProvider>().findCommonValues(
+        commonValues = expenseProvider.findCommonValues(
           widget.editingExpenseIdList!,
         );
         _setFieldsUsingExpenseUpdate(commonValues);
@@ -133,8 +137,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
         }
         break;
       case _PageState.editTemplate:
-        final ExpenseTemplate? expenseTemplate = context
-            .read<ExpenseTemplateProvider>()
+        final ExpenseTemplate? expenseTemplate = expenseTemplateProvider
             .getExpenseTemplateById(widget.editingTemplateId!);
 
         if (expenseTemplate == null) {
