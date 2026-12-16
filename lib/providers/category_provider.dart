@@ -115,9 +115,24 @@ class CategoryProvider with ChangeNotifier {
     _categoryList[firstIndex] = secondCategory;
     _categoryList[secondIndex] = firstCategory;
 
-    CategoryDatabaseHelper.updateCategoryPositions(_categoryList);
+    _swapPositions(firstCategory, secondCategory);
 
     notifyListeners();
+  }
+
+  void _swapPositions(Category firstCategory, Category secondCategory) {
+    final int firstPosition = firstCategory.position;
+    final int secondPosition = secondCategory.position;
+
+    firstCategory.position = secondPosition;
+    secondCategory.position = firstPosition;
+
+    CategoryDatabaseHelper.editCategoryById(firstCategory.id, {
+      "position": firstCategory.position,
+    });
+    CategoryDatabaseHelper.editCategoryById(secondCategory.id, {
+      "position": secondCategory.position,
+    });
   }
 
   double getMaxSpendingRatioExcluding({String? id}) {
