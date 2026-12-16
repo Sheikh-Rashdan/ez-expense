@@ -1,0 +1,15 @@
+import 'package:ez_expense/database/database_manager.dart';
+import 'package:ez_expense/models/expense.dart';
+import 'package:sqflite/sqflite.dart';
+
+class ExpenseTemplateDatabaseHelper {
+  static final String _tableName = DatabaseManager.templateTableName;
+
+  static Future<Iterable<ExpenseTemplate>> loadTemplates() async {
+    final Database db = await DatabaseManager.instance.database;
+    return (await db.query(
+      _tableName,
+      orderBy: "timesUsed DESC, updatedAt DESC, id ASC",
+    )).map((json) => ExpenseTemplate.fromJson(json));
+  }
+}
