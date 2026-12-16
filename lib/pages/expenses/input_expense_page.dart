@@ -457,6 +457,8 @@ class _InputExpensePageState extends State<InputExpensePage> {
   }
 
   bool _verifyCategoryInput(String? categoryId) {
+    if (categoryId == null) return false;
+
     final inputInvalid = !context.read<CategoryProvider>().getCategoryExists(
       categoryId,
     );
