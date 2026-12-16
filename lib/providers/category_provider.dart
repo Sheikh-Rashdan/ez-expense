@@ -19,6 +19,19 @@ class CategoryProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  Iterable<Category> getFilteredCategoryList(String searchText) {
+    return categoryList.where(
+      (category) => category.name.toLowerCase().contains(searchText),
+    );
+  }
+
+  Category? getCategoryById(String id) {
+    return _categoryList.cast<Category?>().firstWhere(
+      (category) => category?.id == id,
+      orElse: () => null,
+    );
+  }
+
   String addCategory({
     required String name,
     required int colorIndex,
@@ -40,11 +53,19 @@ class CategoryProvider with ChangeNotifier {
     return newCategory.id;
   }
 
-  Category? getCategoryById(String id) {
-    return _categoryList.cast<Category?>().firstWhere(
-      (category) => category?.id == id,
-      orElse: () => null,
-    );
+  void deleteCategoryById(String id) {
+    final Category? category = getCategoryById(id);
+
+    if (category == null) return;
+
+    category.isDeleted = true;
+
+    final DateTime now = DateTime.now();
+    category.updatedAt = now;
+
+    CategoryDatabaseHelper.deleteCategoryById(id, now);
+
+    notifyListeners();
   }
 
   void editCategoryById(
@@ -76,27 +97,6 @@ class CategoryProvider with ChangeNotifier {
     CategoryDatabaseHelper.editCategoryById(id, category.toUpdateJson());
 
     notifyListeners();
-  }
-
-  void deleteCategoryById(String id) {
-    final Category? category = getCategoryById(id);
-
-    if (category == null) return;
-
-    category.isDeleted = true;
-
-    final DateTime now = DateTime.now();
-    category.updatedAt = now;
-
-    CategoryDatabaseHelper.deleteCategoryById(id, now);
-
-    notifyListeners();
-  }
-
-  Iterable<Category> getFilteredCategoryList(String searchText) {
-    return categoryList.where(
-      (category) => category.name.toLowerCase().contains(searchText),
-    );
   }
 
   void swapCategoriesInList(String firstId, String secondId) {
