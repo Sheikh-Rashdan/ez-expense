@@ -1,5 +1,7 @@
 import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_storage_keys.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/database/shared_prefs_manager.dart';
 import 'package:ez_expense/pages/app_shell.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_filter_provider.dart';
@@ -20,6 +22,10 @@ Future<void> main() async {
   ]);
 
   late final ExpenseProvider expenseProvider;
+
+  final bool isDarkMode = await SharedPrefsManager.getBool(
+    KStorageKeys.isDarkModeKey,
+  );
 
   runApp(
     MultiProvider(
