@@ -88,6 +88,11 @@ class ExpenseTemplateProvider with ChangeNotifier {
     expenseTemplate.expenseUpdate = expenseUpdate;
     expenseTemplate.updatedAt = DateTime.now();
 
+    ExpenseTemplateDatabaseHelper.editTemplateById(
+      id,
+      expenseTemplate.toUpdateJson(),
+    );
+
     notifyListeners();
   }
 
