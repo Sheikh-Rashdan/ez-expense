@@ -53,6 +53,16 @@ class DatabaseManager {
       ")",
     );
 
+    await db.execute(
+      "CREATE TABLE $templateTableName ("
+      "id TEXT PRIMARY KEY,"
+      "name TEXT NOT NULL,"
+      "expenseUpdate BLOB NOT NULL,"
+      "timesUsed INTEGER NOT NULL,"
+      "updatedAt TEXT NOT NULL"
+      ")",
+    );
+
     _insertDefaultCategories(db);
   }
 
