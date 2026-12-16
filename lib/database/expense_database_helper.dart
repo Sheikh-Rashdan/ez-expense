@@ -13,6 +13,16 @@ class ExpenseDatabaseHelper {
     )).map((json) => Expense.fromJson(json));
   }
 
+  static Future<Iterable<String>> loadMerchantNames() async {
+    final Database db = await DatabaseManager.instance.database;
+    return (await db.query(
+      _tableName,
+      where: "merchant IS NOT NULL",
+      columns: ["merchant"],
+      distinct: true,
+    )).map((json) => json["merchant"] as String);
+  }
+
   static void addExpense(Expense expense) async {
     final Database db = await DatabaseManager.instance.database;
     db.insert(_tableName, expense.toJson());
