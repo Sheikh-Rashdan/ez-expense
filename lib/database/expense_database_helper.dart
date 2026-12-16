@@ -17,4 +17,16 @@ class ExpenseDatabaseHelper {
     final Database db = await DatabaseManager.instance.database;
     db.insert(_tableName, expense.toJson());
   }
+
+  static void deleteExpensesById(List<String> expenseIds) async {
+    final Database db = await DatabaseManager.instance.database;
+
+    final String placeholders = List.filled(expenseIds.length, "?").join(", ");
+
+    db.delete(
+      _tableName,
+      where: "id in ($placeholders)",
+      whereArgs: expenseIds,
+    );
+  }
 }
