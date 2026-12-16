@@ -131,6 +131,14 @@ class ExpenseTemplateProvider with ChangeNotifier {
       expenseTemplate.updatedAt = now;
     }
 
+    final List<String> idList = resultingExpenseTemplateList
+        .map((expenseTemplate) => expenseTemplate.id)
+        .toList();
+    ExpenseTemplateDatabaseHelper.removeCategoryFromTemplatesById(
+      idList,
+      categoryId,
+    );
+
     notifyListeners();
   }
 
