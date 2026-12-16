@@ -239,6 +239,7 @@ class ExpenseProvider with ChangeNotifier {
   void editExpense(
     Expense expense,
     ExpenseUpdate update, {
+    DateTime? now,
     bool doNotifyListeners = true,
   }) {
     if (update.amount.isSet) {
@@ -257,7 +258,7 @@ class ExpenseProvider with ChangeNotifier {
       expense.createdAt = update.createdAt.value!;
     }
 
-    expense.updatedAt = DateTime.now();
+    expense.updatedAt = now ?? DateTime.now();
 
     if (doNotifyListeners) {
       notifyListeners();
@@ -267,8 +268,15 @@ class ExpenseProvider with ChangeNotifier {
   void editExpenseListByIds(Set<String> idList, ExpenseUpdate update) {
     List<Expense> resultingExpenseList = getExpenseListByIds(idList);
 
+    DateTime now = DateTime.now();
+
     for (Expense expense in resultingExpenseList) {
-      editExpense(expense, update, doNotifyListeners: false);
+      editExpense(
+        expense,
+        update,
+        now: now,
+        doNotifyListeners: false,
+      );
     }
 
     if (update.createdAt.isSet) {
