@@ -46,6 +46,7 @@ class CategoryDatabaseHelper {
     String categoryId,
     Map<String, dynamic> json,
   ) async {
+    if (json.isEmpty) return;
     final Database db = await DatabaseManager.instance.database;
     db.update(_tableName, json, where: "id = ?", whereArgs: [categoryId]);
   }
