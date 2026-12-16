@@ -30,6 +30,24 @@ class ExpenseDatabaseHelper {
     );
   }
 
+  static void editExpensesById(
+    List<String> expenseIds,
+    Map<String, dynamic> json,
+  ) async {
+    if (json.isEmpty) return;
+
+    final Database db = await DatabaseManager.instance.database;
+
+    final String placeholders = _getPlaceholders(expenseIds.length);
+
+    db.update(
+      _tableName,
+      json,
+      where: "id in ($placeholders)",
+      whereArgs: expenseIds,
+    );
+  }
+
   static String _getPlaceholders(int length) {
     return List.filled(length, "?").join(", ");
   }
