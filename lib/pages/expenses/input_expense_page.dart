@@ -67,6 +67,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
 
   bool _amountInputInvalid = false;
   bool _templateNameInputInvalid = false;
+  String? _deletedCategoryId;
 
   @override
   void initState() {
@@ -113,6 +114,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
     final ExpenseTemplateProvider expenseTemplateProvider = context
         .read<ExpenseTemplateProvider>();
     final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
 
     switch (_pageState) {
       case _PageState.createExpense:
@@ -129,6 +131,13 @@ class _InputExpensePageState extends State<InputExpensePage> {
         commonValues = expenseProvider.findCommonValues(
           widget.editingExpenseIdList!,
         );
+
+        final String? categoryId = commonValues.categoryId.value;
+        if (categoryId != null &&
+            !categoryProvider.getCategoryExists(categoryId)) {
+          _deletedCategoryId = categoryId;
+        }
+
         _setFieldsUsingExpenseUpdate(commonValues);
         break;
       case _PageState.createTemplate:
