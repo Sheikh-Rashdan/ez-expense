@@ -2,6 +2,7 @@ import 'package:ez_expense/constants/k_storage_keys.dart';
 import 'package:ez_expense/database/expense_template_database_helper.dart';
 import 'package:ez_expense/database/shared_prefs_manager.dart';
 import 'package:ez_expense/models/expense.dart';
+import 'package:ez_expense/utilities/field_update.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ExpenseTemplateProvider with ChangeNotifier {
@@ -108,6 +109,27 @@ class ExpenseTemplateProvider with ChangeNotifier {
       id,
       expenseTemplate.toUpdateJson(),
     );
+
+    notifyListeners();
+  }
+
+  void removeCategoryFromExpenseTemplates({required String categoryId}) {
+    Set<ExpenseTemplate> resultingExpenseTemplateList = _expenseTemplateList
+        .where(
+          (expenseTemplate) =>
+              expenseTemplate.expenseUpdate.categoryId.value == categoryId,
+        )
+        .toSet();
+
+    final DateTime now = DateTime.now();
+
+    for (final ExpenseTemplate expenseTemplate
+        in resultingExpenseTemplateList) {
+      expenseTemplate.expenseUpdate = expenseTemplate.expenseUpdate.copyWith(
+        categoryId: FieldUpdate.unset(),
+      );
+      expenseTemplate.updatedAt = now;
+    }
 
     notifyListeners();
   }
