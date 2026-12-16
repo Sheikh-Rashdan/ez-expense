@@ -146,4 +146,11 @@ class CategoryProvider with ChangeNotifier {
           : previousValue,
     );
   }
+
+  bool getCategoryExists(String? categoryId) {
+    if (categoryId == null) return false;
+    final Category? category = getCategoryById(categoryId);
+    if (category == null) return false;
+    return !category.isDeleted;
+  }
 }
