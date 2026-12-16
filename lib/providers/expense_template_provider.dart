@@ -42,13 +42,15 @@ class ExpenseTemplateProvider with ChangeNotifier {
     required String name,
     required ExpenseUpdate expenseUpdate,
   }) {
-    final ExpenseTemplate expenseTemplate = ExpenseTemplate(
+    final ExpenseTemplate newExpenseTemplate = ExpenseTemplate(
       name: name,
       expenseUpdate: expenseUpdate,
     );
-    _expenseTemplateList.add(expenseTemplate);
+
+    _expenseTemplateList.add(newExpenseTemplate);
+
     notifyListeners();
-    return expenseTemplate.id;
+    return newExpenseTemplate.id;
   }
 
   void deleteExpenseTemplateById(String expenseTemplateId) {
