@@ -1,4 +1,6 @@
+import 'package:ez_expense/constants/k_storage_keys.dart';
 import 'package:ez_expense/database/expense_template_database_helper.dart';
+import 'package:ez_expense/database/shared_prefs_manager.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,6 +12,7 @@ class ExpenseTemplateProvider with ChangeNotifier {
 
   ExpenseTemplateProvider() {
     _loadTemplates();
+    _loadLastExpense();
 
     _searchController.addListener(notifyListeners);
   }
@@ -38,6 +41,19 @@ class ExpenseTemplateProvider with ChangeNotifier {
     _expenseTemplateList.addAll(
       await ExpenseTemplateDatabaseHelper.loadTemplates(),
     );
+    notifyListeners();
+  }
+
+  void _loadLastExpense() async {
+    final Map<String, dynamic> lastExpenseJson =
+        await SharedPrefsManager.getJson(
+          KStorageKeys.lastExpenseKey,
+          defaultValue: {},
+        );
+    _lastExpense = lastExpenseJson.isNotEmpty
+        ? ExpenseUpdate.fromJson(lastExpenseJson)
+        : null;
+
     notifyListeners();
   }
 
