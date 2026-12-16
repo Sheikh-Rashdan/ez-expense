@@ -7,6 +7,7 @@ import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/expense_template_provider.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
@@ -155,14 +156,20 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
   }
 
   void _onDeleteCategoryPressed() {
+    final ExpenseTemplateProvider expenseTemplateProvider = context
+        .read<ExpenseTemplateProvider>();
+    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
+
+    final bool expenseTemplatesDependent = expenseTemplateProvider
+        .getExpenseTemplatesDependentOnCategory(widget.editingCategoryId!);
+
     showDialog(
       context: context,
       builder: (context) => ConfirmationDialog(
-        contentText: "Delete category?",
+        contentText:
+            "Delete category?${expenseTemplatesDependent ? "\nThis will modify your existing templates." : ""}",
         onConfirm: () {
-          context.read<CategoryProvider>().deleteCategoryById(
-            widget.editingCategoryId!,
-          );
+          categoryProvider.deleteCategoryById(widget.editingCategoryId!);
 
           Navigator.of(context).pop();
 
