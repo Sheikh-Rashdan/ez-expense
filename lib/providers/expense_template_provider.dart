@@ -59,6 +59,8 @@ class ExpenseTemplateProvider with ChangeNotifier {
 
     _expenseTemplateList.add(newExpenseTemplate);
 
+    ExpenseTemplateDatabaseHelper.addTemplate(newExpenseTemplate);
+
     notifyListeners();
     return newExpenseTemplate.id;
   }

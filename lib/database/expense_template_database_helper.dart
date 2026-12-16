@@ -12,4 +12,9 @@ class ExpenseTemplateDatabaseHelper {
       orderBy: "timesUsed DESC, updatedAt DESC, id ASC",
     )).map((json) => ExpenseTemplate.fromJson(json));
   }
+
+  static void addTemplate(ExpenseTemplate template) async {
+    final Database db = await DatabaseManager.instance.database;
+    db.insert(_tableName, template.toJson());
+  }
 }
