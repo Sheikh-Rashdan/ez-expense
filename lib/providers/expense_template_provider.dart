@@ -125,6 +125,9 @@ class ExpenseTemplateProvider with ChangeNotifier {
 
   void onUseTemplate(ExpenseTemplate expenseTemplate) {
     expenseTemplate.timesUsed++;
+    ExpenseTemplateDatabaseHelper.editTemplateById(expenseTemplate.id, {
+      "timesUsed": expenseTemplate.timesUsed,
+    });
     _reorderTemplates(expenseTemplate);
   }
 
