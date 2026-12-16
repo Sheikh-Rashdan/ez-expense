@@ -465,7 +465,9 @@ class _InputExpensePageState extends State<InputExpensePage> {
     );
 
     setState(() {
-      if (inputInvalid) _selectedCategoryId = null;
+      if (inputInvalid && _deletedCategoryId != _selectedCategoryId) {
+        _selectedCategoryId = null;
+      }
     });
 
     return inputInvalid;
