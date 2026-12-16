@@ -276,6 +276,11 @@ class ExpenseProvider with ChangeNotifier {
       _expenseList.insertAll(insertIndex, resultingExpenseList);
     }
 
+    ExpenseDatabaseHelper.editExpensesById(idList.toList(), {
+      "updatedAt": now.toIso8601String(),
+      ...update.toJson(),
+    });
+
     notifyListeners();
   }
 
