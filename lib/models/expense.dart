@@ -91,13 +91,16 @@ class ExpenseUpdate {
   }
 
   Map<String, dynamic> toJson() {
+    final Object matchObject = Object();
     return {
-      "amount": amount,
-      "categoryId": categoryId,
-      "description": description,
-      "merchant": merchant,
-      // createdAt field is not saved on purpose
-    };
+      "amount": amount.isSet ? amount.value : matchObject,
+      "categoryId": categoryId.isSet ? categoryId.value : matchObject,
+      "description": description.isSet ? description.value : matchObject,
+      "merchant": merchant.isSet ? merchant.value : matchObject,
+      "createdAt": createdAt.isSet
+          ? createdAt.value?.toIso8601String()
+          : matchObject,
+    }..removeWhere((key, value) => value == matchObject);
   }
 }
 
