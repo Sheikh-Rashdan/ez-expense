@@ -355,7 +355,7 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
 class _CategoryCard extends StatelessWidget {
   const _CategoryCard({
     required this.category,
-    this.fixWidth = false,
+    this.fixWidth,
     this.grayedOut = false,
     this.highlight = false,
     required this.monthlyGoalSet,
@@ -363,7 +363,7 @@ class _CategoryCard extends StatelessWidget {
   });
 
   final Category category;
-  final bool fixWidth;
+  final double? fixWidth;
   final bool grayedOut;
   final bool highlight;
   final bool monthlyGoalSet;
@@ -376,12 +376,7 @@ class _CategoryCard extends StatelessWidget {
       duration: 150.ms,
       curve: Curves.easeOut,
       child: Container(
-        width:
-            (MediaQuery.of(context).size.width -
-                    KPagePaddings.horizontalMargin * 2 -
-                    10 * 2) /
-                3 -
-            6,
+        width: fixWidth,
         padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: grayedOut ? context.kColors.gray : category.color,
