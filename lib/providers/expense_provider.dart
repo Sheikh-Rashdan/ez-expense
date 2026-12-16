@@ -106,7 +106,11 @@ class ExpenseProvider with ChangeNotifier {
       description: description,
       merchant: merchant,
     );
+
     _expenseList.insert(0, newExpense);
+
+    ExpenseDatabaseHelper.addExpense(newExpense);
+
     notifyListeners();
     return newExpense.id;
   }
