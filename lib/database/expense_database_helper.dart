@@ -9,7 +9,7 @@ class ExpenseDatabaseHelper {
     final Database db = await DatabaseManager.instance.database;
     return (await db.query(
       _tableName,
-      orderBy: "createdAt DESC",
+      orderBy: "createdAt DESC, updatedAt DESC, id ASC",
     )).map((json) => Expense.fromJson(json));
   }
 
