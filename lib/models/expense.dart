@@ -104,6 +104,22 @@ class ExpenseUpdate {
           : matchObject,
     }..removeWhere((key, value) => value == matchObject);
   }
+
+  ExpenseUpdate copyWith({
+    FieldUpdate<double>? amount,
+    FieldUpdate<String>? categoryId,
+    FieldUpdate<String>? description,
+    FieldUpdate<String>? merchant,
+    FieldUpdate<DateTime>? createdAt,
+  }) {
+    return ExpenseUpdate(
+      amount: amount ?? this.amount,
+      categoryId: categoryId ?? this.categoryId,
+      description: description ?? this.description,
+      merchant: merchant ?? this.merchant,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
 }
 
 class ExpenseTemplate {
