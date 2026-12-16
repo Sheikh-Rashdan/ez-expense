@@ -1,3 +1,4 @@
+import 'package:ez_expense/database/expense_template_database_helper.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +9,8 @@ class ExpenseTemplateProvider with ChangeNotifier {
   final TextEditingController _searchController = TextEditingController();
 
   ExpenseTemplateProvider() {
+    _loadTemplates();
+
     _searchController.addListener(notifyListeners);
   }
 
@@ -30,6 +33,13 @@ class ExpenseTemplateProvider with ChangeNotifier {
           _searchController.text.toLowerCase(),
         ),
       );
+
+  void _loadTemplates() async {
+    _expenseTemplateList.addAll(
+      await ExpenseTemplateDatabaseHelper.loadTemplates(),
+    );
+    notifyListeners();
+  }
 
   ExpenseTemplate? getExpenseTemplateById(String id) {
     return _expenseTemplateList.cast<ExpenseTemplate?>().firstWhere(
