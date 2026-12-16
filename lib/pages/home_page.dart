@@ -89,7 +89,8 @@ class HomePage extends StatelessWidget {
               .floor()
         : 0;
 
-    final bool onTrack = weeklyAverageSpent <= weeklyAverageShouldSpend;
+    final bool onTrack =
+        !monthlyGoalSet || weeklyAverageSpent <= weeklyAverageShouldSpend;
     final bool overSpending = monthExpenseLimitPercentage >= 1;
 
     final Color primaryColor;
