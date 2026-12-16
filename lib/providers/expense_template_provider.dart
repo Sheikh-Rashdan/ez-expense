@@ -114,6 +114,12 @@ class ExpenseTemplateProvider with ChangeNotifier {
 
   void saveLastExpense(ExpenseUpdate lastExpenseUpdate) {
     _lastExpense = lastExpenseUpdate;
+
+    SharedPrefsManager.setJson(
+      KStorageKeys.lastExpenseKey,
+      _lastExpense!.toJson(),
+    );
+
     notifyListeners();
   }
 
