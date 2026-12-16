@@ -1,3 +1,4 @@
+import 'package:ez_expense/database/expense_database_helper.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/providers/category_provider.dart';
@@ -21,7 +22,8 @@ class ExpenseProvider with ChangeNotifier {
     _loadMerchantNames();
   }
 
-  void _loadExpenses() {
+  void _loadExpenses() async {
+    _expenseList.addAll(await ExpenseDatabaseHelper.loadExpenses());
     notifyListeners();
   }
 
