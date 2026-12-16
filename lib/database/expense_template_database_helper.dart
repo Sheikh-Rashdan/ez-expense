@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:ez_expense/database/database_manager.dart';
 import 'package:ez_expense/models/expense.dart';
+import 'package:ez_expense/utilities/database.dart';
 import 'package:sqflite/sqflite.dart';
 
 class ExpenseTemplateDatabaseHelper {
@@ -29,5 +32,39 @@ class ExpenseTemplateDatabaseHelper {
   ) async {
     final Database db = await DatabaseManager.instance.database;
     db.update(_tableName, json, where: "id = ?", whereArgs: [templateId]);
+  }
+
+  static void removeCategoryFromTemplatesById(
+    List<String> templateIds,
+    String categoryId,
+  ) async {
+    final Database db = await DatabaseManager.instance.database;
+
+    final String placeholders = getPlaceholders(templateIds.length);
+
+    final List<Map<String, dynamic>> resultingTemplates = await db.query(
+      _tableName,
+      where: ("id in ($placeholders)"),
+      whereArgs: templateIds,
+    );
+
+    final Batch batch = db.batch();
+
+    for (final resultingTemplate in resultingTemplates) {
+      final Map<String, dynamic> expenseUpdateMap = jsonDecode(
+        resultingTemplate["expenseUpdate"] as String,
+      );
+      final String templateId = resultingTemplate["id"] as String;
+
+      expenseUpdateMap["categoryId"] = null;
+      batch.update(
+        _tableName,
+        {"expenseUpdate": jsonEncode(expenseUpdateMap)},
+        where: "id = ?",
+        whereArgs: [templateId],
+      );
+    }
+
+    batch.commit();
   }
 }
