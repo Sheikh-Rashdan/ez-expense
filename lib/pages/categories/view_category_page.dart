@@ -250,17 +250,24 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
         final SettingsProvider settingsProvider = context
             .read<SettingsProvider>();
 
+        final String searchText = widget.searchController.text.toLowerCase();
+
         final Iterable<Category> filteredCategoryList = categoryProvider
-            .getFilteredCategoryList(widget.searchController.text.toLowerCase());
+            .getFilteredCategoryList(searchText);
 
         final bool monthlyGoalSet = settingsProvider.monthlyGoalSet;
         final int? monthlyGoal = settingsProvider.monthlyGoal;
 
+        final String infoText = filteredCategoryList.isNotEmpty
+            ? "Tap and Drag to reorder categories"
+            : searchText.isEmpty
+            ? "Create a category to see it here"
+            : "No categories match your search";
 
         return Column(
           children: [
             Text(
-              "Tap and Drag to reorder categories",
+              infoText,
               style: KTextStyles.regular16.copyWith(
                 color: context.kColors.grayText,
               ),
