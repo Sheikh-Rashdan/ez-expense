@@ -1,5 +1,6 @@
 import 'package:ez_expense/database/database_manager.dart';
 import 'package:ez_expense/models/expense.dart';
+import 'package:ez_expense/utilities/database.dart';
 import 'package:sqflite/sqflite.dart';
 
 class ExpenseDatabaseHelper {
@@ -31,7 +32,7 @@ class ExpenseDatabaseHelper {
   static void deleteExpensesById(List<String> expenseIds) async {
     final Database db = await DatabaseManager.instance.database;
 
-    final String placeholders = _getPlaceholders(expenseIds.length);
+    final String placeholders = getPlaceholders(expenseIds.length);
 
     db.delete(
       _tableName,
@@ -48,7 +49,7 @@ class ExpenseDatabaseHelper {
 
     final Database db = await DatabaseManager.instance.database;
 
-    final String placeholders = _getPlaceholders(expenseIds.length);
+    final String placeholders = getPlaceholders(expenseIds.length);
 
     db.update(
       _tableName,
@@ -56,9 +57,5 @@ class ExpenseDatabaseHelper {
       where: "id in ($placeholders)",
       whereArgs: expenseIds,
     );
-  }
-
-  static String _getPlaceholders(int length) {
-    return List.filled(length, "?").join(", ");
   }
 }
