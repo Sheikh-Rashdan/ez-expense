@@ -27,6 +27,14 @@ class ExpenseProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  // TODO: implement load from expense table
+  void _loadMerchantNames() {
+    _merchantNames = _expenseList
+        .map((expense) => expense.merchant)
+        .cast<String>()
+        .toSet();
+  }
+
   List<Expense> getFilteredExpenses(
     ExpenseFilterProvider expenseFilterProvider, {
     Iterable<Expense>? expenseList,
@@ -94,72 +102,38 @@ class ExpenseProvider with ChangeNotifier {
     return expenseGroups;
   }
 
-  String addExpense({
-    required double amount,
-    String? categoryId,
-    String? description,
-    String? merchant,
-  }) {
-    final Expense newExpense = Expense(
-      amount: amount,
-      categoryId: categoryId,
-      description: description,
-      merchant: merchant,
+  List<Expense> getExpenseWithinDateRange(
+    DateTime startDate,
+    DateTime endDate,
+  ) {
+    if (startDate.isAfter(endDate)) {
+      (startDate, endDate) = (endDate, startDate);
+    }
+
+    final int startIndex = _expenseListFirstIndexWhere(
+      (date) => !date.isAfter(endDate),
+    );
+    final int endIndex = _expenseListFirstIndexWhere(
+      (date) => date.isBefore(startDate),
     );
 
-    _expenseList.insert(0, newExpense);
-
-    ExpenseDatabaseHelper.addExpense(newExpense);
-
-    notifyListeners();
-    return newExpense.id;
+    return _expenseList.sublist(startIndex, endIndex);
   }
 
-  void editExpense(
-    Expense expense,
-    ExpenseUpdate update, {
-    bool doNotifyListeners = true,
-  }) {
-    if (update.amount.isSet) {
-      expense.amount = update.amount.value!;
-    }
-    if (update.categoryId.isSet) {
-      expense.categoryId = update.categoryId.value;
-    }
-    if (update.description.isSet) {
-      expense.description = update.description.value;
-    }
-    if (update.merchant.isSet) {
-      expense.merchant = update.merchant.value;
-    }
-    if (update.createdAt.isSet) {
-      expense.createdAt = update.createdAt.value!;
+  int _expenseListFirstIndexWhere(bool Function(DateTime createdAt) reached) {
+    int lower = 0, higher = _expenseList.length;
+
+    while (lower < higher) {
+      final int middle = (lower + higher) ~/ 2;
+
+      if (reached(_expenseList[middle].createdAt)) {
+        higher = middle;
+      } else {
+        lower = middle + 1;
+      }
     }
 
-    expense.updatedAt = DateTime.now();
-
-    if (doNotifyListeners) {
-      notifyListeners();
-    }
-  }
-
-  void editExpenseListByIds(Set<String> idList, ExpenseUpdate update) {
-    List<Expense> resultingExpenseList = getExpenseListByIds(idList);
-
-    for (Expense expense in resultingExpenseList) {
-      editExpense(expense, update, doNotifyListeners: false);
-    }
-
-    if (update.createdAt.isSet) {
-      deleteExpensesById(idList);
-      final DateTime newDate = update.createdAt.value!;
-      final int insertIndex = _expenseListFirstIndexWhere(
-        (date) => !date.isAfter(newDate),
-      );
-      _expenseList.insertAll(insertIndex, resultingExpenseList);
-    }
-
-    notifyListeners();
+    return lower;
   }
 
   Expense? getExpenseById(String id) {
@@ -181,27 +155,6 @@ class ExpenseProvider with ChangeNotifier {
   ) {
     if (expense.categoryId == null) return null;
     return categoryProvider.getCategoryById(expense.categoryId!);
-  }
-
-  double getExpenseListSum(Iterable<Expense> expenseList) {
-    return expenseList.fold(
-      0,
-      (previousValue, expense) => previousValue + expense.amount,
-    );
-  }
-
-  double getExpenseGroupSum(Map<String, List<Expense>> expenseGroupMap) {
-    return getExpenseListSum(
-      expenseGroupMap.values.expand((expenses) => expenses),
-    );
-  }
-
-  void deleteExpensesById(Set<String> expenseIdList) {
-    _expenseList.removeWhere((expense) => expenseIdList.contains(expense.id));
-
-    ExpenseDatabaseHelper.deleteExpensesById(expenseIdList.toList());
-
-    notifyListeners();
   }
 
   ExpenseUpdate findCommonValues(Set<String> idList) {
@@ -254,38 +207,93 @@ class ExpenseProvider with ChangeNotifier {
     );
   }
 
-  int _expenseListFirstIndexWhere(bool Function(DateTime createdAt) reached) {
-    int lower = 0, higher = _expenseList.length;
+  String addExpense({
+    required double amount,
+    String? categoryId,
+    String? description,
+    String? merchant,
+  }) {
+    final Expense newExpense = Expense(
+      amount: amount,
+      categoryId: categoryId,
+      description: description,
+      merchant: merchant,
+    );
 
-    while (lower < higher) {
-      final int middle = (lower + higher) ~/ 2;
+    _expenseList.insert(0, newExpense);
 
-      if (reached(_expenseList[middle].createdAt)) {
-        higher = middle;
-      } else {
-        lower = middle + 1;
-      }
-    }
+    ExpenseDatabaseHelper.addExpense(newExpense);
 
-    return lower;
+    notifyListeners();
+    return newExpense.id;
   }
 
-  List<Expense> getExpenseWithinDateRange(
-    DateTime startDate,
-    DateTime endDate,
-  ) {
-    if (startDate.isAfter(endDate)) {
-      (startDate, endDate) = (endDate, startDate);
+  void deleteExpensesById(Set<String> expenseIdList) {
+    _expenseList.removeWhere((expense) => expenseIdList.contains(expense.id));
+
+    ExpenseDatabaseHelper.deleteExpensesById(expenseIdList.toList());
+
+    notifyListeners();
+  }
+
+  void editExpense(
+    Expense expense,
+    ExpenseUpdate update, {
+    bool doNotifyListeners = true,
+  }) {
+    if (update.amount.isSet) {
+      expense.amount = update.amount.value!;
+    }
+    if (update.categoryId.isSet) {
+      expense.categoryId = update.categoryId.value;
+    }
+    if (update.description.isSet) {
+      expense.description = update.description.value;
+    }
+    if (update.merchant.isSet) {
+      expense.merchant = update.merchant.value;
+    }
+    if (update.createdAt.isSet) {
+      expense.createdAt = update.createdAt.value!;
     }
 
-    final int startIndex = _expenseListFirstIndexWhere(
-      (date) => !date.isAfter(endDate),
-    );
-    final int endIndex = _expenseListFirstIndexWhere(
-      (date) => date.isBefore(startDate),
-    );
+    expense.updatedAt = DateTime.now();
 
-    return _expenseList.sublist(startIndex, endIndex);
+    if (doNotifyListeners) {
+      notifyListeners();
+    }
+  }
+
+  void editExpenseListByIds(Set<String> idList, ExpenseUpdate update) {
+    List<Expense> resultingExpenseList = getExpenseListByIds(idList);
+
+    for (Expense expense in resultingExpenseList) {
+      editExpense(expense, update, doNotifyListeners: false);
+    }
+
+    if (update.createdAt.isSet) {
+      deleteExpensesById(idList);
+      final DateTime newDate = update.createdAt.value!;
+      final int insertIndex = _expenseListFirstIndexWhere(
+        (date) => !date.isAfter(newDate),
+      );
+      _expenseList.insertAll(insertIndex, resultingExpenseList);
+    }
+
+    notifyListeners();
+  }
+
+  double getExpenseListSum(Iterable<Expense> expenseList) {
+    return expenseList.fold(
+      0,
+      (previousValue, expense) => previousValue + expense.amount,
+    );
+  }
+
+  double getExpenseGroupSum(Map<String, List<Expense>> expenseGroupMap) {
+    return getExpenseListSum(
+      expenseGroupMap.values.expand((expenses) => expenses),
+    );
   }
 
   List<double> getWeekExpenseAmounts() {
@@ -337,12 +345,5 @@ class ExpenseProvider with ChangeNotifier {
     final DateTime now = DateTime.now();
     final int days = DateTime(now.year, now.month + 1, 0).day;
     return monthlyGoal / days * 7;
-  }
-
-  void _loadMerchantNames() {
-    _merchantNames = _expenseList
-        .map((expense) => expense.merchant)
-        .cast<String>()
-        .toSet();
   }
 }
