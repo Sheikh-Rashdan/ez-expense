@@ -51,9 +51,11 @@ class ExpenseTemplateProvider with ChangeNotifier {
     return expenseTemplate.id;
   }
 
-  void onUseTemplate(ExpenseTemplate expenseTemplate) {
-    expenseTemplate.timesUsed++;
-    _reorderTemplates(expenseTemplate);
+  void deleteExpenseTemplateById(String expenseTemplateId) {
+    _expenseTemplateList.removeWhere(
+      (expenseTemplate) => expenseTemplate.id == expenseTemplateId,
+    );
+    notifyListeners();
   }
 
   void editExpenseTemplateById({
@@ -72,16 +74,14 @@ class ExpenseTemplateProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void deleteExpenseTemplateById(String expenseTemplateId) {
-    _expenseTemplateList.removeWhere(
-      (expenseTemplate) => expenseTemplate.id == expenseTemplateId,
-    );
-    notifyListeners();
-  }
-
   void saveLastExpense(ExpenseUpdate lastExpenseUpdate) {
     _lastExpense = lastExpenseUpdate;
     notifyListeners();
+  }
+
+  void onUseTemplate(ExpenseTemplate expenseTemplate) {
+    expenseTemplate.timesUsed++;
+    _reorderTemplates(expenseTemplate);
   }
 
   void _reorderTemplates(ExpenseTemplate changedExpenseTemplate) {
