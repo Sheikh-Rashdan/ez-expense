@@ -519,7 +519,11 @@ class _InputExpensePageState extends State<InputExpensePage> {
         primaryColorDark = KColors.greenPrimary3;
         secondaryColor = KColors.yellowSecondary2;
         primaryFunction = _onEditExpensePressed;
-        secondaryFunction = _onSaveAsTemplatePressed;
+        secondaryFunction =
+            _deletedCategoryId == null ||
+                _selectedCategoryId != _deletedCategoryId
+            ? _onSaveAsTemplatePressed
+            : null;
         break;
       case _PageState.createTemplate:
         appBarText = "Save Template";
