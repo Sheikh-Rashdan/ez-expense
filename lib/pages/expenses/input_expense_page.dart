@@ -190,10 +190,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
     final String description = _descriptionController.text.trim();
     final String merchant = _merchantController.text.trim();
 
-    if (<bool>[
-      _verifyAmountInput(_amountController.text),
-      _verifyCategoryInput(categoryId),
-    ].any((x) => x)) {
+    if (<bool>[_verifyAmountInput(_amountController.text)].any((x) => x)) {
       return;
     }
 
@@ -225,10 +222,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
     merchant = merchant.isNotEmpty ? merchant : null;
     final DateTime? createdAt = normalizeDateTimeNullable(_selectedDate);
 
-    if (<bool>[
-      _verifyAmountInput(_amountController.text),
-      _verifyCategoryInput(categoryId),
-    ].any((x) => x)) {
+    if (<bool>[_verifyAmountInput(_amountController.text)].any((x) => x)) {
       return;
     }
 
@@ -271,7 +265,6 @@ class _InputExpensePageState extends State<InputExpensePage> {
     if (<bool>[
       _verifyTemplateNameInput(templateName),
       _verifyAmountInput(_amountController.text),
-      _verifyCategoryInput(_selectedCategoryId),
     ].any((x) => x)) {
       return;
     }
@@ -297,7 +290,6 @@ class _InputExpensePageState extends State<InputExpensePage> {
     if (<bool>[
       _verifyTemplateNameInput(templateName),
       _verifyAmountInput(_amountController.text),
-      _verifyCategoryInput(_selectedCategoryId),
     ].any((x) => x)) {
       return;
     }
