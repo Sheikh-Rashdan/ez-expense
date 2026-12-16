@@ -37,6 +37,7 @@ class ExpenseTemplateDatabaseHelper {
   static void removeCategoryFromTemplatesById(
     List<String> templateIds,
     String categoryId,
+    DateTime now,
   ) async {
     final Database db = await DatabaseManager.instance.database;
 
@@ -50,6 +51,8 @@ class ExpenseTemplateDatabaseHelper {
 
     final Batch batch = db.batch();
 
+    final String dateTimeString = now.toIso8601String();
+
     for (final resultingTemplate in resultingTemplates) {
       final Map<String, dynamic> expenseUpdateMap = jsonDecode(
         resultingTemplate["expenseUpdate"] as String,
@@ -59,7 +62,10 @@ class ExpenseTemplateDatabaseHelper {
       expenseUpdateMap["categoryId"] = null;
       batch.update(
         _tableName,
-        {"expenseUpdate": jsonEncode(expenseUpdateMap)},
+        {
+          "expenseUpdate": jsonEncode(expenseUpdateMap),
+          "updatedAt": dateTimeString,
+        },
         where: "id = ?",
         whereArgs: [templateId],
       );

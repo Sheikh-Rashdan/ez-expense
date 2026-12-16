@@ -137,6 +137,7 @@ class ExpenseTemplateProvider with ChangeNotifier {
     ExpenseTemplateDatabaseHelper.removeCategoryFromTemplatesById(
       idList,
       categoryId,
+      now,
     );
 
     notifyListeners();
