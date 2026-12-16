@@ -5,6 +5,14 @@ import 'package:sqflite/sqflite.dart';
 class CategoryDatabaseHelper {
   static final String _tableName = DatabaseManager.categoryTableName;
 
+  static Future<Iterable<Category>> loadCategories() async {
+    final Database db = await DatabaseManager.instance.database;
+    return (await db.query(
+      _tableName,
+      orderBy: "position ASC, id ASC",
+    )).map((json) => Category.fromJson(json));
+  }
+
   static void addCategory(Category category) async {
     final Database db = await DatabaseManager.instance.database;
     await db.insert(_tableName, category.toJson());
@@ -40,13 +48,5 @@ class CategoryDatabaseHelper {
   ) async {
     final Database db = await DatabaseManager.instance.database;
     db.update(_tableName, json, where: "id = ?", whereArgs: [categoryId]);
-  }
-
-  static Future<Iterable<Category>> loadCategories() async {
-    final Database db = await DatabaseManager.instance.database;
-    return (await db.query(
-      _tableName,
-      orderBy: "position ASC, id ASC",
-    )).map((json) => Category.fromJson(json));
   }
 }
