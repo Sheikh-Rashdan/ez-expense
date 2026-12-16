@@ -32,7 +32,7 @@ class Expense {
       amount: (json["amount"] as num).toDouble(),
       categoryId: json["categoryId"] as String?,
       description: json["description"] as String?,
-      merchant: json["merchant"] as String,
+      merchant: json["merchant"] as String?,
       createdAt: DateTime.parse(json["createdAt"] as String),
       updatedAt: DateTime.parse(json["updatedAt"] as String),
     );
