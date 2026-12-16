@@ -280,7 +280,7 @@ class ExpenseProvider with ChangeNotifier {
     }
 
     if (update.createdAt.isSet) {
-      deleteExpensesById(idList);
+      _expenseList.removeWhere((expense) => idList.contains(expense.id));
       final DateTime newDate = update.createdAt.value!;
       final int insertIndex = _expenseListFirstIndexWhere(
         (date) => !date.isAfter(newDate),
