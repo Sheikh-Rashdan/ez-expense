@@ -134,4 +134,11 @@ class ExpenseTemplateProvider with ChangeNotifier {
   void _reorderTemplates(ExpenseTemplate changedExpenseTemplate) {
     _expenseTemplateList.sort((a, b) => b.timesUsed.compareTo(a.timesUsed));
   }
+
+  bool getExpenseTemplatesDependentOnCategory(String categoryId) {
+    return _expenseTemplateList.any(
+      (expenseTemplate) =>
+          expenseTemplate.expenseUpdate.categoryId.value == categoryId,
+    );
+  }
 }
