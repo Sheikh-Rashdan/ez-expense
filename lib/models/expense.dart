@@ -143,4 +143,8 @@ class ExpenseTemplate {
       "updatedAt": updatedAt.toIso8601String(),
     };
   }
+
+  Map<String, dynamic> toUpdateJson() {
+    return toJson()..remove("id");
+  }
 }
