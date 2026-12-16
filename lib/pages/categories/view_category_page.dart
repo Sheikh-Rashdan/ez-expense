@@ -30,8 +30,6 @@ class ViewCategoryPage extends StatefulWidget {
 class _ViewCategoryPageState extends State<ViewCategoryPage> {
   final TextEditingController _searchController = TextEditingController();
 
-  String get searchText => _searchController.text.toLowerCase();
-
   @override
   void dispose() {
     super.dispose();
@@ -90,7 +88,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
                     ),
                   ),
                   _CategoryMasonryGrid(
-                    searchText: searchText,
+                    searchController: _searchController,
                     onTap: _onCategoryPressed,
                   ),
                 ],
@@ -176,9 +174,12 @@ class _CategoryRatioDisplay extends StatelessWidget {
 }
 
 class _CategoryMasonryGrid extends StatefulWidget {
-  const _CategoryMasonryGrid({required this.searchText, required this.onTap});
+  const _CategoryMasonryGrid({
+    required this.searchController,
+    required this.onTap,
+  });
 
-  final String searchText;
+  final TextEditingController searchController;
   final ValueChanged<String> onTap;
 
   @override
@@ -252,7 +253,9 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
             .read<SettingsProvider>();
 
         final Iterable<Category> filteredCategoryList = categoryProvider
-            .getFilteredCategoryList(widget.searchText);
+            .getFilteredCategoryList(
+              widget.searchController.text.toLowerCase(),
+            );
 
         final bool monthlyGoalSet = settingsProvider.monthlyGoalSet;
         final int? monthlyGoal = settingsProvider.monthlyGoal;
