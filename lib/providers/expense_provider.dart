@@ -198,6 +198,9 @@ class ExpenseProvider with ChangeNotifier {
 
   void deleteExpensesById(Set<String> expenseIdList) {
     _expenseList.removeWhere((expense) => expenseIdList.contains(expense.id));
+
+    ExpenseDatabaseHelper.deleteExpensesById(expenseIdList.toList());
+
     notifyListeners();
   }
 
