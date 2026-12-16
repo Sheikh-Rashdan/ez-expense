@@ -197,6 +197,12 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
   double? _pointerY;
 
   @override
+  void initState() {
+    super.initState();
+    widget.searchController.addListener(() => setState(() {}));
+  }
+
+  @override
   void dispose() {
     _autoScrollTimer?.cancel();
     _gridScrollController.dispose();
