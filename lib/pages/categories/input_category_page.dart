@@ -170,6 +170,11 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
             "Delete category?${expenseTemplatesDependent ? "\nThis will modify your existing templates." : ""}",
         onConfirm: () {
           categoryProvider.deleteCategoryById(widget.editingCategoryId!);
+          if (expenseTemplatesDependent) {
+            expenseTemplateProvider.removeCategoryFromExpenseTemplates(
+              categoryId: widget.editingCategoryId!,
+            );
+          }
 
           Navigator.of(context).pop();
 
