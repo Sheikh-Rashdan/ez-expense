@@ -273,6 +273,7 @@ class ExpenseProvider with ChangeNotifier {
         (date) => !date.isAfter(newDate),
       );
 
+      resultingExpenseList.sort((a, b) => a.id.compareTo(b.id));
       _expenseList.insertAll(insertIndex, resultingExpenseList);
     }
 
