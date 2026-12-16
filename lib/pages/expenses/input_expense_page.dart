@@ -621,6 +621,27 @@ class _InputExpensePageState extends State<InputExpensePage> {
                               ),
                             ),
                             SizedBox(width: KPagePaddings.columnSpacing),
+                            if (_deletedCategoryId != null &&
+                                _selectedCategoryId == _deletedCategoryId) ...[
+                              Padding(
+                                padding: EdgeInsetsGeometry.only(
+                                  bottom: 12,
+                                  right: 4,
+                                ),
+                                child: Tooltip(
+                                  message: "This Category has been deleted",
+                                  triggerMode: TooltipTriggerMode.tap,
+                                  child: Icon(
+                                    Icons.info_rounded,
+                                    color: KColors.orangePrimary2,
+                                    size: KTextStyles.regular28.fontSize,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: KPagePaddings.columnGroupedSpacing,
+                              ),
+                            ],
                             Padding(
                               padding: EdgeInsetsGeometry.only(
                                 bottom: 12,
