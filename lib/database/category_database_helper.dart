@@ -42,23 +42,6 @@ class CategoryDatabaseHelper {
     db.update(_tableName, json, where: "id = ?", whereArgs: [categoryId]);
   }
 
-  static void updateCategoryPositions(Iterable<Category> categoryList) async {
-    final Database db = await DatabaseManager.instance.database;
-    final Batch batch = db.batch();
-
-    for (int index = 0; index < categoryList.length; index++) {
-      final Category category = categoryList.elementAt(index);
-      batch.update(
-        _tableName,
-        {"position": index},
-        where: "id = ?",
-        whereArgs: [category.id],
-      );
-    }
-
-    batch.commit(noResult: true);
-  }
-
   static Future<Iterable<Category>> loadCategories() async {
     final Database db = await DatabaseManager.instance.database;
     return (await db.query(
