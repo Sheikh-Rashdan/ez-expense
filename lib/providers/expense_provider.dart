@@ -10,7 +10,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 
 class ExpenseProvider with ChangeNotifier {
   final List<Expense> _expenseList = [];
-  Set<String> _merchantNames = {};
+  final Set<String> _merchantNames = {};
 
   List<Expense> get expenseList => _expenseList;
   bool get expensesExist => _expenseList.isNotEmpty;
@@ -24,11 +24,10 @@ class ExpenseProvider with ChangeNotifier {
 
   void _loadExpenses() async {
     _expenseList.addAll(await ExpenseDatabaseHelper.loadExpenses());
-    notifyListeners();
   }
 
   void _loadMerchantNames() async {
-    _merchantNames = (await ExpenseDatabaseHelper.loadMerchantNames()).toSet();
+    _merchantNames.addAll(await ExpenseDatabaseHelper.loadMerchantNames());
   }
 
   List<Expense> getFilteredExpenses(
