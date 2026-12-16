@@ -21,12 +21,16 @@ class ExpenseDatabaseHelper {
   static void deleteExpensesById(List<String> expenseIds) async {
     final Database db = await DatabaseManager.instance.database;
 
-    final String placeholders = List.filled(expenseIds.length, "?").join(", ");
+    final String placeholders = _getPlaceholders(expenseIds.length);
 
     db.delete(
       _tableName,
       where: "id in ($placeholders)",
       whereArgs: expenseIds,
     );
+  }
+
+  static String _getPlaceholders(int length) {
+    return List.filled(length, "?").join(", ");
   }
 }
