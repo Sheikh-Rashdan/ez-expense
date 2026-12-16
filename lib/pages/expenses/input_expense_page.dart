@@ -610,6 +610,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Row(
+                          spacing: KPagePaddings.columnSpacing,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Expanded(
@@ -637,44 +638,35 @@ class _InputExpensePageState extends State<InputExpensePage> {
                                 },
                               ),
                             ),
-                            SizedBox(width: KPagePaddings.columnSpacing),
-                            if (_deletedCategoryId != null &&
-                                _selectedCategoryId == _deletedCategoryId) ...[
-                              Padding(
-                                padding: EdgeInsetsGeometry.only(
-                                  bottom: 12,
-                                  right: 4,
-                                ),
-                                child: Tooltip(
-                                  message: "This Category has been deleted",
-                                  triggerMode: TooltipTriggerMode.tap,
-                                  child: Icon(
-                                    Icons.info_rounded,
-                                    color: KColors.orangePrimary2,
-                                    size: KTextStyles.regular28.fontSize,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                width: KPagePaddings.columnGroupedSpacing,
-                              ),
-                            ],
                             Padding(
-                              padding: EdgeInsetsGeometry.only(
-                                bottom: 12,
-                                right: 4,
-                              ),
-                              child: IconButton.filled(
-                                style: FilledButton.styleFrom(
-                                  foregroundColor: KColors.whiteText,
-                                  backgroundColor: context.kColors.grayText,
-                                  tapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                ),
-                                onPressed: _onCategoryPlusPressed,
-                                icon: Icon(Icons.add_rounded),
-                                padding: EdgeInsets.zero,
-                                constraints: BoxConstraints(),
+                              padding: EdgeInsetsGeometry.only(bottom: 12),
+                              child: Row(
+                                spacing: KPagePaddings.columnGroupedSpacing,
+                                children: [
+                                  if (_deletedCategoryId != null &&
+                                      _selectedCategoryId == _deletedCategoryId)
+                                    Tooltip(
+                                      message: "This Category has been deleted",
+                                      triggerMode: TooltipTriggerMode.tap,
+                                      child: Icon(
+                                        Icons.info_rounded,
+                                        color: KColors.orangePrimary2,
+                                        size: KTextStyles.regular28.fontSize,
+                                      ),
+                                    ),
+                                  IconButton.filled(
+                                    style: FilledButton.styleFrom(
+                                      foregroundColor: KColors.whiteText,
+                                      backgroundColor: context.kColors.grayText,
+                                      tapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                    ),
+                                    onPressed: _onCategoryPlusPressed,
+                                    icon: Icon(Icons.add_rounded),
+                                    padding: EdgeInsets.zero,
+                                    constraints: BoxConstraints(),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
