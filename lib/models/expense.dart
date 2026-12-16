@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:ez_expense/utilities/time.dart';
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
@@ -125,7 +127,7 @@ class ExpenseTemplate {
       id: json["id"] as String,
       name: json["name"] as String,
       expenseUpdate: ExpenseUpdate.fromJson(
-        json["expenseUpdate"] as Map<String, dynamic>,
+        jsonDecode(json["expenseUpdate"] as String),
       ),
       timesUsed: json["timesUsed"] as int,
       updatedAt: DateTime.parse(json["updatedAt"] as String),
@@ -136,7 +138,7 @@ class ExpenseTemplate {
     return {
       "id": id,
       "name": name,
-      "expenseUpdate": expenseUpdate.toJson(),
+      "expenseUpdate": jsonEncode(expenseUpdate.toJson()),
       "timesUsed": timesUsed,
       "updatedAt": updatedAt.toIso8601String(),
     };
