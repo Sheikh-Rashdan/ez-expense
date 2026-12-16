@@ -255,7 +255,13 @@ class _InputExpensePageState extends State<InputExpensePage> {
   void _onSaveTemplatePressed() {
     final String templateName = _templateNameController.text.trim();
 
-    if (<bool>[_verifyTemplateNameInput(templateName)].any((x) => x)) return;
+    if (<bool>[
+      _verifyTemplateNameInput(templateName),
+      _verifyAmountInput(_amountController.text),
+      _verifyCategoryInput(_selectedCategoryId),
+    ].any((x) => x)) {
+      return;
+    }
 
     final ExpenseUpdate expenseUpdate = _getCurrentFieldsAsExpenseUpdate();
     context.read<ExpenseTemplateProvider>().addExpenseTemplate(
@@ -275,7 +281,13 @@ class _InputExpensePageState extends State<InputExpensePage> {
   void _onEditTemplatePressed() {
     final String templateName = _templateNameController.text.trim();
 
-    if (<bool>[_verifyTemplateNameInput(templateName)].any((x) => x)) return;
+    if (<bool>[
+      _verifyTemplateNameInput(templateName),
+      _verifyAmountInput(_amountController.text),
+      _verifyCategoryInput(_selectedCategoryId),
+    ].any((x) => x)) {
+      return;
+    }
 
     final ExpenseUpdate expenseUpdate = _getCurrentFieldsAsExpenseUpdate();
     context.read<ExpenseTemplateProvider>().editExpenseTemplateById(
