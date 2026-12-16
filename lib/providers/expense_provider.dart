@@ -24,10 +24,12 @@ class ExpenseProvider with ChangeNotifier {
 
   void _loadExpenses() async {
     _expenseList.addAll(await ExpenseDatabaseHelper.loadExpenses());
+    notifyListeners();
   }
 
   void _loadMerchantNames() async {
     _merchantNames.addAll(await ExpenseDatabaseHelper.loadMerchantNames());
+    notifyListeners();
   }
 
   List<Expense> getFilteredExpenses(
