@@ -22,4 +22,12 @@ class ExpenseTemplateDatabaseHelper {
     final Database db = await DatabaseManager.instance.database;
     db.delete(_tableName, where: "id = ?", whereArgs: [templateId]);
   }
+
+  static void editTemplateById(
+    String templateId,
+    Map<String, dynamic> json,
+  ) async {
+    final Database db = await DatabaseManager.instance.database;
+    db.update(_tableName, json, where: "id = ?", whereArgs: [templateId]);
+  }
 }
