@@ -1,3 +1,5 @@
+import 'package:ez_expense/constants/k_storage_keys.dart';
+import 'package:ez_expense/database/shared_prefs_manager.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SettingsProvider with ChangeNotifier {
@@ -14,6 +16,7 @@ class SettingsProvider with ChangeNotifier {
 
   void toggleDarkMode() {
     _isDarkMode = !_isDarkMode;
+    SharedPrefsManager.setBool(KStorageKeys.isDarkModeKey, _isDarkMode);
     notifyListeners();
   }
 
