@@ -176,9 +176,9 @@ class _CategoryRatioDisplay extends StatelessWidget {
 }
 
 class _CategoryMasonryGrid extends StatefulWidget {
-  const _CategoryMasonryGrid({required this._searchText, required this.onTap});
+  const _CategoryMasonryGrid({required this.searchText, required this.onTap});
 
-  final String _searchText;
+  final String searchText;
   final ValueChanged<String> onTap;
 
   @override
@@ -252,7 +252,7 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
             .read<SettingsProvider>();
 
         final Iterable<Category> filteredCategoryList = categoryProvider
-            .getFilteredCategoryList(widget._searchText);
+            .getFilteredCategoryList(widget.searchText);
 
         final bool monthlyGoalSet = settingsProvider.monthlyGoalSet;
         final int? monthlyGoal = settingsProvider.monthlyGoal;
