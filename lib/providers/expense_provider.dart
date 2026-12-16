@@ -236,12 +236,7 @@ class ExpenseProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void editExpense(
-    Expense expense,
-    ExpenseUpdate update, {
-    DateTime? now,
-    bool doNotifyListeners = true,
-  }) {
+  void _editExpense(Expense expense, ExpenseUpdate update, DateTime now) {
     if (update.amount.isSet) {
       expense.amount = update.amount.value!;
     }
@@ -258,11 +253,7 @@ class ExpenseProvider with ChangeNotifier {
       expense.createdAt = update.createdAt.value!;
     }
 
-    expense.updatedAt = now ?? DateTime.now();
-
-    if (doNotifyListeners) {
-      notifyListeners();
-    }
+    expense.updatedAt = now;
   }
 
   void editExpenseListByIds(Set<String> idList, ExpenseUpdate update) {
@@ -271,20 +262,17 @@ class ExpenseProvider with ChangeNotifier {
     DateTime now = DateTime.now();
 
     for (Expense expense in resultingExpenseList) {
-      editExpense(
-        expense,
-        update,
-        now: now,
-        doNotifyListeners: false,
-      );
+      _editExpense(expense, update, now);
     }
 
     if (update.createdAt.isSet) {
       _expenseList.removeWhere((expense) => idList.contains(expense.id));
+
       final DateTime newDate = update.createdAt.value!;
       final int insertIndex = _expenseListFirstIndexWhere(
         (date) => !date.isAfter(newDate),
       );
+
       _expenseList.insertAll(insertIndex, resultingExpenseList);
     }
 
