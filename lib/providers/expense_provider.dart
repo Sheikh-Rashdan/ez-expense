@@ -27,12 +27,8 @@ class ExpenseProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  // TODO: implement load from expense table
-  void _loadMerchantNames() {
-    _merchantNames = _expenseList
-        .map((expense) => expense.merchant)
-        .cast<String>()
-        .toSet();
+  void _loadMerchantNames() async {
+    _merchantNames = (await ExpenseDatabaseHelper.loadMerchantNames()).toSet();
   }
 
   List<Expense> getFilteredExpenses(
