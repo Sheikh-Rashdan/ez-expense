@@ -257,7 +257,14 @@ class _FilterBottomSheet extends StatelessWidget {
                                 .elementAt(index),
                           )!;
                       return Chip(
-                        label: Text(category.name),
+                        label: ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: 150),
+                          child: Text(
+                            category.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                         labelStyle: KTextStyles.medium12.copyWith(
                           color: KColors.whiteText,
                         ),
