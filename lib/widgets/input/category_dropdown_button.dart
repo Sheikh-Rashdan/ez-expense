@@ -24,7 +24,15 @@ class CategoryDropdownButton extends StatelessWidget {
     return DropdownButton<String>(
       dropdownColor: context.kColors.card,
       items: [
-        if (!filtering) DropdownMenuItem(value: "-", child: Text("-")),
+        if (!filtering) DropdownMenuItem(
+          value: null,
+          child: Text(
+            "None",
+            style: KTextStyles.regular16.copyWith(
+              color: context.kColors.grayText,
+            ),
+          ),
+        ),
         ...categoryList.map<DropdownMenuItem<String>>((category) {
           return DropdownMenuItem<String>(
             value: category.id,
@@ -42,12 +50,16 @@ class CategoryDropdownButton extends StatelessWidget {
         }),
       ],
       selectedItemBuilder: (context) => [
-        if (!filtering)
-          _CategoryDisplayWidget(
-            categoryName: "-",
-            categoryColorIndex: 0,
-            categoryIconIndex: 0,
+        if (!filtering) Padding(
+          padding: EdgeInsetsGeometry.only(top: 4),
+          child: Text(
+            categoryList.isNotEmpty
+                ? "Category"
+                : "No Categories",
+            style: (filtering ? KTextStyles.regular16 : KTextStyles.regular22)
+                .copyWith(color: context.kColors.grayText),
           ),
+        ),
         ...categoryList.map<Widget>(
           (category) => _CategoryDisplayWidget(
             categoryName: category.name,
@@ -58,19 +70,9 @@ class CategoryDropdownButton extends StatelessWidget {
         ),
       ],
       value: selectedCategoryId,
-      style: KTextStyles.regular16.copyWith(color: context.kColors.grayText),
+      style: KTextStyles.regular16,
       menuMaxHeight: 400,
       isExpanded: true,
-      hint: Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Text(
-          categoryList.isNotEmpty
-              ? (filtering ? "Select" : "Category")
-              : "No Categories",
-          style: (filtering ? KTextStyles.regular16 : KTextStyles.regular22)
-              .copyWith(color: context.kColors.grayText),
-        ),
-      ),
       alignment: AlignmentGeometry.center,
       underline: Container(height: 1.5, color: context.kColors.gray),
       onChanged: onChanged ?? ((_) {}),
@@ -93,9 +95,8 @@ class _CategoryDisplayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.center,
-      margin: EdgeInsets.only(bottom: 12),
+    return Padding(
+      padding: EdgeInsets.only(bottom: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 10,
