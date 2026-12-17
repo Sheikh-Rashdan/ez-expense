@@ -262,7 +262,7 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
 
         final String infoText = filteredCategoryList.isNotEmpty
             ? "Tap and Drag to reorder categories"
-            : searchText.isEmpty
+            : searchText.isEmpty || categoryProvider.categoryList.isEmpty
             ? "Create a category to see it here"
             : "No categories match your search";
 
