@@ -249,17 +249,25 @@ class _FilterBottomSheet extends StatelessWidget {
                     itemCount:
                         expenseFilterProvider.filterCategoryIdList.length,
                     itemBuilder: (context, index) {
-                      final Category category = context
-                          .read<CategoryProvider>()
-                          .getCategoryById(
-                            expenseFilterProvider.filterCategoryIdList
-                                .elementAt(index),
-                          )!;
+                      final String? categoryId = expenseFilterProvider
+                          .filterCategoryIdList
+                          .elementAt(index);
+
+                      final Category? category = categoryId == null
+                          ? null
+                          : context.read<CategoryProvider>().getCategoryById(
+                              categoryId,
+                            );
+
+                      String categoryName = category?.name ?? "Uncategorized";
+                      Color categoryColor =
+                          category?.color ?? KCategory.defaultColor;
+
                       return Chip(
                         label: ConstrainedBox(
                           constraints: BoxConstraints(maxWidth: 150),
                           child: Text(
-                            category.name,
+                            categoryName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -273,11 +281,11 @@ class _FilterBottomSheet extends StatelessWidget {
                           color: KColors.whiteText,
                           size: KTextStyles.regular16.fontSize,
                         ),
-                        backgroundColor: category.color,
+                        backgroundColor: categoryColor,
                         shape: StadiumBorder(),
                         side: BorderSide.none,
                         onDeleted: () =>
-                            _onFilterCategoryChipPressed(context, category.id),
+                            _onFilterCategoryChipPressed(context, categoryId),
                       );
                     },
                     separatorBuilder: (context, index) => SizedBox(width: 6),
