@@ -1,6 +1,8 @@
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/database/database_manager.dart';
+import 'package:ez_expense/database/expense_database_helper.dart';
 import 'package:ez_expense/models/category.dart';
+import 'package:ez_expense/utilities/database.dart';
 import 'package:sqflite/sqflite.dart';
 
 class CategoryDatabaseHelper {
@@ -40,6 +42,20 @@ class CategoryDatabaseHelper {
       {"isDeleted": 1, "updatedAt": now.toIso8601String()},
       where: "id = ?",
       whereArgs: [categoryId],
+    );
+  }
+
+  static void permanentlyRemoveUnusedDeletedCategories() async {
+    final Database db = await DatabaseManager.instance.database;
+
+    final List<String> usedCategoryIds =
+        (await ExpenseDatabaseHelper.getUsedCategoryIds()).toList();
+    final String placeholders = getPlaceholders(usedCategoryIds.length);
+
+    db.delete(
+      _tableName,
+      where: "isDeleted = 1 AND id not in ($placeholders)",
+      whereArgs: usedCategoryIds,
     );
   }
 
