@@ -1,4 +1,6 @@
 import 'package:ez_expense/database/category_database_helper.dart';
+import 'package:ez_expense/database/expense_database_helper.dart';
+import 'package:ez_expense/database/expense_template_database_helper.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -63,6 +65,12 @@ class DatabaseManager {
     );
 
     CategoryDatabaseHelper.resetCategories(db: db);
+  }
+
+  void resetDatabase() {
+    ExpenseDatabaseHelper.resetExpenses();
+    ExpenseTemplateDatabaseHelper.resetTemplates();
+    CategoryDatabaseHelper.resetCategories();
   }
 
   void debugDeleteDatabase() async {
