@@ -11,6 +11,7 @@ import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
 import 'package:ez_expense/widgets/routes/view_expense_template_bottomsheet.dart';
+import 'package:hero_here/hero_here.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -51,19 +52,22 @@ class ExpenseTemplateCard extends StatelessWidget {
             spacing: 10,
             children: [
               if (expenseTemplatesExist)
-                HorizontalListView(
-                  height: 40,
-                  itemCount: min(
-                    expenseTemplateProvider.expenseTemplateList.length,
-                    maxExpenseTemplateDisplay,
+                HeroHereSwitcher(
+                  child: HorizontalListView(
+                    height: 40,
+                    itemCount: min(
+                      expenseTemplateProvider.expenseTemplateList.length,
+                      maxExpenseTemplateDisplay,
+                    ),
+                    itemBuilder: (context, index) {
+                      return _ExpenseTemplateChip(
+                        index: index,
+                        expenseTemplate:
+                            expenseTemplateProvider.expenseTemplateList[index],
+                        onTapTemplate: onTapTemplate,
+                      );
+                    },
                   ),
-                  itemBuilder: (context, index) {
-                    return _ExpenseTemplateChip(
-                      expenseTemplate:
-                          expenseTemplateProvider.expenseTemplateList[index],
-                      onTapTemplate: onTapTemplate,
-                    );
-                  },
                 ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -91,10 +95,12 @@ class ExpenseTemplateCard extends StatelessWidget {
 
 class _ExpenseTemplateChip extends StatelessWidget {
   const _ExpenseTemplateChip({
+    required this.index,
     required this.expenseTemplate,
     this.onTapTemplate,
   });
 
+  final int index;
   final ExpenseTemplate expenseTemplate;
   final ValueChanged<ExpenseTemplate>? onTapTemplate;
 
@@ -107,23 +113,27 @@ class _ExpenseTemplateChip extends StatelessWidget {
               KCategory.defaultColor
         : KCategory.defaultColor;
 
-    return GestureDetector(
-      onTap: () => onTapTemplate?.call(expenseTemplate),
-      child: Container(
-        decoration: ShapeDecoration(
-          color: categoryColor,
-          shape: StadiumBorder(
-            side: BorderSide(width: 3, color: KColors.highlight),
+    return HeroHere(
+      key: ValueKey("${index}_${expenseTemplate.id}"),
+      tag: expenseTemplate.id,
+      child: GestureDetector(
+        onTap: () => onTapTemplate?.call(expenseTemplate),
+        child: Container(
+          decoration: ShapeDecoration(
+            color: categoryColor,
+            shape: StadiumBorder(
+              side: BorderSide(width: 3, color: KColors.highlight),
+            ),
           ),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        alignment: Alignment.center,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 200),
-          child: Text(
-            expenseTemplate.name,
-            style: KTextStyles.medium16,
-            overflow: TextOverflow.ellipsis,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          alignment: Alignment.center,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 200),
+            child: Text(
+              expenseTemplate.name,
+              style: KTextStyles.medium16,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ),
