@@ -373,7 +373,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
 
   void _setCategoryNull(String? categoryId) {
     setState(() {
-      _selectedCategoryId = categoryId != "-" ? categoryId : null;
+      _selectedCategoryId = categoryId;
     });
   }
 
