@@ -4,7 +4,8 @@ import 'package:ez_expense/utilities/search.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CategoryProvider with ChangeNotifier {
-  static final List<Category> _categoryList = [];
+  final List<Category> _categoryList = [];
+  late int _nextPosition;
 
   Iterable<Category> get categoryList =>
       _categoryList.where((category) => !category.isDeleted);
@@ -17,6 +18,7 @@ class CategoryProvider with ChangeNotifier {
 
   void _loadCategories() async {
     _categoryList.addAll(await CategoryDatabaseHelper.loadCategories());
+    _nextPosition = (_categoryList.lastOrNull?.position ?? 0) + 1;
     notifyListeners();
   }
 
@@ -44,7 +46,7 @@ class CategoryProvider with ChangeNotifier {
   }) {
     final Category newCategory = Category(
       name: name,
-      position: _categoryList.length,
+      position: _nextPosition++,
       colorIndex: colorIndex,
       iconIndex: iconIndex,
       spendingRatio: spendingRatio,
