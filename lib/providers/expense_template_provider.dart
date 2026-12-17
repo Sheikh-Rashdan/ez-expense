@@ -3,6 +3,7 @@ import 'package:ez_expense/database/expense_template_database_helper.dart';
 import 'package:ez_expense/database/shared_prefs_manager.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/utilities/field_update.dart';
+import 'package:ez_expense/utilities/search.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ExpenseTemplateProvider with ChangeNotifier {
@@ -32,11 +33,13 @@ class ExpenseTemplateProvider with ChangeNotifier {
 
   TextEditingController get searchController => _searchController;
   Iterable<ExpenseTemplate> get filteredExpenseTemplateList =>
-      _expenseTemplateList.where(
-        (expenseTemplate) => expenseTemplate.name.toLowerCase().contains(
-          _searchController.text.trim().toLowerCase(),
-        ),
-      );
+      _searchController.text.isNotEmpty
+      ? fuzzyWuzzySearch(
+          query: _searchController.text,
+          choices: _expenseTemplateList,
+          getter: (expenseTemplate) => expenseTemplate.name,
+        )
+      : _expenseTemplateList;
 
   void _loadTemplates() async {
     _expenseTemplateList.addAll(
