@@ -12,27 +12,30 @@ class CategoryDropdownButton extends StatelessWidget {
     required this.selectedCategoryId,
     this.onChanged,
     this.filtering = false,
+    this.showNullOption = true,
   });
 
   final Iterable<Category> categoryList;
   final String? selectedCategoryId;
   final ValueChanged<String?>? onChanged;
   final bool filtering;
+  final bool showNullOption;
 
   @override
   Widget build(BuildContext context) {
     return DropdownButton<String>(
       dropdownColor: context.kColors.card,
       items: [
-        DropdownMenuItem(
-          value: null,
-          child: Text(
-            filtering ? "Uncategorized" : "None",
-            style: KTextStyles.regular16.copyWith(
-              color: context.kColors.grayText,
+        if (showNullOption)
+          DropdownMenuItem(
+            value: null,
+            child: Text(
+              filtering ? "Uncategorized" : "None",
+              style: KTextStyles.regular16.copyWith(
+                color: context.kColors.grayText,
+              ),
             ),
           ),
-        ),
         ...categoryList.map<DropdownMenuItem<String>>((category) {
           return DropdownMenuItem<String>(
             value: category.id,
@@ -50,16 +53,17 @@ class CategoryDropdownButton extends StatelessWidget {
         }),
       ],
       selectedItemBuilder: (context) => [
-        Padding(
-          padding: EdgeInsetsGeometry.only(top: 4),
-          child: Text(
-            categoryList.isNotEmpty
-                ? (filtering ? "Select" : "Category")
-                : "No Categories",
-            style: (filtering ? KTextStyles.regular16 : KTextStyles.regular22)
-                .copyWith(color: context.kColors.grayText),
+        if (showNullOption)
+          Padding(
+            padding: EdgeInsetsGeometry.only(top: filtering ? 12 : 4),
+            child: Text(
+              categoryList.isNotEmpty
+                  ? (filtering ? "Select" : "Category")
+                  : "No Categories",
+              style: (filtering ? KTextStyles.regular16 : KTextStyles.regular22)
+                  .copyWith(color: context.kColors.grayText),
+            ),
           ),
-        ),
         ...categoryList.map<Widget>(
           (category) => _CategoryDisplayWidget(
             categoryName: category.name,
@@ -71,6 +75,13 @@ class CategoryDropdownButton extends StatelessWidget {
       ],
       value: selectedCategoryId,
       style: KTextStyles.regular16,
+      hint: Text(
+        categoryList.isNotEmpty
+            ? (filtering ? "Select" : "Category")
+            : "No Categories",
+        style: (filtering ? KTextStyles.regular16 : KTextStyles.regular22)
+            .copyWith(color: context.kColors.grayText),
+      ),
       menuMaxHeight: 400,
       isExpanded: true,
       alignment: AlignmentGeometry.center,
