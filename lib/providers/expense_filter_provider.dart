@@ -67,12 +67,12 @@ class ExpenseFilterProvider with ChangeNotifier {
   // FILTERING
   bool get isFiltering {
     return filterSearchText.isNotEmpty ||
+        filterCategoryIdList.isNotEmpty ||
         [
           filterDateStart,
           filterDateEnd,
           filterAmountStartValue,
           filterAmountEndValue,
-          filterCategoryIdList.firstOrNull,
         ].any((value) => value != null);
   }
 
