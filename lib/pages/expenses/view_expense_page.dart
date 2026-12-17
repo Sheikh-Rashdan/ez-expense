@@ -527,6 +527,8 @@ class _ExpenseCard extends StatelessWidget {
                     style: KTextStyles.regular16.copyWith(
                       color: context.kColors.grayText,
                     ),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   if (expense.description != null)
                     Text(
@@ -534,6 +536,8 @@ class _ExpenseCard extends StatelessWidget {
                       style: KTextStyles.regular12.copyWith(
                         color: context.kColors.grayText,
                       ),
+                      maxLines: 5,
+                      overflow: TextOverflow.ellipsis,
                     ),
                 ],
               ),
