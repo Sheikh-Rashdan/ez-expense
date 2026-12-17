@@ -769,20 +769,12 @@ class _MerchantAutocompleteField extends StatelessWidget {
     final UnderlineInputBorder textFieldBorder = UnderlineInputBorder(
       borderSide: BorderSide(color: context.kColors.gray, width: 1.5),
     );
-    Set<String> merchantNames = context.read<ExpenseProvider>().merchantNames;
-
     return Autocomplete<String>(
       textEditingController: textEditingController,
       focusNode: focusNode,
-      optionsBuilder: (TextEditingValue textEditingValue) {
-        final String lowerCaseText = textEditingValue.text.trim().toLowerCase();
-        if (lowerCaseText.isEmpty) {
-          return const Iterable<String>.empty();
-        }
-        return merchantNames.where(
-          (String name) => name.toLowerCase().contains(lowerCaseText),
-        );
-      },
+      optionsBuilder: (TextEditingValue textEditingValue) => context
+          .read<ExpenseProvider>()
+          .getFilteredMerchantNames(textEditingValue.text),
       fieldViewBuilder:
           (
             BuildContext context,
