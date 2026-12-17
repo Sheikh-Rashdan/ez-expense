@@ -632,11 +632,14 @@ class _ActionCard extends StatelessWidget {
     final Set<String> selectedExpenseIdList =
         expenseFilterProvider.selectedExpenseIdList;
     final bool expensesSelected = selectedExpenseIdList.isNotEmpty;
+    final int filteredExpenseCount = expenseGroups.values
+        .expand<Expense>((expenses) => expenses)
+        .length;
     final bool allExpensesSelected =
-        selectedExpenseIdList.length ==
-        expenseGroups.values.expand<Expense>((expenses) => expenses).length;
+        selectedExpenseIdList.length == filteredExpenseCount;
 
     final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+
     final double selectedExpenseSum = expenseProvider.getExpenseListSum(
       selectedExpenseIdList.map<Expense>(
         (id) => expenseProvider.getExpenseById(id)!,
@@ -779,7 +782,7 @@ class _ActionCard extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(
-                                  "Selected: ",
+                                  "Selected (${selectedExpenseIdList.length}): ",
                                   style: KTextStyles.regular16.copyWith(
                                     color: context.kColors.grayText,
                                   ),
@@ -810,7 +813,7 @@ class _ActionCard extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(
-                                  "Filtered:",
+                                  "Filtered ($filteredExpenseCount):",
                                   style: KTextStyles.regular16.copyWith(
                                     color: context.kColors.grayText,
                                   ),
