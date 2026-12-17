@@ -1,5 +1,6 @@
 import 'package:ez_expense/database/category_database_helper.dart';
 import 'package:ez_expense/models/category.dart';
+import 'package:ez_expense/utilities/search.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CategoryProvider with ChangeNotifier {
@@ -20,8 +21,11 @@ class CategoryProvider with ChangeNotifier {
   }
 
   Iterable<Category> getFilteredCategoryList(String searchText) {
-    return categoryList.where(
-      (category) => category.name.toLowerCase().contains(searchText),
+    if (searchText.isEmpty) return categoryList;
+    return fuzzyWuzzySearch(
+      query: searchText,
+      choices: categoryList.toList(),
+      getter: (category) => category.name,
     );
   }
 
