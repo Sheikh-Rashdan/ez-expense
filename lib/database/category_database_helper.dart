@@ -1,3 +1,4 @@
+import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/database/database_manager.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:sqflite/sqflite.dart';
@@ -40,6 +41,13 @@ class CategoryDatabaseHelper {
       where: "id = ?",
       whereArgs: [categoryId],
     );
+  }
+
+  static void resetCategories({Database? db}) async {
+    db ??= await DatabaseManager.instance.database;
+
+    db.delete(_tableName);
+    CategoryDatabaseHelper.addCategories(KCategory.defaultCategories, db: db);
   }
 
   static void editCategoryById(
