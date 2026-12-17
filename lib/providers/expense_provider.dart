@@ -5,6 +5,7 @@ import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_filter_provider.dart';
 import 'package:ez_expense/utilities/expense_month_year.dart';
 import 'package:ez_expense/utilities/field_update.dart';
+import 'package:ez_expense/utilities/search.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
@@ -67,13 +68,12 @@ class ExpenseProvider with ChangeNotifier {
         );
       }
       if (filterSearchText.isNotEmpty) {
-        resultingExpenseList.retainWhere(
-          (expense) =>
-              (expense.description?.toLowerCase().contains(filterSearchText) ??
-                  false) ||
-              (expense.merchant?.toLowerCase().contains(filterSearchText) ??
-                  false),
-        );
+        resultingExpenseList = fuzzyWuzzySearch(
+          query: filterSearchText,
+          choices: resultingExpenseList,
+          cutoff: 40,
+          getter: (expense) => "${expense.merchant} ${expense.description}",
+        ).toList();
       }
     }
 
