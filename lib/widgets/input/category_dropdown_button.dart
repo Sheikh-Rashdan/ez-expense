@@ -43,9 +43,15 @@ class CategoryDropdownButton extends StatelessWidget {
               spacing: KPagePaddings.columnGroupedSpacing,
               children: [
                 Icon(category.iconData, color: category.color),
-                Text(
-                  category.name,
-                  style: KTextStyles.regular16.copyWith(color: category.color),
+                Flexible(
+                  child: Text(
+                    category.name,
+                    style: KTextStyles.regular16.copyWith(
+                      color: category.color,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ],
             ),
