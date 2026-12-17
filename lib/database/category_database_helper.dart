@@ -10,9 +10,12 @@ class CategoryDatabaseHelper {
 
   static Future<Iterable<Category>> loadCategories() async {
     final Database db = await DatabaseManager.instance.database;
+
+    permanentlyRemoveUnusedDeletedCategories();
+
     return (await db.query(
       _tableName,
-      orderBy: "position ASC, id ASC",
+      orderBy: "isDeleted ASC, position ASC, id ASC",
     )).map((json) => Category.fromJson(json));
   }
 
