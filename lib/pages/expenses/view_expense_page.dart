@@ -187,10 +187,11 @@ class _FilterBottomSheet extends StatelessWidget {
         onClosing: () {},
         builder: (context) {
           final Iterable<Category> dropdownFilterCategories =
-              [...context.read<CategoryProvider>().categoryList]..removeWhere(
-                (category) => expenseFilterProvider.filterCategoryIdList
-                    .contains(category.id),
-              );
+              [...context.read<CategoryProvider>().historicCategoryList]
+                ..removeWhere(
+                  (category) => expenseFilterProvider.filterCategoryIdList
+                      .contains(category.id),
+                );
           final bool showNullOption = expenseFilterProvider.filterCategoryIdList
               .contains(null);
 
