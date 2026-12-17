@@ -191,6 +191,8 @@ class _FilterBottomSheet extends StatelessWidget {
                 (category) => expenseFilterProvider.filterCategoryIdList
                     .contains(category.id),
               );
+          final bool showNullOption = expenseFilterProvider.filterCategoryIdList
+              .contains(null);
 
           return Padding(
             padding: EdgeInsetsGeometry.symmetric(horizontal: 24, vertical: 20),
@@ -237,6 +239,7 @@ class _FilterBottomSheet extends StatelessWidget {
                   categoryList: dropdownFilterCategories,
                   selectedCategoryId: null,
                   filtering: true,
+                  showNullOption: !showNullOption,
                   onChanged: (categoryId) =>
                       _onFilterCategorySelect(context, categoryId),
                 ),
