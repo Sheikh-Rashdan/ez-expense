@@ -24,10 +24,10 @@ class CategoryDropdownButton extends StatelessWidget {
     return DropdownButton<String>(
       dropdownColor: context.kColors.card,
       items: [
-        if (!filtering) DropdownMenuItem(
+        DropdownMenuItem(
           value: null,
           child: Text(
-            "None",
+            filtering ? "Uncategorized" : "None",
             style: KTextStyles.regular16.copyWith(
               color: context.kColors.grayText,
             ),
@@ -50,11 +50,11 @@ class CategoryDropdownButton extends StatelessWidget {
         }),
       ],
       selectedItemBuilder: (context) => [
-        if (!filtering) Padding(
+        Padding(
           padding: EdgeInsetsGeometry.only(top: 4),
           child: Text(
             categoryList.isNotEmpty
-                ? "Category"
+                ? (filtering ? "Select" : "Category")
                 : "No Categories",
             style: (filtering ? KTextStyles.regular16 : KTextStyles.regular22)
                 .copyWith(color: context.kColors.grayText),
