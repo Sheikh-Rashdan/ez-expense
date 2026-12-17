@@ -44,8 +44,10 @@ class ExpenseProvider with ChangeNotifier {
     final double? filterAmountStart =
         expenseFilterProvider.filterAmountStartValue;
     final double? filterAmountEnd = expenseFilterProvider.filterAmountEndValue;
-    final Set<String> filterCategoryIdList =
-        expenseFilterProvider.filterCategoryIdList;
+    // TODO: implement filtering expenses by null category
+    final Set<String> filterCategoryIdList = expenseFilterProvider
+        .filterCategoryIdList
+        .cast<String>();
     final String filterSearchText = expenseFilterProvider.filterSearchText;
 
     if (expenseFilterProvider.isFiltering) {

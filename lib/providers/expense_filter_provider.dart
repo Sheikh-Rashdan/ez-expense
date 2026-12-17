@@ -147,16 +147,16 @@ class ExpenseFilterProvider with ChangeNotifier {
   }
 
   // category filtering
-  final Set<String> _filterCategoryIdList = {};
+  final Set<String?> _filterCategoryIdList = {};
 
-  Set<String> get filterCategoryIdList => _filterCategoryIdList;
+  Set<String?> get filterCategoryIdList => _filterCategoryIdList;
 
-  void addCategoryToFilter(String id) {
+  void addCategoryToFilter(String? id) {
     _filterCategoryIdList.add(id);
     notifyListeners();
   }
 
-  void removeCategoryFromFilter(String id) {
+  void removeCategoryFromFilter(String? id) {
     _filterCategoryIdList.remove(id);
     notifyListeners();
   }
