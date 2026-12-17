@@ -775,7 +775,7 @@ class _MerchantAutocompleteField extends StatelessWidget {
       textEditingController: textEditingController,
       focusNode: focusNode,
       optionsBuilder: (TextEditingValue textEditingValue) {
-        final String lowerCaseText = textEditingValue.text.toLowerCase();
+        final String lowerCaseText = textEditingValue.text.trim().toLowerCase();
         if (lowerCaseText.isEmpty) {
           return const Iterable<String>.empty();
         }

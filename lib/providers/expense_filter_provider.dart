@@ -165,5 +165,6 @@ class ExpenseFilterProvider with ChangeNotifier {
   final TextEditingController _filterSearchController = TextEditingController();
 
   TextEditingController get filterSearchController => _filterSearchController;
-  String get filterSearchText => _filterSearchController.text.toLowerCase();
+  String get filterSearchText =>
+      _filterSearchController.text.trim().toLowerCase();
 }

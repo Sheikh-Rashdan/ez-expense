@@ -34,7 +34,7 @@ class ExpenseTemplateProvider with ChangeNotifier {
   Iterable<ExpenseTemplate> get filteredExpenseTemplateList =>
       _expenseTemplateList.where(
         (expenseTemplate) => expenseTemplate.name.toLowerCase().contains(
-          _searchController.text.toLowerCase(),
+          _searchController.text.trim().toLowerCase(),
         ),
       );
 

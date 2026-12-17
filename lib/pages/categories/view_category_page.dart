@@ -250,7 +250,9 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
         final SettingsProvider settingsProvider = context
             .read<SettingsProvider>();
 
-        final String searchText = widget.searchController.text.toLowerCase();
+        final String searchText = widget.searchController.text
+            .trim()
+            .toLowerCase();
 
         final Iterable<Category> filteredCategoryList = categoryProvider
             .getFilteredCategoryList(searchText);
