@@ -64,4 +64,13 @@ class ExpenseDatabaseHelper {
       whereArgs: expenseIds,
     );
   }
+
+  static Future<Iterable<String>> getUsedCategoryIds() async {
+    final Database db = await DatabaseManager.instance.database;
+    return (await db.query(
+      _tableName,
+      columns: ["categoryId"],
+      distinct: true,
+    )).map((json) => json["categoryId"] as String);
+  }
 }
