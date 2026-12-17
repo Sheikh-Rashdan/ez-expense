@@ -12,6 +12,15 @@ class SettingsProvider with ChangeNotifier {
 
   SettingsProvider({required bool isDarkMode}) {
     _isDarkMode = isDarkMode;
+    _loadMonthlyGoal();
+  }
+
+  void _loadMonthlyGoal() async {
+    final int retrievedMonthlyGoal = await SharedPrefsManager.getInt(
+      KStorageKeys.monthlyGoalKey,
+    );
+    _monthlyGoal = retrievedMonthlyGoal != 0 ? retrievedMonthlyGoal : null;
+    notifyListeners();
   }
 
   void toggleDarkMode() {
