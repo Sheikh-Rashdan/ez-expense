@@ -828,6 +828,7 @@ class _MerchantAutocompleteOptionsBuilder extends StatelessWidget {
     return Align(
       alignment: Alignment.topLeft,
       child: Material(
+        color: context.kColors.card,
         elevation: 4,
         borderRadius: BorderRadius.circular(4),
         child: ConstrainedBox(
