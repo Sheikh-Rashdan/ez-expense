@@ -133,6 +133,14 @@ class ExpenseProvider with ChangeNotifier {
     return lower;
   }
 
+  Iterable<String> getFilteredMerchantNames(String searchText) {
+    return fuzzyWuzzySearch<String>(
+      query: searchText,
+      choices: _merchantNames.toList(),
+      limit: 10,
+    );
+  }
+
   Expense? getExpenseById(String id) {
     return _expenseList.cast<Expense?>().firstWhere(
       (expense) => expense?.id == id,
