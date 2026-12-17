@@ -13,6 +13,14 @@ class SharedPrefsManager {
     asyncInstance.setBool(key, value);
   }
 
+  static Future<int> getInt(String key, {int defaultValue = 0}) async {
+    return (await asyncInstance.getInt(key)) ?? defaultValue;
+  }
+
+  static void setInt(String key, int value) {
+    asyncInstance.setInt(key, value);
+  }
+
   static Future<Map<String, dynamic>> getJson(
     String key, {
     required Map<String, dynamic> defaultValue,
