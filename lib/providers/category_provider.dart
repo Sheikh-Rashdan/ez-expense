@@ -9,6 +9,7 @@ class CategoryProvider with ChangeNotifier {
 
   Iterable<Category> get categoryList =>
       _categoryList.where((category) => !category.isDeleted);
+  Iterable<Category> get historicCategoryList => _categoryList;
   Iterable<Category> get categoryListWithSpendingRatio =>
       categoryList.where((category) => category.spendingRatio != null);
 
