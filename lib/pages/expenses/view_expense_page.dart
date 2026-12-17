@@ -774,12 +774,15 @@ class _ActionCard extends StatelessWidget {
                       if (expensesSelected)
                         Expanded(
                           child: Row(
+                            spacing: KPagePaddings.columnGroupedSpacing,
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                "Selected: ",
-                                style: KTextStyles.regular16.copyWith(
-                                  color: context.kColors.grayText,
+                              Expanded(
+                                child: Text(
+                                  "Selected: ",
+                                  style: KTextStyles.regular16.copyWith(
+                                    color: context.kColors.grayText,
+                                  ),
                                 ),
                               ),
                               Text(
@@ -787,6 +790,8 @@ class _ActionCard extends StatelessWidget {
                                 style: KTextStyles.medium16.copyWith(
                                   color: context.kColors.grayText,
                                 ),
+                                maxLines: 1,
+                                textAlign: TextAlign.right,
                               ),
                             ],
                           ),
@@ -800,12 +805,15 @@ class _ActionCard extends StatelessWidget {
                       if (expenseFilterProvider.isFiltering)
                         Expanded(
                           child: Row(
+                            spacing: KPagePaddings.columnGroupedSpacing,
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                "Filtered: ",
-                                style: KTextStyles.regular16.copyWith(
-                                  color: context.kColors.grayText,
+                              Expanded(
+                                child: Text(
+                                  "Filtered:",
+                                  style: KTextStyles.regular16.copyWith(
+                                    color: context.kColors.grayText,
+                                  ),
                                 ),
                               ),
                               Text(
@@ -813,6 +821,8 @@ class _ActionCard extends StatelessWidget {
                                 style: KTextStyles.medium16.copyWith(
                                   color: context.kColors.grayText,
                                 ),
+                                maxLines: 1,
+                                textAlign: TextAlign.right,
                               ),
                             ],
                           ),
