@@ -171,11 +171,10 @@ class _FilterBottomSheet extends StatelessWidget {
   }
 
   void _onFilterCategorySelect(BuildContext context, String? categoryId) {
-    if (categoryId == null) return;
     context.read<ExpenseFilterProvider>().addCategoryToFilter(categoryId);
   }
 
-  void _onFilterCategoryChipPressed(BuildContext context, String categoryId) {
+  void _onFilterCategoryChipPressed(BuildContext context, String? categoryId) {
     context.read<ExpenseFilterProvider>().removeCategoryFromFilter(categoryId);
   }
 
