@@ -41,6 +41,12 @@ class ExpenseDatabaseHelper {
     );
   }
 
+  static void resetExpenses() async {
+    final Database db = await DatabaseManager.instance.database;
+
+    db.delete(_tableName);
+  }
+
   static void editExpensesById(
     List<String> expenseIds,
     Map<String, dynamic> json,
