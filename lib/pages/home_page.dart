@@ -570,6 +570,7 @@ class _HomePageAppbar extends StatelessWidget {
                         ),
                       ),
                     )
+                  // TODO: implement navigating to settings page and selecting monthly goal field
                   : GestureDetector(
                       onTap: onMonthlySpendingEditPressed,
                       child: Center(
