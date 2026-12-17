@@ -67,13 +67,13 @@ class DatabaseManager {
     CategoryDatabaseHelper.resetCategories(db: db);
   }
 
-  void resetDatabase() {
+  static void resetDatabase() {
     ExpenseDatabaseHelper.resetExpenses();
     ExpenseTemplateDatabaseHelper.resetTemplates();
     CategoryDatabaseHelper.resetCategories();
   }
 
-  void debugDeleteDatabase() async {
+  static void debugDeleteDatabase() async {
     final String path = join(await getDatabasesPath(), _databaseName);
     await deleteDatabase(path);
   }
