@@ -1,7 +1,10 @@
+import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
+import 'package:ez_expense/widgets/container/labelled_white_card.dart';
 import 'package:ez_expense/widgets/layout/sliver_page_column.dart';
+import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -53,4 +56,56 @@ class _SettingsListViewItem {
     required this.iconData,
     required this.onTap,
   });
+}
+
+class _SettingsListView extends StatelessWidget {
+  const _SettingsListView({required this.label, required this.items});
+
+  final String label;
+  final List<_SettingsListViewItem> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return LabelledWhiteCard(
+      labelString: label,
+      padding: EdgeInsets.fromLTRB(10, 10, 10, 4),
+      child: VerticalListView(
+        height: MediaQuery.heightOf(context) / 3,
+        shrinkWrap: true,
+        itemCount: items.length,
+        padding: EdgeInsets.zero,
+        itemBuilder: (context, index) => GestureDetector(
+          onTap: items[index].onTap,
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              children: [
+                Icon(
+                  items[index].iconData,
+                  color: context.kColors.grayText,
+                  size: KTextStyles.regular28.fontSize,
+                  fill: 1,
+                ),
+                SizedBox(width: 8),
+                Text(
+                  items[index].label,
+                  style: KTextStyles.regular16.copyWith(
+                    color: context.kColors.grayText,
+                  ),
+                ),
+                Spacer(),
+                Icon(
+                  Icons.keyboard_arrow_right_rounded,
+                  color: context.kColors.grayText,
+                  size: KTextStyles.regular28.fontSize,
+                ),
+              ],
+            ),
+          ),
+        ),
+        separatorBuilder: (context, index) =>
+            Divider(height: 2, thickness: 2, color: context.kColors.gray),
+      ),
+    );
+  }
 }
