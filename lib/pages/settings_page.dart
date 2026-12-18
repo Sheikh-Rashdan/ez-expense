@@ -2,18 +2,22 @@ import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
 import 'package:ez_expense/widgets/container/labelled_white_card.dart';
 import 'package:ez_expense/widgets/layout/sliver_page_column.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
+
     return Scaffold(
       body: SliverPageColumn(
         title: "Settings",
@@ -52,10 +56,10 @@ class SettingsPage extends StatelessWidget {
                     _SettingsListViewItem(
                       label: "Dark Mode",
                       iconData: Icons.dark_mode_rounded,
-                      onTap: () {},
+                      onTap: settingsProvider.toggleDarkMode,
                       actionWidget: (context) => Switch(
-                        value: false,
-                        onChanged: (_) {},
+                        value: settingsProvider.isDarkMode,
+                        onChanged: (_) => settingsProvider.toggleDarkMode(),
                         padding: EdgeInsets.symmetric(horizontal: 6),
                         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
