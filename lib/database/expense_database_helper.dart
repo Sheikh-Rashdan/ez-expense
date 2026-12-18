@@ -70,6 +70,7 @@ class ExpenseDatabaseHelper {
     return (await db.query(
       _tableName,
       columns: ["categoryId"],
+      where: "categoryId IS NOT NULL",
       distinct: true,
     )).map((json) => json["categoryId"] as String);
   }
