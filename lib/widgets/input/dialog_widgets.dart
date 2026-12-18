@@ -3,6 +3,46 @@ import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
+class ContentDialog extends StatelessWidget {
+  const ContentDialog({
+    super.key,
+    required this.titleText,
+    required this.titleIcon,
+    required this.content,
+    this.actions,
+  });
+
+  final String titleText;
+  final IconData titleIcon;
+  final Widget content;
+  final List<Widget>? actions;
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      constraints: BoxConstraints(
+        minWidth: MediaQuery.of(context).size.width * 0.8,
+      ),
+      backgroundColor: context.kColors.card,
+      title: Row(
+        spacing: KPagePaddings.columnGroupedSpacing,
+        children: [
+          Icon(titleIcon, color: context.kColors.grayText, fill: 1),
+          Text(
+            titleText,
+            style: KTextStyles.medium22.copyWith(
+              color: context.kColors.grayText,
+            ),
+          ),
+        ],
+      ),
+      content: content,
+      actions: actions,
+      actionsAlignment: MainAxisAlignment.center,
+    );
+  }
+}
+
 class ConfirmationDialog extends StatelessWidget {
   const ConfirmationDialog({
     super.key,
