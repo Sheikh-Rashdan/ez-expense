@@ -178,7 +178,9 @@ class _SettingsListView extends StatelessWidget {
                 child: InkWell(
                   onTap: item.onTap,
                   child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4),
+                    padding: EdgeInsets.symmetric(
+                      vertical: item.actionWidget == null ? 4 : 0,
+                    ),
                     child: Row(
                       children: [
                         Icon(
