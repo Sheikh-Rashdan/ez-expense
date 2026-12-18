@@ -3,8 +3,16 @@ import 'package:ez_expense/storage/expense_database_helper.dart';
 import 'package:ez_expense/storage/expense_template_database_helper.dart';
 import 'package:ez_expense/storage/file_manager.dart';
 import 'package:intl/intl.dart';
+import 'package:logger/logger.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
+
+enum DatabaseImportResult {
+  success,
+  fileNotPicked,
+  incompatibleVersion,
+  corruptedData,
+}
 
 class DatabaseManager {
   static const String _databaseName = "ezexepense.db";
