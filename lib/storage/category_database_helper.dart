@@ -19,6 +19,11 @@ class CategoryDatabaseHelper {
     )).map((json) => Category.fromJson(json));
   }
 
+  static Future<Iterable<Map<String, dynamic>>> exportCategories() async {
+    final Database db = await DatabaseManager.instance.database;
+    return await db.query(_tableName);
+  }
+
   static void addCategory(Category category) async {
     final Database db = await DatabaseManager.instance.database;
     await db.insert(_tableName, category.toJson());
