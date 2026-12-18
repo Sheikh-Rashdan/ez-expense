@@ -79,11 +79,13 @@ class SettingsPage extends StatelessWidget {
                       label: "Erase All Data",
                       iconData: Symbols.ink_eraser_rounded,
                       onTap: () {},
+                      red: true,
                     ),
                     _SettingsListViewItem(
                       label: "Delete Account",
                       iconData: Symbols.person_cancel_rounded,
                       onTap: () {},
+                      red: true,
                     ),
                   ],
                 ),
