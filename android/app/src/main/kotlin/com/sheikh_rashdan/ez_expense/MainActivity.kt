@@ -1,4 +1,4 @@
-package com.example.ez_expense
+package com.sheikh_rashdan.ez_expense
 
 import io.flutter.embedding.android.FlutterActivity
 
