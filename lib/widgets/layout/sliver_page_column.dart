@@ -9,12 +9,14 @@ class SliverPageColumn extends StatelessWidget {
     required this.children,
     this.scrollable = true,
     this.color = KColors.greenPrimary1,
+    this.showHamburgerMenu = false,
   });
 
   final String title;
   final List<Widget> children;
   final bool scrollable;
   final Color color;
+  final bool showHamburgerMenu;
 
   void _onNavigationMenuPressed(BuildContext context) {
     if (!context.mounted) return;
@@ -31,20 +33,22 @@ class SliverPageColumn extends StatelessWidget {
         SliverAppBar(
           title: Text(title),
           backgroundColor: color,
-          leading: IconButton(
-            onPressed: () => _onNavigationMenuPressed(context),
-            icon: Icon(
-              Icons.menu_rounded,
-              size: KTextStyles.regular28.fontSize,
-              shadows: [
-                Shadow(
-                  offset: Offset(0, 1.5),
-                  blurRadius: 2,
-                  color: KColors.shadow,
-                ),
-              ],
-            ),
-          ),
+          leading: showHamburgerMenu
+              ? IconButton(
+                  onPressed: () => _onNavigationMenuPressed(context),
+                  icon: Icon(
+                    Icons.menu_rounded,
+                    size: KTextStyles.regular28.fontSize,
+                    shadows: [
+                      Shadow(
+                        offset: Offset(0, 1.5),
+                        blurRadius: 2,
+                        color: KColors.shadow,
+                      ),
+                    ],
+                  ),
+                )
+              : null,
         ),
         SliverList(delegate: SliverChildListDelegate(children)),
       ],
