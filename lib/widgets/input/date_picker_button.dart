@@ -30,7 +30,7 @@ class DatePickerButton extends StatelessWidget {
           vertical: VisualDensity.maximumDensity * (compact ? 0.4 : 0.75),
         ),
       ),
-      icon: Icon(Icons.calendar_today_rounded, color: context.kColors.grayText),
+      icon: Icon(Icons.calendar_month_rounded, color: context.kColors.grayText),
       label: Text(
         selectedDate == null
             ? missingDateText
