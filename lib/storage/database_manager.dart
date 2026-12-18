@@ -1,6 +1,6 @@
-import 'package:ez_expense/database/category_database_helper.dart';
-import 'package:ez_expense/database/expense_database_helper.dart';
-import 'package:ez_expense/database/expense_template_database_helper.dart';
+import 'package:ez_expense/storage/category_database_helper.dart';
+import 'package:ez_expense/storage/expense_database_helper.dart';
+import 'package:ez_expense/storage/expense_template_database_helper.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 

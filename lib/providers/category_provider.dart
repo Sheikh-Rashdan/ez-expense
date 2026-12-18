@@ -1,4 +1,4 @@
-import 'package:ez_expense/database/category_database_helper.dart';
+import 'package:ez_expense/storage/category_database_helper.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/utilities/search.dart';
 import 'package:material_ui/material_ui.dart';

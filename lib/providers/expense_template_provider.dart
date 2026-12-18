@@ -1,6 +1,6 @@
 import 'package:ez_expense/constants/k_storage_keys.dart';
-import 'package:ez_expense/database/expense_template_database_helper.dart';
-import 'package:ez_expense/database/shared_prefs_manager.dart';
+import 'package:ez_expense/storage/expense_template_database_helper.dart';
+import 'package:ez_expense/storage/shared_prefs_manager.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/utilities/field_update.dart';
 import 'package:ez_expense/utilities/search.dart';

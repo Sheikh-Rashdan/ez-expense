@@ -1,5 +1,5 @@
 import 'package:ez_expense/constants/k_storage_keys.dart';
-import 'package:ez_expense/database/shared_prefs_manager.dart';
+import 'package:ez_expense/storage/shared_prefs_manager.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SettingsProvider with ChangeNotifier {

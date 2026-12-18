@@ -1,4 +1,4 @@
-import 'package:ez_expense/database/database_manager.dart';
+import 'package:ez_expense/storage/database_manager.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/utilities/database.dart';
 import 'package:sqflite/sqflite.dart';
