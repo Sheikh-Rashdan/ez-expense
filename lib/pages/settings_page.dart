@@ -154,30 +154,42 @@ class _SettingsListView extends StatelessWidget {
               ? KColors.redPrimary2
               : context.kColors.grayText;
 
-          return GestureDetector(
-            onTap: item.onTap,
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Row(
-                children: [
-                  Icon(
-                    item.iconData,
-                    color: textColor,
-                    size: KTextStyles.regular28.fontSize,
-                    fill: 1,
+          return Padding(
+            padding: EdgeInsetsGeometry.symmetric(vertical: 4),
+            child: ClipRRect(
+              borderRadius: BorderRadiusGeometry.circular(8),
+              child: Material(
+                color: context.kColors.card,
+                shape: StadiumBorder(),
+                child: InkWell(
+                  onTap: item.onTap,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 4),
+                    child: Row(
+                      children: [
+                        Icon(
+                          item.iconData,
+                          color: textColor,
+                          size: KTextStyles.regular28.fontSize,
+                          fill: 1,
+                        ),
+                        SizedBox(width: 8),
+                        Text(
+                          item.label,
+                          style: KTextStyles.regular16.copyWith(
+                            color: textColor,
+                          ),
+                        ),
+                        Spacer(),
+                        Icon(
+                          Icons.keyboard_arrow_right_rounded,
+                          color: textColor,
+                          size: KTextStyles.regular28.fontSize,
+                        ),
+                      ],
+                    ),
                   ),
-                  SizedBox(width: 8),
-                  Text(
-                    item.label,
-                    style: KTextStyles.regular16.copyWith(color: textColor),
-                  ),
-                  Spacer(),
-                  Icon(
-                    Icons.keyboard_arrow_right_rounded,
-                    color: textColor,
-                    size: KTextStyles.regular28.fontSize,
-                  ),
-                ],
+                ),
               ),
             ),
           );
