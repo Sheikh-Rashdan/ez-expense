@@ -16,6 +16,11 @@ class ExpenseTemplateDatabaseHelper {
     )).map((json) => ExpenseTemplate.fromJson(json));
   }
 
+  static Future<Iterable<Map<String, dynamic>>> exportTemplates() async {
+    final Database db = await DatabaseManager.instance.database;
+    return await db.query(_tableName);
+  }
+
   static void addTemplate(ExpenseTemplate template) async {
     final Database db = await DatabaseManager.instance.database;
     db.insert(_tableName, template.toJson());
