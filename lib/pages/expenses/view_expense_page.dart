@@ -22,7 +22,7 @@ import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
-import 'package:ez_expense/widgets/input/confirmation_dialog.dart';
+import 'package:ez_expense/widgets/input/dialog_widgets.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';

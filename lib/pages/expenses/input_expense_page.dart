@@ -13,7 +13,7 @@ import 'package:ez_expense/utilities/field_update.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/display/default_animated_snackbar.dart';
-import 'package:ez_expense/widgets/input/confirmation_dialog.dart';
+import 'package:ez_expense/widgets/input/dialog_widgets.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
