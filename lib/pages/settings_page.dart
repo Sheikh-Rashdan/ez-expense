@@ -5,6 +5,7 @@ import 'package:ez_expense/widgets/container/appbar_container.dart';
 import 'package:ez_expense/widgets/container/labelled_white_card.dart';
 import 'package:ez_expense/widgets/layout/sliver_page_column.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -36,6 +37,26 @@ class SettingsPage extends StatelessWidget {
             child: Column(
               spacing: KPagePaddings.columnSpacing,
               children: [
+                _SettingsListView(
+                  label: "Options",
+                  items: [
+                    _SettingsListViewItem(
+                      label: "Monthly Goal",
+                      iconData: Symbols.flag_2,
+                      onTap: () {},
+                    ),
+                    _SettingsListViewItem(
+                      label: "Dark Mode",
+                      iconData: Icons.dark_mode_rounded,
+                      onTap: () {},
+                    ),
+                    _SettingsListViewItem(
+                      label: "Sync Data",
+                      iconData: Icons.sync_rounded,
+                      onTap: () {},
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
