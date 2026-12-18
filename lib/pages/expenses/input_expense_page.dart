@@ -21,6 +21,7 @@ import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:ez_expense/widgets/input/category_dropdown_button.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -537,7 +538,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
         primaryButtonText = "Edit Template";
         secondaryButtonText = "Delete Template";
         primaryButtonIconData = Icons.edit_rounded;
-        secondaryButtonIconData = Icons.delete_forever_rounded;
+        secondaryButtonIconData = Symbols.delete_rounded;
         primaryColor = KColors.purpleSecondary2;
         primaryColorDark = KColors.purpleSecondary3;
         secondaryColor = KColors.redPrimary2;
@@ -711,6 +712,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
                     icon: Icon(
                       secondaryButtonIconData,
                       size: KTextStyles.regular22.fontSize,
+                      fill: 1,
                     ),
                     color: secondaryColor!,
                     onPressed: secondaryFunction,
