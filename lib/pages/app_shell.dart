@@ -210,6 +210,11 @@ class _NavigationDrawerHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DrawerHeader(
+      decoration: BoxDecoration(
+        border: BorderDirectional(
+          bottom: BorderSide(width: 2, color: context.kColors.gray),
+        ),
+      ),
       child: GestureDetector(
         onTap: () => _onProfileTap(context),
         child: Column(
