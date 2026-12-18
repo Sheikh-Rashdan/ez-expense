@@ -57,6 +57,36 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ],
                 ),
+                _SettingsListView(
+                  label: "Actions",
+                  items: [
+                    _SettingsListViewItem(
+                      label: "Configure Permissions",
+                      iconData: Icons.security_rounded,
+                      onTap: () {},
+                    ),
+                    _SettingsListViewItem(
+                      label: "Backup Data",
+                      iconData: Symbols.file_export_rounded,
+                      onTap: () {},
+                    ),
+                    _SettingsListViewItem(
+                      label: "Log Out",
+                      iconData: Icons.logout_rounded,
+                      onTap: () {},
+                    ),
+                    _SettingsListViewItem(
+                      label: "Erase All Data",
+                      iconData: Symbols.ink_eraser_rounded,
+                      onTap: () {},
+                    ),
+                    _SettingsListViewItem(
+                      label: "Delete Account",
+                      iconData: Symbols.person_cancel_rounded,
+                      onTap: () {},
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
