@@ -123,12 +123,14 @@ class _SettingsListViewItem {
   final IconData iconData;
   final VoidCallback onTap;
   final bool red;
+  final WidgetBuilder? actionWidget;
 
   const _SettingsListViewItem({
     required this.label,
     required this.iconData,
     required this.onTap,
     this.red = false,
+    this.actionWidget,
   });
 }
 
