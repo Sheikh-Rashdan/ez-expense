@@ -18,6 +18,7 @@ import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
@@ -264,7 +265,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
         primaryButtonText = "Edit Category";
         secondaryButtonText = "Delete Category";
         primaryButtonIconData = Icons.edit_rounded;
-        secondaryButtonIconData = Icons.delete_forever_rounded;
+        secondaryButtonIconData = Symbols.delete_rounded;
         primaryFunction = _onEditCategoryPressed;
         secondaryFunction = _onDeleteCategoryPressed;
         break;
@@ -360,6 +361,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
                     icon: Icon(
                       secondaryButtonIconData,
                       size: KTextStyles.regular22.fontSize,
+                      fill: 1,
                     ),
                     onPressed: secondaryFunction,
                     color: KColors.redPrimary2,
