@@ -32,10 +32,12 @@ class ContentDialog extends StatelessWidget {
         spacing: KPagePaddings.columnGroupedSpacing,
         children: [
           Icon(titleIcon, color: context.kColors.grayText, fill: 1),
-          Text(
-            titleText,
-            style: KTextStyles.medium22.copyWith(
-              color: context.kColors.grayText,
+          Flexible(
+            child: Text(
+              titleText,
+              style: KTextStyles.medium22.copyWith(
+                color: context.kColors.grayText,
+              ),
             ),
           ),
         ],
