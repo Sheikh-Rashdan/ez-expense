@@ -1,5 +1,6 @@
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 class NeutralTextField extends StatelessWidget {
@@ -11,6 +12,8 @@ class NeutralTextField extends StatelessWidget {
     this.focusNode,
     this.onChanged,
     this.errorText,
+    this.keyboardType,
+    this.inputFormatters,
   });
 
   final String labelText;
@@ -19,6 +22,8 @@ class NeutralTextField extends StatelessWidget {
   final FocusNode? focusNode;
   final ValueChanged<String>? onChanged;
   final String? errorText;
+  final TextInputType? keyboardType;
+  final List<FilteringTextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +57,8 @@ class NeutralTextField extends StatelessWidget {
         ),
       ),
       onChanged: onChanged,
+      keyboardType: keyboardType,
+      inputFormatters: inputFormatters,
     );
   }
 }
