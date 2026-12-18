@@ -53,11 +53,23 @@ class SettingsPage extends StatelessWidget {
                       label: "Dark Mode",
                       iconData: Icons.dark_mode_rounded,
                       onTap: () {},
+                      actionWidget: (context) => Switch(
+                        value: false,
+                        onChanged: (_) {},
+                        padding: EdgeInsets.symmetric(horizontal: 6),
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
                     ),
                     _SettingsListViewItem(
                       label: "Sync Data",
                       iconData: Icons.sync_rounded,
                       onTap: () {},
+                      actionWidget: (context) => Switch(
+                        value: false,
+                        onChanged: (_) {},
+                        padding: EdgeInsets.symmetric(horizontal: 6),
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
                     ),
                   ],
                 ),
