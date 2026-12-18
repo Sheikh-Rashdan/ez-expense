@@ -183,11 +183,13 @@ class _SettingsListView extends StatelessWidget {
                           ),
                         ),
                         Spacer(),
-                        Icon(
-                          Icons.keyboard_arrow_right_rounded,
-                          color: textColor,
-                          size: KTextStyles.regular28.fontSize,
-                        ),
+                        item.actionWidget == null
+                            ? Icon(
+                                Icons.keyboard_arrow_right_rounded,
+                                color: textColor,
+                                size: KTextStyles.regular28.fontSize,
+                              )
+                            : item.actionWidget!(context),
                       ],
                     ),
                   ),
