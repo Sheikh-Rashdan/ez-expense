@@ -184,5 +184,19 @@ ThemeData buildTheme(KThemeColors kThemeColor, Brightness brightness) {
       selectionHandleColor: KColors.greenPrimary2,
       selectionColor: KColors.shadow,
     ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return KColors.whiteText;
+        }
+        return kThemeColor.grayText;
+      }),
+      trackColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return KColors.greenPrimary2;
+        }
+        return kThemeColor.gray;
+      }),
+    ),
   );
 }
