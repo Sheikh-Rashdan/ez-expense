@@ -142,35 +142,40 @@ class _SettingsListView extends StatelessWidget {
         shrinkWrap: true,
         itemCount: items.length,
         padding: EdgeInsets.zero,
-        itemBuilder: (context, index) => GestureDetector(
-          onTap: items[index].onTap,
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 8),
-            child: Row(
-              children: [
-                Icon(
-                  items[index].iconData,
-                  color: context.kColors.grayText,
-                  size: KTextStyles.regular28.fontSize,
-                  fill: 1,
-                ),
-                SizedBox(width: 8),
-                Text(
-                  items[index].label,
-                  style: KTextStyles.regular16.copyWith(
-                    color: context.kColors.grayText,
+        itemBuilder: (context, index) {
+          final _SettingsListViewItem item = items[index];
+          final Color textColor = item.red
+              ? KColors.redPrimary2
+              : context.kColors.grayText;
+
+          return GestureDetector(
+            onTap: item.onTap,
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Icon(
+                    item.iconData,
+                    color: textColor,
+                    size: KTextStyles.regular28.fontSize,
+                    fill: 1,
                   ),
-                ),
-                Spacer(),
-                Icon(
-                  Icons.keyboard_arrow_right_rounded,
-                  color: context.kColors.grayText,
-                  size: KTextStyles.regular28.fontSize,
-                ),
-              ],
+                  SizedBox(width: 8),
+                  Text(
+                    item.label,
+                    style: KTextStyles.regular16.copyWith(color: textColor),
+                  ),
+                  Spacer(),
+                  Icon(
+                    Icons.keyboard_arrow_right_rounded,
+                    color: textColor,
+                    size: KTextStyles.regular28.fontSize,
+                  ),
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
         separatorBuilder: (context, index) =>
             Divider(height: 2, thickness: 2, color: context.kColors.gray),
       ),
