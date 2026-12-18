@@ -214,7 +214,7 @@ class _NavigationDrawerHeader extends StatelessWidget {
         onTap: () => _onProfileTap(context),
         child: Column(
           children: [
-            Hero(tag: KHeroTags.circleAvatar, child: CircleAvatar(radius: 36)),
+            Hero(tag: KHeroTags.circleAvatar, child: CircleAvatar(radius: 40)),
             SizedBox(height: KPagePaddings.columnGroupedSpacing),
             Text(
               "User Name",
