@@ -57,54 +57,25 @@ class ConfirmationDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      constraints: BoxConstraints(
-        minWidth: MediaQuery.of(context).size.width * 0.8,
-      ),
-      backgroundColor: context.kColors.card,
-      title: Row(
-        spacing: KPagePaddings.columnGroupedSpacing,
-        children: [
-          Icon(Icons.warning_rounded, color: context.kColors.grayText),
-          Text(
-            "Confirm Action",
-            style: KTextStyles.medium22.copyWith(
-              color: context.kColors.grayText,
-            ),
-          ),
-        ],
-      ),
+    return ContentDialog(
+      titleText: "Confirm Action",
+      titleIcon: Icons.warning_rounded,
       content: Text(
         contentText,
         style: KTextStyles.regular16.copyWith(color: context.kColors.grayText),
       ),
       actions: [
-        FilledButton.icon(
-          onPressed: () {
-            onCancel?.call();
-            Navigator.of(context).pop();
-          },
-          style: FilledButton.styleFrom(backgroundColor: KColors.greenPrimary2),
-          icon: Icon(Icons.cancel_rounded, color: KColors.whiteText),
-          label: Text(
-            "Cancel",
-            style: KTextStyles.regular16.copyWith(color: KColors.whiteText),
-          ),
+        DialogActionButton(
+          text: "Cancel",
+          iconData: Icons.cancel_rounded,
+          onPressed: onCancel,
         ),
-        FilledButton.icon(
-          onPressed: () {
-            onConfirm?.call();
-            Navigator.of(context).pop();
-          },
-          style: FilledButton.styleFrom(backgroundColor: KColors.greenPrimary2),
-          icon: Icon(Icons.check_circle_rounded, color: KColors.whiteText),
-          label: Text(
-            "Confirm",
-            style: KTextStyles.regular16.copyWith(color: KColors.whiteText),
-          ),
+        DialogActionButton(
+          text: "Confirm",
+          iconData: Icons.check_circle_rounded,
+          onPressed: onConfirm,
         ),
       ],
-      actionsAlignment: MainAxisAlignment.center,
     );
   }
 }
