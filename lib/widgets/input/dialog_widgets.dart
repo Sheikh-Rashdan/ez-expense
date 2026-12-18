@@ -93,7 +93,7 @@ class DialogActionButton extends StatelessWidget {
     super.key,
     required this.text,
     required this.iconData,
-    required this.onPressed,
+    this.onPressed,
   });
 
   final String text;
