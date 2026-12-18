@@ -19,6 +19,25 @@ class ExpenseDatabaseHelper {
     return await db.query(_tableName);
   }
 
+  static Future<DatabaseImportResult> importExpenses(
+    Map<String, dynamic> json, {
+    required int version,
+    required Batch batch,
+  }) async {
+    if (version == 1) {
+      batch.delete(_tableName);
+
+      final List<dynamic> expenseListJson = json["expenses"];
+      for (final Map<String, dynamic> expenseJson in expenseListJson) {
+        batch.insert(_tableName, expenseJson);
+      }
+
+      return DatabaseImportResult.success;
+    }
+
+    return DatabaseImportResult.incompatibleVersion;
+  }
+
   static Future<Iterable<String>> loadMerchantNames() async {
     final Database db = await DatabaseManager.instance.database;
     return (await db.query(
