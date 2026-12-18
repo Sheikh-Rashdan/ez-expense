@@ -23,6 +23,7 @@ import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:ez_expense/widgets/input/confirmation_dialog.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -728,7 +729,7 @@ class _ActionCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: _ActionCardButton(
-                    iconData: Icons.delete_forever_rounded,
+                    iconData: Symbols.delete_rounded,
                     onPressed: onExpenseDeletePressed,
                     enabled: expensesSelected,
                     tooltipText: "Delete",
@@ -901,7 +902,7 @@ class _ActionCardButton extends StatelessWidget {
             borderRadius: BorderRadiusGeometry.circular(8),
           ),
         ),
-        icon: Icon(iconData),
+        icon: Icon(iconData, fill: 1),
         color: KColors.whiteText,
         disabledColor: context.kColors.grayText,
       ),
