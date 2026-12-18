@@ -19,6 +19,7 @@ dependencies:
   hero_here: ^2.4.0
   intl: ^0.20.3
   logger: ^2.8.0
+  material_symbols_icons: ^4.2960.0
   material_ui: ^1.13.0
   package_info_plus: ^10.2.1
   path: ^1.9.1
