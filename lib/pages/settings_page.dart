@@ -87,6 +87,21 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ],
                 ),
+                _SettingsListView(
+                  label: "Extra",
+                  items: [
+                    _SettingsListViewItem(
+                      label: "Report a Bug",
+                      iconData: Icons.bug_report_rounded,
+                      onTap: () {},
+                    ),
+                    _SettingsListViewItem(
+                      label: "More Information",
+                      iconData: Icons.info_rounded,
+                      onTap: () {},
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
