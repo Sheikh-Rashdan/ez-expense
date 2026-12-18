@@ -14,6 +14,11 @@ class ExpenseDatabaseHelper {
     )).map((json) => Expense.fromJson(json));
   }
 
+  static Future<Iterable<Map<String, dynamic>>> exportExpenses() async {
+    final Database db = await DatabaseManager.instance.database;
+    return await db.query(_tableName);
+  }
+
   static Future<Iterable<String>> loadMerchantNames() async {
     final Database db = await DatabaseManager.instance.database;
     return (await db.query(
