@@ -116,11 +116,13 @@ class _SettingsListViewItem {
   final String label;
   final IconData iconData;
   final VoidCallback onTap;
+  final bool red;
 
   const _SettingsListViewItem({
     required this.label,
     required this.iconData,
     required this.onTap,
+    this.red = false,
   });
 }
 
