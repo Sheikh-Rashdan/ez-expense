@@ -10,6 +10,7 @@ import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_template_provider.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
+import 'package:ez_expense/widgets/container/labelled_white_card.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/display/default_animated_snackbar.dart';
 import 'package:ez_expense/widgets/input/confirmation_dialog.dart';
@@ -316,14 +317,14 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
                 ],
               ),
             ),
-            _LabelledWhiteCard(
+            _CategorySelectionField(
               labelString: "Color",
               itemCount: KCategory.colors.length,
               selectedIndex: _categoryColorIndex,
               checkWhenSelected: true,
               onPressed: _onCategoryColorGridPressed,
             ),
-            _LabelledWhiteCard(
+            _CategorySelectionField(
               labelString: "Icon",
               itemCount: KCategory.icons.length,
               selectedIndex: _categoryIconIndex,
@@ -502,8 +503,8 @@ class _CategorySpendingCard extends StatelessWidget {
   }
 }
 
-class _LabelledWhiteCard extends StatefulWidget {
-  const _LabelledWhiteCard({
+class _CategorySelectionField extends StatefulWidget {
+  const _CategorySelectionField({
     required this.labelString,
     required this.itemCount,
     required this.selectedIndex,
@@ -520,10 +521,11 @@ class _LabelledWhiteCard extends StatefulWidget {
   final Color? activeColor;
 
   @override
-  State<_LabelledWhiteCard> createState() => _LabelledWhiteCardState();
+  State<_CategorySelectionField> createState() =>
+      _CategorySelectionFieldState();
 }
 
-class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
+class _CategorySelectionFieldState extends State<_CategorySelectionField> {
   int _pageIndex = 0;
 
   @override
@@ -532,125 +534,99 @@ class _LabelledWhiteCardState extends State<_LabelledWhiteCard> {
     final int outerItemCount = (widget.itemCount / gridCount).ceil();
     final bool perfectFit = widget.itemCount % gridCount == 0;
 
-    return Stack(
-      children: [
-        Padding(
-          padding: EdgeInsetsGeometry.only(top: 14),
-          child: WhiteCard(
-            padding: EdgeInsets.symmetric(vertical: 10),
-            child: Column(
-              children: [
-                SizedBox(
-                  height: MediaQuery.of(context).size.height / 6.42,
-                  child: PageView.builder(
-                    scrollBehavior: CupertinoScrollBehavior(),
-                    itemCount: outerItemCount,
-                    itemBuilder: (context, outerIndex) => Padding(
-                      padding: EdgeInsetsGeometry.symmetric(horizontal: 10),
-                      child: GridView.builder(
-                        padding: EdgeInsets.zero,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
+    return LabelledWhiteCard(
+      labelString: widget.labelString,
+      labelColor: KColors.greenPrimary2,
+      padding: EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        children: [
+          SizedBox(
+            height: MediaQuery.of(context).size.height / 6.42,
+            child: PageView.builder(
+              scrollBehavior: CupertinoScrollBehavior(),
+              itemCount: outerItemCount,
+              itemBuilder: (context, outerIndex) => Padding(
+                padding: EdgeInsetsGeometry.symmetric(horizontal: 10),
+                child: GridView.builder(
+                  padding: EdgeInsets.zero,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                  ),
+                  itemCount: perfectFit
+                      ? gridCount
+                      : outerIndex == outerItemCount - 1
+                      ? widget.itemCount % gridCount
+                      : gridCount,
+                  itemBuilder: (context, innerIndex) {
+                    int currentIndex = outerIndex * gridCount + innerIndex;
+                    bool selected = currentIndex == widget.selectedIndex;
+                    return GestureDetector(
+                      onTap: () => widget.onPressed(currentIndex),
+                      child: AnimatedContainer(
+                        duration: 300.ms,
+                        curve: Curves.easeOut,
+                        margin: EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(6),
+                          border: selected
+                              ? Border.all(color: KColors.highlight, width: 3.5)
+                              : null,
+                          color: widget.activeColor != null
+                              ? selected
+                                    ? widget.activeColor
+                                    : context.kColors.gray
+                              : KCategory.colors[currentIndex],
                         ),
-                        itemCount: perfectFit
-                            ? gridCount
-                            : outerIndex == outerItemCount - 1
-                            ? widget.itemCount % gridCount
-                            : gridCount,
-                        itemBuilder: (context, innerIndex) {
-                          int currentIndex =
-                              outerIndex * gridCount + innerIndex;
-                          bool selected = currentIndex == widget.selectedIndex;
-                          return GestureDetector(
-                            onTap: () => widget.onPressed(currentIndex),
-                            child: AnimatedContainer(
-                              duration: 300.ms,
-                              curve: Curves.easeOut,
-                              margin: EdgeInsets.all(4),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(6),
-                                border: selected
-                                    ? Border.all(
-                                        color: KColors.highlight,
-                                        width: 3.5,
-                                      )
-                                    : null,
-                                color: widget.activeColor != null
-                                    ? selected
-                                          ? widget.activeColor
-                                          : context.kColors.gray
-                                    : KCategory.colors[currentIndex],
-                              ),
-                              child: widget.checkWhenSelected
-                                  ? selected
-                                        ? Icon(
-                                            Icons.check_rounded,
-                                            size:
-                                                KTextStyles.regular36.fontSize,
-                                            color: KColors.whiteText,
-                                          ).animate().fadeIn(
-                                            duration: 300.ms,
-                                            curve: Curves.easeOut,
-                                          )
-                                        : null
-                                  : Icon(
-                                      KCategory.icons[currentIndex],
+                        child: widget.checkWhenSelected
+                            ? selected
+                                  ? Icon(
+                                      Icons.check_rounded,
                                       size: KTextStyles.regular36.fontSize,
-                                      color: selected
-                                          ? KColors.whiteText
-                                          : context.kColors.grayText,
-                                    ),
-                            ),
-                          );
-                        },
-                        physics: NeverScrollableScrollPhysics(),
-                        scrollDirection: Axis.horizontal,
+                                      color: KColors.whiteText,
+                                    ).animate().fadeIn(
+                                      duration: 300.ms,
+                                      curve: Curves.easeOut,
+                                    )
+                                  : null
+                            : Icon(
+                                KCategory.icons[currentIndex],
+                                size: KTextStyles.regular36.fontSize,
+                                color: selected
+                                    ? KColors.whiteText
+                                    : context.kColors.grayText,
+                              ),
                       ),
-                    ),
-                    onPageChanged: (index) => setState(() {
-                      _pageIndex = index;
-                    }),
-                  ),
+                    );
+                  },
+                  physics: NeverScrollableScrollPhysics(),
+                  scrollDirection: Axis.horizontal,
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                    outerItemCount,
-                    (index) => AnimatedContainer(
-                      duration: 150.ms,
-                      curve: Curves.easeOut,
-                      padding: EdgeInsets.all(3),
-                      margin: EdgeInsets.only(top: 3, left: 2, right: 2),
-                      decoration: ShapeDecoration(
-                        shape: CircleBorder(),
-                        color: index == _pageIndex
-                            ? context.kColors.grayText
-                            : context.kColors.gray,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              ),
+              onPageChanged: (index) => setState(() {
+                _pageIndex = index;
+              }),
             ),
           ),
-        ),
-        Container(
-          margin: EdgeInsets.symmetric(horizontal: 16),
-          padding: EdgeInsets.symmetric(horizontal: 24),
-          decoration: ShapeDecoration(
-            color: KColors.greenPrimary2,
-            shape: StadiumBorder(),
-            shadows: const [
-              BoxShadow(
-                blurRadius: 8,
-                offset: Offset(0, 2),
-                color: KColors.shadow,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(
+              outerItemCount,
+              (index) => AnimatedContainer(
+                duration: 150.ms,
+                curve: Curves.easeOut,
+                padding: EdgeInsets.all(3),
+                margin: EdgeInsets.only(top: 3, left: 2, right: 2),
+                decoration: ShapeDecoration(
+                  shape: CircleBorder(),
+                  color: index == _pageIndex
+                      ? context.kColors.grayText
+                      : context.kColors.gray,
+                ),
               ),
-            ],
+            ),
           ),
-          child: Text(widget.labelString, style: KTextStyles.regular16),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
