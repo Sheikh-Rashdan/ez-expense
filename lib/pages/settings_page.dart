@@ -5,14 +5,43 @@ import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
 import 'package:ez_expense/widgets/container/labelled_white_card.dart';
+import 'package:ez_expense/widgets/input/dialog_widgets.dart';
+import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/layout/sliver_page_column.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
+import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
+
+  void _showMonthlyGoalDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => ContentDialog(
+        titleText: "Monthly Goal",
+        titleIcon: Symbols.flag_2_rounded,
+        content: NeutralTextField(
+          labelText: "Enter Value",
+          prefixIconData: Symbols.currency_rupee_rounded,
+          keyboardType: TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+          ],
+        ),
+        contentPadding: EdgeInsets.all(16),
+        actions: [
+          DialogActionButton(text: "Clear", iconData: Icons.cancel_rounded),
+          DialogActionButton(
+            text: "Set",
+            iconData: Icons.check_circle_outline_rounded,
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +80,7 @@ class SettingsPage extends StatelessWidget {
                     _SettingsListViewItem(
                       label: "Monthly Goal",
                       iconData: Symbols.flag_2,
-                      onTap: () {},
+                      onTap: () => _showMonthlyGoalDialog(context),
                     ),
                     _SettingsListViewItem(
                       label: "Dark Mode",
