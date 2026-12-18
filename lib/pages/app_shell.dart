@@ -205,24 +205,10 @@ class _NavigationDrawerHeader extends StatelessWidget {
       child: Column(
         spacing: KPagePaddings.columnGroupedSpacing,
         children: [
-          GestureDetector(
-            onTap: () {},
-            child: Container(
-              padding: const EdgeInsets.all(2),
-              decoration: ShapeDecoration(
-                shape: StadiumBorder(),
-                color: KColors.purpleSecondary3,
-              ),
-              child: CircleAvatar(
-                radius: 36,
-                foregroundImage: NetworkImage(
-                  r"https://plus.unsplash.com/premium_photo-1664474619075-644dd191935f?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aW1hZ2V8ZW58MHx8MHx8fDA%3D",
-                ),
-              ),
-            ),
-          ),
           Column(
             children: [
+              CircleAvatar(radius: 36),
+              SizedBox(height: KPagePaddings.columnGroupedSpacing),
               Text(
                 "User Name",
                 style: KTextStyles.regular16.copyWith(
