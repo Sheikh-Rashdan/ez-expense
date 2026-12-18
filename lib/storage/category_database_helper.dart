@@ -24,6 +24,25 @@ class CategoryDatabaseHelper {
     return await db.query(_tableName);
   }
 
+  static Future<DatabaseImportResult> importCategories(
+    Map<String, dynamic> json, {
+    required int version,
+    required Batch batch,
+  }) async {
+    if (version == 1) {
+      batch.delete(_tableName);
+
+      final List<dynamic> categoryListJson = json["categories"];
+      for (final Map<String, dynamic> categoryJson in categoryListJson) {
+        batch.insert(_tableName, categoryJson);
+      }
+
+      return DatabaseImportResult.success;
+    }
+
+    return DatabaseImportResult.incompatibleVersion;
+  }
+
   static void addCategory(Category category) async {
     final Database db = await DatabaseManager.instance.database;
     await db.insert(_tableName, category.toJson());
