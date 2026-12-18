@@ -9,13 +9,17 @@ class ContentDialog extends StatelessWidget {
     required this.titleText,
     required this.titleIcon,
     required this.content,
+    this.contentPadding,
     this.actions,
+    this.actionsPadding,
   });
 
   final String titleText;
   final IconData titleIcon;
   final Widget content;
+  final EdgeInsets? contentPadding;
   final List<Widget>? actions;
+  final EdgeInsets? actionsPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +41,9 @@ class ContentDialog extends StatelessWidget {
         ],
       ),
       content: content,
+      contentPadding: contentPadding,
       actions: actions,
+      actionsPadding: actionsPadding,
       actionsAlignment: MainAxisAlignment.center,
     );
   }
