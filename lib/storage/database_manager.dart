@@ -108,4 +108,50 @@ class DatabaseManager {
       json: json,
     );
   }
+
+  static Future<DatabaseImportResult> importJson() async {
+    final Map<String, dynamic>? json = await FileManager.loadJsonFile(
+      title: "Load Backup",
+    );
+
+    if (json == null) return DatabaseImportResult.fileNotPicked;
+
+    final Batch batch = (await instance.database).batch();
+
+    try {
+      final int version = json["version"];
+
+      final List<Future<DatabaseImportResult> Function()> operations = [
+        () => CategoryDatabaseHelper.importCategories(
+          json,
+          version: version,
+          batch: batch,
+        ),
+        () => ExpenseDatabaseHelper.importExpenses(
+          json,
+          version: version,
+          batch: batch,
+        ),
+        () => ExpenseTemplateDatabaseHelper.importTemplates(
+          json,
+          version: version,
+          batch: batch,
+        ),
+      ];
+
+      for (final operation in operations) {
+        final DatabaseImportResult result = await operation();
+        if (result != DatabaseImportResult.success) {
+          return result;
+        }
+      }
+
+      batch.commit();
+      return DatabaseImportResult.success;
+    } catch (error, stackTrace) {
+      Logger().e("Failed to load backup", error: error, stackTrace: stackTrace);
+    }
+
+    return DatabaseImportResult.corruptedData;
+  }
 }
