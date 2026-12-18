@@ -25,6 +25,17 @@ class SettingsPage extends StatelessWidget {
               ],
             ),
           ),
+          SizedBox(height: KPagePaddings.columnSpacing),
+          Padding(
+            padding: EdgeInsetsGeometry.symmetric(
+              horizontal: KPagePaddings.horizontalMargin,
+            ),
+            child: Column(
+              spacing: KPagePaddings.columnSpacing,
+              children: [
+              ],
+            ),
+          ),
           SizedBox(height: KPagePaddings.columnSpacing * 2),
         ],
       ),
