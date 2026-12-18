@@ -1,4 +1,5 @@
 import 'package:ez_expense/constants/k_colors.dart';
+import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_information.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
@@ -207,7 +208,10 @@ class _NavigationDrawerHeader extends StatelessWidget {
         children: [
           Column(
             children: [
-              CircleAvatar(radius: 36),
+              Hero(
+                tag: KHeroTags.circleAvatar,
+                child: CircleAvatar(radius: 36),
+              ),
               SizedBox(height: KPagePaddings.columnGroupedSpacing),
               Text(
                 "User Name",
