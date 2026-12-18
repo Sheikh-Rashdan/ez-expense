@@ -104,6 +104,20 @@ ThemeData buildTheme(KThemeColors kThemeColor, Brightness brightness) {
       ),
       centerTitle: true,
     ),
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (BuildContext context) {
+        return const Icon(
+          Icons.arrow_back_ios_new_rounded,
+          shadows: [
+            BoxShadow(
+              color: KColors.shadow,
+              blurRadius: 2,
+              offset: Offset(0, 1.5),
+            ),
+          ],
+        );
+      },
+    ),
     tooltipTheme: TooltipThemeData(
       textStyle: KTextStyles.bold12.copyWith(color: KColors.whiteText),
       decoration: ShapeDecoration(
