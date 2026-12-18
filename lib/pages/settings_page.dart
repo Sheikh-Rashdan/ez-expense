@@ -183,6 +183,7 @@ class _SettingsListView extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
+                        SizedBox(width: 4),
                         Icon(
                           item.iconData,
                           color: textColor,
