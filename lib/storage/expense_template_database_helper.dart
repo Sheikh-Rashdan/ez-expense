@@ -21,6 +21,25 @@ class ExpenseTemplateDatabaseHelper {
     return await db.query(_tableName);
   }
 
+  static Future<DatabaseImportResult> importTemplates(
+    Map<String, dynamic> json, {
+    required int version,
+    required Batch batch,
+  }) async {
+    if (version == 1) {
+      batch.delete(_tableName);
+
+      final List<dynamic> templateListJson = json["expenseTemplates"];
+      for (final Map<String, dynamic> templateJson in templateListJson) {
+        batch.insert(_tableName, templateJson);
+      }
+
+      return DatabaseImportResult.success;
+    }
+
+    return DatabaseImportResult.incompatibleVersion;
+  }
+
   static void addTemplate(ExpenseTemplate template) async {
     final Database db = await DatabaseManager.instance.database;
     db.insert(_tableName, template.toJson());
