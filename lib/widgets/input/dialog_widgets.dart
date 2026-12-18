@@ -68,3 +68,32 @@ class ConfirmationDialog extends StatelessWidget {
     );
   }
 }
+
+class DialogActionButton extends StatelessWidget {
+  const DialogActionButton({
+    super.key,
+    required this.text,
+    required this.iconData,
+    required this.onPressed,
+  });
+
+  final String text;
+  final IconData iconData;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return FilledButton.icon(
+      onPressed: () {
+        onPressed?.call();
+        Navigator.of(context).pop();
+      },
+      style: FilledButton.styleFrom(backgroundColor: KColors.greenPrimary2),
+      icon: Icon(iconData, color: KColors.whiteText),
+      label: Text(
+        text,
+        style: KTextStyles.regular16.copyWith(color: KColors.whiteText),
+      ),
+    );
+  }
+}
