@@ -1,0 +1,17 @@
+# flutter pub run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/images/icon/fallback.png"
+
+  android: "launcher_icon"
+  min_sdk_android: 21 # android min sdk min:16, default 21
+  adaptive_icon_background: "#65A555"
+  adaptive_icon_foreground: "assets/images/icon/foreground.png"
+  adaptive_icon_monochrome: "assets/images/icon/monochrome.png"
+
+  ios: false
+  web:
+    generate: false
+  windows:
+    generate: false
+  macos:
+    generate: false
