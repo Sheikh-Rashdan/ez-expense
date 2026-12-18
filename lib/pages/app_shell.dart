@@ -210,36 +210,28 @@ class _NavigationDrawerHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DrawerHeader(
-      child: Column(
-        spacing: KPagePaddings.columnGroupedSpacing,
-        children: [
-          GestureDetector(
-            onTap: () => _onProfileTap(context),
-            child: Column(
-              children: [
-                Hero(
-                  tag: KHeroTags.circleAvatar,
-                  child: CircleAvatar(radius: 36),
-                ),
-                SizedBox(height: KPagePaddings.columnGroupedSpacing),
-                Text(
-                  "User Name",
-                  style: KTextStyles.regular16.copyWith(
-                    color: context.kColors.grayText,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Text(
-                  "usermail@service.com",
-                  style: KTextStyles.regular10.copyWith(
-                    color: context.kColors.grayText,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
+      child: GestureDetector(
+        onTap: () => _onProfileTap(context),
+        child: Column(
+          children: [
+            Hero(tag: KHeroTags.circleAvatar, child: CircleAvatar(radius: 36)),
+            SizedBox(height: KPagePaddings.columnGroupedSpacing),
+            Text(
+              "User Name",
+              style: KTextStyles.regular16.copyWith(
+                color: context.kColors.grayText,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
-          ),
-        ],
+            Text(
+              "usermail@service.com",
+              style: KTextStyles.regular10.copyWith(
+                color: context.kColors.grayText,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
       ),
     );
   }
