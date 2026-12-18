@@ -1,0 +1,23 @@
+flutter_native_splash:
+  # dart run flutter_native_splash:create -p ../your-filepath.yaml
+  # dart run flutter_native_splash:remove -p ../your-filepath.yaml
+
+  #======================================================================
+  
+  ios: false
+  web: false
+  
+  #======================================================================
+
+  #! FOR ALL PLATFORM, except Android 12+:
+
+  color: "#65A555"  ##====================================[REQUIRED]==========
+  image: assets/images/icon/splash.png
+  fullscreen: true                # default false
+
+  #========================================================================
+
+  #! ANDROID 12+ configuration:
+  android_12:
+    color: "#65A555"
+    image: assets/images/icon/splash.png  
