@@ -43,3 +43,14 @@ class SettingsPage extends StatelessWidget {
   }
 }
 
+class _SettingsListViewItem {
+  final String label;
+  final IconData iconData;
+  final VoidCallback onTap;
+
+  const _SettingsListViewItem({
+    required this.label,
+    required this.iconData,
+    required this.onTap,
+  });
+}
