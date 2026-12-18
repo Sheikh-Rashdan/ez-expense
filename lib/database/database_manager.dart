@@ -12,6 +12,9 @@ class DatabaseManager {
   static const String expenseTableName = "expenses";
   static const String templateTableName = "templates";
 
+  static Future<String> get databasePath async =>
+      join(await getDatabasesPath(), _databaseName);
+
   DatabaseManager._privateConstructor();
   static final DatabaseManager instance = DatabaseManager._privateConstructor();
 
@@ -23,8 +26,11 @@ class DatabaseManager {
   }
 
   Future<Database> _initDatabase() async {
-    String path = join(await getDatabasesPath(), _databaseName);
-    return openDatabase(path, version: _databaseVersion, onCreate: _onCreate);
+    return openDatabase(
+      await databasePath,
+      version: _databaseVersion,
+      onCreate: _onCreate,
+    );
   }
 
   void _onCreate(Database db, int version) async {
@@ -74,7 +80,6 @@ class DatabaseManager {
   }
 
   static void debugDeleteDatabase() async {
-    final String path = join(await getDatabasesPath(), _databaseName);
-    await deleteDatabase(path);
+    await deleteDatabase(await databasePath);
   }
 }
