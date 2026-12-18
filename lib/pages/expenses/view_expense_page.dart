@@ -510,79 +510,90 @@ class _ExpenseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => onExpensePressed(expense.id),
-      child: AnimatedContainer(
-        duration: 150.ms,
-        curve: Curves.easeOut,
+      child: Container(
         margin: EdgeInsets.symmetric(horizontal: 10),
-        padding: EdgeInsets.only(
-          top: 10,
-          right: selected ? 7 : 10,
-          bottom: 10,
-          left: 10,
-        ),
         decoration: BoxDecoration(
           border: BorderDirectional(
-            start: BorderSide(width: selected ? 8 : 5, color: categoryColor),
+            start: BorderSide(width: selected ? 6 : 5, color: categoryColor),
           ),
           borderRadius: BorderRadius.circular(6),
           color: categoryColor.withValues(alpha: 0.25),
         ),
-        child: Row(
-          spacing: KPagePaddings.columnGroupedSpacing,
-          children: [
-            Icon(
-              categoryIconData,
-              color: categoryColor,
-              size: KTextStyles.regular28.fontSize,
-            ),
-            Expanded(
-              flex: 5,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "$categoryName${expense.merchant != null ? " • ${expense.merchant}" : ""}",
-                    style: KTextStyles.regular16.copyWith(
-                      color: context.kColors.grayText,
-                    ),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  if (expense.description != null)
+        child: AnimatedContainer(
+          duration: 150.ms,
+          curve: Curves.easeOut,
+          padding: EdgeInsets.only(
+            top: selected ? 7.5 : 10,
+            right: selected ? 4.5 : 10,
+            bottom: selected ? 7.5 : 10,
+            left: 10,
+          ),
+          decoration: BoxDecoration(
+            border: selected
+                ? Border.all(
+                    width: 2.5,
+                    color: categoryColor.withValues(alpha: 0.5),
+                  )
+                : null,
+            borderRadius: BorderRadius.horizontal(right: Radius.circular(6)),
+          ),
+          child: Row(
+            spacing: KPagePaddings.columnGroupedSpacing,
+            children: [
+              Icon(
+                categoryIconData,
+                color: categoryColor,
+                size: KTextStyles.regular28.fontSize,
+              ),
+              Expanded(
+                flex: 5,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      expense.description!,
+                      "$categoryName${expense.merchant != null ? " • ${expense.merchant}" : ""}",
+                      style: KTextStyles.regular16.copyWith(
+                        color: context.kColors.grayText,
+                      ),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (expense.description != null)
+                      Text(
+                        expense.description!,
+                        style: KTextStyles.regular12.copyWith(
+                          color: context.kColors.grayText,
+                        ),
+                        maxLines: 5,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                  ],
+                ),
+              ),
+              Expanded(
+                flex: 3,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      formatCurrency(expense.amount),
+                      style: KTextStyles.medium16.copyWith(
+                        color: context.kColors.grayText,
+                      ),
+                      textAlign: TextAlign.end,
+                    ),
+                    Text(
+                      expense.createdAtDDMMYY,
                       style: KTextStyles.regular12.copyWith(
                         color: context.kColors.grayText,
                       ),
-                      maxLines: 5,
-                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.end,
                     ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              flex: 3,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    formatCurrency(expense.amount),
-                    style: KTextStyles.medium16.copyWith(
-                      color: context.kColors.grayText,
-                    ),
-                    textAlign: TextAlign.end,
-                  ),
-                  Text(
-                    expense.createdAtDDMMYY,
-                    style: KTextStyles.regular12.copyWith(
-                      color: context.kColors.grayText,
-                    ),
-                    textAlign: TextAlign.end,
-                  ),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
