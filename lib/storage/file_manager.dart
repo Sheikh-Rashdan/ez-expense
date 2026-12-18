@@ -14,4 +14,17 @@ class FileManager {
       bytes: utf8.encode(jsonEncode(json)),
     );
   }
+
+  static Future<Map<String, dynamic>?> loadJsonFile({
+    required String title,
+  }) async {
+    final PlatformFile? file = await FilePicker.pickFile(
+      dialogTitle: title,
+      allowedExtensions: ["json"],
+      type: FileType.custom,
+    );
+
+    if (file == null || file.extension != "json") return null;
+    return jsonDecode(utf8.decode(await file.readAsBytes()));
+  }
 }
