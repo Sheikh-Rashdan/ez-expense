@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:restart_app/restart_app.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -79,6 +80,64 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  void _loadBackup() async {
+    final DatabaseImportResult result = await DatabaseManager.importJson();
+
+    if (!mounted) return;
+
+    final String titleText;
+    final IconData titleIcon;
+    final String contentText;
+
+    if (result == DatabaseImportResult.success) {
+      titleText = "Backup Loaded";
+      titleIcon = Icons.check_circle_rounded;
+    } else {
+      titleText = "Failed to Import Data";
+      titleIcon = Icons.report_rounded;
+    }
+
+    switch (result) {
+      case DatabaseImportResult.success:
+        contentText = "The app will restart to complete the backup process.";
+        break;
+      case DatabaseImportResult.fileNotPicked:
+        contentText = "No backup file was selected.";
+        break;
+      case DatabaseImportResult.incompatibleVersion:
+        contentText =
+            "The selected backup file is incompatible with the current database version.";
+        break;
+      case DatabaseImportResult.corruptedData:
+        contentText =
+            "The selected backup file appears to be corrupted or contains invalid data.";
+        break;
+    }
+
+    showDialog(
+      context: context,
+      builder: (context) => ContentDialog(
+        titleText: titleText,
+        titleIcon: titleIcon,
+        content: Text(
+          contentText,
+          style: KTextStyles.regular16.copyWith(
+            color: context.kColors.grayText,
+          ),
+        ),
+        actions: [
+          DialogActionButton(
+            text: "Okay",
+            iconData: Icons.thumb_up_rounded,
+            onPressed: result == DatabaseImportResult.success
+                ? Restart.restartApp
+                : null,
+          ),
+        ],
       ),
     );
   }
@@ -150,6 +209,7 @@ class _SettingsPageState extends State<SettingsPage> {
           DialogActionButton(
             text: "Import",
             iconData: Icons.download_rounded,
+            onPressed: _loadBackup,
           ),
           DialogActionButton(
             text: "Export",
