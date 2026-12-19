@@ -68,11 +68,13 @@ class _SettingsPageState extends State<SettingsPage> {
               text: "Clear",
               iconData: Icons.cancel_rounded,
               onPressed: _clearMonthlyGoal,
+              disabled: !settingsProvider.monthlyGoalSet,
             ),
             DialogActionButton(
               text: "Set",
               iconData: Icons.check_circle_outline_rounded,
               onPressed: _setMonthlyGoal,
+              disabled: _monthlyGoalAmount == null,
             ),
           ],
         ),
