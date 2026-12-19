@@ -15,10 +15,22 @@ import 'package:hero_here/hero_here.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-class ExpenseTemplateCard extends StatelessWidget {
-  const ExpenseTemplateCard({super.key, this.onTapTemplate});
+class ExpenseTemplateCard extends StatefulWidget {
+  const ExpenseTemplateCard({
+    super.key,
+    this.onTapTemplate,
+    required this.uniqueTag,
+  });
 
   final ValueChanged<ExpenseTemplate>? onTapTemplate;
+  final String uniqueTag;
+
+  @override
+  State<ExpenseTemplateCard> createState() => _ExpenseTemplateCardState();
+}
+
+class _ExpenseTemplateCardState extends State<ExpenseTemplateCard> {
+  final Map<String, GlobalObjectKey> _keys = {};
 
   void _onCreateTemplatesPressed(BuildContext context) {
     Navigator.of(context).push(
@@ -32,7 +44,7 @@ class ExpenseTemplateCard extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       builder: (context) =>
-          ViewExpenseTemplateBottomsheet(onTapTemplate: onTapTemplate),
+          ViewExpenseTemplateBottomsheet(onTapTemplate: widget.onTapTemplate),
     );
   }
 
@@ -64,7 +76,7 @@ class ExpenseTemplateCard extends StatelessWidget {
                         index: index,
                         expenseTemplate:
                             expenseTemplateProvider.expenseTemplateList[index],
-                        onTapTemplate: onTapTemplate,
+                        onTapTemplate: widget.onTapTemplate,
                       );
                     },
                   ),

@@ -154,6 +154,7 @@ class HomePage extends StatelessWidget {
               ExpenseTemplateCard(
                 onTapTemplate: (expenseTemplate) =>
                     _onExpenseTemplatePressed(context, expenseTemplate),
+                uniqueTag: "home_page",
               ),
               _WeekStatisticsCard(),
               Consumer<ExpenseProvider>(

@@ -577,7 +577,10 @@ class _InputExpensePageState extends State<InputExpensePage> {
           controller: _pageScrollControler,
           children: [
             if (isCreatingExpense)
-              ExpenseTemplateCard(onTapTemplate: _onExpenseTemplatePressed),
+              ExpenseTemplateCard(
+                onTapTemplate: _onExpenseTemplatePressed,
+                uniqueTag: "input_expense_page",
+              ),
             WhiteCard(
               child: Column(
                 spacing: KPagePaddings.columnGroupedSpacing,
