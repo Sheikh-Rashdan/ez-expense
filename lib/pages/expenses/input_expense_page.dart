@@ -8,6 +8,7 @@ import 'package:ez_expense/pages/categories/input_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/providers/expense_template_provider.dart';
+import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/field_update.dart';
 import 'package:ez_expense/utilities/time.dart';
@@ -473,6 +474,9 @@ class _InputExpensePageState extends State<InputExpensePage> {
 
   @override
   Widget build(BuildContext context) {
+    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
+    final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+
     final bool isCreatingExpense = _pageState == _PageState.createExpense;
     final bool isEditingExpense = _pageState == _PageState.editExpense;
     final bool isCreatingTemplate = _pageState == _PageState.createTemplate;
@@ -496,8 +500,16 @@ class _InputExpensePageState extends State<InputExpensePage> {
         secondaryButtonText = "Repeat Last Expense";
         primaryButtonIconData = Icons.add_circle_rounded;
         secondaryButtonIconData = Icons.reply_all_rounded;
-        primaryColor = KColors.greenPrimary2;
-        primaryColorDark = KColors.greenPrimary3;
+        if (expenseProvider.isOnTrack(settingsProvider)) {
+          primaryColor = KColors.greenPrimary2;
+          primaryColorDark = KColors.greenPrimary3;
+        } else if (!expenseProvider.isOverSpending(settingsProvider)) {
+          primaryColor = KColors.orangePrimary2;
+          primaryColorDark = KColors.orangePrimary3;
+        } else {
+          primaryColor = KColors.redPrimary2;
+          primaryColorDark = KColors.redPrimary3;
+        }
         secondaryColor = KColors.yellowSecondary2;
         primaryFunction = _onAddExpensePressed;
         secondaryFunction =
