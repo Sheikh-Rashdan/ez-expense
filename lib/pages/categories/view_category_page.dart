@@ -7,6 +7,7 @@ import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/pages/categories/input_category_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
@@ -384,6 +385,8 @@ class _CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+
     return AnimatedScale(
       scale: highlight ? 1.025 : 1,
       duration: 150.ms,
@@ -431,7 +434,7 @@ class _CategoryCard extends StatelessWidget {
             SizedBox(height: 2),
             if (category.spendingRatio != null && monthlyGoalSet)
               Text(
-                formatCurrency(category.spendingRatio! * monthlyGoal!),
+                "₹ ${formatCurrencyNoSymbol(truncateDoubleIfIntegral(expenseProvider.getMonthTotalExpenseForCategory(category.id)))} / ${formatCurrencyNoSymbol(category.spendingRatio! * monthlyGoal!)}",
                 style: KTextStyles.medium12.copyWith(
                   color: grayedOut ? Colors.transparent : KColors.whiteText,
                   shadows: grayedOut
