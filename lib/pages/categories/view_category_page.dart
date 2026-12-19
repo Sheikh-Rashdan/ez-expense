@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
@@ -400,62 +401,111 @@ class _CategoryCard extends StatelessWidget {
       scale: highlight ? 1.025 : 1,
       duration: 150.ms,
       curve: Curves.easeOut,
-      child: Container(
-        width: fixWidth,
-        padding: EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: grayedOut ? context.kColors.gray : category.color,
-          border: BoxBorder.all(color: KColors.highlight, width: 4),
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
+      child: Stack(
+        fit: StackFit.passthrough,
+        children: [
+          Container(
+            width: fixWidth,
+            padding: EdgeInsets.all(8),
+            decoration: BoxDecoration(
               color: grayedOut ? context.kColors.gray : category.color,
-              offset: Offset(0, 4),
+              border: BoxBorder.all(color: KColors.highlight, width: 4),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: grayedOut ? context.kColors.gray : category.color,
+                  offset: Offset(0, 4),
+                ),
+                BoxShadow(color: KColors.depth, offset: Offset(0, 4)),
+              ],
             ),
-            BoxShadow(color: KColors.depth, offset: Offset(0, 4)),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Icon(
-              category.iconData,
-              color: grayedOut ? Colors.transparent : KColors.whiteText,
-              size: 50,
-              shadows: grayedOut
-                  ? null
-                  : [BoxShadow(color: KColors.shadow, offset: Offset(0, 3))],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Icon(
+                  category.iconData,
+                  color: grayedOut ? Colors.transparent : KColors.whiteText,
+                  size: 50,
+                  shadows: grayedOut
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: KColors.shadow,
+                            offset: Offset(0, 3),
+                          ),
+                        ],
+                ),
+                SizedBox(height: 6),
+                Text(
+                  category.name,
+                  style: KTextStyles.regular16.copyWith(
+                    color: grayedOut ? Colors.transparent : KColors.whiteText,
+                    height: 1.2,
+                    shadows: grayedOut
+                        ? null
+                        : [
+                            BoxShadow(
+                              color: KColors.shadow,
+                              offset: Offset(0, 1),
+                            ),
+                          ],
+                  ),
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                ),
+                SizedBox(height: 2),
+                Text(
+                  "₹ ${formatCurrencyNoSymbol(spentOnCategory)} ${hasGoal ? "/ ${formatCurrencyNoSymbol(categoryMonthlyLimit!)}" : ""}",
+                  style: KTextStyles.medium12.copyWith(
+                    color: grayedOut ? Colors.transparent : KColors.whiteText,
+                    height: 1.2,
+                    shadows: grayedOut
+                        ? null
+                        : [
+                            BoxShadow(
+                              color: KColors.shadow,
+                              offset: Offset(0, 1),
+                            ),
+                          ],
+                  ),
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                ),
+              ],
             ),
-            SizedBox(height: 6),
-            Text(
-              category.name,
-              style: KTextStyles.regular16.copyWith(
-                color: grayedOut ? Colors.transparent : KColors.whiteText,
-                height: 1.2,
-                shadows: grayedOut
-                    ? null
-                    : [BoxShadow(color: KColors.shadow, offset: Offset(0, 1))],
+          ),
+          if (hasGoal)
+            Positioned.fill(
+              child: ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (bounds) {
+                  final double percentage =
+                      spentOnCategory / categoryMonthlyLimit!;
+                  return SweepGradient(
+                    colors: [
+                      Colors.black,
+                      Colors.black,
+                      Colors.transparent,
+                      Colors.transparent,
+                    ],
+                    stops: [0, percentage, percentage, 1],
+                    transform: GradientRotation(-pi / 2),
+                  ).createShader(bounds);
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: BoxBorder.all(
+                      color: KColors.whiteText.withValues(alpha: 0.75),
+                      width: 4,
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
               ),
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
             ),
-            SizedBox(height: 2),
-            Text(
-              "₹ ${formatCurrencyNoSymbol(spentOnCategory)} ${hasGoal ? "/ ${formatCurrencyNoSymbol(categoryMonthlyLimit!)}" : ""}",
-              style: KTextStyles.medium12.copyWith(
-                color: grayedOut ? Colors.transparent : KColors.whiteText,
-                height: 1.2,
-                shadows: grayedOut
-                    ? null
-                    : [BoxShadow(color: KColors.shadow, offset: Offset(0, 1))],
-              ),
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
-            ),
-          ],
-        ),
+        ],
       ),
     );
   }
