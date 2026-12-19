@@ -363,4 +363,15 @@ class ExpenseProvider with ChangeNotifier {
         getWeeklyAverageSpentThisMonth().floor() <=
             getWeeklyAverageShouldSpendThisMonth(monthlyGoal!).floor();
   }
+
+  bool isOverSpending(SettingsProvider settingsProvider) {
+    final bool monthlyGoalSet = settingsProvider.monthlyGoalSet;
+    final int? monthlyGoal = settingsProvider.monthlyGoal;
+
+    final int monthTotalExpenseInt = getMonthTotalExpense().floor();
+    final double monthExpenseLimitPercentage = monthlyGoalSet
+        ? (monthTotalExpenseInt / monthlyGoal!)
+        : 0;
+    return monthExpenseLimitPercentage >= 1;
+  }
 }
