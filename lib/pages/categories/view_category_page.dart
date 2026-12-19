@@ -62,7 +62,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
         ),
         child: ContentColumn(
           children: [
-            _CategoryRatioDisplay(),
+            // _CategoryRatioDisplay(),
             WhiteCard(
               padding: EdgeInsets.zero,
               child: Column(
@@ -106,6 +106,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
   }
 }
 
+// MARK: currently unused
 class _CategoryRatioDisplay extends StatelessWidget {
   const _CategoryRatioDisplay();
 
