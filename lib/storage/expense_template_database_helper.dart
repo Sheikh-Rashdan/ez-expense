@@ -50,7 +50,7 @@ class ExpenseTemplateDatabaseHelper {
     db.delete(_tableName, where: "id = ?", whereArgs: [templateId]);
   }
 
-  static void resetTemplates() async {
+  static Future<void> resetTemplates() async {
     final Database db = await DatabaseManager.instance.database;
 
     db.delete(_tableName);
