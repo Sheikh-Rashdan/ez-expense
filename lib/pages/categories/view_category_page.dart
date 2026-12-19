@@ -500,7 +500,9 @@ class _CategoryCard extends StatelessWidget {
                   margin: EdgeInsets.all(4),
                   decoration: BoxDecoration(
                     border: BoxBorder.all(
-                      color: KColors.whiteText.withValues(alpha: 0.75),
+                      color: overSpending
+                          ? KColors.whiteText
+                          : KColors.whiteText.withValues(alpha: 0.5),
                       width: 4,
                     ),
                     borderRadius: BorderRadius.circular(12),
