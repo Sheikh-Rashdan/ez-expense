@@ -487,6 +487,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
     final String? secondaryButtonText;
     final IconData primaryButtonIconData;
     final IconData? secondaryButtonIconData;
+    final Color appBarColor;
     final Color primaryColor;
     final Color primaryColorDark;
     final Color? secondaryColor;
@@ -501,12 +502,15 @@ class _InputExpensePageState extends State<InputExpensePage> {
         primaryButtonIconData = Icons.add_circle_rounded;
         secondaryButtonIconData = Icons.reply_all_rounded;
         if (expenseProvider.isOnTrack(settingsProvider)) {
+          appBarColor = KColors.greenPrimary2;
           primaryColor = KColors.greenPrimary2;
           primaryColorDark = KColors.greenPrimary3;
         } else if (!expenseProvider.isOverSpending(settingsProvider)) {
+          appBarColor = KColors.orangePrimary2;
           primaryColor = KColors.orangePrimary2;
           primaryColorDark = KColors.orangePrimary3;
         } else {
+          appBarColor = KColors.redPrimary2;
           primaryColor = KColors.redPrimary2;
           primaryColorDark = KColors.redPrimary3;
         }
@@ -523,6 +527,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
         secondaryButtonText = "Save as Template";
         primaryButtonIconData = Icons.edit_rounded;
         secondaryButtonIconData = Icons.bookmark_rounded;
+        appBarColor = KColors.greenPrimary2;
         primaryColor = KColors.greenPrimary2;
         primaryColorDark = KColors.greenPrimary3;
         secondaryColor = KColors.yellowSecondary2;
@@ -539,6 +544,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
         secondaryButtonText = null;
         primaryButtonIconData = Icons.bookmark_rounded;
         secondaryButtonIconData = null;
+        appBarColor = KColors.greenPrimary2;
         primaryColor = KColors.purpleSecondary2;
         primaryColorDark = KColors.purpleSecondary3;
         secondaryColor = null;
@@ -551,6 +557,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
         secondaryButtonText = "Delete Template";
         primaryButtonIconData = Icons.edit_rounded;
         secondaryButtonIconData = Symbols.delete_rounded;
+        appBarColor = KColors.greenPrimary2;
         primaryColor = KColors.purpleSecondary2;
         primaryColorDark = KColors.purpleSecondary3;
         secondaryColor = KColors.redPrimary2;
@@ -560,7 +567,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(appBarText)),
+      appBar: AppBar(title: Text(appBarText), backgroundColor: appBarColor),
       body: Padding(
         padding: const EdgeInsetsGeometry.symmetric(
           horizontal: KPagePaddings.horizontalMargin,
