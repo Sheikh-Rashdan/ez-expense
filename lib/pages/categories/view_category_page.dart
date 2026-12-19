@@ -387,6 +387,14 @@ class _CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+    final bool hasGoal = category.spendingRatio != null && monthlyGoalSet;
+
+    final int spentOnCategory = expenseProvider
+        .getMonthTotalExpenseForCategory(category.id)
+        .floor();
+    final int? categoryMonthlyLimit = hasGoal
+        ? (monthlyGoal! * category.spendingRatio!).floor()
+        : null;
 
     return AnimatedScale(
       scale: highlight ? 1.025 : 1,
@@ -433,25 +441,19 @@ class _CategoryCard extends StatelessWidget {
               maxLines: 2,
             ),
             SizedBox(height: 2),
-            if (category.spendingRatio != null && monthlyGoalSet)
-              Text(
-                "₹ ${formatCurrencyNoSymbol(truncateDoubleIfIntegral(expenseProvider.getMonthTotalExpenseForCategory(category.id)))} / ${formatCurrencyNoSymbol(category.spendingRatio! * monthlyGoal!)}",
-                style: KTextStyles.medium12.copyWith(
-                  color: grayedOut ? Colors.transparent : KColors.whiteText,
-                  height: 1.2,
-                  shadows: grayedOut
-                      ? null
-                      : [
-                          BoxShadow(
-                            color: KColors.shadow,
-                            offset: Offset(0, 1),
-                          ),
-                        ],
-                ),
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                maxLines: 2,
+            Text(
+              "₹ ${formatCurrencyNoSymbol(spentOnCategory)} ${hasGoal ? "/ ${formatCurrencyNoSymbol(categoryMonthlyLimit!)}" : ""}",
+              style: KTextStyles.medium12.copyWith(
+                color: grayedOut ? Colors.transparent : KColors.whiteText,
+                height: 1.2,
+                shadows: grayedOut
+                    ? null
+                    : [BoxShadow(color: KColors.shadow, offset: Offset(0, 1))],
               ),
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 2,
+            ),
           ],
         ),
       ),
