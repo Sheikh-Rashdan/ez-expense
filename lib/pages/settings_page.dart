@@ -14,10 +14,23 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-class SettingsPage extends StatelessWidget {
+class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
 
-  void _showMonthlyGoalDialog(BuildContext context) {
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  final TextEditingController _monthlyGoalController = TextEditingController();
+  int? get _monthlyGoalAmount =>
+      int.tryParse(_monthlyGoalController.text.trim());
+
+  @override
+  void dispose() {
+    _monthlyGoalController.dispose();
+    super.dispose();
+  }
     showDialog(
       context: context,
       builder: (context) => ContentDialog(
