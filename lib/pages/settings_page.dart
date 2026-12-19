@@ -219,6 +219,16 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  void _showEraseAllDataDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => ConfirmationDialog(
+        contentText:
+            "Are you sure you want to delete all your data? This action cannot be undone.",
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final SettingsProvider settingsProvider = context.read<SettingsProvider>();
