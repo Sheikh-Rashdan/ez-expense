@@ -82,6 +82,44 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  void _showBackupDataDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => ContentDialog(
+        titleText: "Backup Data",
+        titleIcon: Symbols.file_export_rounded,
+        content: Column(
+          spacing: KPagePaddings.columnGroupedSpacing,
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Save and Load data on your disk.",
+              style: KTextStyles.regular16.copyWith(
+                color: context.kColors.grayText,
+              ),
+            ),
+            Text(
+              "Warning: Importing a backup incorrectly may result in data loss. "
+              "Do not load backup files unless you know what you're doing.",
+              style: KTextStyles.bold12.copyWith(color: KColors.redPrimary2),
+            ),
+          ],
+        ),
+        actions: [
+          DialogActionButton(
+            text: "Import",
+            iconData: Icons.download_rounded,
+          ),
+          DialogActionButton(
+            text: "Export",
+            iconData: Icons.upload_rounded,
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final SettingsProvider settingsProvider = context.read<SettingsProvider>();
@@ -156,7 +194,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     _SettingsListViewItem(
                       label: "Backup Data",
                       iconData: Symbols.file_export_rounded,
-                      onTap: () {},
+                      onTap: _showBackupDataDialog,
                     ),
                     _SettingsListViewItem(
                       label: "Log Out",
