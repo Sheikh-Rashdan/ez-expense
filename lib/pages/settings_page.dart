@@ -118,7 +118,7 @@ class _SettingsPageState extends State<SettingsPage> {
         break;
     }
 
-    showDialog(
+    await showDialog(
       context: context,
       builder: (context) => ContentDialog(
         titleText: titleText,
@@ -130,16 +130,14 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ),
         actions: [
-          DialogActionButton(
-            text: "Okay",
-            iconData: Icons.thumb_up_rounded,
-            onPressed: result == DatabaseImportResult.success
-                ? Restart.restartApp
-                : null,
-          ),
+          DialogActionButton(text: "Okay", iconData: Icons.thumb_up_rounded),
         ],
       ),
     );
+
+    if (result == DatabaseImportResult.success) {
+      Restart.restartApp();
+    }
   }
 
   void _saveBackup() async {
