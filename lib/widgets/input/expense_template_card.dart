@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:animated_to/animated_to.dart';
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
@@ -11,7 +12,6 @@ import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
 import 'package:ez_expense/widgets/routes/view_expense_template_bottomsheet.dart';
-import 'package:hero_here/hero_here.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -64,22 +64,25 @@ class _ExpenseTemplateCardState extends State<ExpenseTemplateCard> {
             spacing: 10,
             children: [
               if (expenseTemplatesExist)
-                HeroHereSwitcher(
-                  child: HorizontalListView(
-                    height: 40,
-                    itemCount: min(
-                      expenseTemplateProvider.expenseTemplateList.length,
-                      maxExpenseTemplateDisplay,
-                    ),
-                    itemBuilder: (context, index) {
-                      return _ExpenseTemplateChip(
-                        index: index,
-                        expenseTemplate:
-                            expenseTemplateProvider.expenseTemplateList[index],
-                        onTapTemplate: widget.onTapTemplate,
-                      );
-                    },
+                HorizontalListView(
+                  height: 40,
+                  addRepaintBoundaries: false,
+                  itemCount: min(
+                    expenseTemplateProvider.expenseTemplateList.length,
+                    maxExpenseTemplateDisplay,
                   ),
+                  itemBuilder: (context, index) {
+                    return _ExpenseTemplateChip(
+                      index: index,
+                      expenseTemplate:
+                          expenseTemplateProvider.expenseTemplateList[index],
+                      onTapTemplate: widget.onTapTemplate,
+                      globalObjectKey: _keys.putIfAbsent(
+                        expenseTemplateProvider.expenseTemplateList[index].id,
+                        () => GlobalObjectKey(Object()),
+                      ),
+                    );
+                  },
                 ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -110,11 +113,13 @@ class _ExpenseTemplateChip extends StatelessWidget {
     required this.index,
     required this.expenseTemplate,
     this.onTapTemplate,
+    required this.globalObjectKey,
   });
 
   final int index;
   final ExpenseTemplate expenseTemplate;
   final ValueChanged<ExpenseTemplate>? onTapTemplate;
+  final GlobalObjectKey globalObjectKey;
 
   @override
   Widget build(BuildContext context) {
@@ -125,9 +130,8 @@ class _ExpenseTemplateChip extends StatelessWidget {
               KCategory.defaultColor
         : KCategory.defaultColor;
 
-    return HeroHere(
-      key: ValueKey("${index}_${expenseTemplate.id}"),
-      tag: expenseTemplate.id,
+    return AnimatedTo.spring(
+      globalKey: globalObjectKey,
       child: GestureDetector(
         onTap: () => onTapTemplate?.call(expenseTemplate),
         child: Container(
