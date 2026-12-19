@@ -423,64 +423,52 @@ class _CategoryCard extends StatelessWidget {
                 BoxShadow(color: KColors.depth, offset: Offset(0, 4)),
               ],
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Icon(
-                  category.iconData,
-                  color: grayedOut ? Colors.transparent : KColors.whiteText,
-                  size: 50,
-                  shadows: grayedOut
-                      ? null
-                      : [
-                          BoxShadow(
-                            color: KColors.shadow,
-                            offset: Offset(0, 3),
-                          ),
-                        ],
-                ),
-                SizedBox(height: 6),
-                Text(
-                  category.name,
-                  style: KTextStyles.regular16.copyWith(
-                    color: grayedOut ? Colors.transparent : KColors.whiteText,
-                    height: 1.2,
-                    shadows: grayedOut
-                        ? null
-                        : [
-                            BoxShadow(
-                              color: KColors.shadow,
-                              offset: Offset(0, 1),
-                            ),
-                          ],
+            child: Opacity(
+              opacity: grayedOut ? 0 : 1,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Icon(
+                    category.iconData,
+                    color: KColors.whiteText,
+                    size: 50,
+                    shadows: [
+                      BoxShadow(color: KColors.shadow, offset: Offset(0, 3)),
+                    ],
                   ),
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                ),
-                SizedBox(height: 2),
-                Text(
-                  "₹ ${formatCurrencyNoSymbol(spentOnCategory)} ${hasGoal ? "/ ${formatCurrencyNoSymbol(categoryMonthlyLimit!)}" : ""}",
-                  style: KTextStyles.medium12.copyWith(
-                    color: grayedOut ? Colors.transparent : KColors.whiteText,
-                    height: 1.2,
-                    shadows: grayedOut
-                        ? null
-                        : [
-                            BoxShadow(
-                              color: KColors.shadow,
-                              offset: Offset(0, 1),
-                            ),
-                          ],
+                  SizedBox(height: 6),
+                  Text(
+                    category.name,
+                    style: KTextStyles.regular16.copyWith(
+                      color: KColors.whiteText,
+                      height: 1.2,
+                      shadows: [
+                        BoxShadow(color: KColors.shadow, offset: Offset(0, 1)),
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
                   ),
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                ),
-              ],
+                  SizedBox(height: 2),
+                  Text(
+                    "₹ ${formatCurrencyNoSymbol(spentOnCategory)} ${hasGoal ? "/ ${formatCurrencyNoSymbol(categoryMonthlyLimit!)}" : ""}",
+                    style: KTextStyles.medium12.copyWith(
+                      color: KColors.whiteText,
+                      height: 1.2,
+                      shadows: [
+                        BoxShadow(color: KColors.shadow, offset: Offset(0, 1)),
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
+                  ),
+                ],
+              ),
             ),
           ),
-          if (hasGoal)
+          if (hasGoal && !grayedOut)
             Positioned.fill(
               child: ShaderMask(
                 blendMode: BlendMode.dstIn,
