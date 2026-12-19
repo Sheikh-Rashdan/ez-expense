@@ -29,7 +29,7 @@ class SettingsProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void setMonthlyGoal(int monthlyGoal) {
+  void setMonthlyGoal(int? monthlyGoal) {
     _monthlyGoal = monthlyGoal;
     SharedPrefsManager.setInt(KStorageKeys.monthlyGoalKey, _monthlyGoal ?? 0);
     notifyListeners();
