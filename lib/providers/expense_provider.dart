@@ -1,3 +1,4 @@
+import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/storage/expense_database_helper.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
@@ -352,5 +353,14 @@ class ExpenseProvider with ChangeNotifier {
     final DateTime now = DateTime.now();
     final int days = DateTime(now.year, now.month + 1, 0).day;
     return monthlyGoal / days * 7;
+  }
+
+  bool isOnTrack(SettingsProvider settingsProvider) {
+    final bool monthlyGoalSet = settingsProvider.monthlyGoalSet;
+    final int? monthlyGoal = settingsProvider.monthlyGoal;
+
+    return !monthlyGoalSet ||
+        getWeeklyAverageSpentThisMonth().floor() <=
+            getWeeklyAverageShouldSpendThisMonth(monthlyGoal!).floor();
   }
 }
