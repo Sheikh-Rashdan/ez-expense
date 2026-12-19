@@ -86,7 +86,7 @@ class CategoryDatabaseHelper {
     );
   }
 
-  static void resetCategories({Database? db}) async {
+  static Future<void> resetCategories({Database? db}) async {
     db ??= await DatabaseManager.instance.database;
 
     db.delete(_tableName);
