@@ -108,8 +108,8 @@ class DialogActionButton extends StatelessWidget {
       onPressed: disabled
           ? null
           : () {
-              onPressed?.call();
               Navigator.of(context).pop();
+              onPressed?.call();
             },
       style: FilledButton.styleFrom(backgroundColor: KColors.greenPrimary2),
       icon: Icon(iconData, color: KColors.whiteText),
