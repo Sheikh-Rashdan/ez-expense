@@ -3,6 +3,7 @@ import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
+import 'package:ez_expense/storage/database_manager.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
 import 'package:ez_expense/widgets/container/labelled_white_card.dart';
 import 'package:ez_expense/widgets/input/dialog_widgets.dart';
@@ -82,6 +83,45 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  void _saveBackup() async {
+    final Uri? uri = await DatabaseManager.exportJson();
+
+    if (!mounted) return;
+
+    final bool success = uri != null;
+
+    showDialog(
+      context: context,
+      builder: (context) => ContentDialog(
+        titleText: success ? "Backup Saved" : "Failed to Export Data",
+        titleIcon: success ? Icons.check_circle_rounded : Icons.report_rounded,
+        content: Column(
+          spacing: KPagePaddings.columnGroupedSpacing,
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              success ? "File saved to:" : "Please try again.",
+              style: KTextStyles.regular16.copyWith(
+                color: context.kColors.grayText,
+              ),
+            ),
+            if (success)
+              Text(
+                uri.path,
+                style: KTextStyles.bold12.copyWith(
+                  color: context.kColors.grayText,
+                ),
+              ),
+          ],
+        ),
+        actions: [
+          DialogActionButton(text: "Okay", iconData: Icons.thumb_up_rounded),
+        ],
+      ),
+    );
+  }
+
   void _showBackupDataDialog() {
     showDialog(
       context: context,
@@ -114,6 +154,7 @@ class _SettingsPageState extends State<SettingsPage> {
           DialogActionButton(
             text: "Export",
             iconData: Icons.upload_rounded,
+            onPressed: _saveBackup,
           ),
         ],
       ),
