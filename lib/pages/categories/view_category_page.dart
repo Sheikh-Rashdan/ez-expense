@@ -498,6 +498,31 @@ class _CategoryCard extends StatelessWidget {
                 ),
               ),
             ),
+          if (hasGoal && !grayedOut && !overSpending)
+            Positioned.fill(
+              child: ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (bounds) {
+                  return SweepGradient(
+                    colors: [
+                      Colors.transparent,
+                      Colors.transparent,
+                      Colors.black,
+                      Colors.black,
+                    ],
+                    stops: [0, spendingPercentage!, spendingPercentage, 1],
+                    transform: GradientRotation(-pi / 2),
+                  ).createShader(bounds);
+                },
+                child: Container(
+                  margin: EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    border: BoxBorder.all(color: KColors.depth, width: 4),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
