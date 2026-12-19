@@ -396,6 +396,10 @@ class _CategoryCard extends StatelessWidget {
     final int? categoryMonthlyLimit = hasGoal
         ? (monthlyGoal! * category.spendingRatio!).floor()
         : null;
+    final double? spendingPercentage = hasGoal
+        ? spentOnCategory / categoryMonthlyLimit!
+        : null;
+    final bool overSpending = (spendingPercentage ?? 0) >= 1;
 
     return AnimatedScale(
       scale: highlight ? 1.025 : 1,
@@ -481,8 +485,6 @@ class _CategoryCard extends StatelessWidget {
               child: ShaderMask(
                 blendMode: BlendMode.dstIn,
                 shaderCallback: (bounds) {
-                  final double percentage =
-                      spentOnCategory / categoryMonthlyLimit!;
                   return SweepGradient(
                     colors: [
                       Colors.black,
@@ -490,17 +492,18 @@ class _CategoryCard extends StatelessWidget {
                       Colors.transparent,
                       Colors.transparent,
                     ],
-                    stops: [0, percentage, percentage, 1],
+                    stops: [0, spendingPercentage!, spendingPercentage, 1],
                     transform: GradientRotation(-pi / 2),
                   ).createShader(bounds);
                 },
                 child: Container(
+                  margin: EdgeInsets.all(4),
                   decoration: BoxDecoration(
                     border: BoxBorder.all(
                       color: KColors.whiteText.withValues(alpha: 0.75),
                       width: 4,
                     ),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
               ),
