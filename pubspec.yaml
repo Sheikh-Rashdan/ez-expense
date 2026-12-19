@@ -8,6 +8,7 @@ environment:
 
 dependencies:
   animated_snack_bar: ^0.4.0
+  animated_to: ^0.4.0
   cupertino_ui: ^1.1.8
   file_picker: ^13.6.3
   fl_chart: ^1.2.0
