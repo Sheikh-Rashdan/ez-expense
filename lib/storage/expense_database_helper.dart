@@ -65,7 +65,7 @@ class ExpenseDatabaseHelper {
     );
   }
 
-  static void resetExpenses() async {
+  static Future<void> resetExpenses() async {
     final Database db = await DatabaseManager.instance.database;
 
     db.delete(_tableName);
