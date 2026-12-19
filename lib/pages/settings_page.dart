@@ -219,12 +219,38 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  void _eraseAllData() async {
+    await DatabaseManager.resetDatabase();
+
+    if (!mounted) return;
+
+    await showDialog(
+      context: context,
+      builder: (context) => ContentDialog(
+        titleText: "Cleared Data",
+        titleIcon: Icons.check_circle_rounded,
+        content: Text(
+          "The app will restart to complete the process.",
+          style: KTextStyles.regular16.copyWith(
+            color: context.kColors.grayText,
+          ),
+        ),
+        actions: [
+          DialogActionButton(text: "Okay", iconData: Icons.thumb_up_rounded),
+        ],
+      ),
+    );
+
+    Restart.restartApp();
+  }
+
   void _showEraseAllDataDialog() {
     showDialog(
       context: context,
       builder: (context) => ConfirmationDialog(
         contentText:
             "Are you sure you want to delete all your data? This action cannot be undone.",
+        onConfirm: _eraseAllData,
       ),
     );
   }
@@ -313,7 +339,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     _SettingsListViewItem(
                       label: "Erase All Data",
                       iconData: Symbols.ink_eraser_rounded,
-                      onTap: () {},
+                      onTap: _showEraseAllDataDialog,
                       red: true,
                     ),
                     _SettingsListViewItem(
