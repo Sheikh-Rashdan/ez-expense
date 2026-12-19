@@ -83,10 +83,10 @@ class DatabaseManager {
     CategoryDatabaseHelper.resetCategories(db: db);
   }
 
-  static void resetDatabase() {
-    ExpenseDatabaseHelper.resetExpenses();
-    ExpenseTemplateDatabaseHelper.resetTemplates();
-    CategoryDatabaseHelper.resetCategories();
+  static Future<void> resetDatabase() async {
+    await ExpenseDatabaseHelper.resetExpenses();
+    await ExpenseTemplateDatabaseHelper.resetTemplates();
+    await CategoryDatabaseHelper.resetCategories();
   }
 
   static void debugDeleteDatabase() async {
