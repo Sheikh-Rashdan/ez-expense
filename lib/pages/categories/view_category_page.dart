@@ -437,6 +437,7 @@ class _CategoryCard extends StatelessWidget {
                 "₹ ${formatCurrencyNoSymbol(truncateDoubleIfIntegral(expenseProvider.getMonthTotalExpenseForCategory(category.id)))} / ${formatCurrencyNoSymbol(category.spendingRatio! * monthlyGoal!)}",
                 style: KTextStyles.medium12.copyWith(
                   color: grayedOut ? Colors.transparent : KColors.whiteText,
+                  height: 1.2,
                   shadows: grayedOut
                       ? null
                       : [
@@ -446,8 +447,9 @@ class _CategoryCard extends StatelessWidget {
                           ),
                         ],
                 ),
+                textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                maxLines: 1,
+                maxLines: 2,
               ),
           ],
         ),
