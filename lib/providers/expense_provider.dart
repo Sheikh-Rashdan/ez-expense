@@ -336,7 +336,7 @@ class ExpenseProvider with ChangeNotifier {
     return getExpenseListSum(getExpenseWithinDateRange(thisMonth, nextMonth));
   }
 
-  double getMonthTotalExpenseForCategory(String cateogryId) {
+  double getMonthTotalExpenseForCategory(String categoryId) {
     final DateTime now = DateTime.now();
     final DateTime thisMonth = DateTime(now.year, now.month);
     final DateTime nextMonth = DateTime(now.year, now.month + 1, 0);
@@ -348,7 +348,7 @@ class ExpenseProvider with ChangeNotifier {
 
     return getExpenseListSum(
       monthExpenseList
-        ..retainWhere((expense) => expense.categoryId == cateogryId),
+        ..retainWhere((expense) => expense.categoryId == categoryId),
     );
   }
 
