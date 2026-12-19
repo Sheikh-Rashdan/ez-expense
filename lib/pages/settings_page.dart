@@ -40,27 +40,42 @@ class _SettingsPageState extends State<SettingsPage> {
     context.read<SettingsProvider>().setMonthlyGoal(_monthlyGoalAmount);
   }
 
+  void _showMonthlyGoalDialog() {
+    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
+    _monthlyGoalController.text = settingsProvider.monthlyGoalSet
+        ? settingsProvider.monthlyGoal.toString()
+        : "";
+
     showDialog(
       context: context,
-      builder: (context) => ContentDialog(
-        titleText: "Monthly Goal",
-        titleIcon: Symbols.flag_2_rounded,
-        content: NeutralTextField(
-          labelText: "Enter Value",
-          prefixIconData: Symbols.currency_rupee_rounded,
-          keyboardType: TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+      builder: (context) => StatefulBuilder(
+        builder: (context, setModalState) => ContentDialog(
+          titleText: "Monthly Goal",
+          titleIcon: Symbols.flag_2_rounded,
+          content: NeutralTextField(
+            labelText: "Enter Value",
+            controller: _monthlyGoalController,
+            prefixIconData: Symbols.currency_rupee_rounded,
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d*')),
+            ],
+            onChanged: (value) => setModalState(() {}),
+          ),
+          contentPadding: EdgeInsets.all(16),
+          actions: [
+            DialogActionButton(
+              text: "Clear",
+              iconData: Icons.cancel_rounded,
+              onPressed: _clearMonthlyGoal,
+            ),
+            DialogActionButton(
+              text: "Set",
+              iconData: Icons.check_circle_outline_rounded,
+              onPressed: _setMonthlyGoal,
+            ),
           ],
         ),
-        contentPadding: EdgeInsets.all(16),
-        actions: [
-          DialogActionButton(text: "Clear", iconData: Icons.cancel_rounded),
-          DialogActionButton(
-            text: "Set",
-            iconData: Icons.check_circle_outline_rounded,
-          ),
-        ],
       ),
     );
   }
@@ -102,7 +117,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     _SettingsListViewItem(
                       label: "Monthly Goal",
                       iconData: Symbols.flag_2,
-                      onTap: () => _showMonthlyGoalDialog(context),
+                      onTap: _showMonthlyGoalDialog,
                     ),
                     _SettingsListViewItem(
                       label: "Dark Mode",
