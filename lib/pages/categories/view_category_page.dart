@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:animated_to/animated_to.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
@@ -18,7 +19,6 @@ import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:hero_here/hero_here.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -282,82 +282,84 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
               constraints: BoxConstraints(maxHeight: 400),
               child: FadeShaderMask(
                 ratio: 0.05,
-                child: HeroHereSwitcher(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final double itemWidth = constraints.maxWidth / 3 - 6;
-                      return MasonryGridView.builder(
-                        key: _gridKey,
-                        controller: _gridScrollController,
-                        padding: EdgeInsets.fromLTRB(10, 10, 10, 20),
-                        physics: BouncingScrollPhysics(),
-                        mainAxisSpacing: 10,
-                        crossAxisSpacing: 6,
-                        gridDelegate:
-                            SliverSimpleGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                            ),
-                        itemCount: filteredCategoryList.length,
-                        itemBuilder: (context, index) {
-                          final Category category = filteredCategoryList
-                              .elementAt(index);
-                          return LongPressDraggable<String>(
-                            delay: 150.ms,
-                            data: category.id,
-                            rootOverlay: true,
-                            childWhenDragging: _CategoryCard(
-                              category: category,
-                              grayedOut: true,
-                              monthlyGoalSet: monthlyGoalSet,
-                              monthlyGoal: monthlyGoal,
-                            ),
-                            feedback: Material(
-                              type: MaterialType.transparency,
-                              child: Transform.scale(
-                                scale: 1.05,
-                                child: _CategoryCard(
-                                  category: category,
-                                  fixWidth: itemWidth,
-                                  monthlyGoalSet: monthlyGoalSet,
-                                  monthlyGoal: monthlyGoal,
-                                ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final double itemWidth = constraints.maxWidth / 3 - 6;
+                    return MasonryGridView.builder(
+                      key: _gridKey,
+                      controller: _gridScrollController,
+                      padding: EdgeInsets.fromLTRB(10, 10, 10, 20),
+                      physics: BouncingScrollPhysics(),
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 6,
+                      gridDelegate:
+                          SliverSimpleGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                          ),
+                      addRepaintBoundaries: false,
+                      itemCount: filteredCategoryList.length,
+                      itemBuilder: (context, index) {
+                        final Category category = filteredCategoryList
+                            .elementAt(index);
+                        return LongPressDraggable<String>(
+                          delay: 150.ms,
+                          data: category.id,
+                          rootOverlay: true,
+                          childWhenDragging: _CategoryCard(
+                            category: category,
+                            grayedOut: true,
+                            monthlyGoalSet: monthlyGoalSet,
+                            monthlyGoal: monthlyGoal,
+                          ),
+                          feedback: Material(
+                            type: MaterialType.transparency,
+                            child: Transform.scale(
+                              scale: 1.05,
+                              child: _CategoryCard(
+                                category: category,
+                                fixWidth: itemWidth,
+                                monthlyGoalSet: monthlyGoalSet,
+                                monthlyGoal: monthlyGoal,
                               ),
                             ),
-                            child: DragTarget<String>(
-                              onAcceptWithDetails: (details) =>
-                                  categoryProvider.swapCategoriesInList(
-                                    details.data,
-                                    category.id,
+                          ),
+                          child: DragTarget<String>(
+                            onAcceptWithDetails: (details) =>
+                                categoryProvider.swapCategoriesInList(
+                                  details.data,
+                                  category.id,
+                                ),
+                            builder: (context, acceptedData, rejectedData) {
+                              return GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    widget.onTap(category.id);
+                                  });
+                                },
+                                child: AnimatedTo.spring(
+                                  globalKey: GlobalObjectKey(category.id),
+                                  description:
+                                      SpringDescription.withDampingRatio(
+                                        mass: 1,
+                                        stiffness: 250,
+                                      ),
+                                  child: _CategoryCard(
+                                    category: category,
+                                    highlight: acceptedData.isNotEmpty,
+                                    monthlyGoalSet: monthlyGoalSet,
+                                    monthlyGoal: monthlyGoal,
                                   ),
-                              builder: (context, acceptedData, rejectedData) {
-                                return HeroHere(
-                                  key: ValueKey("${index}_${category.id}"),
-                                  tag: category.id,
-                                  flightAnimationDuration: 150.ms,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      setState(() {
-                                        widget.onTap(category.id);
-                                      });
-                                    },
-                                    child: _CategoryCard(
-                                      category: category,
-                                      highlight: acceptedData.isNotEmpty,
-                                      monthlyGoalSet: monthlyGoalSet,
-                                      monthlyGoal: monthlyGoal,
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                            onDragUpdate: (detail) =>
-                                _onDragUpdate(detail.globalPosition),
-                            onDragEnd: (detail) => _onDragEnd(),
-                          );
-                        },
-                      );
-                    },
-                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          onDragUpdate: (detail) =>
+                              _onDragUpdate(detail.globalPosition),
+                          onDragEnd: (detail) => _onDragEnd(),
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
             ),
