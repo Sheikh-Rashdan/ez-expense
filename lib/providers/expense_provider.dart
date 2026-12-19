@@ -336,6 +336,22 @@ class ExpenseProvider with ChangeNotifier {
     return getExpenseListSum(getExpenseWithinDateRange(thisMonth, nextMonth));
   }
 
+  double getMonthTotalExpenseForCategory(String cateogryId) {
+    final DateTime now = DateTime.now();
+    final DateTime thisMonth = DateTime(now.year, now.month);
+    final DateTime nextMonth = DateTime(now.year, now.month + 1, 0);
+
+    final List<Expense> monthExpenseList = getExpenseWithinDateRange(
+      thisMonth,
+      nextMonth,
+    );
+
+    return getExpenseListSum(
+      monthExpenseList
+        ..retainWhere((expense) => expense.categoryId == cateogryId),
+    );
+  }
+
   double getWeeklyAverageSpentThisMonth() {
     final int days = DateTime.now().day;
     final double monthTotal = getMonthTotalExpense();
