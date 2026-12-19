@@ -31,6 +31,15 @@ class _SettingsPageState extends State<SettingsPage> {
     _monthlyGoalController.dispose();
     super.dispose();
   }
+
+  void _clearMonthlyGoal() {
+    context.read<SettingsProvider>().setMonthlyGoal(null);
+  }
+
+  void _setMonthlyGoal() {
+    context.read<SettingsProvider>().setMonthlyGoal(_monthlyGoalAmount);
+  }
+
     showDialog(
       context: context,
       builder: (context) => ContentDialog(
