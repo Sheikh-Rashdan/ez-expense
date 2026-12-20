@@ -23,7 +23,9 @@ import 'package:provider/provider.dart';
 import 'package:restart_app/restart_app.dart';
 
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key});
+  const SettingsPage({super.key, this.openMonthlyGoalDialog = false});
+
+  final bool openMonthlyGoalDialog;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -43,6 +45,13 @@ class _SettingsPageState extends State<SettingsPage> {
     super.initState();
 
     _monthlyGoalFocusNode = FocusNode();
+
+    if (widget.openMonthlyGoalDialog) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _showMonthlyGoalDialog();
+        _monthlyGoalFocusNode.requestFocus();
+      });
+    }
   }
 
   @override
