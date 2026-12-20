@@ -29,6 +29,7 @@ class _SettingsPageState extends State<SettingsPage> {
       int.tryParse(_monthlyGoalController.text.trim());
 
   final TextEditingController _bugReportController = TextEditingController();
+  final Set<String> _bugReportScreenshotPaths = {};
 
   @override
   void dispose() {
@@ -264,6 +265,8 @@ class _SettingsPageState extends State<SettingsPage> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setModalState) {
+          final bool filesSelected = _bugReportScreenshotPaths.isNotEmpty;
+
           return ContentDialog(
             titleText: "Report a Bug",
             titleIcon: Icons.bug_report_rounded,
@@ -283,19 +286,30 @@ class _SettingsPageState extends State<SettingsPage> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadiusGeometry.circular(8),
                     ),
-                    side: BorderSide(width: 1.5, color: context.kColors.gray),
+                    side: BorderSide(
+                      width: 1.5,
+                      color: filesSelected
+                          ? KColors.greenPrimary2
+                          : context.kColors.gray,
+                    ),
                     padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                   ),
                   onPressed: () {},
                   label: Text(
-                    "Attach Screenshots",
+                    filesSelected
+                        ? "${_bugReportScreenshotPaths.length} Files Selected"
+                        : "Attach Screenshots",
                     style: KTextStyles.regular16.copyWith(
-                      color: context.kColors.grayText,
+                      color: filesSelected
+                          ? KColors.greenPrimary2
+                          : context.kColors.grayText,
                     ),
                   ),
                   icon: Icon(
                     Symbols.add_photo_alternate_rounded,
-                    color: context.kColors.grayText,
+                    color: filesSelected
+                        ? KColors.greenPrimary2
+                        : context.kColors.grayText,
                     size: KTextStyles.regular22.fontSize,
                     fill: 1,
                   ),
