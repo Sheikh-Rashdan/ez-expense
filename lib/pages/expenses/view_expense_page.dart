@@ -665,28 +665,37 @@ class _ExpenseMonthHeader extends StatelessWidget {
         .read<ExpenseProvider>()
         .getExpenseListSum(expenseGroupValue);
 
-    return AnimatedTo.spring(
-      globalKey: globalKey,
-      description: SpringDescription.withDampingRatio(mass: 1, stiffness: 250),
-      child: Container(
-        margin: EdgeInsets.only(bottom: compact ? 0 : 4),
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          color: KColors.purpleSecondary2,
-          boxShadow: [
-            BoxShadow(color: KColors.purpleSecondary3, offset: Offset(0, 4)),
-          ],
+    return Padding(
+      padding: EdgeInsetsGeometry.symmetric(horizontal: compact ? 10 : 0),
+      child: AnimatedTo.spring(
+        globalKey: globalKey,
+        description: SpringDescription.withDampingRatio(
+          mass: 1,
+          stiffness: 250,
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              getLabelFromExpenseGroupKey(expenseGroupKey),
-              style: KTextStyles.medium22,
-            ),
-            Text(formatCurrency(expenseGroupSum), style: KTextStyles.medium22),
-          ],
+        child: Container(
+          margin: EdgeInsets.only(bottom: compact ? 0 : 4),
+          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            color: KColors.purpleSecondary2,
+            boxShadow: [
+              BoxShadow(color: KColors.purpleSecondary3, offset: Offset(0, 4)),
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                getLabelFromExpenseGroupKey(expenseGroupKey),
+                style: KTextStyles.medium22,
+              ),
+              Text(
+                formatCurrency(expenseGroupSum),
+                style: KTextStyles.medium22,
+              ),
+            ],
+          ),
         ),
       ),
     );
