@@ -256,6 +256,24 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  void _showBugReportDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => ContentDialog(
+        titleText: "Report a Bug",
+        titleIcon: Icons.bug_report_rounded,
+        content: NeutralTextField(labelText: "Describe the bug", maxLines: 4),
+        actions: [
+          DialogActionButton(text: "Cancel", iconData: Icons.cancel_rounded),
+          DialogActionButton(
+            text: "Submit",
+            iconData: Icons.check_circle_rounded,
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final SettingsProvider settingsProvider = context.read<SettingsProvider>();
@@ -357,7 +375,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     _SettingsListViewItem(
                       label: "Report a Bug",
                       iconData: Icons.bug_report_rounded,
-                      onTap: () {},
+                      onTap: _showBugReportDialog,
                     ),
                   ],
                 ),
