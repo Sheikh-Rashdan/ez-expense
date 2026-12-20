@@ -112,10 +112,15 @@ class DialogActionButton extends StatelessWidget {
               onPressed?.call();
             },
       style: FilledButton.styleFrom(backgroundColor: KColors.greenPrimary2),
-      icon: Icon(iconData, color: KColors.whiteText),
+      icon: Icon(
+        iconData,
+        color: disabled ? context.kColors.grayText : KColors.whiteText,
+      ),
       label: Text(
         text,
-        style: KTextStyles.regular16.copyWith(color: KColors.whiteText),
+        style: KTextStyles.regular16.copyWith(
+          color: disabled ? context.kColors.grayText : KColors.whiteText,
+        ),
       ),
     );
   }
