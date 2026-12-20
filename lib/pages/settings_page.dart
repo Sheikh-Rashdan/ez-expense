@@ -259,53 +259,62 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  void _showBugReportDialog() {
-    showDialog(
+  void _showBugReportDialog() async {
+    await showDialog(
       context: context,
-      builder: (context) => ContentDialog(
-        titleText: "Report a Bug",
-        titleIcon: Icons.bug_report_rounded,
-        content: Column(
-          spacing: KPagePaddings.columnGroupedSpacing,
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            NeutralTextField(
-              labelText: "Describe the bug",
-              controller: _bugReportController,
-              maxLines: 4,
-            ),
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadiusGeometry.circular(8),
+      builder: (context) => StatefulBuilder(
+        builder: (context, setModalState) {
+          return ContentDialog(
+            titleText: "Report a Bug",
+            titleIcon: Icons.bug_report_rounded,
+            content: Column(
+              spacing: KPagePaddings.columnGroupedSpacing,
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                NeutralTextField(
+                  labelText: "Describe the bug",
+                  controller: _bugReportController,
+                  onChanged: (_) => setModalState(() {}),
+                  maxLines: 4,
                 ),
-                side: BorderSide(width: 1.5, color: context.kColors.gray),
-                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              ),
-              onPressed: () {},
-              label: Text(
-                "Attach Screenshots",
-                style: KTextStyles.regular16.copyWith(
-                  color: context.kColors.grayText,
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadiusGeometry.circular(8),
+                    ),
+                    side: BorderSide(width: 1.5, color: context.kColors.gray),
+                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  ),
+                  onPressed: () {},
+                  label: Text(
+                    "Attach Screenshots",
+                    style: KTextStyles.regular16.copyWith(
+                      color: context.kColors.grayText,
+                    ),
+                  ),
+                  icon: Icon(
+                    Symbols.add_photo_alternate_rounded,
+                    color: context.kColors.grayText,
+                    size: KTextStyles.regular22.fontSize,
+                    fill: 1,
+                  ),
                 ),
-              ),
-              icon: Icon(
-                Symbols.add_photo_alternate_rounded,
-                color: context.kColors.grayText,
-                size: KTextStyles.regular22.fontSize,
-                fill: 1,
-              ),
+              ],
             ),
-          ],
-        ),
-        actions: [
-          DialogActionButton(text: "Cancel", iconData: Icons.cancel_rounded),
-          DialogActionButton(
-            text: "Submit",
-            iconData: Icons.check_circle_rounded,
-          ),
-        ],
+            actions: [
+              DialogActionButton(
+                text: "Cancel",
+                iconData: Icons.cancel_rounded,
+              ),
+              DialogActionButton(
+                text: "Submit",
+                iconData: Icons.check_circle_rounded,
+                disabled: _bugReportController.text.trim().isEmpty,
+              ),
+            ],
+          );
+        },
       ),
     );
   }
