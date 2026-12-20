@@ -28,9 +28,12 @@ class _SettingsPageState extends State<SettingsPage> {
   int? get _monthlyGoalAmount =>
       int.tryParse(_monthlyGoalController.text.trim());
 
+  final TextEditingController _bugReportController = TextEditingController();
+
   @override
   void dispose() {
     _monthlyGoalController.dispose();
+    _bugReportController.dispose();
     super.dispose();
   }
 
@@ -267,7 +270,11 @@ class _SettingsPageState extends State<SettingsPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            NeutralTextField(labelText: "Describe the bug", maxLines: 4),
+            NeutralTextField(
+              labelText: "Describe the bug",
+              controller: _bugReportController,
+              maxLines: 4,
+            ),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
                 shape: RoundedRectangleBorder(
