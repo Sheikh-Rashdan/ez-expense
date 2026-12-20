@@ -4,6 +4,7 @@ import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/storage/database_manager.dart';
+import 'package:ez_expense/storage/file_manager.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
 import 'package:ez_expense/widgets/container/labelled_white_card.dart';
 import 'package:ez_expense/widgets/input/dialog_widgets.dart';
@@ -260,6 +261,10 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  Future<void> _selectBugReportFiles() async {
+    _bugReportScreenshotPaths.addAll(await FileManager.loadImagePaths());
+  }
+
   void _showBugReportDialog() async {
     await showDialog(
       context: context,
@@ -294,7 +299,10 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                     padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                   ),
-                  onPressed: () {},
+                  onPressed: () async {
+                    await _selectBugReportFiles();
+                    setModalState(() {});
+                  },
                   label: Text(
                     filesSelected
                         ? "${_bugReportScreenshotPaths.length} Files Selected"
