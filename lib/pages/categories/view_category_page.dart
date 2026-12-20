@@ -54,75 +54,77 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Your Categories")),
-      body: Padding(
-        padding: EdgeInsetsGeometry.symmetric(
-          horizontal: KPagePaddings.horizontalMargin,
-          vertical: KPagePaddings.columnSpacing,
-        ),
-        child: ContentColumn(
-          children: [
-            Consumer2<CategoryProvider, SettingsProvider>(
-              builder: (context, categoryProvider, settingsProvider, child) {
-                final double unallocatedRatio = categoryProvider
-                    .getMaxSpendingRatioExcluding();
+    return AnimatedToBoundary(
+      child: Scaffold(
+        appBar: AppBar(title: Text("Your Categories")),
+        body: Padding(
+          padding: EdgeInsetsGeometry.symmetric(
+            horizontal: KPagePaddings.horizontalMargin,
+            vertical: KPagePaddings.columnSpacing,
+          ),
+          child: ContentColumn(
+            children: [
+              Consumer2<CategoryProvider, SettingsProvider>(
+                builder: (context, categoryProvider, settingsProvider, child) {
+                  final double unallocatedRatio = categoryProvider
+                      .getMaxSpendingRatioExcluding();
 
-                if (!settingsProvider.monthlyGoalSet ||
-                    unallocatedRatio <= 1e-8) {
-                  return SizedBox.shrink();
-                }
+                  if (!settingsProvider.monthlyGoalSet ||
+                      unallocatedRatio <= 1e-8) {
+                    return SizedBox.shrink();
+                  }
 
-                final double unallocatedAmount =
-                    settingsProvider.monthlyGoal! * unallocatedRatio;
+                  final double unallocatedAmount =
+                      settingsProvider.monthlyGoal! * unallocatedRatio;
 
-                return Text(
-                  "Unallocated monthly budget: ${formatCurrency(unallocatedAmount)} (${(unallocatedRatio * 100).floor()}%)",
-                  style: KTextStyles.regular16.copyWith(
-                    color: context.kColors.grayText,
-                  ),
-                  textAlign: TextAlign.center,
-                );
-              },
-            ),
-            _CategoryRatioDisplay(),
-            WhiteCard(
-              padding: EdgeInsets.zero,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Padding(
-                    padding: EdgeInsetsGeometry.all(10),
-                    child: Column(
-                      children: [
-                        NeutralTextField(
-                          labelText: "Search",
-                          prefixIconData: Icons.search_rounded,
-                          controller: _searchController,
-                        ),
-                      ],
+                  return Text(
+                    "Unallocated monthly budget: ${formatCurrency(unallocatedAmount)} (${(unallocatedRatio * 100).floor()}%)",
+                    style: KTextStyles.regular16.copyWith(
+                      color: context.kColors.grayText,
                     ),
-                  ),
-                  _CategoryMasonryGrid(
-                    searchController: _searchController,
-                    onTap: _onCategoryPressed,
-                  ),
-                ],
+                    textAlign: TextAlign.center,
+                  );
+                },
               ),
-            ),
-            Hero(
-              tag: KHeroTags.primaryCreateEditButton,
-              child: PrimaryButton(
-                label: Text("Create Category", style: KTextStyles.regular22),
-                icon: Icon(
-                  Icons.add_circle_rounded,
-                  size: KTextStyles.regular22.fontSize,
+              _CategoryRatioDisplay(),
+              WhiteCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: EdgeInsetsGeometry.all(10),
+                      child: Column(
+                        children: [
+                          NeutralTextField(
+                            labelText: "Search",
+                            prefixIconData: Icons.search_rounded,
+                            controller: _searchController,
+                          ),
+                        ],
+                      ),
+                    ),
+                    _CategoryMasonryGrid(
+                      searchController: _searchController,
+                      onTap: _onCategoryPressed,
+                    ),
+                  ],
                 ),
-                onPressed: _onCreateCategoryPressed,
-                color: KColors.purpleSecondary2,
               ),
-            ),
-          ],
+              Hero(
+                tag: KHeroTags.primaryCreateEditButton,
+                child: PrimaryButton(
+                  label: Text("Create Category", style: KTextStyles.regular22),
+                  icon: Icon(
+                    Icons.add_circle_rounded,
+                    size: KTextStyles.regular22.fontSize,
+                  ),
+                  onPressed: _onCreateCategoryPressed,
+                  color: KColors.purpleSecondary2,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

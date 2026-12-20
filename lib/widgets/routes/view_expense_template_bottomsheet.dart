@@ -40,82 +40,90 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Consumer<ExpenseTemplateProvider>(
-      builder: (context, expenseTemplateProvider, child) => BottomSheet(
-        enableDrag: false,
-        backgroundColor: context.kColors.card,
-        onClosing: () {},
-        builder: (context) {
-          Iterable<ExpenseTemplate> filteredExpenseTemplateList =
-              expenseTemplateProvider.filteredExpenseTemplateList;
+      builder: (context, expenseTemplateProvider, child) => AnimatedToBoundary(
+        child: BottomSheet(
+          enableDrag: false,
+          backgroundColor: context.kColors.card,
+          onClosing: () {},
+          builder: (context) {
+            Iterable<ExpenseTemplate> filteredExpenseTemplateList =
+                expenseTemplateProvider.filteredExpenseTemplateList;
 
-          return Padding(
-            padding: EdgeInsetsGeometry.symmetric(horizontal: 24, vertical: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  "Expense Templates",
-                  style: KTextStyles.regular22.copyWith(
-                    color: context.kColors.grayText,
+            return Padding(
+              padding: EdgeInsetsGeometry.symmetric(
+                horizontal: 24,
+                vertical: 20,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    "Expense Templates",
+                    style: KTextStyles.regular22.copyWith(
+                      color: context.kColors.grayText,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                  textAlign: TextAlign.center,
-                ),
-                SizedBox(height: KPagePaddings.columnSpacing),
-                NeutralTextField(
-                  labelText: "Search",
-                  prefixIconData: Icons.search_rounded,
-                  controller: expenseTemplateProvider.searchController,
-                ),
-                SizedBox(height: KPagePaddings.columnSpacing),
-                Text(
-                  filteredExpenseTemplateList.isNotEmpty
-                      ? "Tap and Hold to edit a template"
-                      : "No templates match your search",
-                  style: KTextStyles.regular16.copyWith(
-                    color: context.kColors.grayText,
+                  SizedBox(height: KPagePaddings.columnSpacing),
+                  NeutralTextField(
+                    labelText: "Search",
+                    prefixIconData: Icons.search_rounded,
+                    controller: expenseTemplateProvider.searchController,
                   ),
-                  textAlign: TextAlign.center,
-                ),
-                SizedBox(height: KPagePaddings.columnGroupedSpacing),
-                Flexible(
-                  child: FadeShaderMask(
-                    ratio: 0.05,
-                    child: MasonryGridView.builder(
-                      padding: EdgeInsets.symmetric(vertical: 10),
-                      physics: BouncingScrollPhysics(),
-                      mainAxisSpacing: 8,
-                      crossAxisSpacing: 8,
-                      gridDelegate:
-                          SliverSimpleGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                          ),
-                      itemCount: filteredExpenseTemplateList.length,
-                      itemBuilder: (context, index) {
-                        final ExpenseTemplate expenseTemplate =
-                            filteredExpenseTemplateList.elementAt(index);
-                        return _ExpenseTemplateCard(
-                          expenseTemplate: expenseTemplate,
-                          onTapTemplate: onTapTemplate,
-                          onHoldTemplate: _onHoldTemplate,
-                        );
-                      },
+                  SizedBox(height: KPagePaddings.columnSpacing),
+                  Text(
+                    filteredExpenseTemplateList.isNotEmpty
+                        ? "Tap and Hold to edit a template"
+                        : "No templates match your search",
+                    style: KTextStyles.regular16.copyWith(
+                      color: context.kColors.grayText,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: KPagePaddings.columnGroupedSpacing),
+                  Flexible(
+                    child: FadeShaderMask(
+                      ratio: 0.05,
+                      child: MasonryGridView.builder(
+                        padding: EdgeInsets.symmetric(vertical: 10),
+                        physics: BouncingScrollPhysics(),
+                        mainAxisSpacing: 8,
+                        crossAxisSpacing: 8,
+                        gridDelegate:
+                            SliverSimpleGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                            ),
+                        itemCount: filteredExpenseTemplateList.length,
+                        itemBuilder: (context, index) {
+                          final ExpenseTemplate expenseTemplate =
+                              filteredExpenseTemplateList.elementAt(index);
+                          return _ExpenseTemplateCard(
+                            expenseTemplate: expenseTemplate,
+                            onTapTemplate: onTapTemplate,
+                            onHoldTemplate: _onHoldTemplate,
+                          );
+                        },
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(height: KPagePaddings.columnGroupedSpacing),
-                TranslucentOutlinedButton(
-                  label: Text("Create Templates", style: KTextStyles.regular22),
-                  icon: Icon(
-                    Icons.dashboard_customize_rounded,
-                    size: KTextStyles.regular22.fontSize,
+                  SizedBox(height: KPagePaddings.columnGroupedSpacing),
+                  TranslucentOutlinedButton(
+                    label: Text(
+                      "Create Templates",
+                      style: KTextStyles.regular22,
+                    ),
+                    icon: Icon(
+                      Icons.dashboard_customize_rounded,
+                      size: KTextStyles.regular22.fontSize,
+                    ),
+                    onPressed: () => _onCreateTemplatesPressed(context),
                   ),
-                  onPressed: () => _onCreateTemplatesPressed(context),
-                ),
-                SizedBox(height: KPagePaddings.columnGroupedSpacing),
-              ],
-            ),
-          );
-        },
+                  SizedBox(height: KPagePaddings.columnGroupedSpacing),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

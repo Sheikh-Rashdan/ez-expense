@@ -114,36 +114,38 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
         final Map<String, List<Expense>> expenseGroups = expenseProvider
             .getFilteredMonthwiseExpenses(expenseFilterProvider);
 
-        return Scaffold(
-          appBar: AppBar(title: Text("Your Expenses")),
-          body: GestureDetector(
-            onScaleUpdate: (details) {
-              if (details.scale > 1.1 || details.scale < 0.9) {
-                _setCompactView(details.scale < 1);
-              }
-            },
-            child: Padding(
-              padding: const EdgeInsetsGeometry.symmetric(
-                horizontal: KPagePaddings.horizontalMargin,
-                vertical: KPagePaddings.columnSpacing,
-              ),
-              child: ContentColumn(
-                spacing: 6,
-                children: [
-                  _ActionCard(
-                    expenseGroups: expenseGroups,
-                    onExpenseFilterPressed: _onExpenseFilterPressed,
-                    onExpenseDeletePressed: _onExpenseDeletePressed,
-                    onExpenseEditPressed: _onExpenseEditPressed,
-                    onExpenseSelectAllPressed: _onExpenseSelectAllPressed,
-                    onExpenseDeselectPressed: _onExpenseDeselectPressed,
-                  ),
-                  _ExpenseViewColumn(
-                    onExpensePressed: _onExpensePressed,
-                    expenseGroups: expenseGroups,
-                    compact: _compactView,
-                  ),
-                ],
+        return AnimatedToBoundary(
+          child: Scaffold(
+            appBar: AppBar(title: Text("Your Expenses")),
+            body: GestureDetector(
+              onScaleUpdate: (details) {
+                if (details.scale > 1.1 || details.scale < 0.9) {
+                  _setCompactView(details.scale < 1);
+                }
+              },
+              child: Padding(
+                padding: const EdgeInsetsGeometry.symmetric(
+                  horizontal: KPagePaddings.horizontalMargin,
+                  vertical: KPagePaddings.columnSpacing,
+                ),
+                child: ContentColumn(
+                  spacing: 6,
+                  children: [
+                    _ActionCard(
+                      expenseGroups: expenseGroups,
+                      onExpenseFilterPressed: _onExpenseFilterPressed,
+                      onExpenseDeletePressed: _onExpenseDeletePressed,
+                      onExpenseEditPressed: _onExpenseEditPressed,
+                      onExpenseSelectAllPressed: _onExpenseSelectAllPressed,
+                      onExpenseDeselectPressed: _onExpenseDeselectPressed,
+                    ),
+                    _ExpenseViewColumn(
+                      onExpensePressed: _onExpensePressed,
+                      expenseGroups: expenseGroups,
+                      compact: _compactView,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
