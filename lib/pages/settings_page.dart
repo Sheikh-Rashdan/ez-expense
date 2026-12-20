@@ -33,14 +33,23 @@ class _SettingsPageState extends State<SettingsPage> {
   final TextEditingController _monthlyGoalController = TextEditingController();
   int? get _monthlyGoalAmount =>
       int.tryParse(_monthlyGoalController.text.trim());
+  late final FocusNode _monthlyGoalFocusNode;
 
   final TextEditingController _bugReportController = TextEditingController();
   final List<String> _bugReportScreenshotPaths = [];
 
   @override
+  void initState() {
+    super.initState();
+
+    _monthlyGoalFocusNode = FocusNode();
+  }
+
+  @override
   void dispose() {
     _monthlyGoalController.dispose();
     _bugReportController.dispose();
+    _monthlyGoalFocusNode.dispose();
     super.dispose();
   }
 
@@ -67,6 +76,7 @@ class _SettingsPageState extends State<SettingsPage> {
           content: NeutralTextField(
             labelText: "Enter Value",
             controller: _monthlyGoalController,
+            focusNode: _monthlyGoalFocusNode,
             prefixIconData: Symbols.currency_rupee_rounded,
             keyboardType: TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [
