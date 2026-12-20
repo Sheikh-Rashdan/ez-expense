@@ -405,7 +405,7 @@ class _FilterAmountTextField extends StatelessWidget {
   }
 }
 
-class _ExpenseViewColumn extends StatelessWidget {
+class _ExpenseViewColumn extends StatefulWidget {
   const _ExpenseViewColumn({
     required this.onExpensePressed,
     required this.expenseGroups,
@@ -417,21 +417,29 @@ class _ExpenseViewColumn extends StatelessWidget {
   final bool compact;
 
   @override
+  State<_ExpenseViewColumn> createState() => _ExpenseViewColumnState();
+}
+
+class _ExpenseViewColumnState extends State<_ExpenseViewColumn> {
+
+  @override
   Widget build(BuildContext context) {
     return FadeShaderMask(
       ratio: 0.025,
       child: VerticalListView(
         height: MediaQuery.of(context).size.height * 0.64,
-        itemCount: expenseGroups.length,
+        itemCount: widget.expenseGroups.length,
         itemBuilder: (context, index) {
-          final MapEntry<String, List<Expense>> expenseGroupEntry =
-              expenseGroups.entries.elementAt(index);
+          final MapEntry<String, List<Expense>> expenseGroupEntry = widget
+              .expenseGroups
+              .entries
+              .elementAt(index);
           final String expenseGroupKey = expenseGroupEntry.key;
           final List<Expense> expenseGroupValue = expenseGroupEntry.value;
 
           final double maxMonthHeight = 250;
 
-          return compact
+          return widget.compact
               ? _ExpenseMonthHeader(
                   expenseGroupKey: expenseGroupKey,
                   expenseGroupValue: expenseGroupValue,
@@ -450,7 +458,7 @@ class _ExpenseViewColumn extends StatelessWidget {
                       _ExpenseContainer(
                         maxMonthHeight: maxMonthHeight,
                         expenseGroupValue: expenseGroupValue,
-                        onExpensePressed: onExpensePressed,
+                        onExpensePressed: widget.onExpensePressed,
                       ),
                     ],
                   ),
