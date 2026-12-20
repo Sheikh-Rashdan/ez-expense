@@ -1,3 +1,4 @@
+import 'package:animated_to/animated_to.dart';
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
@@ -421,6 +422,7 @@ class _ExpenseViewColumn extends StatefulWidget {
 }
 
 class _ExpenseViewColumnState extends State<_ExpenseViewColumn> {
+  final _headerGlobalKeys = {};
 
   @override
   Widget build(BuildContext context) {
@@ -445,6 +447,10 @@ class _ExpenseViewColumnState extends State<_ExpenseViewColumn> {
                   expenseGroupKey: expenseGroupKey,
                   expenseGroupValue: expenseGroupValue,
                   compact: true,
+                  globalKey: _headerGlobalKeys.putIfAbsent(
+                    expenseGroupKey,
+                    () => GlobalObjectKey(Object()),
+                  ),
                 )
               : WhiteCard(
                   padding: EdgeInsets.only(top: 10, left: 10, right: 10),
@@ -454,6 +460,10 @@ class _ExpenseViewColumnState extends State<_ExpenseViewColumn> {
                       _ExpenseMonthHeader(
                         expenseGroupKey: expenseGroupKey,
                         expenseGroupValue: expenseGroupValue,
+                        globalKey: _headerGlobalKeys.putIfAbsent(
+                          expenseGroupKey,
+                          () => GlobalObjectKey(Object()),
+                        ),
                       ),
 
                       _ExpenseContainer(
@@ -640,11 +650,13 @@ class _ExpenseMonthHeader extends StatelessWidget {
     required this.expenseGroupKey,
     required this.expenseGroupValue,
     this.compact = false,
+    required this.globalKey,
   });
 
   final String expenseGroupKey;
   final List<Expense> expenseGroupValue;
   final bool compact;
+  final GlobalKey globalKey;
 
   @override
   Widget build(BuildContext context) {
@@ -652,25 +664,29 @@ class _ExpenseMonthHeader extends StatelessWidget {
         .read<ExpenseProvider>()
         .getExpenseListSum(expenseGroupValue);
 
-    return Container(
-      margin: EdgeInsets.only(bottom: compact ? 0 : 4),
-      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: KColors.purpleSecondary2,
-        boxShadow: [
-          BoxShadow(color: KColors.purpleSecondary3, offset: Offset(0, 4)),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            getLabelFromExpenseGroupKey(expenseGroupKey),
-            style: KTextStyles.medium22,
-          ),
-          Text(formatCurrency(expenseGroupSum), style: KTextStyles.medium22),
-        ],
+    return AnimatedTo.spring(
+      globalKey: globalKey,
+      description: SpringDescription.withDampingRatio(mass: 1, stiffness: 250),
+      child: Container(
+        margin: EdgeInsets.only(bottom: compact ? 0 : 4),
+        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: KColors.purpleSecondary2,
+          boxShadow: [
+            BoxShadow(color: KColors.purpleSecondary3, offset: Offset(0, 4)),
+          ],
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              getLabelFromExpenseGroupKey(expenseGroupKey),
+              style: KTextStyles.medium22,
+            ),
+            Text(formatCurrency(expenseGroupSum), style: KTextStyles.medium22),
+          ],
+        ),
       ),
     );
   }
