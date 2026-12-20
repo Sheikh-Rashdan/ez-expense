@@ -9,6 +9,7 @@ class VerticalListView extends StatelessWidget {
     this.separatorBuilder,
     this.padding = const EdgeInsets.symmetric(vertical: 10),
     this.shrinkWrap = false,
+    this.addRepaintBoundaries = true,
   });
 
   final double height;
@@ -17,6 +18,7 @@ class VerticalListView extends StatelessWidget {
   final Widget Function(BuildContext context, int index)? separatorBuilder;
   final EdgeInsets padding;
   final bool shrinkWrap;
+  final bool addRepaintBoundaries;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +32,7 @@ class VerticalListView extends StatelessWidget {
         separatorBuilder:
             separatorBuilder ?? (context, index) => SizedBox.shrink(),
         itemBuilder: itemBuilder,
+        addRepaintBoundaries: addRepaintBoundaries,
       ),
     );
   }
