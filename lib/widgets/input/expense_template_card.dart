@@ -132,6 +132,7 @@ class _ExpenseTemplateChip extends StatelessWidget {
 
     return AnimatedTo.spring(
       globalKey: globalObjectKey,
+      description: SpringDescription.withDampingRatio(mass: 1, stiffness: 250),
       child: GestureDetector(
         onTap: () => onTapTemplate?.call(expenseTemplate),
         child: Container(
