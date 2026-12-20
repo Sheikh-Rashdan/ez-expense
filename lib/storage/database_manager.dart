@@ -2,8 +2,8 @@ import 'package:ez_expense/storage/category_database_helper.dart';
 import 'package:ez_expense/storage/expense_database_helper.dart';
 import 'package:ez_expense/storage/expense_template_database_helper.dart';
 import 'package:ez_expense/storage/file_manager.dart';
+import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
-import 'package:logger/logger.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -148,8 +148,8 @@ class DatabaseManager {
 
       batch.commit();
       return DatabaseImportResult.success;
-    } catch (error, stackTrace) {
-      Logger().e("Failed to load backup", error: error, stackTrace: stackTrace);
+    } catch (error) {
+      if (kDebugMode) debugPrint("Failed to load backup");
     }
 
     return DatabaseImportResult.corruptedData;
