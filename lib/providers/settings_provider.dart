@@ -40,4 +40,30 @@ class SettingsProvider with ChangeNotifier {
     SharedPrefsManager.setInt(KStorageKeys.monthlyGoalKey, _monthlyGoal ?? 0);
     notifyListeners();
   }
+
+  static const List<double> stateValues = [0.5, 0.75, 0.9, 1];
+
+  double? checkMonthlyGoalExceeded(
+    double expenseAmount,
+    int monthlyExpense, {
+    double spendingRatio = 1,
+  }) {
+    if (!monthlyGoalSet) return null;
+
+    final int monthlyExpenseBefore = (monthlyExpense - expenseAmount).floor();
+
+    final double limitPercentageBefore =
+        monthlyExpenseBefore / (_monthlyGoal! * spendingRatio);
+    final double limitPercentageAfter =
+        monthlyExpense / (_monthlyGoal! * spendingRatio);
+
+    for (int i = stateValues.length - 1; i >= 0; i--) {
+      if (limitPercentageBefore < stateValues[i] &&
+          limitPercentageAfter >= stateValues[i]) {
+        return limitPercentageAfter;
+      }
+    }
+
+    return null;
+  }
 }
