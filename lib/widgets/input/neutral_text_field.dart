@@ -12,6 +12,7 @@ class NeutralTextField extends StatelessWidget {
     this.focusNode,
     this.onChanged,
     this.errorText,
+    this.maxLines = 1,
     this.keyboardType,
     this.inputFormatters,
   });
@@ -22,6 +23,7 @@ class NeutralTextField extends StatelessWidget {
   final FocusNode? focusNode;
   final ValueChanged<String>? onChanged;
   final String? errorText;
+  final int maxLines;
   final TextInputType? keyboardType;
   final List<FilteringTextInputFormatter>? inputFormatters;
 
@@ -56,6 +58,7 @@ class NeutralTextField extends StatelessWidget {
           color: KColors.pinkSecondary2,
         ),
       ),
+      maxLines: maxLines,
       onChanged: onChanged,
       keyboardType: keyboardType,
       inputFormatters: inputFormatters,
