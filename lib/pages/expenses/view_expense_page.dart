@@ -37,6 +37,8 @@ class ViewExpensePage extends StatefulWidget {
 }
 
 class _ViewExpensePageState extends State<ViewExpensePage> {
+  bool _compactView = false;
+
   void _onExpensePressed(String expenseId) {
     context.read<ExpenseFilterProvider>().toggleSelectExpense(expenseId);
   }
@@ -94,6 +96,12 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
 
   void _onExpenseDeselectPressed() {
     context.read<ExpenseFilterProvider>().clearSelectedExpenses();
+  }
+
+  void _setCompactView(bool value) {
+    setState(() {
+      _compactView = value;
+    });
   }
 
   @override
