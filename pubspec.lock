@@ -21,10 +21,10 @@ packages:
     dependency: "direct main"
     description:
       name: animated_to
-      sha256: f13ecf8204a232599f1958f3925b72572e8744b2c5a4f31197da5220c0801e93
+      sha256: f216d86f90a9b65dcc4cf2920ddfcfb41e3764e94e0298e1a3fbfad97778418e
       url: "https://pub.dev"
     source: hosted
-    version: "0.4.0"
+    version: "0.10.0"
   ansicolor:
     dependency: transitive
     description:
@@ -241,6 +241,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.4.0"
+  fixed_ticker:
+    dependency: transitive
+    description:
+      name: fixed_ticker
+      sha256: "9811644dd4a04d1a2a8da22e72ae69d7e5b2b7e763f67d90c78ab1fba72f830a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.1"
   fixnum:
     dependency: transitive
     description:
@@ -359,10 +367,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_staggered_grid_view
-      sha256: "19e7abb550c96fbfeb546b23f3ff356ee7c59a019a651f8f102a4ba9b7349395"
+      sha256: "9219198957fe1d9634771b43b32d66f716b6d40d7a9cac303a49199cdfb0a4ba"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.0"
+    version: "0.8.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -541,6 +549,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.19.0"
+  motor:
+    dependency: transitive
+    description:
+      name: motor
+      sha256: "73add75d2e418b5edb1e6638703974524be1e262445aa88904ab4455e1db6dbf"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
   nested:
     dependency: transitive
     description:
@@ -746,14 +762,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.10.2"
-  springster:
-    dependency: transitive
-    description:
-      name: springster
-      sha256: "32b374f6d3c8827e862c0e8622254e7bd2817eefc1b009add98121e6c8f8dad9"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.4.0+1"
   sqflite:
     dependency: "direct main"
     description:
