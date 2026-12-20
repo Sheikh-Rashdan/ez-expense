@@ -278,7 +278,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
         .getMaxSpendingRatioExcluding(id: widget.editingCategoryId);
     final int? monthlyGoal = settingsProvider.monthlyGoal;
     final disableCategorySpendingCard =
-        !settingsProvider.monthlyGoalSet || maxSpendingRatio <= 0;
+        !settingsProvider.monthlyGoalSet || maxSpendingRatio <= 1e-8;
 
     return Scaffold(
       appBar: AppBar(title: Text(appBarText)),
