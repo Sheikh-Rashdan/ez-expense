@@ -22,6 +22,7 @@ import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:ez_expense/widgets/input/category_dropdown_button.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -213,6 +214,8 @@ class _InputExpensePageState extends State<InputExpensePage> {
       text: "Expense Added",
       iconData: Icons.check_rounded,
     ).show(context);
+
+    _checkForOverspend(amount, categoryId);
   }
 
   void _onEditExpensePressed() {
@@ -470,6 +473,90 @@ class _InputExpensePageState extends State<InputExpensePage> {
   void _onExpenseTemplatePressed(ExpenseTemplate expenseTemplate) {
     _setFieldsUsingExpenseUpdate(expenseTemplate.expenseUpdate);
     context.read<ExpenseTemplateProvider>().onUseTemplate(expenseTemplate);
+  }
+
+  void _checkForOverspend(double amount, String? categoryId) {
+    final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+    final CategoryProvider categoryProvider = context.read<CategoryProvider>();
+    final SettingsProvider settingsProvider = context.read<SettingsProvider>();
+
+    if (!settingsProvider.monthlyGoalSet) return;
+
+    double? limitPercentage;
+    bool forCategory = false;
+
+    final int totalMonthlyExpense = expenseProvider
+        .getMonthTotalExpense()
+        .floor();
+
+    final Category? category = categoryId != null
+        ? categoryProvider.getCategoryById(categoryId)
+        : null;
+
+    limitPercentage = settingsProvider.checkMonthlyGoalExceeded(
+      amount,
+      totalMonthlyExpense,
+    );
+
+    if (limitPercentage == null &&
+        category != null &&
+        category.spendingRatio != null) {
+      forCategory = true;
+      final int categoryMonthlyExpense = expenseProvider
+          .getMonthTotalExpenseForCategory(categoryId!)
+          .floor();
+
+      limitPercentage = settingsProvider.checkMonthlyGoalExceeded(
+        amount,
+        categoryMonthlyExpense,
+        spendingRatio: category.spendingRatio!,
+      );
+    }
+
+    if (limitPercentage != null) {
+      final bool exceeded = limitPercentage >= 1;
+
+      showDialog(
+        context: context,
+        builder: (context) => ContentDialog(
+          titleText: exceeded ? "Target Exceeded" : "Warning",
+          titleIcon: exceeded
+              ? Icons.crisis_alert_rounded
+              : Icons.warning_rounded,
+          content: RichText(
+            text: TextSpan(
+              children: [
+                TextSpan(text: "You've spent"),
+                TextSpan(
+                  text: " ${(limitPercentage! * 100).floor()}% ",
+                  style: KTextStyles.bold16.copyWith(
+                    color: exceeded
+                        ? KColors.redPrimary2
+                        : KColors.orangePrimary2,
+                  ),
+                ),
+                TextSpan(text: "of your allocated monthly budget for"),
+                TextSpan(
+                  text: forCategory
+                      ? " ${category!.name}"
+                      : " ${DateFormat("MMMM").format(DateTime.now())}",
+                  style: KTextStyles.bold16.copyWith(
+                    color: forCategory ? category!.color : null,
+                  ),
+                ),
+                TextSpan(text: "."),
+              ],
+              style: KTextStyles.regular16.copyWith(
+                color: context.kColors.grayText,
+              ),
+            ),
+          ),
+          actions: [
+            DialogActionButton(text: "Okay", iconData: Icons.thumb_up_rounded),
+          ],
+        ),
+      );
+    }
   }
 
   @override
