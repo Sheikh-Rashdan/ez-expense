@@ -134,6 +134,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                 _ExpenseViewColumn(
                   onExpensePressed: _onExpensePressed,
                   expenseGroups: expenseGroups,
+                  compact: _compactView,
                 ),
               ],
             ),
@@ -401,10 +402,12 @@ class _ExpenseViewColumn extends StatelessWidget {
   const _ExpenseViewColumn({
     required this.onExpensePressed,
     required this.expenseGroups,
+    required this.compact,
   });
 
   final ValueChanged<String> onExpensePressed;
   final Map<String, List<Expense>> expenseGroups;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -421,23 +424,30 @@ class _ExpenseViewColumn extends StatelessWidget {
 
           final double maxMonthHeight = 250;
 
-          return WhiteCard(
-            padding: EdgeInsets.only(top: 10, left: 10, right: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _ExpenseMonthHeader(
+          return compact
+              ? _ExpenseMonthHeader(
                   expenseGroupKey: expenseGroupKey,
                   expenseGroupValue: expenseGroupValue,
-                ),
-                _ExpenseContainer(
-                  maxMonthHeight: maxMonthHeight,
-                  expenseGroupValue: expenseGroupValue,
-                  onExpensePressed: onExpensePressed,
-                ),
-              ],
-            ),
-          );
+                  compact: true,
+                )
+              : WhiteCard(
+                  padding: EdgeInsets.only(top: 10, left: 10, right: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _ExpenseMonthHeader(
+                        expenseGroupKey: expenseGroupKey,
+                        expenseGroupValue: expenseGroupValue,
+                      ),
+
+                      _ExpenseContainer(
+                        maxMonthHeight: maxMonthHeight,
+                        expenseGroupValue: expenseGroupValue,
+                        onExpensePressed: onExpensePressed,
+                      ),
+                    ],
+                  ),
+                );
         },
         separatorBuilder: (context, index) =>
             SizedBox(height: KPagePaddings.columnSpacing),
@@ -613,10 +623,12 @@ class _ExpenseMonthHeader extends StatelessWidget {
   const _ExpenseMonthHeader({
     required this.expenseGroupKey,
     required this.expenseGroupValue,
+    this.compact = false,
   });
 
   final String expenseGroupKey;
   final List<Expense> expenseGroupValue;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -625,7 +637,7 @@ class _ExpenseMonthHeader extends StatelessWidget {
         .getExpenseListSum(expenseGroupValue);
 
     return Container(
-      margin: EdgeInsets.only(bottom: 4),
+      margin: EdgeInsets.only(bottom: compact ? 0 : 4),
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
