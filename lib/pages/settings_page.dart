@@ -359,11 +359,6 @@ class _SettingsPageState extends State<SettingsPage> {
                       iconData: Icons.bug_report_rounded,
                       onTap: () {},
                     ),
-                    _SettingsListViewItem(
-                      label: "More Information",
-                      iconData: Icons.info_rounded,
-                      onTap: () {},
-                    ),
                   ],
                 ),
               ],
