@@ -8,7 +8,6 @@ class HorizontalListView extends StatelessWidget {
     required this.itemBuilder,
     this.separatorBuilder,
     this.padding = const EdgeInsets.symmetric(horizontal: 10),
-    this.addRepaintBoundaries = true,
   });
 
   final double height;
@@ -16,7 +15,6 @@ class HorizontalListView extends StatelessWidget {
   final Widget? Function(BuildContext context, int index) itemBuilder;
   final Widget Function(BuildContext context, int index)? separatorBuilder;
   final EdgeInsets padding;
-  final bool addRepaintBoundaries;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +30,6 @@ class HorizontalListView extends StatelessWidget {
             : separatorBuilder!,
         itemCount: itemCount,
         itemBuilder: itemBuilder,
-        addRepaintBoundaries: addRepaintBoundaries,
       ),
     );
   }
