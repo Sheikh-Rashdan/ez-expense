@@ -535,7 +535,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
                         : KColors.orangePrimary2,
                   ),
                 ),
-                TextSpan(text: "of your allocated monthly budget for"),
+                TextSpan(text: "of your monthly budget for"),
                 TextSpan(
                   text: forCategory
                       ? " ${category!.name}"
