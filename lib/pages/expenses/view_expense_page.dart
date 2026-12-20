@@ -428,6 +428,7 @@ class _ExpenseViewColumnState extends State<_ExpenseViewColumn> {
       ratio: 0.025,
       child: VerticalListView(
         height: MediaQuery.of(context).size.height * 0.64,
+        addRepaintBoundaries: false,
         itemCount: widget.expenseGroups.length,
         itemBuilder: (context, index) {
           final MapEntry<String, List<Expense>> expenseGroupEntry = widget
