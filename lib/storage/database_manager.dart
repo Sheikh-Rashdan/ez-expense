@@ -16,7 +16,7 @@ enum DatabaseImportResult {
 
 class DatabaseManager {
   static const String _databaseName = "ezexepense.db";
-  static const int _databaseVersion = 1;
+  static const int databaseVersion = 1;
 
   static const String categoryTableName = "categories";
   static const String expenseTableName = "expenses";
@@ -38,7 +38,7 @@ class DatabaseManager {
   Future<Database> _initDatabase() async {
     return openDatabase(
       await databasePath,
-      version: _databaseVersion,
+      version: databaseVersion,
       onCreate: _onCreate,
     );
   }
@@ -95,7 +95,7 @@ class DatabaseManager {
 
   static Future<Uri?> exportJson() async {
     final Map<String, dynamic> json = {
-      "version": _databaseVersion,
+      "version": databaseVersion,
       "categories": await CategoryDatabaseHelper.exportCategories(),
       "expenses": await ExpenseDatabaseHelper.exportExpenses(),
       "expenseTemplates": await ExpenseTemplateDatabaseHelper.exportTemplates(),
