@@ -318,7 +318,6 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
                           SliverSimpleGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 3,
                           ),
-                      addRepaintBoundaries: false,
                       itemCount: filteredCategoryList.length,
                       itemBuilder: (context, index) {
                         final Category category = filteredCategoryList

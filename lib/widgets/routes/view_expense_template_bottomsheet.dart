@@ -99,7 +99,6 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                           onHoldTemplate: _onHoldTemplate,
                         );
                       },
-                      addRepaintBoundaries: false,
                     ),
                   ),
                 ),

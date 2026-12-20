@@ -66,7 +66,6 @@ class _ExpenseTemplateCardState extends State<ExpenseTemplateCard> {
               if (expenseTemplatesExist)
                 HorizontalListView(
                   height: 40,
-                  addRepaintBoundaries: false,
                   itemCount: min(
                     expenseTemplateProvider.expenseTemplateList.length,
                     maxExpenseTemplateDisplay,
