@@ -262,7 +262,36 @@ class _SettingsPageState extends State<SettingsPage> {
       builder: (context) => ContentDialog(
         titleText: "Report a Bug",
         titleIcon: Icons.bug_report_rounded,
-        content: NeutralTextField(labelText: "Describe the bug", maxLines: 4),
+        content: Column(
+          spacing: KPagePaddings.columnGroupedSpacing,
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            NeutralTextField(labelText: "Describe the bug", maxLines: 4),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(8),
+                ),
+                side: BorderSide(width: 1.5, color: context.kColors.gray),
+                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              ),
+              onPressed: () {},
+              label: Text(
+                "Attach Screenshots",
+                style: KTextStyles.regular16.copyWith(
+                  color: context.kColors.grayText,
+                ),
+              ),
+              icon: Icon(
+                Symbols.add_photo_alternate_rounded,
+                color: context.kColors.grayText,
+                size: KTextStyles.regular22.fontSize,
+                fill: 1,
+              ),
+            ),
+          ],
+        ),
         actions: [
           DialogActionButton(text: "Cancel", iconData: Icons.cancel_rounded),
           DialogActionButton(
