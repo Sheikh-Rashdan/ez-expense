@@ -63,7 +63,6 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
         ),
         child: ContentColumn(
           children: [
-            // _CategoryRatioDisplay(),
             Consumer2<CategoryProvider, SettingsProvider>(
               builder: (context, categoryProvider, settingsProvider, child) {
                 final double unallocatedRatio = categoryProvider
@@ -86,6 +85,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
                 );
               },
             ),
+            _CategoryRatioDisplay(),
             WhiteCard(
               padding: EdgeInsets.zero,
               child: Column(
@@ -140,7 +140,7 @@ class _CategoryRatioDisplay extends StatelessWidget {
         final categoryList = categoryProvider.categoryListWithSpendingRatio;
 
         return Container(
-          height: 24,
+          height: 14,
           decoration: ShapeDecoration(
             shape: StadiumBorder(
               side: BorderSide(width: 2, color: KColors.depth),
