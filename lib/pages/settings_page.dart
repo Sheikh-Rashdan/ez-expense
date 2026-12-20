@@ -261,6 +261,11 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  void _clearBugReportInformation() {
+    _bugReportController.clear();
+    _bugReportScreenshotPaths.clear();
+  }
+
   Future<void> _selectBugReportFiles() async {
     _bugReportScreenshotPaths.addAll(await FileManager.loadImagePaths());
   }
@@ -328,6 +333,7 @@ class _SettingsPageState extends State<SettingsPage> {
               DialogActionButton(
                 text: "Cancel",
                 iconData: Icons.cancel_rounded,
+                onPressed: _clearBugReportInformation,
               ),
               DialogActionButton(
                 text: "Submit",
