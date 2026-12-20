@@ -46,6 +46,7 @@ class NeutralTextField extends StatelessWidget {
         labelStyle: KTextStyles.regular16.copyWith(
           color: context.kColors.grayText,
         ),
+        alignLabelWithHint: true,
         prefixIcon: prefixIconData != null
             ? Icon(prefixIconData, color: context.kColors.grayText)
             : null,
