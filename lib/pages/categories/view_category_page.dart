@@ -64,6 +64,28 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
         child: ContentColumn(
           children: [
             // _CategoryRatioDisplay(),
+            Consumer2<CategoryProvider, SettingsProvider>(
+              builder: (context, categoryProvider, settingsProvider, child) {
+                final double unallocatedRatio = categoryProvider
+                    .getMaxSpendingRatioExcluding();
+
+                if (!settingsProvider.monthlyGoalSet ||
+                    unallocatedRatio <= 1e-8) {
+                  return SizedBox.shrink();
+                }
+
+                final double unallocatedAmount =
+                    settingsProvider.monthlyGoal! * unallocatedRatio;
+
+                return Text(
+                  "Unallocated monthly budget: ${formatCurrency(unallocatedAmount)} (${(unallocatedRatio * 100).floor()}%)",
+                  style: KTextStyles.regular16.copyWith(
+                    color: context.kColors.grayText,
+                  ),
+                  textAlign: TextAlign.center,
+                );
+              },
+            ),
             WhiteCard(
               padding: EdgeInsets.zero,
               child: Column(
