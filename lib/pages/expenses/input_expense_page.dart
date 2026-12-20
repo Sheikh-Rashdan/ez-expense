@@ -777,8 +777,13 @@ class _InputExpensePageState extends State<InputExpensePage> {
                           textEditingController: _merchantController,
                           focusNode: _merchantFocusNode,
                         ),
-                        _DescriptionTextbox(
-                          descriptionController: _descriptionController,
+                        Padding(
+                          padding: EdgeInsetsGeometry.directional(top: 15),
+                          child: NeutralTextField(
+                            labelText: "Description",
+                            controller: _descriptionController,
+                            maxLines: 2,
+                          ),
                         ),
                         if (isEditingExpense) ...[
                           SizedBox(height: KPagePaddings.columnGroupedSpacing),
@@ -829,37 +834,6 @@ class _InputExpensePageState extends State<InputExpensePage> {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _DescriptionTextbox extends StatelessWidget {
-  const _DescriptionTextbox({required this.descriptionController});
-
-  final TextEditingController descriptionController;
-
-  @override
-  Widget build(BuildContext context) {
-    final OutlineInputBorder textFieldBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(10),
-      borderSide: BorderSide(width: 1.5, color: context.kColors.gray),
-    );
-
-    return Padding(
-      padding: EdgeInsetsGeometry.directional(top: 15),
-      child: TextField(
-        controller: descriptionController,
-        style: KTextStyles.regular16.copyWith(color: context.kColors.grayText),
-        maxLines: 2,
-        decoration: InputDecoration(
-          labelText: "Description",
-          labelStyle: KTextStyles.regular16.copyWith(
-            color: context.kColors.grayText,
-          ),
-          enabledBorder: textFieldBorder,
-          focusedBorder: textFieldBorder,
         ),
       ),
     );
