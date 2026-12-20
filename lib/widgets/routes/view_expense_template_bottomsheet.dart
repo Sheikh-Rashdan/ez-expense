@@ -1,3 +1,4 @@
+import 'package:animated_to/animated_to.dart';
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
@@ -98,6 +99,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                           onHoldTemplate: _onHoldTemplate,
                         );
                       },
+                      addRepaintBoundaries: false,
                     ),
                   ),
                 ),
@@ -155,31 +157,38 @@ class _ExpenseTemplateCard extends StatelessWidget {
         context,
         () => onHoldTemplate?.call(context, expenseTemplate.id),
       ),
-      child: Container(
-        padding: EdgeInsets.all(10),
-        decoration: ShapeDecoration(
-          color: categoryColor,
-          shape: RoundedSuperellipseBorder(
-            side: BorderSide(width: 3, color: KColors.highlight),
-            borderRadius: BorderRadius.circular(8),
-          ),
+      child: AnimatedTo.spring(
+        globalKey: GlobalObjectKey(expenseTemplate.id),
+        description: SpringDescription.withDampingRatio(
+          mass: 1,
+          stiffness: 250,
         ),
-        child: Column(
-          children: [
-            Text(
-              expenseTemplate.name,
-              style: KTextStyles.regular16.copyWith(height: 1.2),
-              textAlign: TextAlign.center,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
+        child: Container(
+          padding: EdgeInsets.all(10),
+          decoration: ShapeDecoration(
+            color: categoryColor,
+            shape: RoundedSuperellipseBorder(
+              side: BorderSide(width: 3, color: KColors.highlight),
+              borderRadius: BorderRadius.circular(8),
             ),
-            if (amount != null)
+          ),
+          child: Column(
+            children: [
               Text(
-                formatCurrency(amount),
-                style: KTextStyles.medium12,
+                expenseTemplate.name,
+                style: KTextStyles.regular16.copyWith(height: 1.2),
                 textAlign: TextAlign.center,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
               ),
-          ],
+              if (amount != null)
+                Text(
+                  formatCurrency(amount),
+                  style: KTextStyles.medium12,
+                  textAlign: TextAlign.center,
+                ),
+            ],
+          ),
         ),
       ),
     );
