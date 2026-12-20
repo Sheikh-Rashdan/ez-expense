@@ -35,7 +35,7 @@ class _SettingsPageState extends State<SettingsPage> {
       int.tryParse(_monthlyGoalController.text.trim());
 
   final TextEditingController _bugReportController = TextEditingController();
-  final Set<String> _bugReportScreenshotPaths = {};
+  final List<String> _bugReportScreenshotPaths = [];
 
   @override
   void dispose() {
