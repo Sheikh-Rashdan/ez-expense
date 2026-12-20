@@ -13,8 +13,7 @@ class DatePickerBuilder extends StatelessWidget {
       data: Theme.of(context).copyWith(
         textButtonTheme: TextButtonThemeData(
           style: TextButton.styleFrom(
-            foregroundColor: KColors.whiteText,
-            backgroundColor: KColors.greenPrimary2,
+            foregroundColor: KColors.orangePrimary2,
             visualDensity: VisualDensity.compact,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
