@@ -1,10 +1,14 @@
+import 'dart:convert';
+
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
+import 'package:ez_expense/constants/k_information.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/storage/database_manager.dart';
 import 'package:ez_expense/storage/file_manager.dart';
+import 'package:ez_expense/utilities/report_data.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
 import 'package:ez_expense/widgets/container/labelled_white_card.dart';
 import 'package:ez_expense/widgets/input/dialog_widgets.dart';
@@ -12,6 +16,7 @@ import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/layout/sliver_page_column.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -270,6 +275,33 @@ class _SettingsPageState extends State<SettingsPage> {
     _bugReportScreenshotPaths.addAll(await FileManager.loadImagePaths());
   }
 
+  void _onBugReportSubmitPressed() async {
+    final EmailCapabilities capabilities =
+        await FlutterEmailSender.getCapabilities();
+
+    if (!capabilities.canSend) {
+      debugPrint('No email client available on this device.');
+      return;
+    }
+
+    final String bugReportDataString = JsonEncoder.withIndent(
+      "  ",
+    ).convert(await getBugReportData());
+
+    final Email email = Email(
+      subject: "Bug Report For EzExpense",
+      recipients: [KInformation.devEmailid],
+      attachmentPaths: capabilities.supportsAttachments
+          ? _bugReportScreenshotPaths.toList()
+          : null,
+      body:
+          """Report: ${_bugReportController.text.trim()}\n\n$bugReportDataString""",
+    );
+
+    await FlutterEmailSender.send(email);
+    _clearBugReportInformation();
+  }
+
   void _showBugReportDialog() async {
     await showDialog(
       context: context,
@@ -338,6 +370,7 @@ class _SettingsPageState extends State<SettingsPage> {
               DialogActionButton(
                 text: "Submit",
                 iconData: Icons.check_circle_rounded,
+                onPressed: _onBugReportSubmitPressed,
                 disabled: _bugReportController.text.trim().isEmpty,
               ),
             ],
