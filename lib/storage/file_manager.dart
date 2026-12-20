@@ -27,4 +27,15 @@ class FileManager {
     if (file == null || file.extension != "json") return null;
     return jsonDecode(utf8.decode(await file.readAsBytes()));
   }
+
+  static Future<Iterable<String>> loadImagePaths({
+    String title = "Select Images",
+  }) async {
+    final List<PlatformFile> files = await FilePicker.pickFiles(
+      dialogTitle: title,
+      type: FileType.media,
+    );
+
+    return files.map((file) => file.path).cast<String>();
+  }
 }
