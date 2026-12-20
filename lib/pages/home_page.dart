@@ -9,6 +9,7 @@ import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/expenses/input_expense_page.dart';
 import 'package:ez_expense/pages/expenses/view_expense_page.dart';
+import 'package:ez_expense/pages/settings_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
@@ -56,8 +57,12 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  void _onMonthlySpendingEditPressed() {
-    throw UnimplementedError();
+  void _onMonthlySpendingEditPressed(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => SettingsPage(openMonthlyGoalDialog: true),
+      ),
+    );
   }
 
   @override
@@ -472,7 +477,7 @@ class _HomePageAppbar extends StatelessWidget {
   final int weeklyAverageCanSpend;
   final bool onTrack;
   final bool overSpending;
-  final VoidCallback onMonthlySpendingEditPressed;
+  final void Function(BuildContext) onMonthlySpendingEditPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -572,9 +577,8 @@ class _HomePageAppbar extends StatelessWidget {
                         ),
                       ),
                     )
-                  // TODO: implement navigating to settings page and selecting monthly goal field
                   : GestureDetector(
-                      onTap: onMonthlySpendingEditPressed,
+                      onTap: () => onMonthlySpendingEditPressed(context),
                       child: Center(
                         child: Icon(
                           Icons.edit_rounded,
