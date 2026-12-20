@@ -280,7 +280,44 @@ class _SettingsPageState extends State<SettingsPage> {
         await FlutterEmailSender.getCapabilities();
 
     if (!capabilities.canSend) {
-      debugPrint('No email client available on this device.');
+      if (!mounted) return;
+      showDialog(
+        context: context,
+        builder: (context) => ContentDialog(
+          titleText: "Error",
+          titleIcon: Icons.cancel_rounded,
+          content: Column(
+            spacing: KPagePaddings.columnGroupedSpacing,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Failed to submit bug report.",
+                style: KTextStyles.regular16.copyWith(
+                  color: context.kColors.grayText,
+                ),
+              ),
+              Text(
+                "Try contacting the developer via email: ${KInformation.devEmailid}",
+                style: KTextStyles.bold12.copyWith(
+                  color: context.kColors.grayText,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            DialogActionButton(
+              text: "Copy Email Id",
+              iconData: Icons.copy_rounded,
+              onPressed: () async {
+                await Clipboard.setData(
+                  ClipboardData(text: KInformation.devEmailid),
+                );
+              },
+            ),
+          ],
+        ),
+      );
       return;
     }
 
