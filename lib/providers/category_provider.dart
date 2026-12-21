@@ -66,9 +66,8 @@ class CategoryProvider with ChangeNotifier {
     if (category == null) return;
 
     category.isHidden = true;
-    category.updatedAt = DateTime.now();
 
-    CategoryDatabaseHelper.deleteCategoryById(id, category.updatedAt);
+    CategoryDatabaseHelper.deleteCategoryById(id);
 
     notifyListeners();
   }
@@ -97,8 +96,6 @@ class CategoryProvider with ChangeNotifier {
       }
     }
 
-    category.updatedAt = DateTime.now();
-
     CategoryDatabaseHelper.editCategoryById(id, category.toUpdateJson());
 
     notifyListeners();
@@ -126,24 +123,17 @@ class CategoryProvider with ChangeNotifier {
   }
 
   void _swapPositions(Category firstCategory, Category secondCategory) {
-    final DateTime now = DateTime.now();
-
     final int firstPosition = firstCategory.position;
     final int secondPosition = secondCategory.position;
 
     firstCategory.position = secondPosition;
     secondCategory.position = firstPosition;
 
-    firstCategory.updatedAt = now;
-    secondCategory.updatedAt = now;
-
     CategoryDatabaseHelper.editCategoryById(firstCategory.id, {
       "position": firstCategory.position,
-      "updatedAt": now.toIso8601String(),
     });
     CategoryDatabaseHelper.editCategoryById(secondCategory.id, {
       "position": secondCategory.position,
-      "updatedAt": now.toIso8601String(),
     });
   }
 
