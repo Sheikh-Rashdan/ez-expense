@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:animated_to/animated_to.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
@@ -54,77 +53,75 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedToBoundary(
-      child: Scaffold(
-        appBar: AppBar(title: Text("Your Categories")),
-        body: Padding(
-          padding: EdgeInsetsGeometry.symmetric(
-            horizontal: KPagePaddings.horizontalMargin,
-            vertical: KPagePaddings.columnSpacing,
-          ),
-          child: ContentColumn(
-            children: [
-              Consumer2<CategoryProvider, SettingsProvider>(
-                builder: (context, categoryProvider, settingsProvider, child) {
-                  final double unallocatedRatio = categoryProvider
-                      .getMaxSpendingRatioExcluding();
+    return Scaffold(
+      appBar: AppBar(title: Text("Your Categories")),
+      body: Padding(
+        padding: EdgeInsetsGeometry.symmetric(
+          horizontal: KPagePaddings.horizontalMargin,
+          vertical: KPagePaddings.columnSpacing,
+        ),
+        child: ContentColumn(
+          children: [
+            Consumer2<CategoryProvider, SettingsProvider>(
+              builder: (context, categoryProvider, settingsProvider, child) {
+                final double unallocatedRatio = categoryProvider
+                    .getMaxSpendingRatioExcluding();
 
-                  if (!settingsProvider.monthlyGoalSet ||
-                      unallocatedRatio <= 1e-8) {
-                    return SizedBox.shrink();
-                  }
+                if (!settingsProvider.monthlyGoalSet ||
+                    unallocatedRatio <= 1e-8) {
+                  return SizedBox.shrink();
+                }
 
-                  final double unallocatedAmount =
-                      settingsProvider.monthlyGoal! * unallocatedRatio;
+                final double unallocatedAmount =
+                    settingsProvider.monthlyGoal! * unallocatedRatio;
 
-                  return Text(
-                    "Unallocated monthly budget: ${formatCurrency(unallocatedAmount)} (${(unallocatedRatio * 100).floor()}%)",
-                    style: KTextStyles.regular16.copyWith(
-                      color: context.kColors.grayText,
-                    ),
-                    textAlign: TextAlign.center,
-                  );
-                },
-              ),
-              _CategoryRatioDisplay(),
-              WhiteCard(
-                padding: EdgeInsets.zero,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: EdgeInsetsGeometry.all(10),
-                      child: Column(
-                        children: [
-                          NeutralTextField(
-                            labelText: "Search",
-                            prefixIconData: Icons.search_rounded,
-                            controller: _searchController,
-                          ),
-                        ],
-                      ),
-                    ),
-                    _CategoryGrid(
-                      searchController: _searchController,
-                      onTap: _onCategoryPressed,
-                    ),
-                  ],
-                ),
-              ),
-              Hero(
-                tag: KHeroTags.primaryCreateEditButton,
-                child: PrimaryButton(
-                  label: Text("Create Category", style: KTextStyles.regular22),
-                  icon: Icon(
-                    Icons.add_circle_rounded,
-                    size: KTextStyles.regular22.fontSize,
+                return Text(
+                  "Unallocated monthly budget: ${formatCurrency(unallocatedAmount)} (${(unallocatedRatio * 100).floor()}%)",
+                  style: KTextStyles.regular16.copyWith(
+                    color: context.kColors.grayText,
                   ),
-                  onPressed: _onCreateCategoryPressed,
-                  color: KColors.purpleSecondary2,
-                ),
+                  textAlign: TextAlign.center,
+                );
+              },
+            ),
+            _CategoryRatioDisplay(),
+            WhiteCard(
+              padding: EdgeInsets.zero,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: EdgeInsetsGeometry.all(10),
+                    child: Column(
+                      children: [
+                        NeutralTextField(
+                          labelText: "Search",
+                          prefixIconData: Icons.search_rounded,
+                          controller: _searchController,
+                        ),
+                      ],
+                    ),
+                  ),
+                  _CategoryGrid(
+                    searchController: _searchController,
+                    onTap: _onCategoryPressed,
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            Hero(
+              tag: KHeroTags.primaryCreateEditButton,
+              child: PrimaryButton(
+                label: Text("Create Category", style: KTextStyles.regular22),
+                icon: Icon(
+                  Icons.add_circle_rounded,
+                  size: KTextStyles.regular22.fontSize,
+                ),
+                onPressed: _onCreateCategoryPressed,
+                color: KColors.purpleSecondary2,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -353,19 +350,11 @@ class _CategoryGridState extends State<_CategoryGrid> {
                                     widget.onTap(category.id);
                                   });
                                 },
-                                child: AnimatedTo.spring(
-                                  globalKey: GlobalObjectKey(category.id),
-                                  description:
-                                      SpringDescription.withDampingRatio(
-                                        mass: 1,
-                                        stiffness: 250,
-                                      ),
-                                  child: _CategoryCard(
-                                    category: category,
-                                    highlight: acceptedData.isNotEmpty,
-                                    monthlyGoalSet: monthlyGoalSet,
-                                    monthlyGoal: monthlyGoal,
-                                  ),
+                                child: _CategoryCard(
+                                  category: category,
+                                  highlight: acceptedData.isNotEmpty,
+                                  monthlyGoalSet: monthlyGoalSet,
+                                  monthlyGoal: monthlyGoal,
                                 ),
                               );
                             },
