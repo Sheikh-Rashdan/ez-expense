@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:animated_to/animated_to.dart';
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
@@ -129,27 +128,23 @@ class _ExpenseTemplateChip extends StatelessWidget {
               KCategory.defaultColor
         : KCategory.defaultColor;
 
-    return AnimatedTo.spring(
-      globalKey: globalObjectKey,
-      description: SpringDescription.withDampingRatio(mass: 1, stiffness: 250),
-      child: GestureDetector(
-        onTap: () => onTapTemplate?.call(expenseTemplate),
-        child: Container(
-          decoration: ShapeDecoration(
-            color: categoryColor,
-            shape: StadiumBorder(
-              side: BorderSide(width: 3, color: KColors.highlight),
-            ),
+    return GestureDetector(
+      onTap: () => onTapTemplate?.call(expenseTemplate),
+      child: Container(
+        decoration: ShapeDecoration(
+          color: categoryColor,
+          shape: StadiumBorder(
+            side: BorderSide(width: 3, color: KColors.highlight),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          alignment: Alignment.center,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 200),
-            child: Text(
-              expenseTemplate.name,
-              style: KTextStyles.medium16,
-              overflow: TextOverflow.ellipsis,
-            ),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        alignment: Alignment.center,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 200),
+          child: Text(
+            expenseTemplate.name,
+            style: KTextStyles.medium16,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ),
