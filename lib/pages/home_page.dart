@@ -289,13 +289,11 @@ class _RecentExpenseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
-    final CategoryProvider categoryProvider = context.watch<CategoryProvider>();
+    context.watch<CategoryProvider>();
 
-    final Category? category = expenseProvider.getExpenseCategory(
-      expense,
-      categoryProvider,
-    );
+    final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+
+    final Category? category = expenseProvider.getExpenseCategory(expense);
 
     final String categoryName = category?.name ?? KCategory.defaultName;
     final Color categoryColor = category?.color ?? KCategory.defaultColor;

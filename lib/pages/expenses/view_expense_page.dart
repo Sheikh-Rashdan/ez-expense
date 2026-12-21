@@ -491,7 +491,7 @@ class _ExpenseContainer extends StatelessWidget {
             final Expense expense = expenseGroupValue[index];
             final Category? category = context
                 .read<ExpenseProvider>()
-                .getExpenseCategory(expense, context.read<CategoryProvider>());
+                .getExpenseCategory(expense);
 
             final String categoryName = category?.name ?? KCategory.defaultName;
             final Color categoryColor =

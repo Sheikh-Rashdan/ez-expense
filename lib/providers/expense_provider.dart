@@ -158,10 +158,7 @@ class ExpenseProvider with ChangeNotifier {
         .toList();
   }
 
-  Category? getExpenseCategory(
-    Expense expense,
-    CategoryProvider categoryProvider,
-  ) {
+  Category? getExpenseCategory(Expense expense) {
     if (expense.categoryId == null) return null;
     return categoryProvider.getCategoryById(expense.categoryId!);
   }
