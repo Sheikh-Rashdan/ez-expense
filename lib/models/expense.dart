@@ -126,7 +126,6 @@ class ExpenseTemplate {
   final String id;
   String name;
   ExpenseUpdate expenseUpdate;
-  DateTime updatedAt;
   int timesUsed;
 
   ExpenseTemplate({
@@ -134,9 +133,7 @@ class ExpenseTemplate {
     required this.name,
     required this.expenseUpdate,
     this.timesUsed = 0,
-    DateTime? updatedAt,
-  }) : updatedAt = updatedAt ?? DateTime.now(),
-       id = id ?? Uuid().v4();
+  }) : id = id ?? Uuid().v4();
 
   factory ExpenseTemplate.fromJson(Map<String, dynamic> json) {
     return ExpenseTemplate(
@@ -146,7 +143,6 @@ class ExpenseTemplate {
         jsonDecode(json["expenseUpdate"] as String),
       ),
       timesUsed: json["timesUsed"] as int,
-      updatedAt: DateTime.parse(json["updatedAt"] as String),
     );
   }
 
@@ -156,7 +152,6 @@ class ExpenseTemplate {
       "name": name,
       "expenseUpdate": jsonEncode(expenseUpdate.toJson()),
       "timesUsed": timesUsed,
-      "updatedAt": updatedAt.toIso8601String(),
     };
   }
 
