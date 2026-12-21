@@ -76,7 +76,10 @@ class ExpenseProvider with ChangeNotifier {
           choices: resultingExpenseList,
           cutoff: 40,
           sorted: false,
-          getter: (expense) => "${expense.merchant} ${expense.description}",
+          getter: (expense) {
+            final String categoryName = getExpenseCategory(expense)?.name ?? "";
+            return "$categoryName ${expense.merchant} ${expense.description}";
+          },
         ).toList();
       }
     }
