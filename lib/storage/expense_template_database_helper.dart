@@ -12,7 +12,7 @@ class ExpenseTemplateDatabaseHelper {
     final Database db = await DatabaseManager.instance.database;
     return (await db.query(
       _tableName,
-      orderBy: "timesUsed DESC, updatedAt DESC, id ASC",
+      orderBy: "timesUsed DESC, id ASC",
     )).map((json) => ExpenseTemplate.fromJson(json));
   }
 
@@ -81,8 +81,6 @@ class ExpenseTemplateDatabaseHelper {
 
     final Batch batch = db.batch();
 
-    final String dateTimeString = now.toIso8601String();
-
     for (final resultingTemplate in resultingTemplates) {
       final Map<String, dynamic> expenseUpdateMap = jsonDecode(
         resultingTemplate["expenseUpdate"] as String,
@@ -92,10 +90,7 @@ class ExpenseTemplateDatabaseHelper {
       expenseUpdateMap["categoryId"] = null;
       batch.update(
         _tableName,
-        {
-          "expenseUpdate": jsonEncode(expenseUpdateMap),
-          "updatedAt": dateTimeString,
-        },
+        {"expenseUpdate": jsonEncode(expenseUpdateMap)},
         where: "id = ?",
         whereArgs: [templateId],
       );
