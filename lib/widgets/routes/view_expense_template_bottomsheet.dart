@@ -161,39 +161,32 @@ class _ExpenseTemplateCard extends StatelessWidget {
         context,
         () => onHoldTemplate?.call(context, expenseTemplate.id),
       ),
-      child: AnimatedTo.spring(
-        globalKey: GlobalObjectKey(expenseTemplate.id),
-        description: SpringDescription.withDampingRatio(
-          mass: 1,
-          stiffness: 250,
+      child: Container(
+        padding: EdgeInsets.all(10),
+        decoration: ShapeDecoration(
+          color: categoryColor,
+          shape: RoundedSuperellipseBorder(
+            side: BorderSide(width: 3, color: KColors.highlight),
+            borderRadius: BorderRadius.circular(8),
+          ),
         ),
-        child: Container(
-          padding: EdgeInsets.all(10),
-          decoration: ShapeDecoration(
-            color: categoryColor,
-            shape: RoundedSuperellipseBorder(
-              side: BorderSide(width: 3, color: KColors.highlight),
-              borderRadius: BorderRadius.circular(8),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              expenseTemplate.name,
+              style: KTextStyles.regular16.copyWith(height: 1.2),
+              textAlign: TextAlign.center,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
             ),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+            if (amount != null)
               Text(
-                expenseTemplate.name,
-                style: KTextStyles.regular16.copyWith(height: 1.2),
+                formatCurrency(amount),
+                style: KTextStyles.medium12,
                 textAlign: TextAlign.center,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
               ),
-              if (amount != null)
-                Text(
-                  formatCurrency(amount),
-                  style: KTextStyles.medium12,
-                  textAlign: TextAlign.center,
-                ),
-            ],
-          ),
+          ],
         ),
       ),
     );
