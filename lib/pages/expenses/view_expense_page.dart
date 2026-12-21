@@ -166,6 +166,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                     controller: _expenseViewColumnScrollController,
                     onExpensePressed: _onExpensePressed,
                     expenseGroups: expenseGroups,
+                    onExpenseMonthHeaderPressed: _onExpenseMonthHeaderPressed,
                     expenseMonthHeaderKeys: _expenseMonthHeaderKeys,
                     compact: _compactView,
                   ),
@@ -437,6 +438,7 @@ class _ExpenseViewColumn extends StatelessWidget {
     required this.controller,
     required this.onExpensePressed,
     required this.expenseGroups,
+    required this.onExpenseMonthHeaderPressed,
     required this.expenseMonthHeaderKeys,
     required this.compact,
   });
@@ -444,6 +446,7 @@ class _ExpenseViewColumn extends StatelessWidget {
   final ScrollController controller;
   final ValueChanged<String> onExpensePressed;
   final Map<String, List<Expense>> expenseGroups;
+  final void Function(String) onExpenseMonthHeaderPressed;
   final Map<String, GlobalKey> expenseMonthHeaderKeys;
   final bool compact;
 
@@ -472,6 +475,7 @@ class _ExpenseViewColumn extends StatelessWidget {
                 ? _ExpenseMonthHeader(
                     expenseGroupKey: expenseGroupKey,
                     expenseGroupValue: expenseGroupValue,
+                    onExpenseMonthHeaderPressed: onExpenseMonthHeaderPressed,
                     key: headerKey,
                     compact: true,
                   )
@@ -671,11 +675,13 @@ class _ExpenseMonthHeader extends StatelessWidget {
     super.key,
     required this.expenseGroupKey,
     required this.expenseGroupValue,
+    this.onExpenseMonthHeaderPressed,
     this.compact = false,
   });
 
   final String expenseGroupKey;
   final List<Expense> expenseGroupValue;
+  final void Function(String)? onExpenseMonthHeaderPressed;
   final bool compact;
 
   @override
@@ -690,30 +696,36 @@ class _ExpenseMonthHeader extends StatelessWidget {
         right: compact ? 10 : 0,
         bottom: compact ? 0 : 4,
       ),
-      child: SpringyHeroHere(
-        key: ValueKey((expenseGroupKey, compact)),
-        tag: expenseGroupKey,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            color: KColors.purpleSecondary2,
-            boxShadow: [
-              BoxShadow(color: KColors.purpleSecondary3, offset: Offset(0, 4)),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                getLabelFromExpenseGroupKey(expenseGroupKey),
-                style: KTextStyles.medium22,
-              ),
-              Text(
-                formatCurrency(expenseGroupSum),
-                style: KTextStyles.medium22,
-              ),
-            ],
+      child: GestureDetector(
+        onTap: () => onExpenseMonthHeaderPressed?.call(expenseGroupKey),
+        child: SpringyHeroHere(
+          key: ValueKey((expenseGroupKey, compact)),
+          tag: expenseGroupKey,
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: KColors.purpleSecondary2,
+              boxShadow: [
+                BoxShadow(
+                  color: KColors.purpleSecondary3,
+                  offset: Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  getLabelFromExpenseGroupKey(expenseGroupKey),
+                  style: KTextStyles.medium22,
+                ),
+                Text(
+                  formatCurrency(expenseGroupSum),
+                  style: KTextStyles.medium22,
+                ),
+              ],
+            ),
           ),
         ),
       ),
