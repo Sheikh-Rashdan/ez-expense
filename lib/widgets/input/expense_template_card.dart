@@ -8,6 +8,7 @@ import 'package:ez_expense/pages/expenses/input_expense_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_template_provider.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
+import 'package:ez_expense/widgets/display/default_hero_here.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
 import 'package:ez_expense/widgets/routes/view_expense_template_bottomsheet.dart';
@@ -63,24 +64,26 @@ class _ExpenseTemplateCardState extends State<ExpenseTemplateCard> {
             spacing: 10,
             children: [
               if (expenseTemplatesExist)
-                HorizontalListView(
-                  height: 40,
-                  itemCount: min(
-                    expenseTemplateProvider.expenseTemplateList.length,
-                    maxExpenseTemplateDisplay,
+                ClippedHeroHereSwitcher(
+                  child: HorizontalListView(
+                    height: 40,
+                    itemCount: min(
+                      expenseTemplateProvider.expenseTemplateList.length,
+                      maxExpenseTemplateDisplay,
+                    ),
+                    itemBuilder: (context, index) {
+                      return _ExpenseTemplateChip(
+                        index: index,
+                        expenseTemplate:
+                            expenseTemplateProvider.expenseTemplateList[index],
+                        onTapTemplate: widget.onTapTemplate,
+                        globalObjectKey: _keys.putIfAbsent(
+                          expenseTemplateProvider.expenseTemplateList[index].id,
+                          () => GlobalObjectKey(Object()),
+                        ),
+                      );
+                    },
                   ),
-                  itemBuilder: (context, index) {
-                    return _ExpenseTemplateChip(
-                      index: index,
-                      expenseTemplate:
-                          expenseTemplateProvider.expenseTemplateList[index],
-                      onTapTemplate: widget.onTapTemplate,
-                      globalObjectKey: _keys.putIfAbsent(
-                        expenseTemplateProvider.expenseTemplateList[index].id,
-                        () => GlobalObjectKey(Object()),
-                      ),
-                    );
-                  },
                 ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -130,21 +133,25 @@ class _ExpenseTemplateChip extends StatelessWidget {
 
     return GestureDetector(
       onTap: () => onTapTemplate?.call(expenseTemplate),
-      child: Container(
-        decoration: ShapeDecoration(
-          color: categoryColor,
-          shape: StadiumBorder(
-            side: BorderSide(width: 3, color: KColors.highlight),
+      child: SpringyHeroHere(
+        key: ValueKey((expenseTemplate.id, index)),
+        tag: expenseTemplate.id,
+        child: Container(
+          decoration: ShapeDecoration(
+            color: categoryColor,
+            shape: StadiumBorder(
+              side: BorderSide(width: 3, color: KColors.highlight),
+            ),
           ),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        alignment: Alignment.center,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 200),
-          child: Text(
-            expenseTemplate.name,
-            style: KTextStyles.medium16,
-            overflow: TextOverflow.ellipsis,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          alignment: Alignment.center,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 200),
+            child: Text(
+              expenseTemplate.name,
+              style: KTextStyles.medium16,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ),
