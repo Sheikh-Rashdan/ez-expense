@@ -8,6 +8,7 @@ import 'package:ez_expense/pages/expenses/input_expense_page.dart';
 import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_template_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
+import 'package:ez_expense/widgets/display/default_hero_here.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/translucent_outlined_button.dart';
 import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
@@ -84,22 +85,25 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                   Flexible(
                     child: FadeShaderMask(
                       ratio: 0.05,
-                      child: AlignedGridView.count(
-                        padding: EdgeInsets.symmetric(vertical: 10),
-                        physics: BouncingScrollPhysics(),
-                        mainAxisSpacing: 8,
-                        crossAxisSpacing: 8,
-                        crossAxisCount: 3,
-                        itemCount: filteredExpenseTemplateList.length,
-                        itemBuilder: (context, index) {
-                          final ExpenseTemplate expenseTemplate =
-                              filteredExpenseTemplateList.elementAt(index);
-                          return _ExpenseTemplateCard(
-                            expenseTemplate: expenseTemplate,
-                            onTapTemplate: onTapTemplate,
-                            onHoldTemplate: _onHoldTemplate,
-                          );
-                        },
+                      child: ClippedHeroHereSwitcher(
+                        child: AlignedGridView.count(
+                          padding: EdgeInsets.symmetric(vertical: 10),
+                          physics: BouncingScrollPhysics(),
+                          mainAxisSpacing: 8,
+                          crossAxisSpacing: 8,
+                          crossAxisCount: 3,
+                          itemCount: filteredExpenseTemplateList.length,
+                          itemBuilder: (context, index) {
+                            final ExpenseTemplate expenseTemplate =
+                                filteredExpenseTemplateList.elementAt(index);
+                            return _ExpenseTemplateCard(
+                              expenseTemplate: expenseTemplate,
+                              onTapTemplate: onTapTemplate,
+                              onHoldTemplate: _onHoldTemplate,
+                              index: index,
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ),
@@ -131,11 +135,13 @@ class _ExpenseTemplateCard extends StatelessWidget {
     required this.expenseTemplate,
     this.onTapTemplate,
     this.onHoldTemplate,
+    required this.index,
   });
 
   final ExpenseTemplate expenseTemplate;
   final ValueChanged<ExpenseTemplate>? onTapTemplate;
   final Function(BuildContext, String)? onHoldTemplate;
+  final int index;
 
   void _closeSheetAndRunMethod(BuildContext context, Function method) {
     Navigator.of(context).pop();
@@ -161,32 +167,36 @@ class _ExpenseTemplateCard extends StatelessWidget {
         context,
         () => onHoldTemplate?.call(context, expenseTemplate.id),
       ),
-      child: Container(
-        padding: EdgeInsets.all(10),
-        decoration: ShapeDecoration(
-          color: categoryColor,
-          shape: RoundedSuperellipseBorder(
-            side: BorderSide(width: 3, color: KColors.highlight),
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              expenseTemplate.name,
-              style: KTextStyles.regular16.copyWith(height: 1.2),
-              textAlign: TextAlign.center,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
+      child: SpringyHeroHere(
+        key: ValueKey((expenseTemplate.id, index)),
+        tag: expenseTemplate.id,
+        child: Container(
+          padding: EdgeInsets.all(10),
+          decoration: ShapeDecoration(
+            color: categoryColor,
+            shape: RoundedSuperellipseBorder(
+              side: BorderSide(width: 3, color: KColors.highlight),
+              borderRadius: BorderRadius.circular(8),
             ),
-            if (amount != null)
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
               Text(
-                formatCurrency(amount),
-                style: KTextStyles.medium12,
+                expenseTemplate.name,
+                style: KTextStyles.regular16.copyWith(height: 1.2),
                 textAlign: TextAlign.center,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
               ),
-          ],
+              if (amount != null)
+                Text(
+                  formatCurrency(amount),
+                  style: KTextStyles.medium12,
+                  textAlign: TextAlign.center,
+                ),
+            ],
+          ),
         ),
       ),
     );
