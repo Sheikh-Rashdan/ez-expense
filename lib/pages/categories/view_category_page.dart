@@ -12,6 +12,7 @@ import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
+import 'package:ez_expense/widgets/display/default_hero_here.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
@@ -303,67 +304,73 @@ class _CategoryGridState extends State<_CategoryGrid> {
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final double itemWidth = constraints.maxWidth / 3 - 6;
-                    return AlignedGridView.count(
-                      key: _gridKey,
-                      controller: _gridScrollController,
-                      padding: EdgeInsets.fromLTRB(10, 10, 10, 20),
-                      physics: BouncingScrollPhysics(),
-                      mainAxisSpacing: 10,
-                      crossAxisSpacing: 6,
-                      crossAxisCount: 3,
-                      itemCount: filteredCategoryList.length,
-                      itemBuilder: (context, index) {
-                        final Category category = filteredCategoryList
-                            .elementAt(index);
-                        return LongPressDraggable<String>(
-                          delay: 150.ms,
-                          data: category.id,
-                          rootOverlay: true,
-                          childWhenDragging: _CategoryCard(
-                            category: category,
-                            grayedOut: true,
-                            monthlyGoalSet: monthlyGoalSet,
-                            monthlyGoal: monthlyGoal,
-                          ),
-                          feedback: Material(
-                            type: MaterialType.transparency,
-                            child: Transform.scale(
-                              scale: 1.05,
-                              child: _CategoryCard(
-                                category: category,
-                                fixWidth: itemWidth,
-                                monthlyGoalSet: monthlyGoalSet,
-                                monthlyGoal: monthlyGoal,
-                              ),
+                    return ClippedHeroHereSwitcher(
+                      child: AlignedGridView.count(
+                        key: _gridKey,
+                        controller: _gridScrollController,
+                        padding: EdgeInsets.fromLTRB(10, 10, 10, 20),
+                        physics: BouncingScrollPhysics(),
+                        mainAxisSpacing: 10,
+                        crossAxisSpacing: 6,
+                        crossAxisCount: 3,
+                        itemCount: filteredCategoryList.length,
+                        itemBuilder: (context, index) {
+                          final Category category = filteredCategoryList
+                              .elementAt(index);
+                          return LongPressDraggable<String>(
+                            delay: 150.ms,
+                            data: category.id,
+                            rootOverlay: true,
+                            childWhenDragging: _CategoryCard(
+                              category: category,
+                              grayedOut: true,
+                              monthlyGoalSet: monthlyGoalSet,
+                              monthlyGoal: monthlyGoal,
                             ),
-                          ),
-                          child: DragTarget<String>(
-                            onAcceptWithDetails: (details) =>
-                                categoryProvider.swapCategoriesInList(
-                                  details.data,
-                                  category.id,
-                                ),
-                            builder: (context, acceptedData, rejectedData) {
-                              return GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    widget.onTap(category.id);
-                                  });
-                                },
+                            feedback: Material(
+                              type: MaterialType.transparency,
+                              child: Transform.scale(
+                                scale: 1.05,
                                 child: _CategoryCard(
                                   category: category,
-                                  highlight: acceptedData.isNotEmpty,
+                                  fixWidth: itemWidth,
                                   monthlyGoalSet: monthlyGoalSet,
                                   monthlyGoal: monthlyGoal,
                                 ),
-                              );
-                            },
-                          ),
-                          onDragUpdate: (detail) =>
-                              _onDragUpdate(detail.globalPosition),
-                          onDragEnd: (detail) => _onDragEnd(),
-                        );
-                      },
+                              ),
+                            ),
+                            child: DragTarget<String>(
+                              onAcceptWithDetails: (details) =>
+                                  categoryProvider.swapCategoriesInList(
+                                    details.data,
+                                    category.id,
+                                  ),
+                              builder: (context, acceptedData, rejectedData) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      widget.onTap(category.id);
+                                    });
+                                  },
+                                  child: SpringyHeroHere(
+                                    key: ValueKey((index, category.id)),
+                                    tag: category.id,
+                                    child: _CategoryCard(
+                                      category: category,
+                                      highlight: acceptedData.isNotEmpty,
+                                      monthlyGoalSet: monthlyGoalSet,
+                                      monthlyGoal: monthlyGoal,
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                            onDragUpdate: (detail) =>
+                                _onDragUpdate(detail.globalPosition),
+                            onDragEnd: (detail) => _onDragEnd(),
+                          );
+                        },
+                      ),
                     );
                   },
                 ),
