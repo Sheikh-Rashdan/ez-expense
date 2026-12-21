@@ -40,6 +40,15 @@ class ViewExpensePage extends StatefulWidget {
 class _ViewExpensePageState extends State<ViewExpensePage> {
   bool _compactView = false;
 
+  final ScrollController _expenseViewColumnScrollController =
+      ScrollController();
+
+  @override
+  void dispose() {
+    _expenseViewColumnScrollController.dispose();
+    super.dispose();
+  }
+
   void _onExpensePressed(String expenseId) {
     context.read<ExpenseFilterProvider>().toggleSelectExpense(expenseId);
   }
@@ -139,6 +148,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                     onExpenseDeselectPressed: _onExpenseDeselectPressed,
                   ),
                   _ExpenseViewColumn(
+                    controller: _expenseViewColumnScrollController,
                     onExpensePressed: _onExpensePressed,
                     expenseGroups: expenseGroups,
                     compact: _compactView,
@@ -408,11 +418,13 @@ class _FilterAmountTextField extends StatelessWidget {
 
 class _ExpenseViewColumn extends StatelessWidget {
   const _ExpenseViewColumn({
+    required this.controller,
     required this.onExpensePressed,
     required this.expenseGroups,
     required this.compact,
   });
 
+  final ScrollController controller;
   final ValueChanged<String> onExpensePressed;
   final Map<String, List<Expense>> expenseGroups;
   final bool compact;
@@ -424,6 +436,7 @@ class _ExpenseViewColumn extends StatelessWidget {
       child: ClippedHeroHereSwitcher(
         child: VerticalListView(
           height: MediaQuery.of(context).size.height * 0.64,
+          controller: controller,
           itemCount: expenseGroups.length,
           itemBuilder: (context, index) {
             final MapEntry<String, List<Expense>> expenseGroupEntry =
