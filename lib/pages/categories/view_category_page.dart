@@ -104,7 +104,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
                         ],
                       ),
                     ),
-                    _CategoryMasonryGrid(
+                    _CategoryGrid(
                       searchController: _searchController,
                       onTap: _onCategoryPressed,
                     ),
@@ -192,20 +192,17 @@ class _CategoryRatioDisplay extends StatelessWidget {
   }
 }
 
-class _CategoryMasonryGrid extends StatefulWidget {
-  const _CategoryMasonryGrid({
-    required this.searchController,
-    required this.onTap,
-  });
+class _CategoryGrid extends StatefulWidget {
+  const _CategoryGrid({required this.searchController, required this.onTap});
 
   final TextEditingController searchController;
   final ValueChanged<String> onTap;
 
   @override
-  State<_CategoryMasonryGrid> createState() => _CategoryMasonryGridState();
+  State<_CategoryGrid> createState() => _CategoryGridState();
 }
 
-class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
+class _CategoryGridState extends State<_CategoryGrid> {
   static const double edgeZone = 80;
   static const double maxSpeed = 18;
 
