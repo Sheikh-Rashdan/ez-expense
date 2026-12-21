@@ -49,3 +49,22 @@ class SpringyHeroHere extends StatelessWidget {
     );
   }
 }
+
+class ClippedHeroHereSwitcher extends StatelessWidget {
+  const ClippedHeroHereSwitcher({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return HeroHereSwitcher(
+      layoutBuilder: (child, sky) => Stack(
+        children: [
+          child,
+          Positioned.fill(child: ClipRRect(child: sky)),
+        ],
+      ),
+      child: child,
+    );
+  }
+}
