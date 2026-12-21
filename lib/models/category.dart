@@ -1,5 +1,4 @@
 import 'package:ez_expense/constants/k_category.dart';
-import 'package:ez_expense/utilities/time.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
@@ -11,7 +10,6 @@ class Category {
   int iconIndex;
   double? spendingRatio;
   bool isHidden;
-  DateTime createdAt;
   DateTime updatedAt;
 
   Color get color => KCategory.colors[colorIndex];
@@ -25,10 +23,8 @@ class Category {
     required this.iconIndex,
     this.spendingRatio,
     this.isHidden = false,
-    DateTime? createdAt,
     DateTime? updatedAt,
-  }) : createdAt = createdAt ?? normalizeDateTime(DateTime.now()),
-       updatedAt = updatedAt ?? createdAt ?? DateTime.now(),
+  }) : updatedAt = updatedAt ?? DateTime.now(),
        id = id ?? Uuid().v4();
 
   factory Category.fromJson(Map<String, dynamic> json) {
@@ -40,7 +36,6 @@ class Category {
       iconIndex: json["iconIndex"] as int,
       spendingRatio: (json["spendingRatio"] as num?)?.toDouble(),
       isHidden: (json["isHidden"] as int) == 1 ? true : false,
-      createdAt: DateTime.parse(json["createdAt"] as String),
       updatedAt: DateTime.parse(json["updatedAt"] as String),
     );
   }
@@ -54,7 +49,6 @@ class Category {
       "iconIndex": iconIndex,
       "spendingRatio": spendingRatio,
       "isHidden": isHidden ? 1 : 0,
-      "createdAt": createdAt.toIso8601String(),
       "updatedAt": updatedAt.toIso8601String(),
     };
   }
