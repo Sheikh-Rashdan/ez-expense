@@ -21,8 +21,6 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  late final ExpenseProvider expenseProvider;
-
   final bool isDarkMode = await SharedPrefsManager.getBool(
     KStorageKeys.isDarkModeKey,
   );
@@ -35,13 +33,12 @@ Future<void> main() async {
         ),
         ChangeNotifierProvider(create: (_) => CategoryProvider()),
         ChangeNotifierProvider(
-          create: (_) {
-            expenseProvider = ExpenseProvider();
-            return expenseProvider;
-          },
+          create: (_) =>
+              ExpenseProvider(),
         ),
         ChangeNotifierProvider(
-          create: (_) => ExpenseFilterProvider(expenseProvider),
+          create: (context) =>
+              ExpenseFilterProvider(context.read<ExpenseProvider>()),
         ),
         ChangeNotifierProvider(create: (_) => ExpenseTemplateProvider()),
       ],
