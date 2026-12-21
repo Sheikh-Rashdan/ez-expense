@@ -84,15 +84,12 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                   Flexible(
                     child: FadeShaderMask(
                       ratio: 0.05,
-                      child: MasonryGridView.builder(
+                      child: AlignedGridView.count(
                         padding: EdgeInsets.symmetric(vertical: 10),
                         physics: BouncingScrollPhysics(),
                         mainAxisSpacing: 8,
                         crossAxisSpacing: 8,
-                        gridDelegate:
-                            SliverSimpleGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 3,
-                            ),
+                        crossAxisCount: 3,
                         itemCount: filteredExpenseTemplateList.length,
                         itemBuilder: (context, index) {
                           final ExpenseTemplate expenseTemplate =
