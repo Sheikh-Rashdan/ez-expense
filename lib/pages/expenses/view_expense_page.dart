@@ -109,6 +109,20 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
     context.read<ExpenseFilterProvider>().clearSelectedExpenses();
   }
 
+  void _onExpenseMonthHeaderPressed(String expenseGroupSum) async {
+    _setCompactView(false);
+
+    for (int i = 0; i < 10; i++) {
+      await Future.delayed(100.ms);
+
+      final BuildContext? context =
+          _expenseMonthHeaderKeys[expenseGroupSum]?.currentContext;
+
+      if (context == null || !context.mounted) return;
+      Scrollable.ensureVisible(context, duration: 100.ms, alignment: 0.25);
+    }
+  }
+
   void _setCompactView(bool value) {
     setState(() {
       _compactView = value;
