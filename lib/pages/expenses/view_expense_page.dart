@@ -13,6 +13,7 @@ import 'package:ez_expense/utilities/expense_month_year.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/display/default_animated_snackbar.dart';
+import 'package:ez_expense/widgets/display/default_hero_here.dart';
 import 'package:ez_expense/widgets/input/category_dropdown_button.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
@@ -421,13 +422,7 @@ class _ExpenseViewColumn extends StatelessWidget {
   Widget build(BuildContext context) {
     return FadeShaderMask(
       ratio: 0.025,
-      child: HeroHereSwitcher(
-        layoutBuilder: (child, sky) => Stack(
-          children: [
-            child,
-            Positioned.fill(child: ClipRRect(child: sky)),
-          ],
-        ),
+      child: ClippedHeroHereSwitcher(
         child: VerticalListView(
           height: MediaQuery.of(context).size.height * 0.64,
           itemCount: expenseGroups.length,
