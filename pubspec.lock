@@ -17,14 +17,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.4.0"
-  animated_to:
-    dependency: "direct main"
-    description:
-      name: animated_to
-      sha256: f216d86f90a9b65dcc4cf2920ddfcfb41e3764e94e0298e1a3fbfad97778418e
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.10.0"
   ansicolor:
     dependency: transitive
     description:
@@ -241,14 +233,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.4.0"
-  fixed_ticker:
-    dependency: transitive
-    description:
-      name: fixed_ticker
-      sha256: "9811644dd4a04d1a2a8da22e72ae69d7e5b2b7e763f67d90c78ab1fba72f830a"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.2.1"
   fixnum:
     dependency: transitive
     description:
@@ -557,14 +541,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.19.0"
-  motor:
-    dependency: transitive
-    description:
-      name: motor
-      sha256: "73add75d2e418b5edb1e6638703974524be1e262445aa88904ab4455e1db6dbf"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.0"
   nested:
     dependency: transitive
     description:
