@@ -309,17 +309,14 @@ class _CategoryMasonryGridState extends State<_CategoryMasonryGrid> {
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final double itemWidth = constraints.maxWidth / 3 - 6;
-                    return MasonryGridView.builder(
+                    return AlignedGridView.count(
                       key: _gridKey,
                       controller: _gridScrollController,
                       padding: EdgeInsets.fromLTRB(10, 10, 10, 20),
                       physics: BouncingScrollPhysics(),
                       mainAxisSpacing: 10,
                       crossAxisSpacing: 6,
-                      gridDelegate:
-                          SliverSimpleGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                          ),
+                      crossAxisCount: 3,
                       itemCount: filteredCategoryList.length,
                       itemBuilder: (context, index) {
                         final Category category = filteredCategoryList
