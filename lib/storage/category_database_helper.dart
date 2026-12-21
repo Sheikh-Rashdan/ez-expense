@@ -15,7 +15,7 @@ class CategoryDatabaseHelper {
 
     return (await db.query(
       _tableName,
-      orderBy: "isDeleted ASC, position ASC, id ASC",
+      orderBy: "isHidden ASC, position ASC, id ASC",
     )).map((json) => Category.fromJson(json));
   }
 
@@ -66,7 +66,7 @@ class CategoryDatabaseHelper {
     final Database db = await DatabaseManager.instance.database;
     db.update(
       _tableName,
-      {"isDeleted": 1, "updatedAt": now.toIso8601String()},
+      {"isHidden": 1, "updatedAt": now.toIso8601String()},
       where: "id = ?",
       whereArgs: [categoryId],
     );
@@ -81,7 +81,7 @@ class CategoryDatabaseHelper {
 
     db.delete(
       _tableName,
-      where: "isDeleted = 1 AND id not in ($placeholders)",
+      where: "isHidden = 1 AND id not in ($placeholders)",
       whereArgs: usedCategoryIds,
     );
   }
