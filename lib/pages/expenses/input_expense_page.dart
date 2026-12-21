@@ -344,7 +344,11 @@ class _InputExpensePageState extends State<InputExpensePage> {
     final ExpenseTemplateProvider expenseTemplateProvider = context
         .read<ExpenseTemplateProvider>();
     if (expenseTemplateProvider.lastExpenseAvailable) {
-      _setFieldsUsingExpenseUpdate(expenseTemplateProvider.lastExpense!);
+      _setFieldsUsingExpenseUpdate(
+        expenseTemplateProvider.lastExpense!.copyWith(
+          createdAt: FieldUpdate.set(DateTime.now()),
+        ),
+      );
     }
   }
 
