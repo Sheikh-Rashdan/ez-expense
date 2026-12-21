@@ -73,8 +73,7 @@ class DatabaseManager {
       "id TEXT PRIMARY KEY,"
       "name TEXT NOT NULL,"
       "expenseUpdate BLOB NOT NULL,"
-      "timesUsed INTEGER NOT NULL,"
-      "updatedAt TEXT NOT NULL"
+      "timesUsed INTEGER NOT NULL"
       ")",
     );
 
