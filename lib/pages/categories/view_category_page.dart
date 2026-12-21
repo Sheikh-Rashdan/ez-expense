@@ -445,6 +445,7 @@ class _CategoryCard extends StatelessWidget {
             child: Opacity(
               opacity: grayedOut ? 0 : 1,
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Icon(
