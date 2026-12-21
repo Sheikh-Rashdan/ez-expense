@@ -17,6 +17,34 @@ class SpringyHeroHere extends StatelessWidget {
     return HeroHere(
       key: key,
       tag: tag,
+      flightAnimationControllerFactory: (vsync, duration) {
+        return AnimationController.unbounded(
+          vsync: vsync,
+          duration: duration,
+          reverseDuration: duration,
+        );
+      },
+      flightAnimationFactory: (controller) => controller,
+      forwardFlightAnimation: (controller, {from}) {
+        return controller.animateWith(
+          SpringSimulation(
+            SpringDescription.withDampingRatio(mass: 1, stiffness: 250),
+            from ?? controller.value,
+            1.0,
+            controller.velocity,
+          ),
+        );
+      },
+      reverseFlightAnimation: (controller, {from}) {
+        return controller.animateBackWith(
+          SpringSimulation(
+            SpringDescription.withDampingRatio(mass: 1, stiffness: 250),
+            from ?? controller.value,
+            0.0,
+            controller.velocity,
+          ),
+        );
+      },
       child: child,
     );
   }
