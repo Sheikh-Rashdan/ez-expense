@@ -177,6 +177,7 @@ class _ExpenseTemplateCard extends StatelessWidget {
             ),
           ),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
                 expenseTemplate.name,
