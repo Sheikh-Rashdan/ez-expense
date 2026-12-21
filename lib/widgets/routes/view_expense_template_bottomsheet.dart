@@ -81,7 +81,7 @@ class ViewExpenseTemplateBottomsheet extends StatelessWidget {
                   child: FadeShaderMask(
                     ratio: 0.05,
                     child: ClippedHeroHereSwitcher(
-                      child: AlignedGridView.count(
+                      child: MasonryGridView.count(
                         padding: EdgeInsets.symmetric(vertical: 10),
                         physics: BouncingScrollPhysics(),
                         mainAxisSpacing: 8,
