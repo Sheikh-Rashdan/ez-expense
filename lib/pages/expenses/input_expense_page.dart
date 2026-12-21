@@ -220,7 +220,10 @@ class _InputExpensePageState extends State<InputExpensePage> {
       iconData: Icons.check_rounded,
     ).show(context);
 
-    _checkForOverspend(amount, categoryId);
+    final DateTime now = DateTime.now();
+    if (createdAt.year == now.year && createdAt.month == now.month) {
+      _checkForOverspend(amount, categoryId);
+    }
   }
 
   void _onEditExpensePressed() {
