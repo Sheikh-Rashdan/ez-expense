@@ -158,9 +158,13 @@ class ExpenseTemplateProvider with ChangeNotifier {
   }
 
   void onUseTemplate(ExpenseTemplate expenseTemplate) {
+    final DateTime now = DateTime.now();
+
     expenseTemplate.timesUsed++;
+    expenseTemplate.updatedAt = now;
     ExpenseTemplateDatabaseHelper.editTemplateById(expenseTemplate.id, {
       "timesUsed": expenseTemplate.timesUsed,
+      "updatedAt": now.toIso8601String(),
     });
     _reorderTemplates(expenseTemplate);
   }
