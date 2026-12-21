@@ -1,4 +1,3 @@
-import 'package:animated_to/animated_to.dart';
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
@@ -114,38 +113,36 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
         final Map<String, List<Expense>> expenseGroups = expenseProvider
             .getFilteredMonthwiseExpenses(expenseFilterProvider);
 
-        return AnimatedToBoundary(
-          child: Scaffold(
-            appBar: AppBar(title: Text("Your Expenses")),
-            body: GestureDetector(
-              onScaleUpdate: (details) {
-                if (details.scale > 1.1 || details.scale < 0.9) {
-                  _setCompactView(details.scale < 1);
-                }
-              },
-              child: Padding(
-                padding: const EdgeInsetsGeometry.symmetric(
-                  horizontal: KPagePaddings.horizontalMargin,
-                  vertical: KPagePaddings.columnSpacing,
-                ),
-                child: ContentColumn(
-                  spacing: 6,
-                  children: [
-                    _ActionCard(
-                      expenseGroups: expenseGroups,
-                      onExpenseFilterPressed: _onExpenseFilterPressed,
-                      onExpenseDeletePressed: _onExpenseDeletePressed,
-                      onExpenseEditPressed: _onExpenseEditPressed,
-                      onExpenseSelectAllPressed: _onExpenseSelectAllPressed,
-                      onExpenseDeselectPressed: _onExpenseDeselectPressed,
-                    ),
-                    _ExpenseViewColumn(
-                      onExpensePressed: _onExpensePressed,
-                      expenseGroups: expenseGroups,
-                      compact: _compactView,
-                    ),
-                  ],
-                ),
+        return Scaffold(
+          appBar: AppBar(title: Text("Your Expenses")),
+          body: GestureDetector(
+            onScaleUpdate: (details) {
+              if (details.scale > 1.1 || details.scale < 0.9) {
+                _setCompactView(details.scale < 1);
+              }
+            },
+            child: Padding(
+              padding: const EdgeInsetsGeometry.symmetric(
+                horizontal: KPagePaddings.horizontalMargin,
+                vertical: KPagePaddings.columnSpacing,
+              ),
+              child: ContentColumn(
+                spacing: 6,
+                children: [
+                  _ActionCard(
+                    expenseGroups: expenseGroups,
+                    onExpenseFilterPressed: _onExpenseFilterPressed,
+                    onExpenseDeletePressed: _onExpenseDeletePressed,
+                    onExpenseEditPressed: _onExpenseEditPressed,
+                    onExpenseSelectAllPressed: _onExpenseSelectAllPressed,
+                    onExpenseDeselectPressed: _onExpenseDeselectPressed,
+                  ),
+                  _ExpenseViewColumn(
+                    onExpensePressed: _onExpensePressed,
+                    expenseGroups: expenseGroups,
+                    compact: _compactView,
+                  ),
+                ],
               ),
             ),
           ),
@@ -408,7 +405,7 @@ class _FilterAmountTextField extends StatelessWidget {
   }
 }
 
-class _ExpenseViewColumn extends StatefulWidget {
+class _ExpenseViewColumn extends StatelessWidget {
   const _ExpenseViewColumn({
     required this.onExpensePressed,
     required this.expenseGroups,
@@ -420,38 +417,25 @@ class _ExpenseViewColumn extends StatefulWidget {
   final bool compact;
 
   @override
-  State<_ExpenseViewColumn> createState() => _ExpenseViewColumnState();
-}
-
-class _ExpenseViewColumnState extends State<_ExpenseViewColumn> {
-  final _headerGlobalKeys = {};
-
-  @override
   Widget build(BuildContext context) {
     return FadeShaderMask(
       ratio: 0.025,
       child: VerticalListView(
         height: MediaQuery.of(context).size.height * 0.64,
-        itemCount: widget.expenseGroups.length,
+        itemCount: expenseGroups.length,
         itemBuilder: (context, index) {
-          final MapEntry<String, List<Expense>> expenseGroupEntry = widget
-              .expenseGroups
-              .entries
-              .elementAt(index);
+          final MapEntry<String, List<Expense>> expenseGroupEntry =
+              expenseGroups.entries.elementAt(index);
           final String expenseGroupKey = expenseGroupEntry.key;
           final List<Expense> expenseGroupValue = expenseGroupEntry.value;
 
           final double maxMonthHeight = 250;
 
-          return widget.compact
+          return compact
               ? _ExpenseMonthHeader(
                   expenseGroupKey: expenseGroupKey,
                   expenseGroupValue: expenseGroupValue,
                   compact: true,
-                  globalKey: _headerGlobalKeys.putIfAbsent(
-                    expenseGroupKey,
-                    () => GlobalObjectKey(Object()),
-                  ),
                 )
               : WhiteCard(
                   padding: EdgeInsets.only(top: 10, left: 10, right: 10),
@@ -461,16 +445,12 @@ class _ExpenseViewColumnState extends State<_ExpenseViewColumn> {
                       _ExpenseMonthHeader(
                         expenseGroupKey: expenseGroupKey,
                         expenseGroupValue: expenseGroupValue,
-                        globalKey: _headerGlobalKeys.putIfAbsent(
-                          expenseGroupKey,
-                          () => GlobalObjectKey(Object()),
-                        ),
                       ),
 
                       _ExpenseContainer(
                         maxMonthHeight: maxMonthHeight,
                         expenseGroupValue: expenseGroupValue,
-                        onExpensePressed: widget.onExpensePressed,
+                        onExpensePressed: onExpensePressed,
                       ),
                     ],
                   ),
@@ -651,13 +631,11 @@ class _ExpenseMonthHeader extends StatelessWidget {
     required this.expenseGroupKey,
     required this.expenseGroupValue,
     this.compact = false,
-    required this.globalKey,
   });
 
   final String expenseGroupKey;
   final List<Expense> expenseGroupValue;
   final bool compact;
-  final GlobalKey globalKey;
 
   @override
   Widget build(BuildContext context) {
@@ -667,35 +645,25 @@ class _ExpenseMonthHeader extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsetsGeometry.symmetric(horizontal: compact ? 10 : 0),
-      child: AnimatedTo.spring(
-        globalKey: globalKey,
-        description: SpringDescription.withDampingRatio(
-          mass: 1,
-          stiffness: 250,
+      child: Container(
+        margin: EdgeInsets.only(bottom: compact ? 0 : 4),
+        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: KColors.purpleSecondary2,
+          boxShadow: [
+            BoxShadow(color: KColors.purpleSecondary3, offset: Offset(0, 4)),
+          ],
         ),
-        child: Container(
-          margin: EdgeInsets.only(bottom: compact ? 0 : 4),
-          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            color: KColors.purpleSecondary2,
-            boxShadow: [
-              BoxShadow(color: KColors.purpleSecondary3, offset: Offset(0, 4)),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                getLabelFromExpenseGroupKey(expenseGroupKey),
-                style: KTextStyles.medium22,
-              ),
-              Text(
-                formatCurrency(expenseGroupSum),
-                style: KTextStyles.medium22,
-              ),
-            ],
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              getLabelFromExpenseGroupKey(expenseGroupKey),
+              style: KTextStyles.medium22,
+            ),
+            Text(formatCurrency(expenseGroupSum), style: KTextStyles.medium22),
+          ],
         ),
       ),
     );
