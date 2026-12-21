@@ -52,8 +52,7 @@ class DatabaseManager {
       "colorIndex INTEGER NOT NULL,"
       "iconIndex INTEGER NOT NULL,"
       "spendingRatio REAL,"
-      "isHidden INTEGER NOT NULL,"
-      "updatedAt TEXT NOT NULL"
+      "isHidden INTEGER NOT NULL"
       ")",
     );
 
