@@ -126,17 +126,24 @@ class CategoryProvider with ChangeNotifier {
   }
 
   void _swapPositions(Category firstCategory, Category secondCategory) {
+    final DateTime now = DateTime.now();
+
     final int firstPosition = firstCategory.position;
     final int secondPosition = secondCategory.position;
 
     firstCategory.position = secondPosition;
     secondCategory.position = firstPosition;
 
+    firstCategory.updatedAt = now;
+    secondCategory.updatedAt = now;
+
     CategoryDatabaseHelper.editCategoryById(firstCategory.id, {
       "position": firstCategory.position,
+      "updatedAt": now.toIso8601String(),
     });
     CategoryDatabaseHelper.editCategoryById(secondCategory.id, {
       "position": secondCategory.position,
+      "updatedAt": now.toIso8601String(),
     });
   }
 
