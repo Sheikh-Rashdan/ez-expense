@@ -653,7 +653,7 @@ class _ExpenseMonthHeader extends StatelessWidget {
         bottom: compact ? 0 : 4,
       ),
       child: SpringyHeroHere(
-        key: ValueKey(compact),
+        key: ValueKey((expenseGroupKey, compact)),
         tag: expenseGroupKey,
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
