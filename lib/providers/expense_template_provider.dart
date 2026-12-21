@@ -106,7 +106,6 @@ class ExpenseTemplateProvider with ChangeNotifier {
 
     expenseTemplate!.name = name ?? expenseTemplate.name;
     expenseTemplate.expenseUpdate = expenseUpdate;
-    expenseTemplate.updatedAt = DateTime.now();
 
     ExpenseTemplateDatabaseHelper.editTemplateById(
       id,
@@ -131,7 +130,6 @@ class ExpenseTemplateProvider with ChangeNotifier {
       expenseTemplate.expenseUpdate = expenseTemplate.expenseUpdate.copyWith(
         categoryId: FieldUpdate.unset(),
       );
-      expenseTemplate.updatedAt = now;
     }
 
     final List<String> idList = resultingExpenseTemplateList
@@ -158,13 +156,9 @@ class ExpenseTemplateProvider with ChangeNotifier {
   }
 
   void onUseTemplate(ExpenseTemplate expenseTemplate) {
-    final DateTime now = DateTime.now();
-
     expenseTemplate.timesUsed++;
-    expenseTemplate.updatedAt = now;
     ExpenseTemplateDatabaseHelper.editTemplateById(expenseTemplate.id, {
       "timesUsed": expenseTemplate.timesUsed,
-      "updatedAt": now.toIso8601String(),
     });
     _reorderTemplates(expenseTemplate);
   }
