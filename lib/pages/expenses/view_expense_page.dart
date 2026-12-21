@@ -647,12 +647,15 @@ class _ExpenseMonthHeader extends StatelessWidget {
         .getExpenseListSum(expenseGroupValue);
 
     return Padding(
-      padding: EdgeInsetsGeometry.symmetric(horizontal: compact ? 10 : 0),
+      padding: EdgeInsetsGeometry.only(
+        left: compact ? 10 : 0,
+        right: compact ? 10 : 0,
+        bottom: compact ? 0 : 4,
+      ),
       child: SpringyHeroHere(
         key: ValueKey(compact),
         tag: expenseGroupKey,
         child: Container(
-          margin: EdgeInsets.only(bottom: compact ? 0 : 4),
           padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
