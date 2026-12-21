@@ -1,4 +1,3 @@
-import 'package:animated_to/animated_to.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
@@ -654,195 +653,187 @@ class _InputExpensePageState extends State<InputExpensePage> {
         break;
     }
 
-    return AnimatedToBoundary(
-      child: Scaffold(
-        appBar: AppBar(title: Text(appBarText), backgroundColor: appBarColor),
-        body: Padding(
-          padding: const EdgeInsetsGeometry.symmetric(
-            horizontal: KPagePaddings.horizontalMargin,
-            vertical: KPagePaddings.columnSpacing,
-          ),
-          child: ContentColumn(
-            controller: _pageScrollControler,
-            children: [
-              if (isCreatingExpense)
-                ExpenseTemplateCard(
-                  onTapTemplate: _onExpenseTemplatePressed,
-                  uniqueTag: "input_expense_page",
-                ),
-              WhiteCard(
-                child: Column(
-                  spacing: KPagePaddings.columnGroupedSpacing,
-                  children: [
-                    if (isCreatingTemplate || isEditingTemplate)
-                      NeutralTextField(
-                        labelText: "Template Name",
-                        controller: _templateNameController,
-                        focusNode: _templateNameFocusNode,
-                        errorText: _templateNameInputInvalid
-                            ? "Template Name must be filled"
-                            : null,
-                        onChanged: _verifyTemplateNameInput,
-                      ),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: primaryColor,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        spacing: 4,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.only(top: 4),
-                            child: Text("Amount", style: KTextStyles.regular28),
-                          ),
-                          _AmountField(
-                            amountController: _amountController,
-                            amountFocusNode: _amountFocusNode,
-                            onChanged: _verifyAmountInput,
-                            amountInputInvalid: _amountInputInvalid,
-                            primaryColorDark: primaryColorDark,
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(),
-                    Padding(
-                      padding: const EdgeInsetsGeometry.symmetric(
-                        horizontal: 10,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            spacing: KPagePaddings.columnSpacing,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Consumer<CategoryProvider>(
-                                  builder: (context, categoryProvider, child) {
-                                    List<Category> categoryList =
-                                        categoryProvider.categoryList.toList();
-
-                                    if (_deletedCategoryId != null) {
-                                      categoryList =
-                                          categoryList +
-                                          [
-                                            categoryProvider.getCategoryById(
-                                              _deletedCategoryId!,
-                                            )!,
-                                          ];
-                                    }
-
-                                    return CategoryDropdownButton(
-                                      categoryList: categoryList,
-                                      selectedCategoryId: _selectedCategoryId,
-                                      onChanged: _setCategoryNull,
-                                    );
-                                  },
-                                ),
-                              ),
-                              Padding(
-                                padding: EdgeInsetsGeometry.only(bottom: 12),
-                                child: Row(
-                                  spacing: KPagePaddings.columnGroupedSpacing,
-                                  children: [
-                                    if (_deletedCategoryId != null &&
-                                        _selectedCategoryId ==
-                                            _deletedCategoryId)
-                                      Tooltip(
-                                        message:
-                                            "This Category has been deleted",
-                                        triggerMode: TooltipTriggerMode.tap,
-                                        child: Icon(
-                                          Icons.info_rounded,
-                                          color: KColors.orangePrimary2,
-                                          size: KTextStyles.regular28.fontSize,
-                                        ),
-                                      ),
-                                    IconButton.filled(
-                                      style: FilledButton.styleFrom(
-                                        foregroundColor: KColors.whiteText,
-                                        backgroundColor:
-                                            context.kColors.grayText,
-                                        tapTargetSize:
-                                            MaterialTapTargetSize.shrinkWrap,
-                                      ),
-                                      onPressed: _onCategoryPlusPressed,
-                                      icon: Icon(Icons.add_rounded),
-                                      padding: EdgeInsets.zero,
-                                      constraints: BoxConstraints(),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                          _MerchantAutocompleteField(
-                            textEditingController: _merchantController,
-                            focusNode: _merchantFocusNode,
-                          ),
-                          Padding(
-                            padding: EdgeInsetsGeometry.directional(top: 15),
-                            child: NeutralTextField(
-                              labelText: "Description",
-                              controller: _descriptionController,
-                              maxLines: 2,
-                            ),
-                          ),
-                          if (isEditingExpense) ...[
-                            SizedBox(
-                              height: KPagePaddings.columnGroupedSpacing,
-                            ),
-                            DatePickerButton(
-                              selectedDate: _selectedDate,
-                              onPressed: _onExpenseDatePressed,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+    return Scaffold(
+      appBar: AppBar(title: Text(appBarText), backgroundColor: appBarColor),
+      body: Padding(
+        padding: const EdgeInsetsGeometry.symmetric(
+          horizontal: KPagePaddings.horizontalMargin,
+          vertical: KPagePaddings.columnSpacing,
+        ),
+        child: ContentColumn(
+          controller: _pageScrollControler,
+          children: [
+            if (isCreatingExpense)
+              ExpenseTemplateCard(
+                onTapTemplate: _onExpenseTemplatePressed,
+                uniqueTag: "input_expense_page",
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+            WhiteCard(
+              child: Column(
                 spacing: KPagePaddings.columnGroupedSpacing,
                 children: [
-                  Hero(
-                    tag: KHeroTags.primaryCreateEditButton,
-                    child: PrimaryButton(
-                      label: Text(
-                        primaryButtonText,
-                        style: KTextStyles.regular22,
-                      ),
-                      icon: Icon(
-                        primaryButtonIconData,
-                        size: KTextStyles.regular22.fontSize,
-                      ),
-                      onPressed: primaryFunction,
+                  if (isCreatingTemplate || isEditingTemplate)
+                    NeutralTextField(
+                      labelText: "Template Name",
+                      controller: _templateNameController,
+                      focusNode: _templateNameFocusNode,
+                      errorText: _templateNameInputInvalid
+                          ? "Template Name must be filled"
+                          : null,
+                      onChanged: _verifyTemplateNameInput,
+                    ),
+                  Container(
+                    decoration: BoxDecoration(
                       color: primaryColor,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      spacing: 4,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(top: 4),
+                          child: Text("Amount", style: KTextStyles.regular28),
+                        ),
+                        _AmountField(
+                          amountController: _amountController,
+                          amountFocusNode: _amountFocusNode,
+                          onChanged: _verifyAmountInput,
+                          amountInputInvalid: _amountInputInvalid,
+                          primaryColorDark: primaryColorDark,
+                        ),
+                      ],
                     ),
                   ),
-                  if (!isCreatingTemplate)
-                    PrimaryButton(
-                      label: Text(
-                        secondaryButtonText!,
-                        style: KTextStyles.regular22,
-                      ),
-                      icon: Icon(
-                        secondaryButtonIconData,
-                        size: KTextStyles.regular22.fontSize,
-                        fill: 1,
-                      ),
-                      color: secondaryColor!,
-                      onPressed: secondaryFunction,
+                  SizedBox(),
+                  Padding(
+                    padding: const EdgeInsetsGeometry.symmetric(horizontal: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          spacing: KPagePaddings.columnSpacing,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Consumer<CategoryProvider>(
+                                builder: (context, categoryProvider, child) {
+                                  List<Category> categoryList = categoryProvider
+                                      .categoryList
+                                      .toList();
+
+                                  if (_deletedCategoryId != null) {
+                                    categoryList =
+                                        categoryList +
+                                        [
+                                          categoryProvider.getCategoryById(
+                                            _deletedCategoryId!,
+                                          )!,
+                                        ];
+                                  }
+
+                                  return CategoryDropdownButton(
+                                    categoryList: categoryList,
+                                    selectedCategoryId: _selectedCategoryId,
+                                    onChanged: _setCategoryNull,
+                                  );
+                                },
+                              ),
+                            ),
+                            Padding(
+                              padding: EdgeInsetsGeometry.only(bottom: 12),
+                              child: Row(
+                                spacing: KPagePaddings.columnGroupedSpacing,
+                                children: [
+                                  if (_deletedCategoryId != null &&
+                                      _selectedCategoryId == _deletedCategoryId)
+                                    Tooltip(
+                                      message: "This Category has been deleted",
+                                      triggerMode: TooltipTriggerMode.tap,
+                                      child: Icon(
+                                        Icons.info_rounded,
+                                        color: KColors.orangePrimary2,
+                                        size: KTextStyles.regular28.fontSize,
+                                      ),
+                                    ),
+                                  IconButton.filled(
+                                    style: FilledButton.styleFrom(
+                                      foregroundColor: KColors.whiteText,
+                                      backgroundColor: context.kColors.grayText,
+                                      tapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                    ),
+                                    onPressed: _onCategoryPlusPressed,
+                                    icon: Icon(Icons.add_rounded),
+                                    padding: EdgeInsets.zero,
+                                    constraints: BoxConstraints(),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        _MerchantAutocompleteField(
+                          textEditingController: _merchantController,
+                          focusNode: _merchantFocusNode,
+                        ),
+                        Padding(
+                          padding: EdgeInsetsGeometry.directional(top: 15),
+                          child: NeutralTextField(
+                            labelText: "Description",
+                            controller: _descriptionController,
+                            maxLines: 2,
+                          ),
+                        ),
+                        if (isEditingExpense) ...[
+                          SizedBox(height: KPagePaddings.columnGroupedSpacing),
+                          DatePickerButton(
+                            selectedDate: _selectedDate,
+                            onPressed: _onExpenseDatePressed,
+                          ),
+                        ],
+                      ],
                     ),
+                  ),
                 ],
               ),
-            ],
-          ),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: KPagePaddings.columnGroupedSpacing,
+              children: [
+                Hero(
+                  tag: KHeroTags.primaryCreateEditButton,
+                  child: PrimaryButton(
+                    label: Text(
+                      primaryButtonText,
+                      style: KTextStyles.regular22,
+                    ),
+                    icon: Icon(
+                      primaryButtonIconData,
+                      size: KTextStyles.regular22.fontSize,
+                    ),
+                    onPressed: primaryFunction,
+                    color: primaryColor,
+                  ),
+                ),
+                if (!isCreatingTemplate)
+                  PrimaryButton(
+                    label: Text(
+                      secondaryButtonText!,
+                      style: KTextStyles.regular22,
+                    ),
+                    icon: Icon(
+                      secondaryButtonIconData,
+                      size: KTextStyles.regular22.fontSize,
+                      fill: 1,
+                    ),
+                    color: secondaryColor!,
+                    onPressed: secondaryFunction,
+                  ),
+              ],
+            ),
+          ],
         ),
       ),
     );

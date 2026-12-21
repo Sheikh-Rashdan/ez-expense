@@ -1,4 +1,3 @@
-import 'package:animated_to/animated_to.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_information.dart';
@@ -19,41 +18,39 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedToBoundary(
-      child: Scaffold(
-        drawer: NavigationDrawer(
-          backgroundColor: context.kColors.card,
-          header: _NavigationDrawerHeader(),
-          footer: _NavigationDrawerFooter(),
-          children: [
-            SizedBox(height: 4),
-            _NavigationDrawerButton(
-              destinationName: "Home",
-              destinationIconData: Icons.home_rounded,
-              selected: true,
-            ),
-            _NavigationDrawerButton(
-              destinationName: "Expenses",
-              destinationIconData: Icons.wallet_rounded,
-              pageBuilder: (context) => ViewExpensePage(),
-              selected: false,
-            ),
-            _NavigationDrawerButton(
-              destinationName: "Categories",
-              destinationIconData: Icons.grid_view_rounded,
-              pageBuilder: (context) => ViewCategoryPage(),
-              selected: false,
-            ),
-            _NavigationDrawerButton(
-              destinationName: "Settings",
-              destinationIconData: Icons.settings_rounded,
-              pageBuilder: (context) => SettingsPage(),
-              selected: false,
-            ),
-          ],
-        ),
-        body: HomePage(),
+    return Scaffold(
+      drawer: NavigationDrawer(
+        backgroundColor: context.kColors.card,
+        header: _NavigationDrawerHeader(),
+        footer: _NavigationDrawerFooter(),
+        children: [
+          SizedBox(height: 4),
+          _NavigationDrawerButton(
+            destinationName: "Home",
+            destinationIconData: Icons.home_rounded,
+            selected: true,
+          ),
+          _NavigationDrawerButton(
+            destinationName: "Expenses",
+            destinationIconData: Icons.wallet_rounded,
+            pageBuilder: (context) => ViewExpensePage(),
+            selected: false,
+          ),
+          _NavigationDrawerButton(
+            destinationName: "Categories",
+            destinationIconData: Icons.grid_view_rounded,
+            pageBuilder: (context) => ViewCategoryPage(),
+            selected: false,
+          ),
+          _NavigationDrawerButton(
+            destinationName: "Settings",
+            destinationIconData: Icons.settings_rounded,
+            pageBuilder: (context) => SettingsPage(),
+            selected: false,
+          ),
+        ],
       ),
+      body: HomePage(),
     );
   }
 }
