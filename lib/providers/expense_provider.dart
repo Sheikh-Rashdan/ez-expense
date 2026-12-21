@@ -11,6 +11,8 @@ import 'package:ez_expense/utilities/time.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 class ExpenseProvider with ChangeNotifier {
+  final CategoryProvider categoryProvider;
+
   final List<Expense> _expenseList = [];
   final Set<String> _merchantNames = {};
 
@@ -19,7 +21,7 @@ class ExpenseProvider with ChangeNotifier {
 
   Set<String> get merchantNames => _merchantNames;
 
-  ExpenseProvider() {
+  ExpenseProvider(this.categoryProvider) {
     _loadExpenses();
     _loadMerchantNames();
   }

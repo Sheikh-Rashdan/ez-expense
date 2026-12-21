@@ -33,8 +33,8 @@ Future<void> main() async {
         ),
         ChangeNotifierProvider(create: (_) => CategoryProvider()),
         ChangeNotifierProvider(
-          create: (_) =>
-              ExpenseProvider(),
+          create: (context) =>
+              ExpenseProvider(context.read<CategoryProvider>()),
         ),
         ChangeNotifierProvider(
           create: (context) =>
