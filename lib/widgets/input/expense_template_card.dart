@@ -30,8 +30,6 @@ class ExpenseTemplateCard extends StatefulWidget {
 }
 
 class _ExpenseTemplateCardState extends State<ExpenseTemplateCard> {
-  final Map<String, GlobalObjectKey> _keys = {};
-
   void _onCreateTemplatesPressed(BuildContext context) {
     Navigator.of(context).push(
       MaterialPageRoute(
@@ -77,10 +75,6 @@ class _ExpenseTemplateCardState extends State<ExpenseTemplateCard> {
                         expenseTemplate:
                             expenseTemplateProvider.expenseTemplateList[index],
                         onTapTemplate: widget.onTapTemplate,
-                        globalObjectKey: _keys.putIfAbsent(
-                          expenseTemplateProvider.expenseTemplateList[index].id,
-                          () => GlobalObjectKey(Object()),
-                        ),
                       );
                     },
                   ),
@@ -114,13 +108,11 @@ class _ExpenseTemplateChip extends StatelessWidget {
     required this.index,
     required this.expenseTemplate,
     this.onTapTemplate,
-    required this.globalObjectKey,
   });
 
   final int index;
   final ExpenseTemplate expenseTemplate;
   final ValueChanged<ExpenseTemplate>? onTapTemplate;
-  final GlobalObjectKey globalObjectKey;
 
   @override
   Widget build(BuildContext context) {
