@@ -4,6 +4,7 @@ class VerticalListView extends StatelessWidget {
   const VerticalListView({
     super.key,
     required this.height,
+    this.controller,
     required this.itemCount,
     required this.itemBuilder,
     this.separatorBuilder,
@@ -12,6 +13,7 @@ class VerticalListView extends StatelessWidget {
   });
 
   final double height;
+  final ScrollController? controller;
   final int itemCount;
   final Widget? Function(BuildContext context, int index) itemBuilder;
   final Widget Function(BuildContext context, int index)? separatorBuilder;
@@ -23,6 +25,7 @@ class VerticalListView extends StatelessWidget {
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: height),
       child: ListView.separated(
+        controller: controller,
         shrinkWrap: shrinkWrap,
         physics: BouncingScrollPhysics(),
         itemCount: itemCount,
