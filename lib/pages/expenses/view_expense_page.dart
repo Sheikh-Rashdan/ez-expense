@@ -39,6 +39,7 @@ class ViewExpensePage extends StatefulWidget {
 
 class _ViewExpensePageState extends State<ViewExpensePage> {
   bool _compactView = false;
+  final Map<String, GlobalKey> _expenseMonthHeaderKeys = {};
 
   final ScrollController _expenseViewColumnScrollController =
       ScrollController();
@@ -151,6 +152,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                     controller: _expenseViewColumnScrollController,
                     onExpensePressed: _onExpensePressed,
                     expenseGroups: expenseGroups,
+                    expenseMonthHeaderKeys: _expenseMonthHeaderKeys,
                     compact: _compactView,
                   ),
                 ],
@@ -421,12 +423,14 @@ class _ExpenseViewColumn extends StatelessWidget {
     required this.controller,
     required this.onExpensePressed,
     required this.expenseGroups,
+    required this.expenseMonthHeaderKeys,
     required this.compact,
   });
 
   final ScrollController controller;
   final ValueChanged<String> onExpensePressed;
   final Map<String, List<Expense>> expenseGroups;
+  final Map<String, GlobalKey> expenseMonthHeaderKeys;
   final bool compact;
 
   @override
@@ -445,11 +449,16 @@ class _ExpenseViewColumn extends StatelessWidget {
             final List<Expense> expenseGroupValue = expenseGroupEntry.value;
 
             final double maxMonthHeight = 250;
+            final GlobalKey headerKey = expenseMonthHeaderKeys.putIfAbsent(
+              expenseGroupKey,
+              () => GlobalObjectKey(Object()),
+            );
 
             return compact
                 ? _ExpenseMonthHeader(
                     expenseGroupKey: expenseGroupKey,
                     expenseGroupValue: expenseGroupValue,
+                    key: headerKey,
                     compact: true,
                   )
                 : WhiteCard(
@@ -460,6 +469,7 @@ class _ExpenseViewColumn extends StatelessWidget {
                         _ExpenseMonthHeader(
                           expenseGroupKey: expenseGroupKey,
                           expenseGroupValue: expenseGroupValue,
+                          key: headerKey,
                         ),
 
                         _ExpenseContainer(
@@ -644,6 +654,7 @@ class _ExpenseCard extends StatelessWidget {
 
 class _ExpenseMonthHeader extends StatelessWidget {
   const _ExpenseMonthHeader({
+    super.key,
     required this.expenseGroupKey,
     required this.expenseGroupValue,
     this.compact = false,
