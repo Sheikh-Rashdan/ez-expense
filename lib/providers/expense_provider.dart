@@ -221,15 +221,24 @@ class ExpenseProvider with ChangeNotifier {
     String? categoryId,
     String? description,
     String? merchant,
+    required DateTime createdAt,
   }) {
     final Expense newExpense = Expense(
       amount: amount,
       categoryId: categoryId,
       description: description,
       merchant: merchant,
+      createdAt: createdAt,
     );
 
-    _expenseList.insert(0, newExpense);
+    if (createdAt == normalizeDateTime(DateTime.now())) {
+      _expenseList.insert(0, newExpense);
+    } else {
+      final int resultingIndex = _expenseListFirstIndexWhere(
+        (date) => !date.isAfter(createdAt),
+      );
+      _expenseList.insert(resultingIndex, newExpense);
+    }
 
     ExpenseDatabaseHelper.addExpense(newExpense);
 
