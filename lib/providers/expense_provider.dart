@@ -73,6 +73,7 @@ class ExpenseProvider with ChangeNotifier {
           query: filterSearchText,
           choices: resultingExpenseList,
           cutoff: 40,
+          sorted: false,
           getter: (expense) => "${expense.merchant} ${expense.description}",
         ).toList();
       }
