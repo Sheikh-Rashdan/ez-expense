@@ -422,6 +422,12 @@ class _ExpenseViewColumn extends StatelessWidget {
     return FadeShaderMask(
       ratio: 0.025,
       child: HeroHereSwitcher(
+        layoutBuilder: (child, sky) => Stack(
+          children: [
+            child,
+            Positioned.fill(child: ClipRRect(child: sky)),
+          ],
+        ),
         child: VerticalListView(
           height: MediaQuery.of(context).size.height * 0.64,
           itemCount: expenseGroups.length,
