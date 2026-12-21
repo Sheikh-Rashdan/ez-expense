@@ -10,7 +10,6 @@ class Category {
   int iconIndex;
   double? spendingRatio;
   bool isHidden;
-  DateTime updatedAt;
 
   Color get color => KCategory.colors[colorIndex];
   IconData get iconData => KCategory.icons[iconIndex];
@@ -23,9 +22,7 @@ class Category {
     required this.iconIndex,
     this.spendingRatio,
     this.isHidden = false,
-    DateTime? updatedAt,
-  }) : updatedAt = updatedAt ?? DateTime.now(),
-       id = id ?? Uuid().v4();
+  }) : id = id ?? Uuid().v4();
 
   factory Category.fromJson(Map<String, dynamic> json) {
     return Category(
@@ -36,7 +33,6 @@ class Category {
       iconIndex: json["iconIndex"] as int,
       spendingRatio: (json["spendingRatio"] as num?)?.toDouble(),
       isHidden: (json["isHidden"] as int) == 1 ? true : false,
-      updatedAt: DateTime.parse(json["updatedAt"] as String),
     );
   }
 
@@ -49,7 +45,6 @@ class Category {
       "iconIndex": iconIndex,
       "spendingRatio": spendingRatio,
       "isHidden": isHidden ? 1 : 0,
-      "updatedAt": updatedAt.toIso8601String(),
     };
   }
 
@@ -59,7 +54,6 @@ class Category {
       "colorIndex": colorIndex,
       "iconIndex": iconIndex,
       "spendingRatio": spendingRatio,
-      "updatedAt": updatedAt.toIso8601String(),
     };
   }
 }
