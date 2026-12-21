@@ -183,7 +183,10 @@ class _InputExpensePageState extends State<InputExpensePage> {
   }
 
   void _clearFields() {
-    _setFieldsUsingExpenseUpdate(ExpenseUpdate(), checkFields: false);
+    _setFieldsUsingExpenseUpdate(
+      ExpenseUpdate(createdAt: FieldUpdate.set(DateTime.now())),
+      checkFields: false,
+    );
     setState(() {});
   }
 
