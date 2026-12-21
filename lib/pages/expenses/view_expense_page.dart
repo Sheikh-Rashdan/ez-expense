@@ -23,6 +23,7 @@ import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:ez_expense/widgets/input/dialog_widgets.dart';
+import 'package:hero_here/hero_here.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -420,44 +421,46 @@ class _ExpenseViewColumn extends StatelessWidget {
   Widget build(BuildContext context) {
     return FadeShaderMask(
       ratio: 0.025,
-      child: VerticalListView(
-        height: MediaQuery.of(context).size.height * 0.64,
-        itemCount: expenseGroups.length,
-        itemBuilder: (context, index) {
-          final MapEntry<String, List<Expense>> expenseGroupEntry =
-              expenseGroups.entries.elementAt(index);
-          final String expenseGroupKey = expenseGroupEntry.key;
-          final List<Expense> expenseGroupValue = expenseGroupEntry.value;
+      child: HeroHereSwitcher(
+        child: VerticalListView(
+          height: MediaQuery.of(context).size.height * 0.64,
+          itemCount: expenseGroups.length,
+          itemBuilder: (context, index) {
+            final MapEntry<String, List<Expense>> expenseGroupEntry =
+                expenseGroups.entries.elementAt(index);
+            final String expenseGroupKey = expenseGroupEntry.key;
+            final List<Expense> expenseGroupValue = expenseGroupEntry.value;
 
-          final double maxMonthHeight = 250;
+            final double maxMonthHeight = 250;
 
-          return compact
-              ? _ExpenseMonthHeader(
-                  expenseGroupKey: expenseGroupKey,
-                  expenseGroupValue: expenseGroupValue,
-                  compact: true,
-                )
-              : WhiteCard(
-                  padding: EdgeInsets.only(top: 10, left: 10, right: 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _ExpenseMonthHeader(
-                        expenseGroupKey: expenseGroupKey,
-                        expenseGroupValue: expenseGroupValue,
-                      ),
+            return compact
+                ? _ExpenseMonthHeader(
+                    expenseGroupKey: expenseGroupKey,
+                    expenseGroupValue: expenseGroupValue,
+                    compact: true,
+                  )
+                : WhiteCard(
+                    padding: EdgeInsets.only(top: 10, left: 10, right: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _ExpenseMonthHeader(
+                          expenseGroupKey: expenseGroupKey,
+                          expenseGroupValue: expenseGroupValue,
+                        ),
 
-                      _ExpenseContainer(
-                        maxMonthHeight: maxMonthHeight,
-                        expenseGroupValue: expenseGroupValue,
-                        onExpensePressed: onExpensePressed,
-                      ),
-                    ],
-                  ),
-                );
-        },
-        separatorBuilder: (context, index) =>
-            SizedBox(height: KPagePaddings.columnSpacing),
+                        _ExpenseContainer(
+                          maxMonthHeight: maxMonthHeight,
+                          expenseGroupValue: expenseGroupValue,
+                          onExpensePressed: onExpensePressed,
+                        ),
+                      ],
+                    ),
+                  );
+          },
+          separatorBuilder: (context, index) =>
+              SizedBox(height: KPagePaddings.columnSpacing),
+        ),
       ),
     );
   }
@@ -645,25 +648,32 @@ class _ExpenseMonthHeader extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsetsGeometry.symmetric(horizontal: compact ? 10 : 0),
-      child: Container(
-        margin: EdgeInsets.only(bottom: compact ? 0 : 4),
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          color: KColors.purpleSecondary2,
-          boxShadow: [
-            BoxShadow(color: KColors.purpleSecondary3, offset: Offset(0, 4)),
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              getLabelFromExpenseGroupKey(expenseGroupKey),
-              style: KTextStyles.medium22,
-            ),
-            Text(formatCurrency(expenseGroupSum), style: KTextStyles.medium22),
-          ],
+      child: HeroHere(
+        key: ValueKey(compact),
+        tag: expenseGroupKey,
+        child: Container(
+          margin: EdgeInsets.only(bottom: compact ? 0 : 4),
+          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            color: KColors.purpleSecondary2,
+            boxShadow: [
+              BoxShadow(color: KColors.purpleSecondary3, offset: Offset(0, 4)),
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                getLabelFromExpenseGroupKey(expenseGroupKey),
+                style: KTextStyles.medium22,
+              ),
+              Text(
+                formatCurrency(expenseGroupSum),
+                style: KTextStyles.medium22,
+              ),
+            ],
+          ),
         ),
       ),
     );
