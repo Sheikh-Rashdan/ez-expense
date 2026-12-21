@@ -5,8 +5,11 @@ Iterable<T> fuzzyWuzzySearch<T>({
   required List<T> choices,
   int? limit,
   int cutoff = 50,
+  sorted = true,
   String Function(T)? getter,
 }) {
+  assert(sorted || limit == null);
+
   if (limit != null) {
     return extractTop(
       query: query,
@@ -16,7 +19,15 @@ Iterable<T> fuzzyWuzzySearch<T>({
       getter: getter,
     ).map((obj) => obj.choice);
   }
-  return extractAllSorted(
+  if (sorted) {
+    return extractAllSorted(
+      query: query,
+      choices: choices.toList(),
+      cutoff: cutoff,
+      getter: getter,
+    ).map((obj) => obj.choice);
+  }
+  return extractAll(
     query: query,
     choices: choices.toList(),
     cutoff: cutoff,
