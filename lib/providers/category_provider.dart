@@ -8,7 +8,7 @@ class CategoryProvider with ChangeNotifier {
   late int _nextPosition;
 
   Iterable<Category> get categoryList =>
-      _categoryList.where((category) => !category.isDeleted);
+      _categoryList.where((category) => !category.isHidden);
   Iterable<Category> get historicCategoryList => _categoryList;
   Iterable<Category> get categoryListWithSpendingRatio =>
       categoryList.where((category) => category.spendingRatio != null);
@@ -65,7 +65,7 @@ class CategoryProvider with ChangeNotifier {
 
     if (category == null) return;
 
-    category.isDeleted = true;
+    category.isHidden = true;
     category.updatedAt = DateTime.now();
 
     CategoryDatabaseHelper.deleteCategoryById(id, category.updatedAt);
@@ -163,6 +163,6 @@ class CategoryProvider with ChangeNotifier {
     if (categoryId == null) return false;
     final Category? category = getCategoryById(categoryId);
     if (category == null) return false;
-    return !category.isDeleted;
+    return !category.isHidden;
   }
 }
