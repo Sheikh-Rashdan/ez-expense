@@ -24,7 +24,6 @@ import 'package:ez_expense/widgets/layout/fade_shader_mask.dart';
 import 'package:ez_expense/widgets/layout/horizontal_list_view.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:ez_expense/widgets/input/dialog_widgets.dart';
-import 'package:hero_here/hero_here.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -649,7 +648,7 @@ class _ExpenseMonthHeader extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsetsGeometry.symmetric(horizontal: compact ? 10 : 0),
-      child: HeroHere(
+      child: SpringyHeroHere(
         key: ValueKey(compact),
         tag: expenseGroupKey,
         child: Container(
