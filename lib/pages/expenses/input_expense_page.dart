@@ -67,7 +67,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
   late final _PageState _pageState;
 
   String? _selectedCategoryId;
-  DateTime? _selectedDate;
+  DateTime? _selectedDate = DateTime.now();
 
   bool _amountInputInvalid = false;
   bool _templateNameInputInvalid = false;
@@ -195,6 +195,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
     final String? categoryId = _selectedCategoryId;
     final String description = _descriptionController.text.trim();
     final String merchant = _merchantController.text.trim();
+    final DateTime createdAt = normalizeDateTime(_selectedDate!);
 
     if (<bool>[_verifyAmountInput(_amountController.text)].any((x) => x)) {
       return;
@@ -205,6 +206,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
       categoryId: categoryId,
       merchant: merchant.isEmpty ? null : merchant,
       description: description.isEmpty ? null : description,
+      createdAt: createdAt,
     );
 
     context.read<ExpenseTemplateProvider>().saveLastExpense(
@@ -792,7 +794,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
                             maxLines: 2,
                           ),
                         ),
-                        if (isEditingExpense) ...[
+                        if (isCreatingExpense || isEditingExpense) ...[
                           SizedBox(height: KPagePaddings.columnGroupedSpacing),
                           DatePickerButton(
                             selectedDate: _selectedDate,
