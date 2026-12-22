@@ -60,10 +60,8 @@ class KCategory {
 
   static final List<Category> defaultCategories = [
     Category(name: "Food", colorIndex: 0, iconIndex: 0, position: 0),
+    Category(name: "Fun", colorIndex: 10, iconIndex: 9, position: 3),
     Category(name: "Travel", colorIndex: 2, iconIndex: 4, position: 1),
     Category(name: "Groceries", colorIndex: 5, iconIndex: 2, position: 2),
-    Category(name: "Fun", colorIndex: 10, iconIndex: 9, position: 3),
-    Category(name: "Work", colorIndex: 7, iconIndex: 6, position: 4),
-    Category(name: "Sports", colorIndex: 6, iconIndex: 10, position: 5),
   ];
 }
