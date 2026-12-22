@@ -37,7 +37,7 @@ class KCategory {
     Icons.favorite_rounded,
     Icons.work_rounded,
     Icons.construction_rounded,
-    Icons.receipt_long_rounded,
+    Icons.receipt_long,
     Icons.emoji_emotions_rounded,
     Icons.sports_tennis_rounded,
     Icons.emoji_objects_rounded,
