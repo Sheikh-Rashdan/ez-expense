@@ -3,7 +3,6 @@ import 'package:ez_expense/storage/expense_database_helper.dart';
 import 'package:ez_expense/storage/expense_template_database_helper.dart';
 import 'package:ez_expense/storage/file_manager.dart';
 import 'package:flutter/foundation.dart';
-import 'package:intl/intl.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -90,23 +89,14 @@ class DatabaseManager {
     await deleteDatabase(await databasePath);
   }
 
-  static Future<Uri?> exportJson() async {
-    final DateTime now = DateTime.now();
-
-    final Map<String, dynamic> json = {
+  static Future<Map<String, dynamic>> exportJson() async {
+    return {
       "version": databaseVersion,
-      "createdAt": now,
+      "createdAt": DateTime.now(),
       "categories": await CategoryDatabaseHelper.exportCategories(),
       "expenses": await ExpenseDatabaseHelper.exportExpenses(),
       "expenseTemplates": await ExpenseTemplateDatabaseHelper.exportTemplates(),
     };
-
-    return await FileManager.saveJsonFile(
-      title: "Save Backup",
-      name:
-          "EzExpense_Backup_${DateFormat("yy-MM-dd_HH-mm-ss").format(now)}.json",
-      json: json,
-    );
   }
 
   static Future<DatabaseImportResult> importJson() async {
