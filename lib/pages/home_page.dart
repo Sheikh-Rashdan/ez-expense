@@ -117,7 +117,7 @@ class HomePage extends StatelessWidget {
     }
 
     return SliverPageColumn(
-      title: "Ez Expense",
+      title: "EzExpense",
       showHamburgerMenu: true,
       color: primaryColorLight,
       children: [

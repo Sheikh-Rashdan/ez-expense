@@ -53,7 +53,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: "Ez Expense",
+      title: "EzExpense",
       debugShowCheckedModeBanner: false,
       theme: buildTheme(KThemeColors.light, Brightness.light),
       darkTheme: buildTheme(KThemeColors.dark, Brightness.dark),
