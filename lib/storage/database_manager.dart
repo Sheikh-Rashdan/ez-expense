@@ -1,7 +1,6 @@
 import 'package:ez_expense/storage/category_database_helper.dart';
 import 'package:ez_expense/storage/expense_database_helper.dart';
 import 'package:ez_expense/storage/expense_template_database_helper.dart';
-import 'package:ez_expense/storage/file_manager.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
@@ -99,11 +98,9 @@ class DatabaseManager {
     };
   }
 
-  static Future<DatabaseImportResult> importJson() async {
-    final Map<String, dynamic>? json = await FileManager.loadJsonFile(
-      title: "Load Backup",
-    );
-
+  static Future<DatabaseImportResult> importJson(
+    Map<String, dynamic>? json,
+  ) async {
     if (json == null) return DatabaseImportResult.fileNotPicked;
 
     final Batch batch = (await instance.database).batch();
