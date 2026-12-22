@@ -531,7 +531,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
       showDialog(
         context: context,
         builder: (context) => ContentDialog(
-          titleText: exceeded ? "Target Exceeded" : "Warning",
+          titleText: exceeded ? "Budget Exceeded" : "Warning",
           titleIcon: exceeded
               ? Icons.crisis_alert_rounded
               : Icons.warning_rounded,

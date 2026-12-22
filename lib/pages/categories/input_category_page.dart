@@ -442,7 +442,7 @@ class _CategorySpendingCard extends StatelessWidget {
                       visualDensity: VisualDensity.compact,
                     ),
                     Text(
-                      "Set Category Monthly Goal",
+                      "Set Category Monthly Budget",
                       style: KTextStyles.regular16,
                     ),
                   ],

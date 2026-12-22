@@ -81,7 +81,7 @@ class _SettingsPageState extends State<SettingsPage> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setModalState) => ContentDialog(
-          titleText: "Monthly Goal",
+          titleText: "Monthly Budget",
           titleIcon: Symbols.flag_2_rounded,
           content: NeutralTextField(
             labelText: "Enter Value",
@@ -485,7 +485,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   label: "Options",
                   items: [
                     _SettingsListViewItem(
-                      label: "Monthly Goal",
+                      label: "Monthly Budget",
                       iconData: Symbols.flag_2,
                       onTap: _showMonthlyGoalDialog,
                     ),

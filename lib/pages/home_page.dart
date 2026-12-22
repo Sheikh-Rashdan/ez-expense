@@ -493,16 +493,16 @@ class _HomePageAppbar extends StatelessWidget {
         subtitleFirstText = "You've spent ";
         subtitleAmount = monthTotalExpenseInt - monthlyGoal!;
         subtitleSecondText =
-            " more than your expense target. Limit further expenses.";
+            " more than your monthly budget. Limit further expenses.";
       } else if (!onTrack) {
         subtitleFirstText =
-            "You're predicted to exceed your target. Spend less than ";
+            "You're predicted to exceed your budget. Spend less than ";
         subtitleAmount = weeklyAverageCanSpend;
         subtitleSecondText = " each week.";
       } else {
         subtitleFirstText = "You can spend up to ";
         subtitleAmount = weeklyAverageCanSpend;
-        subtitleSecondText = " each week to stay within your expense target.";
+        subtitleSecondText = " each week to stay within your monthly budget.";
       }
     } else {
       titleSecondTextSpan = TextSpan(
@@ -511,7 +511,7 @@ class _HomePageAppbar extends StatelessWidget {
       );
       subtitleFirstText = "Currently spending ";
       subtitleAmount = weeklyAverageSpent;
-      subtitleSecondText = " each week.\nAdd monthly expense goal?";
+      subtitleSecondText = " each week.\nAdd monthly budget?";
     }
 
     return Row(
