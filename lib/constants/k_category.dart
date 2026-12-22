@@ -5,28 +5,28 @@ class KCategory {
   static const String defaultName = "No Category";
 
   static const List<Color> colors = [
-    Color(0xFFE04352), // Red
-    Color(0xFFE06528), // Orange
-    Color(0xFFE29E0A), // Yellow
-    Color(0xFFB9BE34), // Olive
-    Color(0xFF7CB342), // Limes
-    Color(0xFF389E47), // Green
-    Color(0xFF1B998B), // Teal
-    Color(0xFF2B7DE9), // Blue
-    Color(0xFF6878D6), // Periwinkle
-    Color(0xFF225BB6), // Navy
-    Color(0xFF8E54E9), // Purple
-    Color(0xFFD337C8), // Magenta
-    Color(0xFFE477A5), // Rose
-    Color(0xFFD63E8A), // Pink
-    Color(0xFF8090A3), // Slate
-    Color(0xFF4D617C), // Gray
-    Color(0xFFC77F45), // Brown
-    Color(0xFFA65F3F), // Terracotta
-    Color(0xFF9C8A78), // Taupe
-    Color(0xFF63594F), // Walnut
+    Color(0xFFCF5361),
+    Color(0xFFD47B43),
+    Color(0xFFC49B36),
+    Color(0xFFA9AC46),
+    Color(0xFF79A64C),
+    Color(0xFF499B59),
+    Color(0xFF329D91),
+    Color(0xFF468AC5),
+    Color(0xFF687BC5),
+    Color(0xFF9063B6),
+    Color(0xFFC36B92),
+    Color(0xFFAA5278),
+    Color(0xFFA77C6B),
+    Color(0xFFB58350),
+    Color(0xFF8C9C60),
+    Color(0xFFB5A05B),
+    Color(0xFF529C79),
+    Color(0xFF499EAE),
+    Color(0xFF8090A3),
+    Color(0xFF6489B4),
   ];
-  static const Color defaultColor = Color(0xFF8090A3); // Slate
+  static const Color defaultColor = Color(0xFF8090A3);
 
   static const List<IconData> icons = [
     Icons.lunch_dining_rounded,
@@ -62,7 +62,7 @@ class KCategory {
     Category(name: "Food", colorIndex: 0, iconIndex: 0, position: 0),
     Category(name: "Travel", colorIndex: 2, iconIndex: 4, position: 1),
     Category(name: "Groceries", colorIndex: 5, iconIndex: 2, position: 2),
-    Category(name: "Fun", colorIndex: 13, iconIndex: 9, position: 3),
+    Category(name: "Fun", colorIndex: 10, iconIndex: 9, position: 3),
     Category(name: "Work", colorIndex: 7, iconIndex: 6, position: 4),
     Category(name: "Sports", colorIndex: 6, iconIndex: 10, position: 5),
   ];
