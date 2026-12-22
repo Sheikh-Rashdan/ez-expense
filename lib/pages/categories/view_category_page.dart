@@ -429,7 +429,7 @@ class _CategoryCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: grayedOut ? context.kColors.gray : category.color,
               border: BoxBorder.all(color: KColors.highlight, width: 4),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
                   color: grayedOut ? context.kColors.gray : category.color,
