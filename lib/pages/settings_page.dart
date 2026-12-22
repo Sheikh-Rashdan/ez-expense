@@ -177,7 +177,14 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   void _saveBackup() async {
-    final Uri? uri = await DatabaseManager.exportJson();
+    final Map<String, dynamic> backupJson = await DatabaseManager.exportJson();
+
+    final Uri? uri = await FileManager.saveJsonFile(
+      title: "Save Backup",
+      name:
+          "EzExpense_Backup_${DateFormat("yy-MM-dd_HH-mm-ss").format(DateTime.now())}.json",
+      json: backupJson,
+    );
 
     if (!mounted) return;
 
