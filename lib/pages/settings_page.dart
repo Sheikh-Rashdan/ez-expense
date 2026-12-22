@@ -17,6 +17,7 @@ import 'package:ez_expense/widgets/layout/sliver_page_column.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_email_sender/flutter_email_sender.dart';
+import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -114,7 +115,13 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   void _loadBackup() async {
-    final DatabaseImportResult result = await DatabaseManager.importJson();
+    final Map<String, dynamic>? backupJson = await FileManager.loadJsonFile(
+      title: "Load Backup",
+    );
+
+    final DatabaseImportResult result = await DatabaseManager.importJson(
+      backupJson,
+    );
 
     if (!mounted) return;
 
