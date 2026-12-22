@@ -91,8 +91,11 @@ class DatabaseManager {
   }
 
   static Future<Uri?> exportJson() async {
+    final DateTime now = DateTime.now();
+
     final Map<String, dynamic> json = {
       "version": databaseVersion,
+      "createdAt": now,
       "categories": await CategoryDatabaseHelper.exportCategories(),
       "expenses": await ExpenseDatabaseHelper.exportExpenses(),
       "expenseTemplates": await ExpenseTemplateDatabaseHelper.exportTemplates(),
@@ -101,7 +104,7 @@ class DatabaseManager {
     return await FileManager.saveJsonFile(
       title: "Save Backup",
       name:
-          "EzExpense_Backup_${DateFormat("yy-MM-dd_HH-mm-ss").format(DateTime.now())}.json",
+          "EzExpense_Backup_${DateFormat("yy-MM-dd_HH-mm-ss").format(now)}.json",
       json: json,
     );
   }
