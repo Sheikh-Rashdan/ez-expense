@@ -261,7 +261,6 @@ class _SettingsPageState extends State<SettingsPage> {
 
   void _eraseAllData() async {
     await DatabaseManager.resetDatabase();
-    // TODO: implement deleting cloud data
 
     if (!mounted) return;
 
