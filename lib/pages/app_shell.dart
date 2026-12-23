@@ -190,7 +190,7 @@ class _NavigationDrawerHeader extends StatelessWidget {
           bottom: BorderSide(width: 2, color: context.kColors.gray),
         ),
       ),
-      child: SizedBox.shrink()
+      child: Image.asset("assets/images/icon/icon.png", fit: BoxFit.contain),
     );
   }
 }
