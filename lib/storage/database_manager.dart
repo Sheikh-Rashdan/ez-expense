@@ -91,7 +91,7 @@ class DatabaseManager {
   static Future<Map<String, dynamic>> exportJson() async {
     return {
       "version": databaseVersion,
-      "createdAt": DateTime.now(),
+      "createdAt": DateTime.now().toIso8601String(),
       "categories": await CategoryDatabaseHelper.exportCategories(),
       "expenses": await ExpenseDatabaseHelper.exportExpenses(),
       "expenseTemplates": await ExpenseTemplateDatabaseHelper.exportTemplates(),
