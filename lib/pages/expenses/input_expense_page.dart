@@ -1113,21 +1113,27 @@ class _AmountFieldState extends State<_AmountField>
                   children: [
                     IconButton(
                       onPressed: () => _addOperatorToText("+"),
-                      icon: Icon(Icons.add_rounded),
+                      icon: Icon(Icons.add_rounded, color: KColors.whiteText),
                     ),
                     IconButton(
                       onPressed: () => _addOperatorToText("-"),
-                      icon: Icon(Icons.remove_rounded),
+                      icon: Icon(
+                        Icons.remove_rounded,
+                        color: KColors.whiteText,
+                      ),
                     ),
                     IconButton(
                       onPressed: () => _addOperatorToText("×"),
-                      icon: Icon(Icons.close_rounded),
+                      icon: Icon(Icons.close_rounded, color: KColors.whiteText),
                     ),
                     Transform.rotate(
                       angle: -1,
                       child: IconButton(
                         onPressed: () => _addOperatorToText("/"),
-                        icon: Icon(Icons.horizontal_rule_rounded),
+                        icon: Icon(
+                          Icons.horizontal_rule_rounded,
+                          color: KColors.whiteText,
+                        ),
                       ),
                     ),
                     IconButton(
@@ -1135,7 +1141,10 @@ class _AmountFieldState extends State<_AmountField>
                         backgroundColor: KColors.highlight,
                       ),
                       onPressed: widget.applyOperators,
-                      icon: Icon(Symbols.equal_rounded),
+                      icon: Icon(
+                        Symbols.equal_rounded,
+                        color: KColors.whiteText,
+                      ),
                     ),
                   ],
                 ),
