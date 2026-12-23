@@ -184,13 +184,19 @@ class _NavigationDrawerHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DrawerHeader(
-      decoration: BoxDecoration(
-        border: BorderDirectional(
-          bottom: BorderSide(width: 2, color: context.kColors.gray),
+    return LayoutBuilder(
+      builder: (contex, constraints) => DrawerHeader(
+        decoration: BoxDecoration(
+          border: BorderDirectional(
+            bottom: BorderSide(width: 2, color: context.kColors.gray),
+          ),
+        ),
+        child: Image.asset(
+          "assets/images/icon/icon.png",
+          fit: BoxFit.contain,
+          width: constraints.maxWidth / 2.5,
         ),
       ),
-      child: Image.asset("assets/images/icon/icon.png", fit: BoxFit.contain),
     );
   }
 }
