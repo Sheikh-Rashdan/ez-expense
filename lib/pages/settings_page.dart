@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:ez_expense/constants/k_colors.dart';
-import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_information.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
@@ -9,11 +8,9 @@ import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/storage/database_manager.dart';
 import 'package:ez_expense/storage/file_manager.dart';
 import 'package:ez_expense/utilities/report_data.dart';
-import 'package:ez_expense/widgets/container/appbar_container.dart';
 import 'package:ez_expense/widgets/container/labelled_white_card.dart';
 import 'package:ez_expense/widgets/input/dialog_widgets.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
-import 'package:ez_expense/widgets/layout/sliver_page_column.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_email_sender/flutter_email_sender.dart';
@@ -455,111 +452,91 @@ class _SettingsPageState extends State<SettingsPage> {
     final SettingsProvider settingsProvider = context.read<SettingsProvider>();
 
     return Scaffold(
-      body: SliverPageColumn(
-        title: "Settings",
-        children: [
-          AppbarContainer(
-            topPadding: 4,
-            bottomPadding: 16,
-            child: Column(
-              children: [
-                Hero(
-                  tag: KHeroTags.circleAvatar,
-                  child: CircleAvatar(radius: 64),
+      appBar: AppBar(title: Text("Settings")),
+      body: Padding(
+        padding: EdgeInsetsGeometry.symmetric(
+          horizontal: KPagePaddings.horizontalMargin,
+          vertical: KPagePaddings.columnSpacing,
+        ),
+        child: Column(
+          spacing: KPagePaddings.columnSpacing,
+          children: [
+            _SettingsListView(
+              label: "Options",
+              items: [
+                _SettingsListViewItem(
+                  label: "Monthly Budget",
+                  iconData: Symbols.flag_2,
+                  onTap: _showMonthlyGoalDialog,
                 ),
-                SizedBox(height: 8),
-                Text("Username", style: KTextStyles.regular22),
-                Text("username@service.com", style: KTextStyles.regular12),
-              ],
-            ),
-          ),
-          SizedBox(height: KPagePaddings.columnSpacing),
-          Padding(
-            padding: EdgeInsetsGeometry.symmetric(
-              horizontal: KPagePaddings.horizontalMargin,
-            ),
-            child: Column(
-              spacing: KPagePaddings.columnSpacing,
-              children: [
-                _SettingsListView(
-                  label: "Options",
-                  items: [
-                    _SettingsListViewItem(
-                      label: "Monthly Budget",
-                      iconData: Symbols.flag_2,
-                      onTap: _showMonthlyGoalDialog,
-                    ),
-                    _SettingsListViewItem(
-                      label: "Dark Mode",
-                      iconData: Icons.dark_mode_rounded,
-                      onTap: settingsProvider.toggleDarkMode,
-                      actionWidget: (context) => Switch(
-                        value: settingsProvider.isDarkMode,
-                        onChanged: (_) => settingsProvider.toggleDarkMode(),
-                        padding: EdgeInsets.symmetric(horizontal: 6),
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                    ),
-                    _SettingsListViewItem(
-                      label: "Sync Data",
-                      iconData: Icons.sync_rounded,
-                      onTap: () {},
-                      actionWidget: (context) => Switch(
-                        value: false,
-                        onChanged: (_) {},
-                        padding: EdgeInsets.symmetric(horizontal: 6),
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                    ),
-                  ],
+                _SettingsListViewItem(
+                  label: "Dark Mode",
+                  iconData: Icons.dark_mode_rounded,
+                  onTap: settingsProvider.toggleDarkMode,
+                  actionWidget: (context) => Switch(
+                    value: settingsProvider.isDarkMode,
+                    onChanged: (_) => settingsProvider.toggleDarkMode(),
+                    padding: EdgeInsets.symmetric(horizontal: 6),
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                 ),
-                _SettingsListView(
-                  label: "Actions",
-                  items: [
-                    _SettingsListViewItem(
-                      label: "Configure Permissions",
-                      iconData: Icons.security_rounded,
-                      onTap: () {},
-                    ),
-                    _SettingsListViewItem(
-                      label: "Backup Data",
-                      iconData: Symbols.file_export_rounded,
-                      onTap: _showBackupDataDialog,
-                    ),
-                    _SettingsListViewItem(
-                      label: "Log Out",
-                      iconData: Icons.logout_rounded,
-                      onTap: () {},
-                    ),
-                    _SettingsListViewItem(
-                      label: "Erase All Data",
-                      iconData: Symbols.ink_eraser_rounded,
-                      onTap: _showEraseAllDataDialog,
-                      red: true,
-                    ),
-                    _SettingsListViewItem(
-                      label: "Delete Account",
-                      iconData: Symbols.person_cancel_rounded,
-                      onTap: () {},
-                      red: true,
-                    ),
-                  ],
-                ),
-                _SettingsListView(
-                  label: "Extra",
-                  items: [
-                    _SettingsListViewItem(
-                      label: "Report a Bug",
-                      iconData: Icons.bug_report_rounded,
-                      onTap: _showBugReportDialog,
-                    ),
-                  ],
+                _SettingsListViewItem(
+                  label: "Sync Data",
+                  iconData: Icons.sync_rounded,
+                  onTap: () {},
+                  actionWidget: (context) => Switch(
+                    value: false,
+                    onChanged: (_) {},
+                    padding: EdgeInsets.symmetric(horizontal: 6),
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                 ),
               ],
             ),
-          ),
-          SizedBox(height: KPagePaddings.columnSpacing * 2),
-        ],
+            _SettingsListView(
+              label: "Actions",
+              items: [
+                _SettingsListViewItem(
+                  label: "Configure Permissions",
+                  iconData: Icons.security_rounded,
+                  onTap: () {},
+                ),
+                _SettingsListViewItem(
+                  label: "Backup Data",
+                  iconData: Symbols.file_export_rounded,
+                  onTap: _showBackupDataDialog,
+                ),
+                _SettingsListViewItem(
+                  label: "Log Out",
+                  iconData: Icons.logout_rounded,
+                  onTap: () {},
+                ),
+                _SettingsListViewItem(
+                  label: "Erase All Data",
+                  iconData: Symbols.ink_eraser_rounded,
+                  onTap: _showEraseAllDataDialog,
+                  red: true,
+                ),
+                _SettingsListViewItem(
+                  label: "Delete Account",
+                  iconData: Symbols.person_cancel_rounded,
+                  onTap: () {},
+                  red: true,
+                ),
+              ],
+            ),
+            _SettingsListView(
+              label: "Extra",
+              items: [
+                _SettingsListViewItem(
+                  label: "Report a Bug",
+                  iconData: Icons.bug_report_rounded,
+                  onTap: _showBugReportDialog,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
