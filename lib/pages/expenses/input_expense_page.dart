@@ -588,6 +588,9 @@ class _InputExpensePageState extends State<InputExpensePage> {
   double? _applyOperatorsToAmountField({bool modifyInput = true}) {
     final String inputText = _amountController.text.trim();
 
+    final double? numericValue = double.tryParse(inputText);
+    if (numericValue != null) return numericValue;
+
     try {
       final String sanitizedInput = inputText.replaceAll("×", "*");
 
