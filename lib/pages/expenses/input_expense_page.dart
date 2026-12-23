@@ -1057,7 +1057,7 @@ class _AmountFieldState extends State<_AmountField>
         text: "Invalid Expression",
         iconData: Icons.error_rounded,
         backgroundColor: KColors.redPrimary2,
-        distanceFromBottom: 65,
+        distanceFromEdge: 65,
       ).show(context);
     }
   }
