@@ -998,6 +998,11 @@ class _AmountFieldState extends State<_AmountField> {
     return painter.width + 36;
   }
 
+  void _addOperatorToText(String operator) {
+    widget.amountController.text = "${widget.amountController.text}$operator";
+    widget.onChanged(widget.amountController.text);
+  }
+
   @override
   Widget build(BuildContext context) {
     final Color activeColor = widget.amountController.text.isEmpty
