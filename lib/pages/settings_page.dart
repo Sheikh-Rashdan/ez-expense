@@ -367,7 +367,29 @@ class _SettingsPageState extends State<SettingsPage> {
           """Report: ${_bugReportController.text.trim()}\n\n$bugReportDataString""",
     );
 
-    await FlutterEmailSender.send(email);
+    try {
+      await FlutterEmailSender.send(email);
+    } catch (e) {
+      if (!mounted) return;
+
+      showDialog(
+        context: context,
+        builder: (context) => ContentDialog(
+          titleText: "Failure",
+          titleIcon: Icons.error_rounded,
+          content: Text(
+            "Failed to send bug report!",
+            style: KTextStyles.regular16.copyWith(
+              color: context.kColors.grayText,
+            ),
+          ),
+          actions: [
+            DialogActionButton(text: "Okay", iconData: Icons.thumb_up_rounded),
+          ],
+        ),
+      );
+    }
+
     _clearBugReportInformation();
   }
 
