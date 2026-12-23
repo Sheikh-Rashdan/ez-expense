@@ -1053,37 +1053,47 @@ class _AmountFieldState extends State<_AmountField> {
         width: _getAmountWidth(),
         child: KeyboardActions(
           child: KeyboardField(
-            showDone: false,
-            toolbarButtons: [
-              (focusNode) => Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  IconButton(
-                    onPressed: () => _addOperatorToText("+"),
-                    icon: Icon(Icons.add_rounded),
-                  ),
-                  IconButton(
-                    onPressed: () => _addOperatorToText("-"),
-                    icon: Icon(Icons.remove_rounded),
-                  ),
-                  IconButton(
-                    onPressed: () => _addOperatorToText("×"),
-                    icon: Icon(Icons.close_rounded),
-                  ),
-                  Transform.rotate(
-                    angle: -1,
-                    child: IconButton(
-                      onPressed: () => _addOperatorToText("/"),
-                      icon: Icon(Icons.horizontal_rule_rounded),
+            showBar: false,
+            footer: PreferredSize(
+              preferredSize: Size.fromHeight(46),
+              child: Container(
+                margin: EdgeInsets.only(
+                  bottom: KPagePaddings.columnGroupedSpacing,
+                ),
+                decoration: ShapeDecoration(
+                  shape: StadiumBorder(),
+                  color: KColors.greenPrimary2,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    IconButton(
+                      onPressed: () => _addOperatorToText("+"),
+                      icon: Icon(Icons.add_rounded),
                     ),
-                  ),
-                  IconButton(
-                    onPressed: () {},
-                    icon: Icon(Symbols.equal_rounded),
-                  ),
-                ],
+                    IconButton(
+                      onPressed: () => _addOperatorToText("-"),
+                      icon: Icon(Icons.remove_rounded),
+                    ),
+                    IconButton(
+                      onPressed: () => _addOperatorToText("×"),
+                      icon: Icon(Icons.close_rounded),
+                    ),
+                    Transform.rotate(
+                      angle: -1,
+                      child: IconButton(
+                        onPressed: () => _addOperatorToText("/"),
+                        icon: Icon(Icons.horizontal_rule_rounded),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: _applyOperators,
+                      icon: Icon(Symbols.equal_rounded),
+                    ),
+                  ],
+                ),
               ),
-            ],
+            ),
             child: TextField(
               controller: widget.amountController,
               focusNode: widget.amountFocusNode,
