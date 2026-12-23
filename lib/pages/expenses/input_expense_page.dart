@@ -198,7 +198,9 @@ class _InputExpensePageState extends State<InputExpensePage> {
     final String? categoryId = _selectedCategoryId;
     final String description = _descriptionController.text.trim();
     final String merchant = _merchantController.text.trim();
-    final DateTime createdAt = normalizeDateTime(_selectedDate!);
+    final DateTime createdAt = normalizeDateTime(
+      _selectedDate ?? DateTime.now(),
+    );
 
     if (<bool>[_verifyAmountInput(_amountController.text)].any((x) => x)) {
       return;
