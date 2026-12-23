@@ -300,6 +300,7 @@ class _SettingsPageState extends State<SettingsPage> {
   void _clearBugReportInformation() {
     _bugReportController.clear();
     _bugReportScreenshotPaths.clear();
+    _bugReportShareData = false;
   }
 
   Future<void> _selectBugReportFiles() async {
