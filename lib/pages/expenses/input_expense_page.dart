@@ -1115,6 +1115,9 @@ class _AmountFieldState extends State<_AmountField>
                       ),
                     ),
                     IconButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: KColors.highlight,
+                      ),
                       onPressed: _applyOperators,
                       icon: Icon(Symbols.equal_rounded),
                     ),
