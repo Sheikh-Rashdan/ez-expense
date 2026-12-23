@@ -583,6 +583,29 @@ class _InputExpensePageState extends State<InputExpensePage> {
     }
   }
 
+  void _applyOperatorsToAmountField() {
+    try {
+      final String sanitizedInput = _amountController.text.replaceAll("×", "*");
+
+      final parser = GrammarParser();
+      final exp = parser.parse(sanitizedInput);
+      final double result =
+          (RealEvaluator(ContextModel()).evaluate(exp) * 100).toInt() / 100;
+      final String resultString = truncateDoubleIfIntegral(result).toString();
+
+      _amountController.text = resultString;
+      _verifyAmountInput(_amountController.text);
+    } catch (e) {
+      DefaultAnimatedSnackbar(
+        text: "Invalid Expression",
+        iconData: Icons.error_rounded,
+        backgroundColor: KColors.redPrimary2,
+        distanceFromEdge: 120,
+        bottom: false,
+      ).show(context);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final SettingsProvider settingsProvider = context.read<SettingsProvider>();
@@ -727,6 +750,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
                           amountController: _amountController,
                           amountFocusNode: _amountFocusNode,
                           onChanged: _verifyAmountInput,
+                          applyOperators: _applyOperatorsToAmountField,
                           amountInputInvalid: _amountInputInvalid,
                           primaryColorDark: primaryColorDark,
                         ),
@@ -979,6 +1003,7 @@ class _AmountField extends StatefulWidget {
     required this.amountFocusNode,
     required this.amountInputInvalid,
     required this.onChanged,
+    required this.applyOperators,
     required this.primaryColorDark,
   });
 
@@ -986,6 +1011,7 @@ class _AmountField extends StatefulWidget {
   final FocusNode amountFocusNode;
   final bool amountInputInvalid;
   final ValueChanged<String> onChanged;
+  final VoidCallback applyOperators;
   final Color primaryColorDark;
 
   @override
@@ -1035,32 +1061,6 @@ class _AmountFieldState extends State<_AmountField>
   void _addOperatorToText(String operator) {
     widget.amountController.text = "${widget.amountController.text}$operator";
     widget.onChanged(widget.amountController.text);
-  }
-
-  void _applyOperators() {
-    try {
-      final String sanitizedInput = widget.amountController.text.replaceAll(
-        "×",
-        "*",
-      );
-
-      final parser = GrammarParser();
-      final exp = parser.parse(sanitizedInput);
-      final num result = truncateDoubleIfIntegral(
-        (RealEvaluator(ContextModel()).evaluate(exp) * 100).toInt() / 100,
-      );
-
-      widget.amountController.text = result.toString();
-      widget.onChanged(widget.amountController.text);
-    } catch (e) {
-      DefaultAnimatedSnackbar(
-        text: "Invalid Expression",
-        iconData: Icons.error_rounded,
-        backgroundColor: KColors.redPrimary2,
-        distanceFromEdge: 120,
-        bottom: false,
-      ).show(context);
-    }
   }
 
   @override
@@ -1120,7 +1120,7 @@ class _AmountFieldState extends State<_AmountField>
                       style: FilledButton.styleFrom(
                         backgroundColor: KColors.highlight,
                       ),
-                      onPressed: _applyOperators,
+                      onPressed: widget.applyOperators,
                       icon: Icon(Symbols.equal_rounded),
                     ),
                   ],
