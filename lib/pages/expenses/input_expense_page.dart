@@ -992,7 +992,33 @@ class _AmountField extends StatefulWidget {
   State<_AmountField> createState() => _AmountFieldState();
 }
 
-class _AmountFieldState extends State<_AmountField> {
+class _AmountFieldState extends State<_AmountField>
+    with WidgetsBindingObserver {
+  bool _wasKeyboardVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeMetrics() {
+    final isKeyboardvisible = View.of(context).viewInsets.bottom > 0;
+
+    if (_wasKeyboardVisible && !isKeyboardvisible) {
+      widget.amountFocusNode.unfocus();
+    }
+
+    _wasKeyboardVisible = isKeyboardvisible;
+  }
+
   double _getAmountWidth() {
     final String text = widget.amountController.text;
     final painter = TextPainter(
