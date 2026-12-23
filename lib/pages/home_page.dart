@@ -131,7 +131,6 @@ class HomePage extends StatelessWidget {
             weeklyAverageSpent: weeklyAverageSpent,
             weeklyAverageCanSpend: weeklyAverageCanSpend,
             onTrack: onTrack,
-            overSpending: overSpending,
             onMonthlySpendingEditPressed: _onMonthlySpendingEditPressed,
           ),
         ),
@@ -463,7 +462,6 @@ class _HomePageAppbar extends StatelessWidget {
     required this.weeklyAverageSpent,
     required this.weeklyAverageCanSpend,
     required this.onTrack,
-    required this.overSpending,
     required this.onMonthlySpendingEditPressed,
   });
 
@@ -474,7 +472,6 @@ class _HomePageAppbar extends StatelessWidget {
   final int weeklyAverageSpent;
   final int weeklyAverageCanSpend;
   final bool onTrack;
-  final bool overSpending;
   final void Function(BuildContext) onMonthlySpendingEditPressed;
 
   @override
@@ -483,6 +480,8 @@ class _HomePageAppbar extends StatelessWidget {
     String subtitleFirstText;
     num subtitleAmount;
     String subtitleSecondText;
+
+    bool overSpending = monthExpenseLimitPercentage >= 1;
 
     if (monthlyGoalSet) {
       titleSecondTextSpan = TextSpan(
