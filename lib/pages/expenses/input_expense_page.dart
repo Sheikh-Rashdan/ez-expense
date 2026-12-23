@@ -1026,7 +1026,14 @@ class _AmountFieldState extends State<_AmountField> {
 
       widget.amountController.text = result.toString();
       widget.onChanged(widget.amountController.text);
-    } catch (e) {}
+    } catch (e) {
+      DefaultAnimatedSnackbar(
+        text: "Invalid Expression",
+        iconData: Icons.error_rounded,
+        backgroundColor: KColors.redPrimary2,
+        distanceFromBottom: 65,
+      ).show(context);
+    }
   }
 
   @override
