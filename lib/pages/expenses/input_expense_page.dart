@@ -195,6 +195,12 @@ class _InputExpensePageState extends State<InputExpensePage> {
   }
 
   void _onAddExpensePressed() {
+    _applyOperatorsToAmountField();
+
+    if (<bool>[_verifyAmountInput(_amountController.text)].any((x) => x)) {
+      return;
+    }
+
     final double? amount = double.tryParse(_amountController.text.trim());
     final String? categoryId = _selectedCategoryId;
     final String description = _descriptionController.text.trim();
@@ -202,10 +208,6 @@ class _InputExpensePageState extends State<InputExpensePage> {
     final DateTime createdAt = normalizeDateTime(
       _selectedDate ?? DateTime.now(),
     );
-
-    if (<bool>[_verifyAmountInput(_amountController.text)].any((x) => x)) {
-      return;
-    }
 
     context.read<ExpenseProvider>().addExpense(
       amount: amount!,
@@ -233,6 +235,12 @@ class _InputExpensePageState extends State<InputExpensePage> {
   }
 
   void _onEditExpensePressed() {
+    _applyOperatorsToAmountField();
+
+    if (<bool>[_verifyAmountInput(_amountController.text)].any((x) => x)) {
+      return;
+    }
+
     final double? amount = double.tryParse(_amountController.text.trim());
     final String? categoryId = _selectedCategoryId;
     String? description = _descriptionController.text.trim();
@@ -240,10 +248,6 @@ class _InputExpensePageState extends State<InputExpensePage> {
     String? merchant = _merchantController.text.trim();
     merchant = merchant.isNotEmpty ? merchant : null;
     final DateTime? createdAt = normalizeDateTimeNullable(_selectedDate);
-
-    if (<bool>[_verifyAmountInput(_amountController.text)].any((x) => x)) {
-      return;
-    }
 
     final ExpenseUpdate updateValues = ExpenseUpdate(
       amount: amount != commonValues.amount.value
@@ -279,6 +283,8 @@ class _InputExpensePageState extends State<InputExpensePage> {
   }
 
   void _onSaveTemplatePressed() {
+    _applyOperatorsToAmountField();
+
     final String templateName = _templateNameController.text.trim();
 
     if (<bool>[
@@ -304,6 +310,8 @@ class _InputExpensePageState extends State<InputExpensePage> {
   }
 
   void _onEditTemplatePressed() {
+    _applyOperatorsToAmountField();
+
     final String templateName = _templateNameController.text.trim();
 
     if (<bool>[
