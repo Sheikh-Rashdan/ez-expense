@@ -1,7 +1,5 @@
 import 'package:ez_expense/constants/k_colors.dart';
-import 'package:ez_expense/constants/k_hero_tags.dart';
 import 'package:ez_expense/constants/k_information.dart';
-import 'package:ez_expense/constants/k_page_paddings.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/pages/categories/view_category_page.dart';
 import 'package:ez_expense/pages/expenses/view_expense_page.dart';
@@ -199,29 +197,7 @@ class _NavigationDrawerHeader extends StatelessWidget {
           bottom: BorderSide(width: 2, color: context.kColors.gray),
         ),
       ),
-      child: GestureDetector(
-        onTap: () => _onProfileTap(context),
-        child: Column(
-          children: [
-            Hero(tag: KHeroTags.circleAvatar, child: CircleAvatar(radius: 40)),
-            SizedBox(height: KPagePaddings.columnGroupedSpacing),
-            Text(
-              "User Name",
-              style: KTextStyles.regular16.copyWith(
-                color: context.kColors.grayText,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
-            Text(
-              "usermail@service.com",
-              style: KTextStyles.regular10.copyWith(
-                color: context.kColors.grayText,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
-        ),
-      ),
+      child: SizedBox.shrink()
     );
   }
 }
