@@ -13,6 +13,7 @@ import 'package:ez_expense/widgets/input/dialog_widgets.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -424,6 +425,36 @@ class _SettingsPageState extends State<SettingsPage> {
                     size: KTextStyles.regular22.fontSize,
                     fill: 1,
                   ),
+                ),
+                Row(
+                  spacing: KPagePaddings.columnGroupedSpacing,
+                  children: [
+                    Text(
+                      "Share My Data",
+                      style: KTextStyles.regular16.copyWith(
+                        color: context.kColors.grayText,
+                      ),
+                    ),
+                    Tooltip(
+                      message:
+                          "Optionally share your personal expense data to help debug the issue.",
+                      textAlign: TextAlign.center,
+                      triggerMode: TooltipTriggerMode.tap,
+                      showDuration: 10.seconds,
+                      preferBelow: false,
+                      child: Icon(
+                        Icons.info_rounded,
+                        color: context.kColors.grayText,
+                      ),
+                    ),
+                    Spacer(),
+                    Switch(
+                      value: true,
+                      onChanged: (_) {},
+                      padding: EdgeInsets.zero,
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                  ],
                 ),
               ],
             ),
