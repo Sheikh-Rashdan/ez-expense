@@ -19,6 +19,16 @@ class ExpenseDatabaseHelper {
     return await db.query(_tableName);
   }
 
+  static Future<Iterable<Map<String, dynamic>>> exportExpensesForExcel() async {
+    final Database db = await DatabaseManager.instance.database;
+    return await db.rawQuery(
+      "SELECT A.amount 'Amount', B.name 'Name', A.merchant 'Merchant', A.description 'Description', A.createdAt 'Date'"
+      "FROM $_tableName A "
+      "INNER JOIN ${DatabaseManager.categoryTableName} B "
+      "ON A.categoryId = B.id",
+    );
+  }
+
   static Future<DatabaseImportResult> importExpenses(
     Map<String, dynamic> json, {
     required int version,
