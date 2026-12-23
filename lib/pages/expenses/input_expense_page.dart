@@ -451,7 +451,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
   }
 
   bool _verifyAmountInput(String amountText) {
-    final double? numericValue = double.tryParse(amountText.trim());
+    final double? numericValue = _applyOperatorsToAmountField();
     bool inputInvalid = false;
 
     setState(() {
@@ -583,9 +583,11 @@ class _InputExpensePageState extends State<InputExpensePage> {
     }
   }
 
-  void _applyOperatorsToAmountField() {
+  double? _applyOperatorsToAmountField() {
+    final String inputText = _amountController.text.trim();
+
     try {
-      final String sanitizedInput = _amountController.text.replaceAll("×", "*");
+      final String sanitizedInput = inputText.replaceAll("×", "*");
 
       final parser = GrammarParser();
       final exp = parser.parse(sanitizedInput);
@@ -595,6 +597,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
 
       _amountController.text = resultString;
       _verifyAmountInput(_amountController.text);
+      return result;
     } catch (e) {
       DefaultAnimatedSnackbar(
         text: "Invalid Expression",
@@ -603,6 +606,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
         distanceFromEdge: 120,
         bottom: false,
       ).show(context);
+      return null;
     }
   }
 
