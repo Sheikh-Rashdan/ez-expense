@@ -183,7 +183,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final Uri? uri = await FileManager.saveJsonFile(
       title: "Save Backup",
       name:
-          "EzExpense_Backup_${DateFormat("yy-MM-dd_HH-mm-ss").format(DateTime.now())}.json",
+          "EzExpense_Backup_${DateFormat("dd-MM-yy_HH-mm-ss").format(DateTime.now())}.json",
       json: backupJson,
     );
 
