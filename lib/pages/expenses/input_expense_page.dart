@@ -451,7 +451,9 @@ class _InputExpensePageState extends State<InputExpensePage> {
   }
 
   bool _verifyAmountInput(String amountText) {
-    final double? numericValue = _applyOperatorsToAmountField();
+    final double? numericValue = _applyOperatorsToAmountField(
+      modifyInput: false,
+    );
     bool inputInvalid = false;
 
     setState(() {
@@ -583,7 +585,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
     }
   }
 
-  double? _applyOperatorsToAmountField() {
+  double? _applyOperatorsToAmountField({bool modifyInput = true}) {
     final String inputText = _amountController.text.trim();
 
     try {
@@ -595,8 +597,11 @@ class _InputExpensePageState extends State<InputExpensePage> {
           (RealEvaluator(ContextModel()).evaluate(exp) * 100).toInt() / 100;
       final String resultString = truncateDoubleIfIntegral(result).toString();
 
-      _amountController.text = resultString;
-      _verifyAmountInput(_amountController.text);
+      if (modifyInput) {
+        _amountController.text = resultString;
+        _verifyAmountInput(resultString);
+      }
+
       return result;
     } catch (e) {
       DefaultAnimatedSnackbar(
