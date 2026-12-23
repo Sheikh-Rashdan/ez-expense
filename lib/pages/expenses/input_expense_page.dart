@@ -607,13 +607,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
 
       return result;
     } catch (e) {
-      DefaultAnimatedSnackbar(
-        text: "Invalid Expression",
-        iconData: Icons.error_rounded,
-        backgroundColor: KColors.redPrimary2,
-        distanceFromEdge: 120,
-        bottom: false,
-      ).show(context);
+      // Invalid mathematical expression
       return null;
     }
   }
