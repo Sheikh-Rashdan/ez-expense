@@ -1106,7 +1106,7 @@ class _AmountFieldState extends State<_AmountField>
                   shape: StadiumBorder(
                     side: BorderSide(width: 4, color: KColors.highlight),
                   ),
-                  color: KColors.greenPrimary2,
+                  color: KColors.yellowSecondary2,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
