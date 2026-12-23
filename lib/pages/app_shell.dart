@@ -182,13 +182,6 @@ class _NavigationDrawerFooter extends StatelessWidget {
 class _NavigationDrawerHeader extends StatelessWidget {
   const _NavigationDrawerHeader();
 
-  void _onProfileTap(BuildContext context) {
-    Navigator.of(context).pop();
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (context) => SettingsPage()));
-  }
-
   @override
   Widget build(BuildContext context) {
     return DrawerHeader(
