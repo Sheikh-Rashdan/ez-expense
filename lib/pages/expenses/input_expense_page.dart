@@ -28,6 +28,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:math_expressions/math_expressions.dart';
 import 'package:provider/provider.dart';
 
 enum _PageState { createExpense, editExpense, createTemplate, editTemplate }
@@ -1008,6 +1009,24 @@ class _AmountFieldState extends State<_AmountField> {
   void _addOperatorToText(String operator) {
     widget.amountController.text = "${widget.amountController.text}$operator";
     widget.onChanged(widget.amountController.text);
+  }
+
+  void _applyOperators() {
+    try {
+      final String sanitizedInput = widget.amountController.text.replaceAll(
+        "×",
+        "*",
+      );
+
+      final parser = GrammarParser();
+      final exp = parser.parse(sanitizedInput);
+      final num result = truncateDoubleIfIntegral(
+        RealEvaluator(ContextModel()).evaluate(exp),
+      );
+
+      widget.amountController.text = result.toString();
+      widget.onChanged(widget.amountController.text);
+    } catch (e) {}
   }
 
   @override
