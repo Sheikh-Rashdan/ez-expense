@@ -182,7 +182,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
 
           DefaultAnimatedSnackbar(
             text: "Category Deleted",
-            iconData: Icons.check_rounded,
+            iconData: Symbols.delete_rounded,
             backgroundColor: KColors.redPrimary2,
           ).show(context);
         },

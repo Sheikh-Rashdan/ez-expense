@@ -338,7 +338,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
 
           DefaultAnimatedSnackbar(
             text: "Template Deleted",
-            iconData: Icons.check_rounded,
+            iconData: Symbols.delete_rounded,
             backgroundColor: KColors.redPrimary2,
           ).show(context);
         },
