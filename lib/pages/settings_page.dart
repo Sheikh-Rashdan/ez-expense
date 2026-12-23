@@ -639,6 +639,11 @@ class _SettingsPageState extends State<SettingsPage> {
                 //   onTap: () {},
                 // ),
                 _SettingsListViewItem(
+                  label: "Save as Excel",
+                  iconData: Symbols.table_convert_rounded,
+                  onTap: _showExcelDialog,
+                ),
+                _SettingsListViewItem(
                   label: "Backup Data",
                   iconData: Symbols.file_export_rounded,
                   onTap: _showBackupDataDialog,
