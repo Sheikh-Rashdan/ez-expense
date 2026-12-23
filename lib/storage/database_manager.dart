@@ -1,3 +1,4 @@
+import 'package:excel_plus/excel_plus.dart';
 import 'package:ez_expense/storage/category_database_helper.dart';
 import 'package:ez_expense/storage/expense_database_helper.dart';
 import 'package:ez_expense/storage/expense_template_database_helper.dart';
@@ -140,5 +141,61 @@ class DatabaseManager {
     }
 
     return DatabaseImportResult.corruptedData;
+  }
+
+  static Future<List<int>?> exportExcel() async {
+    final Excel excel = Excel.createExcel();
+    final Sheet sheet = excel["Sheet1"];
+
+    final Iterable<Map<String, dynamic>> expenseRows =
+        await ExpenseDatabaseHelper.exportExpensesForExcel();
+
+    if (expenseRows.firstOrNull == null) return [];
+    final List<String> headers = expenseRows.first.keys.toList();
+
+    final CellStyle headerStyle = CellStyle(
+      bold: true,
+      fontColorHex: ExcelColor.white,
+      backgroundColorHex: ExcelColor.green400,
+      verticalAlign: VerticalAlign.Center,
+      horizontalAlign: HorizontalAlign.Center,
+    );
+
+    for (int col = 0; col < headers.length; col++) {
+      sheet.updateCell(
+        CellIndex.indexByColumnRow(columnIndex: col, rowIndex: 0),
+        TextCellValue(headers[col]),
+        cellStyle: headerStyle,
+      );
+    }
+
+    final CellStyle defaultCellStyle = CellStyle(
+      horizontalAlign: HorizontalAlign.Center,
+      verticalAlign: VerticalAlign.Center,
+    );
+
+    for (int i = 0; i < expenseRows.length; i++) {
+      final Map<String, dynamic> expenseRow = expenseRows.elementAt(i);
+
+      sheet.updateCell(
+        CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: i + 1),
+        DoubleCellValue(expenseRow["Amount"]),
+      );
+
+      for (int j = 1; j <= 3; j++) {
+        sheet.updateCell(
+          CellIndex.indexByColumnRow(columnIndex: j, rowIndex: i + 1),
+          TextCellValue(expenseRow[headers[j]].toString()),
+          cellStyle: defaultCellStyle,
+        );
+      }
+
+      sheet.updateCell(
+        CellIndex.indexByColumnRow(columnIndex: 4, rowIndex: i + 1),
+        DateCellValue.fromDateTime(DateTime.parse(expenseRow["Date"])),
+      );
+    }
+
+    return excel.encode();
   }
 }
