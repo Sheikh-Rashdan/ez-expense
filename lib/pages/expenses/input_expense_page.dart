@@ -23,6 +23,7 @@ import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:ez_expense/widgets/input/category_dropdown_button.dart';
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -1018,37 +1019,74 @@ class _AmountFieldState extends State<_AmountField> {
     return Center(
       child: SizedBox(
         width: _getAmountWidth(),
-        child: TextField(
-          controller: widget.amountController,
-          focusNode: widget.amountFocusNode,
-          decoration: InputDecoration(
-            prefixText: "₹ ",
-            prefixStyle: KTextStyles.regular36.copyWith(color: activeColor),
-            hintText: "0",
-            hintStyle: KTextStyles.regular36.copyWith(
-              color: widget.primaryColorDark,
+        child: KeyboardActions(
+          child: KeyboardField(
+            showDone: false,
+            toolbarButtons: [
+              (focusNode) => Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  IconButton(
+                    onPressed: () => _addOperatorToText("+"),
+                    icon: Icon(Icons.add_rounded),
+                  ),
+                  IconButton(
+                    onPressed: () => _addOperatorToText("-"),
+                    icon: Icon(Icons.remove_rounded),
+                  ),
+                  IconButton(
+                    onPressed: () => _addOperatorToText("×"),
+                    icon: Icon(Icons.close_rounded),
+                  ),
+                  Transform.rotate(
+                    angle: -1,
+                    child: IconButton(
+                      onPressed: () => _addOperatorToText("/"),
+                      icon: Icon(Icons.horizontal_rule_rounded),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () {},
+                    icon: Icon(Symbols.equal_rounded),
+                  ),
+                ],
+              ),
+            ],
+            child: TextField(
+              controller: widget.amountController,
+              focusNode: widget.amountFocusNode,
+              decoration: InputDecoration(
+                prefixText: "₹ ",
+                prefixStyle: KTextStyles.regular36.copyWith(color: activeColor),
+                hintText: "0",
+                hintStyle: KTextStyles.regular36.copyWith(
+                  color: widget.primaryColorDark,
+                ),
+                floatingLabelBehavior: FloatingLabelBehavior.always,
+                enabledBorder: textFieldBorder,
+                focusedBorder: textFieldBorder,
+                errorBorder: errorTextFieldBorder,
+                focusedErrorBorder: errorTextFieldBorder,
+                errorText: widget.amountInputInvalid ? "Invalid" : null,
+                errorStyle: KTextStyles.medium12.copyWith(
+                  color: KColors.whiteText,
+                ),
+                contentPadding: EdgeInsets.fromLTRB(0, 8, 0, 0),
+              ),
+              style: KTextStyles.regular36,
+              keyboardType: TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [
+                TextInputFormatter.withFunction((oldValue, newValue) {
+                  return RegExp(
+                        r'^\d*\.?\d{0,2}([+\-×/]\d*\.?\d{0,2})*$',
+                      ).hasMatch(newValue.text)
+                      ? newValue
+                      : oldValue;
+                }),
+              ],
+              onChanged: widget.onChanged,
             ),
-            floatingLabelBehavior: FloatingLabelBehavior.always,
-            enabledBorder: textFieldBorder,
-            focusedBorder: textFieldBorder,
-            errorBorder: errorTextFieldBorder,
-            focusedErrorBorder: errorTextFieldBorder,
-            errorText: widget.amountInputInvalid ? "Invalid" : null,
-            errorStyle: KTextStyles.medium12.copyWith(color: KColors.whiteText),
-            contentPadding: EdgeInsets.fromLTRB(0, 8, 0, 0),
           ),
-          style: KTextStyles.regular36,
-          keyboardType: TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [
-            TextInputFormatter.withFunction((oldValue, newValue) {
-              return RegExp(
-                    r'^\d*\.?\d{0,2}([+\-×/]\d*\.?\d{0,2})*$',
-                  ).hasMatch(newValue.text)
-                  ? newValue
-                  : oldValue;
-            }),
-          ],
-          onChanged: widget.onChanged,
         ),
       ),
     );
