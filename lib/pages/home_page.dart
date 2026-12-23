@@ -536,14 +536,21 @@ class _HomePageAppbar extends StatelessWidget {
               Text.rich(
                 TextSpan(
                   style: KTextStyles.light12,
-                  children: [
-                    TextSpan(text: subtitleFirstText),
-                    TextSpan(
-                      text: formatCurrency(subtitleAmount.floor()),
-                      style: KTextStyles.bold12,
-                    ),
-                    TextSpan(text: subtitleSecondText),
-                  ],
+                  children: monthExpenseLimitPercentage != 1
+                      ? [
+                          TextSpan(text: subtitleFirstText),
+                          TextSpan(
+                            text: formatCurrency(subtitleAmount.floor()),
+                            style: KTextStyles.bold12,
+                          ),
+                          TextSpan(text: subtitleSecondText),
+                        ]
+                      : [
+                          TextSpan(
+                            text:
+                                "You've exhausted your monthly budget. Limit further expenses.",
+                          ),
+                        ],
                 ),
               ),
             ],
