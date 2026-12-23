@@ -1081,6 +1081,7 @@ class _AmountFieldState extends State<_AmountField>
         child: KeyboardActions(
           child: KeyboardField(
             showBar: false,
+            showDone: false,
             footer: PreferredSize(
               preferredSize: Size.fromHeight(46),
               child: Container(
