@@ -697,15 +697,8 @@ class _InputExpensePageState extends State<InputExpensePage> {
                   Container(
                     decoration: BoxDecoration(
                       boxShadow: [
-                        BoxShadow(
-                          color: primaryColorDark.withValues(alpha: 0.8),
-                          offset: Offset(0, 4),
-                        ),
-                        BoxShadow(
-                          color: KColors.shadow,
-                          offset: Offset(0, 4),
-                          blurRadius: 8,
-                        ),
+                        BoxShadow(color: primaryColor, offset: Offset(0, 4)),
+                        BoxShadow(color: KColors.depth, offset: Offset(0, 4)),
                       ],
                       color: primaryColor,
                       borderRadius: BorderRadius.circular(10),
