@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_information.dart';
@@ -18,6 +19,7 @@ import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:restart_app/restart_app.dart';
 
@@ -357,11 +359,26 @@ class _SettingsPageState extends State<SettingsPage> {
       "  ",
     ).convert(await getBugReportData());
 
+    final List<String> bugReportAttachmentPaths = [
+      ..._bugReportScreenshotPaths,
+    ];
+
+    if (_bugReportShareData) {
+      final String backupFilePath =
+          "${(await getTemporaryDirectory()).path}/user_personal_data.json";
+      bugReportAttachmentPaths.add(backupFilePath);
+
+      final File backupFile = File(backupFilePath);
+      await backupFile.writeAsBytes(
+        utf8.encode(jsonEncode(await DatabaseManager.exportJson())),
+      );
+    }
+
     final Email email = Email(
       subject: "Bug Report For EzExpense",
       recipients: [KInformation.devEmailid],
       attachmentPaths: capabilities.supportsAttachments
-          ? _bugReportScreenshotPaths.toList()
+          ? bugReportAttachmentPaths
           : null,
       body:
           """Report: ${_bugReportController.text.trim()}\n\n$bugReportDataString""",
