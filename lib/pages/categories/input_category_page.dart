@@ -152,7 +152,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
 
     DefaultAnimatedSnackbar(
       text: "Category Edited",
-      iconData: Icons.check_rounded,
+      iconData: Icons.edit_rounded,
       backgroundColor: KColors.purpleSecondary2,
     ).show(context);
   }

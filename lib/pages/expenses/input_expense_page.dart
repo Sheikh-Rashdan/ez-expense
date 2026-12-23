@@ -269,7 +269,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
 
     DefaultAnimatedSnackbar(
       text: "Expense Edited",
-      iconData: Icons.check_rounded,
+      iconData: Icons.edit_rounded,
     ).show(context);
   }
 
@@ -319,7 +319,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
 
     DefaultAnimatedSnackbar(
       text: "Template Edited",
-      iconData: Icons.check_rounded,
+      iconData: Icons.edit_rounded,
       backgroundColor: KColors.purpleSecondary2,
     ).show(context);
   }
