@@ -480,17 +480,6 @@ class _SettingsPageState extends State<SettingsPage> {
                     materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                 ),
-                _SettingsListViewItem(
-                  label: "Sync Data",
-                  iconData: Icons.sync_rounded,
-                  onTap: () {},
-                  actionWidget: (context) => Switch(
-                    value: false,
-                    onChanged: (_) {},
-                    padding: EdgeInsets.symmetric(horizontal: 6),
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                ),
               ],
             ),
             _SettingsListView(
@@ -507,20 +496,9 @@ class _SettingsPageState extends State<SettingsPage> {
                   onTap: _showBackupDataDialog,
                 ),
                 _SettingsListViewItem(
-                  label: "Log Out",
-                  iconData: Icons.logout_rounded,
-                  onTap: () {},
-                ),
-                _SettingsListViewItem(
                   label: "Erase All Data",
                   iconData: Symbols.ink_eraser_rounded,
                   onTap: _showEraseAllDataDialog,
-                  red: true,
-                ),
-                _SettingsListViewItem(
-                  label: "Delete Account",
-                  iconData: Symbols.person_cancel_rounded,
-                  onTap: () {},
                   red: true,
                 ),
               ],
