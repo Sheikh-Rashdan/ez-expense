@@ -483,7 +483,11 @@ class _InputExpensePageState extends State<InputExpensePage> {
   }
 
   void _onExpenseTemplatePressed(ExpenseTemplate expenseTemplate) {
-    _setFieldsUsingExpenseUpdate(expenseTemplate.expenseUpdate);
+    _setFieldsUsingExpenseUpdate(
+      expenseTemplate.expenseUpdate.copyWith(
+        createdAt: FieldUpdate.set(DateTime.now()),
+      ),
+    );
     context.read<ExpenseTemplateProvider>().onUseTemplate(expenseTemplate);
   }
 
