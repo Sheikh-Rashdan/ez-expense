@@ -38,6 +38,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   final TextEditingController _bugReportController = TextEditingController();
   final List<String> _bugReportScreenshotPaths = [];
+  bool _bugReportShareData = false;
 
   @override
   void initState() {
@@ -449,8 +450,12 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                     Spacer(),
                     Switch(
-                      value: true,
-                      onChanged: (_) {},
+                      value: _bugReportShareData,
+                      onChanged: (value) {
+                        setModalState(() {
+                          _bugReportShareData = value;
+                        });
+                      },
                       padding: EdgeInsets.zero,
                       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
