@@ -185,7 +185,7 @@ class DatabaseManager {
       for (int j = 1; j <= 3; j++) {
         sheet.updateCell(
           CellIndex.indexByColumnRow(columnIndex: j, rowIndex: i + 1),
-          TextCellValue(expenseRow[headers[j]].toString()),
+          TextCellValue(expenseRow[headers[j]] ?? ""),
           cellStyle: defaultCellStyle,
         );
       }
