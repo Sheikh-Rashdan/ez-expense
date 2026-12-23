@@ -549,7 +549,7 @@ class _HomePageAppbar extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(width: 10),
+        SizedBox(width: 16),
         SizedBox(
           height: 80,
           width: 80,
