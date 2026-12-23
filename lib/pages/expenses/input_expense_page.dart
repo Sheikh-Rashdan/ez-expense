@@ -1087,7 +1087,9 @@ class _AmountFieldState extends State<_AmountField>
                   bottom: KPagePaddings.columnGroupedSpacing,
                 ),
                 decoration: ShapeDecoration(
-                  shape: StadiumBorder(),
+                  shape: StadiumBorder(
+                    side: BorderSide(width: 4, color: KColors.highlight),
+                  ),
                   color: KColors.greenPrimary2,
                 ),
                 child: Row(
