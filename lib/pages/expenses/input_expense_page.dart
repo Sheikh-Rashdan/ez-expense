@@ -1047,7 +1047,7 @@ class _AmountFieldState extends State<_AmountField>
       final parser = GrammarParser();
       final exp = parser.parse(sanitizedInput);
       final num result = truncateDoubleIfIntegral(
-        RealEvaluator(ContextModel()).evaluate(exp),
+        (RealEvaluator(ContextModel()).evaluate(exp) * 100).toInt() / 100,
       );
 
       widget.amountController.text = result.toString();
