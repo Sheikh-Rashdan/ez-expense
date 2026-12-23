@@ -29,7 +29,8 @@ class DefaultAnimatedSnackbar {
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 6,
             children: [
-              if (iconData != null) Icon(iconData, color: KColors.whiteText),
+              if (iconData != null)
+                Icon(iconData, color: KColors.whiteText, fill: 1),
               Flexible(
                 child: Text(
                   text,
