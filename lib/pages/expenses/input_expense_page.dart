@@ -125,7 +125,9 @@ class _InputExpensePageState extends State<InputExpensePage> {
       case _PageState.createExpense:
         if (widget.createExpenseFromExpenseTemplate != null) {
           _setFieldsUsingExpenseUpdate(
-            widget.createExpenseFromExpenseTemplate!.expenseUpdate,
+            widget.createExpenseFromExpenseTemplate!.expenseUpdate.copyWith(
+              createdAt: FieldUpdate.set(DateTime.now()),
+            ),
           );
           expenseTemplateProvider.onUseTemplate(
             widget.createExpenseFromExpenseTemplate!,
