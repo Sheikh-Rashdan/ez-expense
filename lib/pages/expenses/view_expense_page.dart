@@ -67,14 +67,22 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
       builder: (context) => ConfirmationDialog(
         contentText: "Delete selected expenses?",
         onConfirm: () {
-          context.read<ExpenseProvider>().deleteExpensesById(
-            context.read<ExpenseFilterProvider>().selectedExpenseIdList,
+          final ExpenseProvider expenseProvider = context
+              .read<ExpenseProvider>();
+          final ExpenseFilterProvider expenseFilterProvider = context
+              .read<ExpenseFilterProvider>();
+
+          final bool multiple =
+              expenseFilterProvider.selectedExpenseIdList.length != 1;
+
+          expenseProvider.deleteExpensesById(
+            expenseFilterProvider.selectedExpenseIdList,
           );
 
           _onExpenseDeselectPressed();
 
           DefaultAnimatedSnackbar(
-            text: "Expenses Deleted",
+            text: "Expense${multiple ? "s" : ""} Deleted",
             iconData: Symbols.delete_rounded,
             backgroundColor: KColors.redPrimary2,
           ).show(context);
