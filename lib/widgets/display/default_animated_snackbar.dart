@@ -10,6 +10,7 @@ class DefaultAnimatedSnackbar {
     IconData? iconData,
     Color backgroundColor = KColors.greenPrimary2,
     double distanceFromEdge = 30,
+    bool bottom = true,
   }) {
     _animatedSnackBar = AnimatedSnackBar(
       builder: (context) {
@@ -44,9 +45,12 @@ class DefaultAnimatedSnackbar {
           ),
         );
       },
-      mobileSnackBarPosition: MobileSnackBarPosition.bottom,
+      mobileSnackBarPosition: bottom
+          ? MobileSnackBarPosition.bottom
+          : MobileSnackBarPosition.top,
       mobilePositionSettings: MobilePositionSettings(
         bottomOnAppearance: distanceFromEdge,
+        topOnAppearance: distanceFromEdge,
       ),
       animationCurve: Curves.easeOutQuad,
       animationDuration: 250.ms,
