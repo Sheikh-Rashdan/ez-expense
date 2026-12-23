@@ -450,7 +450,9 @@ class _InputExpensePageState extends State<InputExpensePage> {
     bool inputInvalid = false;
 
     setState(() {
-      if (numericValue == 0) inputInvalid = true;
+      if (numericValue == 0 || (numericValue != null && numericValue < 0)) {
+        inputInvalid = true;
+      }
       if (numericValue == null) {
         if (_pageState == _PageState.createExpense) {
           inputInvalid = true;
