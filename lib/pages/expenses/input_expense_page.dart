@@ -1040,7 +1040,13 @@ class _AmountFieldState extends State<_AmountField> {
           style: KTextStyles.regular36,
           keyboardType: TextInputType.numberWithOptions(decimal: true),
           inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+            TextInputFormatter.withFunction((oldValue, newValue) {
+              return RegExp(
+                    r'^\d*\.?\d{0,2}([+\-×/]\d*\.?\d{0,2})*$',
+                  ).hasMatch(newValue.text)
+                  ? newValue
+                  : oldValue;
+            }),
           ],
           onChanged: widget.onChanged,
         ),
