@@ -263,6 +263,78 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
+  void _saveExcel() async {
+    final List<int>? excelBytes = await DatabaseManager.exportExcel();
+
+    Uri? uri;
+    if (excelBytes != null) {
+      uri = await FileManager.saveExcelFile(
+        title: "Save Excel file",
+        name:
+            "EzExpense_${DateFormat("dd-MM-yy_HH-mm-ss").format(DateTime.now())}.xlsx",
+        bytes: excelBytes,
+      );
+    }
+    if (!mounted) return;
+
+    final bool success = excelBytes != null && uri != null;
+
+    showDialog(
+      context: context,
+      builder: (context) => ContentDialog(
+        titleText: success ? "Excel File Saved" : "Failed to Export Data",
+        titleIcon: success ? Icons.check_circle_rounded : Icons.report_rounded,
+        content: Column(
+          spacing: KPagePaddings.columnGroupedSpacing,
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              success ? "File saved to:" : "Please try again.",
+              style: KTextStyles.regular16.copyWith(
+                color: context.kColors.grayText,
+              ),
+            ),
+            if (success)
+              Text(
+                uri!.path,
+                style: KTextStyles.bold12.copyWith(
+                  color: context.kColors.grayText,
+                ),
+              ),
+          ],
+        ),
+        actions: [
+          DialogActionButton(text: "Okay", iconData: Icons.thumb_up_rounded),
+        ],
+      ),
+    );
+  }
+
+  void _showExcelDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => ContentDialog(
+        titleText: "Save as Excel",
+        titleIcon: Symbols.table_convert_rounded,
+        content: Text(
+          "Save your expense data into an Excel file.",
+          style: KTextStyles.regular16.copyWith(
+            color: context.kColors.grayText,
+          ),
+        ),
+        actions: [
+          DialogActionButton(text: "Cancel", iconData: Icons.cancel_rounded),
+          DialogActionButton(
+            text: "Confirm",
+            iconData: Icons.check_circle_rounded,
+            onPressed: _saveExcel,
+          ),
+        ],
+      ),
+    );
+  }
+
   void _eraseAllData() async {
     await DatabaseManager.resetDatabase();
 
