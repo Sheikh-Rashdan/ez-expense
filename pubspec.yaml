@@ -20,6 +20,7 @@ dependencies:
   flutter_svg: ^2.5.1
   fuzzywuzzy: ^1.2.0
   hero_here: ^2.4.2
+  http: ^1.7.0
   intl: ^0.20.3
   keyboard_actions: ^5.0.3
   lottie: ^3.8.2
