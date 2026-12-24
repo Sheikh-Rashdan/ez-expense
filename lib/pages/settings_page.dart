@@ -9,7 +9,9 @@ import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/storage/database_manager.dart';
 import 'package:ez_expense/storage/file_manager.dart';
 import 'package:ez_expense/utilities/report_data.dart';
+import 'package:ez_expense/utilities/update_helper.dart';
 import 'package:ez_expense/widgets/container/labelled_white_card.dart';
+import 'package:ez_expense/widgets/dialogs/update_progress_dialog.dart';
 import 'package:ez_expense/widgets/input/dialog_widgets.dart';
 import 'package:ez_expense/widgets/input/neutral_text_field.dart';
 import 'package:ez_expense/widgets/layout/vertical_list_view.dart';
@@ -492,6 +494,75 @@ class _SettingsPageState extends State<SettingsPage> {
     _clearBugReportInformation();
   }
 
+  void _checkForUpdate() async {
+    final (bool checked, String? downloadUrl) = await checkForUpdate();
+
+    final String title;
+    final IconData iconData;
+    final String contentText;
+    final String firstOptionText;
+    final IconData firstOptionIconData;
+    final String? secondOptionText;
+    final IconData? secondOptionIconData;
+    final VoidCallback? secondOptionFunction;
+
+    if (!checked) {
+      title = "Failure";
+      iconData = Icons.cancel_rounded;
+      contentText = "Failed to check for Updates.";
+      firstOptionText = "Okay";
+      firstOptionIconData = Icons.thumb_up_rounded;
+      secondOptionText = null;
+      secondOptionIconData = null;
+      secondOptionFunction = null;
+    } else if (downloadUrl == null) {
+      title = "No Updates Available";
+      iconData = Icons.check_circle_rounded;
+      contentText = "You are using the latest version of EzExpense.";
+      firstOptionText = "Okay";
+      firstOptionIconData = Icons.thumb_up_rounded;
+      secondOptionText = null;
+      secondOptionIconData = null;
+      secondOptionFunction = null;
+    } else {
+      title = "Updates Available";
+      iconData = Icons.error_rounded;
+      contentText = "Download latest version?";
+      firstOptionText = "Cancel";
+      firstOptionIconData = Icons.cancel_rounded;
+      secondOptionText = "Confirm";
+      secondOptionIconData = Icons.check_circle_rounded;
+      secondOptionFunction = () =>
+          showUpdateProgressDialog(context, downloadUrl);
+    }
+
+    showDialog(
+      context: context,
+      builder: (context) => ContentDialog(
+        titleText: title,
+        titleIcon: iconData,
+        content: Text(
+          contentText,
+          style: KTextStyles.regular16.copyWith(
+            color: context.kColors.grayText,
+          ),
+        ),
+        actions: [
+          DialogActionButton(
+            text: firstOptionText,
+            iconData: firstOptionIconData,
+          ),
+          if (secondOptionText != null)
+            DialogActionButton(
+              text: secondOptionText,
+              iconData: secondOptionIconData!,
+              onPressed: secondOptionFunction,
+            ),
+        ],
+      ),
+    );
+  }
+
   void _showBugReportDialog() async {
     await showDialog(
       context: context,
@@ -673,6 +744,11 @@ class _SettingsPageState extends State<SettingsPage> {
                   label: "Report a Bug",
                   iconData: Icons.bug_report_rounded,
                   onTap: _showBugReportDialog,
+                ),
+                _SettingsListViewItem(
+                  label: "Check for Updates",
+                  iconData: Icons.manage_history_rounded,
+                  onTap: _checkForUpdate,
                 ),
               ],
             ),
