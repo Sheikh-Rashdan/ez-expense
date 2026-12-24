@@ -24,6 +24,10 @@ Future<void> main() async {
   final bool isDarkMode = await SharedPrefsManager.getBool(
     KStorageKeys.isDarkModeKey,
   );
+  final bool isFirstLoad = await SharedPrefsManager.getBool(
+    KStorageKeys.isFirstLoadKey,
+    defaultValue: true,
+  );
 
   runApp(
     MultiProvider(
