@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_storage_keys.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
@@ -26,6 +28,8 @@ Future<void> main() async {
 
   final bool isDarkMode = await SharedPrefsManager.getBool(
     KStorageKeys.isDarkModeKey,
+    defaultValue:
+        PlatformDispatcher.instance.platformBrightness == Brightness.dark,
   );
   final bool isFirstLoad = await SharedPrefsManager.getBool(
     KStorageKeys.isFirstLoadKey,
