@@ -129,7 +129,6 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
   }
 }
 
-// MARK: currently unused
 class _CategoryRatioDisplay extends StatelessWidget {
   const _CategoryRatioDisplay();
 
