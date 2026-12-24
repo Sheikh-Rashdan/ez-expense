@@ -6,13 +6,13 @@ import 'package:http/http.dart' as http;
 import 'package:ota_update/ota_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-Future<String?> checkForUpdate() async {
+Future<(bool, String?)> checkForUpdate() async {
   try {
     final Uri url = Uri.parse(KInformation.githubLatestReleaseUrl);
 
     final response = await http.get(url);
 
-    if (response.statusCode != 200) return null;
+    if (response.statusCode != 200) return (false, null);
 
     final responseJson = json.decode(response.body);
     final String? latestVersion = responseJson["tag_name"];
@@ -24,14 +24,16 @@ Future<String?> checkForUpdate() async {
       final assets = responseJson["assets"];
       for (final asset in assets) {
         if ((asset["name"] as String).endsWith(".apk")) {
-          return asset["browser_download_url"];
+          return (true, asset["browser_download_url"] as String?);
         }
       }
     }
+
+    return (true, null);
   } catch (e) {
     if (kDebugMode) debugPrint("Failed to check for update: $e");
   }
-  return null;
+  return (false, null);
 }
 
 Future<Stream<OtaEvent>?> tryOtaUpdate(String url) async {
