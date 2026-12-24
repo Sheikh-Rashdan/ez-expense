@@ -63,6 +63,62 @@ class WelcomePage extends StatelessWidget {
                 ),
               ),
             ),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              fillOverscroll: false,
+              child: Container(
+                padding: const EdgeInsets.only(top: 50),
+                decoration: BoxDecoration(
+                  color: context.kColors.card,
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.elliptical(100, 50),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: context.kColors.card.withValues(alpha: 0.5),
+                      offset: const Offset(0, -15),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      "Tracking Expenses?",
+                      style: KTextStyles.medium22.copyWith(
+                        color: KColors.greenPrimary2,
+                        height: 1.2,
+                      ),
+                    ),
+                    Text(
+                      "Easy Peazy!",
+                      style: KTextStyles.bold28.copyWith(
+                        color: KColors.purpleSecondary2,
+                        height: 1.2,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      "Saving Money made Simple.",
+                      style: KTextStyles.medium16.copyWith(
+                        color: context.kColors.grayText,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.all(20),
+                      width: double.infinity,
+                      child: PrimaryButton(
+                        label: Text(
+                          "Let's Get Started",
+                          style: KTextStyles.regular22,
+                        ),
+                        icon: Icon(
+                          Icons.arrow_right_alt_rounded,
+                          size: KTextStyles.regular22.fontSize,
+                        ),
+                        onPressed: () => {},
+                      ),
+                    ),
                   ],
                 ),
               ),
