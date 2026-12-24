@@ -19,6 +19,7 @@ import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' show join;
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:restart_app/restart_app.dart';
@@ -436,8 +437,10 @@ class _SettingsPageState extends State<SettingsPage> {
     ];
 
     if (_bugReportShareData) {
-      final String backupFilePath =
-          "${(await getTemporaryDirectory()).path}/user_personal_data.json";
+      final String backupFilePath = join(
+        (await getTemporaryDirectory()).path,
+        "user_personal_data.json",
+      );
       bugReportAttachmentPaths.add(backupFilePath);
 
       final File backupFile = File(backupFilePath);
