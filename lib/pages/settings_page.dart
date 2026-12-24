@@ -693,79 +693,86 @@ class _SettingsPageState extends State<SettingsPage> {
 
     return Scaffold(
       appBar: AppBar(title: Text("Settings")),
-      body: Padding(
-        padding: EdgeInsetsGeometry.symmetric(
-          horizontal: KPagePaddings.horizontalMargin,
-          vertical: KPagePaddings.columnSpacing,
-        ),
-        child: Column(
-          spacing: KPagePaddings.columnSpacing,
-          children: [
-            _SettingsListView(
-              label: "Options",
-              items: [
-                _SettingsListViewItem(
-                  label: "Monthly Budget",
-                  iconData: Symbols.flag_2,
-                  onTap: _showMonthlyGoalDialog,
+      body: Column(
+        children: [
+          _checkingForUpdate
+              ? LinearProgressIndicator(minHeight: 4)
+              : SizedBox(height: 4),
+          Padding(
+            padding: EdgeInsetsGeometry.symmetric(
+              horizontal: KPagePaddings.horizontalMargin,
+              vertical: KPagePaddings.columnSpacing,
+            ),
+            child: Column(
+              spacing: KPagePaddings.columnSpacing,
+              children: [
+                _SettingsListView(
+                  label: "Options",
+                  items: [
+                    _SettingsListViewItem(
+                      label: "Monthly Budget",
+                      iconData: Symbols.flag_2,
+                      onTap: _showMonthlyGoalDialog,
+                    ),
+                    _SettingsListViewItem(
+                      label: "Dark Mode",
+                      iconData: Icons.dark_mode_rounded,
+                      onTap: settingsProvider.toggleDarkMode,
+                      actionWidget: (context) => Switch(
+                        value: settingsProvider.isDarkMode,
+                        onChanged: (_) => settingsProvider.toggleDarkMode(),
+                        padding: EdgeInsets.symmetric(horizontal: 6),
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                    ),
+                  ],
                 ),
-                _SettingsListViewItem(
-                  label: "Dark Mode",
-                  iconData: Icons.dark_mode_rounded,
-                  onTap: settingsProvider.toggleDarkMode,
-                  actionWidget: (context) => Switch(
-                    value: settingsProvider.isDarkMode,
-                    onChanged: (_) => settingsProvider.toggleDarkMode(),
-                    padding: EdgeInsets.symmetric(horizontal: 6),
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
+                _SettingsListView(
+                  label: "Actions",
+                  items: [
+                    // TODO: implement after notification parsing
+                    // _SettingsListViewItem(
+                    //   label: "Configure Permissions",
+                    //   iconData: Icons.security_rounded,
+                    //   onTap: () {},
+                    // ),
+                    _SettingsListViewItem(
+                      label: "Save as Excel",
+                      iconData: Symbols.table_convert_rounded,
+                      onTap: _showExcelDialog,
+                    ),
+                    _SettingsListViewItem(
+                      label: "Backup Data",
+                      iconData: Symbols.file_export_rounded,
+                      onTap: _showBackupDataDialog,
+                    ),
+                    _SettingsListViewItem(
+                      label: "Erase All Data",
+                      iconData: Symbols.ink_eraser_rounded,
+                      onTap: _showEraseAllDataDialog,
+                      red: true,
+                    ),
+                  ],
+                ),
+                _SettingsListView(
+                  label: "App",
+                  items: [
+                    _SettingsListViewItem(
+                      label: "Report a Bug",
+                      iconData: Icons.bug_report_rounded,
+                      onTap: _showBugReportDialog,
+                    ),
+                    _SettingsListViewItem(
+                      label: "Check for Updates",
+                      iconData: Icons.manage_history_rounded,
+                      onTap: _checkForUpdate,
+                    ),
+                  ],
                 ),
               ],
             ),
-            _SettingsListView(
-              label: "Actions",
-              items: [
-                // TODO: implement after notification parsing
-                // _SettingsListViewItem(
-                //   label: "Configure Permissions",
-                //   iconData: Icons.security_rounded,
-                //   onTap: () {},
-                // ),
-                _SettingsListViewItem(
-                  label: "Save as Excel",
-                  iconData: Symbols.table_convert_rounded,
-                  onTap: _showExcelDialog,
-                ),
-                _SettingsListViewItem(
-                  label: "Backup Data",
-                  iconData: Symbols.file_export_rounded,
-                  onTap: _showBackupDataDialog,
-                ),
-                _SettingsListViewItem(
-                  label: "Erase All Data",
-                  iconData: Symbols.ink_eraser_rounded,
-                  onTap: _showEraseAllDataDialog,
-                  red: true,
-                ),
-              ],
-            ),
-            _SettingsListView(
-              label: "App",
-              items: [
-                _SettingsListViewItem(
-                  label: "Report a Bug",
-                  iconData: Icons.bug_report_rounded,
-                  onTap: _showBugReportDialog,
-                ),
-                _SettingsListViewItem(
-                  label: "Check for Updates",
-                  iconData: Icons.manage_history_rounded,
-                  onTap: _checkForUpdate,
-                ),
-              ],
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
