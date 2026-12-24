@@ -37,11 +37,11 @@ class UpdateProgressDialog extends StatelessWidget {
           return ContentDialog(
             titleText: 'Updating App',
             titleIcon: Icons.downloading_rounded,
-            content: Column(
-              spacing: KPagePaddings.columnGroupedSpacing,
-              mainAxisSize: MainAxisSize.min,
-              children: notComplete
-                  ? [
+            content: notComplete
+                ? Column(
+                    spacing: KPagePaddings.columnGroupedSpacing,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -66,16 +66,14 @@ class UpdateProgressDialog extends StatelessWidget {
                         minHeight: 12,
                         borderRadius: BorderRadius.circular(6),
                       ),
-                    ]
-                  : [
-                      Text(
-                        isError ? "Update failed." : "Waiting...",
-                        style: KTextStyles.regular16.copyWith(
-                          color: context.kColors.grayText,
-                        ),
-                      ),
                     ],
-            ),
+                  )
+                : Text(
+                    isError ? "Update failed." : "Waiting...",
+                    style: KTextStyles.regular16.copyWith(
+                      color: context.kColors.grayText,
+                    ),
+                  ),
             actions: [
               DialogActionButton(
                 text: "Dismiss",
