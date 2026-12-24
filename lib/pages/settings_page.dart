@@ -750,7 +750,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ],
             ),
             _SettingsListView(
-              label: "Extra",
+              label: "App",
               items: [
                 _SettingsListViewItem(
                   label: "Report a Bug",
