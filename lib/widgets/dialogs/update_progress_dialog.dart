@@ -20,6 +20,15 @@ class UpdateProgressDialog extends StatelessWidget {
         builder: (context, snapshot) {
           final OtaStatus? status = snapshot.data?.status;
 
+          final bool isError = [
+            OtaStatus.CHECKSUM_ERROR,
+            OtaStatus.DOWNLOAD_ERROR,
+            OtaStatus.INTERNAL_ERROR,
+            OtaStatus.INSTALLATION_ERROR,
+            OtaStatus.ALREADY_RUNNING_ERROR,
+            OtaStatus.PERMISSION_NOT_GRANTED_ERROR,
+          ].contains(status);
+
           final bool notComplete =
               status == null || OtaStatus.DOWNLOADING == status;
 
@@ -60,7 +69,7 @@ class UpdateProgressDialog extends StatelessWidget {
                     ]
                   : [
                       Text(
-                        "Waiting...",
+                        isError ? "Update failed." : "Waiting...",
                         style: KTextStyles.regular16.copyWith(
                           color: context.kColors.grayText,
                         ),
