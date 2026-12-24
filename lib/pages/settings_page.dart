@@ -268,7 +268,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final List<int>? excelBytes = await DatabaseManager.exportExcel();
 
     Uri? uri;
-    if (excelBytes != null) {
+    if (excelBytes != null && excelBytes.isNotEmpty) {
       uri = await FileManager.saveExcelFile(
         title: "Save Excel file",
         name:
@@ -276,9 +276,11 @@ class _SettingsPageState extends State<SettingsPage> {
         bytes: excelBytes,
       );
     }
+
     if (!mounted) return;
 
-    final bool success = excelBytes != null && uri != null;
+    final bool success =
+        excelBytes != null && excelBytes.isNotEmpty && uri != null;
 
     showDialog(
       context: context,
