@@ -59,7 +59,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _showUpdateSnackbar() async {
-    final String? downloadUrl = await checkForUpdate();
+    final (bool checked, String? downloadUrl) = await checkForUpdate();
+
     if (downloadUrl == null || !mounted) return;
 
     _updateAvailableSnackbar = DefaultAnimatedSnackbar(
