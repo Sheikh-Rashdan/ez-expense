@@ -1073,7 +1073,15 @@ class _AmountFieldState extends State<_AmountField>
   }
 
   void _addOperatorToText(String operator) {
-    widget.amountController.text = "${widget.amountController.text}$operator";
+    final int position = widget.amountController.selection.baseOffset;
+    final String currentInput = widget.amountController.text;
+    final String newInput =
+        "${currentInput.substring(0, position)}$operator${currentInput.substring(position)}";
+
+    widget.amountController.value = TextEditingValue(
+      text: newInput,
+      selection: TextSelection.collapsed(offset: position + 1),
+    );
     widget.onChanged(widget.amountController.text);
   }
 
