@@ -97,6 +97,12 @@ class WelcomePage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 20),
+                    Lottie.asset(
+                      "assets/images/welcome/receipt_lottie.json",
+                      height: 120,
+                      fit: BoxFit.contain,
+                    ),
+                    const SizedBox(height: 20),
                     Text(
                       "Saving Money made Simple.",
                       style: KTextStyles.medium16.copyWith(
