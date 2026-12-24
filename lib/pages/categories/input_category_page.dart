@@ -488,8 +488,8 @@ class _CategorySpendingCard extends StatelessWidget {
                         thumbColor: KColors.whiteText,
                         inactiveColor: primaryColorDark,
                         padding: EdgeInsets.symmetric(
-                          vertical: 4,
-                          horizontal: 10,
+                          vertical: 10,
+                          horizontal: 16,
                         ),
                         divisions: 100,
                       ),
