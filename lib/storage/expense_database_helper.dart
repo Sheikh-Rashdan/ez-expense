@@ -22,7 +22,7 @@ class ExpenseDatabaseHelper {
   static Future<Iterable<Map<String, dynamic>>> exportExpensesForExcel() async {
     final Database db = await DatabaseManager.instance.database;
     return await db.rawQuery(
-      "SELECT A.amount 'Amount', B.name 'Category', A.merchant 'Merchant', A.description 'Description', A.createdAt 'Date'"
+      "SELECT A.amount 'Amount', A.createdAt 'Date', B.name 'Category', A.merchant 'Merchant', A.description 'Description'"
       "FROM $_tableName A "
       "LEFT JOIN ${DatabaseManager.categoryTableName} B "
       "ON A.categoryId = B.id",
