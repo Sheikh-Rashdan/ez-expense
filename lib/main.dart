@@ -1,6 +1,7 @@
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_storage_keys.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/pages/welcome_page.dart';
 import 'package:ez_expense/storage/shared_prefs_manager.dart';
 import 'package:ez_expense/pages/app_shell.dart';
 import 'package:ez_expense/providers/category_provider.dart';
@@ -46,13 +47,15 @@ Future<void> main() async {
         ),
         ChangeNotifierProvider(create: (_) => ExpenseTemplateProvider()),
       ],
-      child: const MainApp(),
+      child: MainApp(isFirstLoad: isFirstLoad),
     ),
   );
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  const MainApp({super.key, required this.isFirstLoad});
+
+  final bool isFirstLoad;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +71,7 @@ class MainApp extends StatelessWidget {
         // ignore: deprecated_member_use
         return MaterialUiCompatibilityBridge(child: child!);
       },
-      home: AppShell(),
+      home: isFirstLoad ? WelcomePage() : AppShell(),
     );
   }
 }
