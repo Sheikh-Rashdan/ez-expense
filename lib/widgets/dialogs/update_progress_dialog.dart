@@ -82,10 +82,24 @@ class UpdateProgressDialog extends StatelessWidget {
                 iconData: Icons.cancel_rounded,
                 disabled: notComplete,
               ),
+              if (isError)
+                DialogActionButton(
+                  text: "Try Again",
+                  iconData: Icons.replay_rounded,
+                  onPressed: () => showUpdateProgressDialog(context, url),
+                ),
             ],
           );
         },
       ),
     );
   }
+}
+
+void showUpdateProgressDialog(BuildContext context, String url) {
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) => UpdateProgressDialog(url: url),
+  );
 }
