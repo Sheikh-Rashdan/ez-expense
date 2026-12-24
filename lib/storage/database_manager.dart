@@ -182,18 +182,18 @@ class DatabaseManager {
         DoubleCellValue(expenseRow["Amount"]),
       );
 
-      for (int j = 1; j <= 3; j++) {
+      sheet.updateCell(
+        CellIndex.indexByColumnRow(columnIndex: 1, rowIndex: i + 1),
+        DateCellValue.fromDateTime(DateTime.parse(expenseRow["Date"])),
+      );
+
+      for (int j = 2; j <= 4; j++) {
         sheet.updateCell(
           CellIndex.indexByColumnRow(columnIndex: j, rowIndex: i + 1),
           TextCellValue(expenseRow[headers[j]] ?? ""),
           cellStyle: defaultCellStyle,
         );
       }
-
-      sheet.updateCell(
-        CellIndex.indexByColumnRow(columnIndex: 4, rowIndex: i + 1),
-        DateCellValue.fromDateTime(DateTime.parse(expenseRow["Date"])),
-      );
     }
 
     return excel.encode();
