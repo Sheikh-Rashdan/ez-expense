@@ -30,25 +30,27 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:text_autosize/text_autosize.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
-  void _onAddExpensePressed(BuildContext context) {
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  void _onAddExpensePressed() {
     Navigator.of(
       context,
     ).push(MaterialPageRoute(builder: (context) => InputExpensePage()));
   }
 
-  void _onRecentExpensesArrowPressed(BuildContext context) {
+  void _onRecentExpensesArrowPressed() {
     Navigator.of(
       context,
     ).push(MaterialPageRoute(builder: (context) => ViewExpensePage()));
   }
 
-  void _onExpenseTemplatePressed(
-    BuildContext context,
-    ExpenseTemplate expenseTemplate,
-  ) {
+  void _onExpenseTemplatePressed(ExpenseTemplate expenseTemplate) {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) =>
@@ -57,7 +59,7 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  void _onMonthlySpendingEditPressed(BuildContext context) {
+  void _onMonthlySpendingEditPressed() {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) => SettingsPage(openMonthlyGoalDialog: true),
@@ -152,12 +154,12 @@ class HomePage extends StatelessWidget {
                     size: KTextStyles.regular22.fontSize,
                   ),
                   color: primaryColor,
-                  onPressed: () => _onAddExpensePressed(context),
+                  onPressed: _onAddExpensePressed,
                 ),
               ),
               ExpenseTemplateCard(
                 onTapTemplate: (expenseTemplate) =>
-                    _onExpenseTemplatePressed(context, expenseTemplate),
+                    _onExpenseTemplatePressed(expenseTemplate),
                 uniqueTag: "home_page",
               ),
               _WeekStatisticsCard(),
@@ -172,7 +174,7 @@ class HomePage extends StatelessWidget {
                     label: "Recent Expenses",
                     iconData: Icons.history_rounded,
                     color: primaryColor,
-                    onTap: () => _onRecentExpensesArrowPressed(context),
+                    onTap: _onRecentExpensesArrowPressed,
                     children: [
                       Container(
                         alignment: Alignment.center,
@@ -472,7 +474,7 @@ class _HomePageAppbar extends StatelessWidget {
   final int weeklyAverageSpent;
   final int weeklyAverageCanSpend;
   final bool onTrack;
-  final void Function(BuildContext) onMonthlySpendingEditPressed;
+  final VoidCallback onMonthlySpendingEditPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -582,7 +584,7 @@ class _HomePageAppbar extends StatelessWidget {
                       ),
                     )
                   : GestureDetector(
-                      onTap: () => onMonthlySpendingEditPressed(context),
+                      onTap: onMonthlySpendingEditPressed,
                       child: Center(
                         child: Icon(
                           Icons.edit_rounded,
