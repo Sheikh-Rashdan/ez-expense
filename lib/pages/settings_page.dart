@@ -281,6 +281,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
     final bool success =
         excelBytes != null && excelBytes.isNotEmpty && uri != null;
+    final bool noExpenses = excelBytes != null && excelBytes.isEmpty;
 
     showDialog(
       context: context,
@@ -293,7 +294,11 @@ class _SettingsPageState extends State<SettingsPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              success ? "File saved to:" : "Please try again.",
+              success
+                  ? "File saved to:"
+                  : noExpenses
+                  ? "No Expense data found. "
+                  : "Please try again.",
               style: KTextStyles.regular16.copyWith(
                 color: context.kColors.grayText,
               ),
