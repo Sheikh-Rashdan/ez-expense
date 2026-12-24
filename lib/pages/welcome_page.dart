@@ -1,7 +1,9 @@
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
+import 'package:ez_expense/constants/k_storage_keys.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/pages/app_shell.dart';
+import 'package:ez_expense/storage/shared_prefs_manager.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
@@ -9,6 +11,14 @@ import 'package:material_ui/material_ui.dart';
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
+
+  void _onStartPressed(BuildContext context) {
+    SharedPrefsManager.setBool(KStorageKeys.isFirstLoadKey, false);
+
+    Navigator.of(
+      context,
+    ).pushReplacement(MaterialPageRoute(builder: (context) => AppShell()));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +132,7 @@ class WelcomePage extends StatelessWidget {
                           Icons.arrow_right_alt_rounded,
                           size: KTextStyles.regular22.fontSize,
                         ),
-                        onPressed: () => {},
+                        onPressed: () => _onStartPressed(context),
                       ),
                     ),
                   ],
