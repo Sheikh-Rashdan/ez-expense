@@ -24,7 +24,7 @@ class ExpenseDatabaseHelper {
     return await db.rawQuery(
       "SELECT A.amount 'Amount', B.name 'Category', A.merchant 'Merchant', A.description 'Description', A.createdAt 'Date'"
       "FROM $_tableName A "
-      "INNER JOIN ${DatabaseManager.categoryTableName} B "
+      "LEFT JOIN ${DatabaseManager.categoryTableName} B "
       "ON A.categoryId = B.id",
     );
   }
