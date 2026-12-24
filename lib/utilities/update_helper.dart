@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:ez_expense/constants/k_information.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:ota_update/ota_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 Future<String?> checkForUpdate() async {
@@ -31,4 +32,17 @@ Future<String?> checkForUpdate() async {
     if (kDebugMode) debugPrint("Failed to check for update: $e");
   }
   return null;
+}
+
+Future<Stream<OtaEvent>?> tryOtaUpdate(String url) async {
+  try {
+    return OtaUpdate().execute(
+      url,
+      destinationFilename: "EzExpense_Update.apk",
+      usePackageInstaller: true,
+    );
+  } catch (e) {
+    if (kDebugMode) debugPrint("Failed Ota Update: $e");
+    return null;
+  }
 }
