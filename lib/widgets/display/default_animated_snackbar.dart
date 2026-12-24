@@ -9,6 +9,7 @@ class DefaultAnimatedSnackbar {
     required String text,
     IconData? iconData,
     Color backgroundColor = KColors.greenPrimary2,
+    Duration stayDuration = const Duration(seconds: 3),
     double distanceFromEdge = 30,
     bool bottom = true,
   }) {
@@ -54,7 +55,7 @@ class DefaultAnimatedSnackbar {
       ),
       animationCurve: Curves.easeOutQuad,
       animationDuration: 250.ms,
-      duration: 3.seconds,
+      duration: stayDuration,
       snackBarStrategy: RemoveSnackBarStrategy(),
     );
   }
