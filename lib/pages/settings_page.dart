@@ -45,6 +45,8 @@ class _SettingsPageState extends State<SettingsPage> {
   final List<String> _bugReportScreenshotPaths = [];
   bool _bugReportShareData = false;
 
+  bool _checkingForUpdate = false;
+
   @override
   void initState() {
     super.initState();
@@ -495,7 +497,17 @@ class _SettingsPageState extends State<SettingsPage> {
   }
 
   void _checkForUpdate() async {
+    if (_checkingForUpdate) return;
+
+    setState(() {
+      _checkingForUpdate = true;
+    });
+
     final (bool checked, String? downloadUrl) = await checkForUpdate();
+
+    setState(() {
+      _checkingForUpdate = false;
+    });
 
     final String title;
     final IconData iconData;
