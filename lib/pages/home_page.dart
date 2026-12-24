@@ -184,7 +184,7 @@ class HomePage extends StatelessWidget {
                         ),
                         child: recentExpenseList.isNotEmpty
                             ? VerticalListView(
-                                height: 230,
+                                height: 280,
                                 shrinkWrap: true,
                                 itemCount: recentExpenseList.length,
                                 itemBuilder: (context, index) {
