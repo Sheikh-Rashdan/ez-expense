@@ -452,7 +452,7 @@ class _CategorySpendingCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Expanded(
-                    flex: 1,
+                    flex: 3,
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 8),
                       child: AutoSizeText(
@@ -470,7 +470,7 @@ class _CategorySpendingCard extends StatelessWidget {
                     ),
                   ),
                   Expanded(
-                    flex: 2,
+                    flex: 7,
                     child: SliderTheme(
                       data: Theme.of(context).sliderTheme.copyWith(
                         thumbShape: categorySpendingRatioSet
