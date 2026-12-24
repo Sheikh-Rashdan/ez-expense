@@ -180,11 +180,13 @@ class DatabaseManager {
       sheet.updateCell(
         CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: i + 1),
         DoubleCellValue(expenseRow["Amount"]),
+        cellStyle: defaultCellStyle,
       );
 
       sheet.updateCell(
         CellIndex.indexByColumnRow(columnIndex: 1, rowIndex: i + 1),
         DateCellValue.fromDateTime(DateTime.parse(expenseRow["Date"])),
+        cellStyle: defaultCellStyle,
       );
 
       for (int j = 2; j <= 4; j++) {
