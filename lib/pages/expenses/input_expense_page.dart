@@ -644,7 +644,7 @@ class _InputExpensePageState extends State<InputExpensePage> {
 
     switch (_pageState) {
       case _PageState.createExpense:
-        appBarText = "Create Expense";
+        appBarText = "Add Expense";
         primaryButtonText = "Add Expense";
         secondaryButtonText = "Repeat Last Expense";
         primaryButtonIconData = Icons.add_circle_rounded;
