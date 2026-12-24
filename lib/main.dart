@@ -22,6 +22,8 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+
   final bool isDarkMode = await SharedPrefsManager.getBool(
     KStorageKeys.isDarkModeKey,
   );
