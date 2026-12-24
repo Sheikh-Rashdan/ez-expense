@@ -114,20 +114,12 @@ EzExpense stores its data locally on the device. No account is needed to get sta
 
 ## Tech stack
 
-| Technology | Used for |
+|  |  |
 | --- | --- |
 | Flutter & Dart | App development |
 | Provider | State management |
 | SQLite / sqflite | Local database |
 | Shared Preferences | App preferences |
-| FL Chart | Spending charts |
-| Excel Plus | Spreadsheet export |
-| File Picker | Backup and export file handling |
-| FuzzyWuzzy | Fuzzy search |
-| Math Expressions | Calculations in the amount field |
-| Material UI & Cupertino UI | Interface components |
-| Flutter Animate | Animations |
-| Flutter Email Sender | Bug reports |
 
 ## Project structure
 
