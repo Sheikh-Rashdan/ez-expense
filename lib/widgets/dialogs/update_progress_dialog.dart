@@ -19,6 +19,10 @@ class UpdateProgressDialog extends StatelessWidget {
         stream: snapshot.data,
         builder: (context, snapshot) {
           final OtaStatus? status = snapshot.data?.status;
+
+          final bool notComplete =
+              status == null || OtaStatus.DOWNLOADING == status;
+
           int progress = int.tryParse(snapshot.data?.value ?? "0") ?? 0;
 
           return ContentDialog(
@@ -27,7 +31,8 @@ class UpdateProgressDialog extends StatelessWidget {
             content: Column(
               spacing: KPagePaddings.columnGroupedSpacing,
               mainAxisSize: MainAxisSize.min,
-              children: [
+              children: notComplete
+                  ? [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -53,6 +58,14 @@ class UpdateProgressDialog extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                     ]
+                  : [
+                      Text(
+                        "Waiting...",
+                        style: KTextStyles.regular16.copyWith(
+                          color: context.kColors.grayText,
+                        ),
+                      ),
+                    ],
             ),
             actions: [
               DialogActionButton(
