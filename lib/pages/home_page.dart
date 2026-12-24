@@ -15,7 +15,10 @@ import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/time.dart';
+import 'package:ez_expense/utilities/update_helper.dart';
 import 'package:ez_expense/widgets/container/appbar_container.dart';
+import 'package:ez_expense/widgets/dialogs/update_progress_dialog.dart';
+import 'package:ez_expense/widgets/display/default_animated_snackbar.dart';
 import 'package:ez_expense/widgets/input/expense_template_card.dart';
 import 'package:ez_expense/widgets/container/outlined_labelled_column.dart';
 import 'package:ez_expense/widgets/input/primary_button.dart';
@@ -38,6 +41,58 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  @override
+  void initState() {
+    super.initState();
+
+    _showUpdateSnackbar();
+  }
+
+  void _showUpdateSnackbar() async {
+    final String? downloadUrl = await checkForUpdate();
+    if (downloadUrl == null || !mounted) return;
+
+    DefaultAnimatedSnackbar(
+      backgroundColor: KColors.purpleSecondary2,
+      widget: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            "Update Available",
+            style: KTextStyles.regular16.copyWith(color: KColors.whiteText),
+          ),
+          GestureDetector(
+            onTap: () => showUpdateProgressDialog(context, downloadUrl),
+            child: Container(
+              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
+              decoration: ShapeDecoration(
+                shape: StadiumBorder(),
+                color: KColors.depth,
+              ),
+              child: Row(
+                spacing: 4,
+                children: [
+                  Text(
+                    "Download",
+                    style: KTextStyles.regular12.copyWith(
+                      color: KColors.whiteText,
+                    ),
+                  ),
+                  Icon(
+                    Icons.download_rounded,
+                    color: KColors.whiteText,
+                    size: 18,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+      stayDuration: 10.seconds,
+    ).show(context);
+  }
+
   void _onAddExpensePressed() {
     Navigator.of(
       context,
