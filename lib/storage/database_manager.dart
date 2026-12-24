@@ -161,9 +161,14 @@ class DatabaseManager {
       horizontalAlign: HorizontalAlign.Center,
     );
 
+    sheet.updateCell(
+      CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: 0),
+      TextCellValue("S.No"),
+      cellStyle: headerStyle,
+    );
     for (int col = 0; col < headers.length; col++) {
       sheet.updateCell(
-        CellIndex.indexByColumnRow(columnIndex: col, rowIndex: 0),
+        CellIndex.indexByColumnRow(columnIndex: col + 1, rowIndex: 0),
         TextCellValue(headers[col]),
         cellStyle: headerStyle,
       );
@@ -179,19 +184,25 @@ class DatabaseManager {
 
       sheet.updateCell(
         CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: i + 1),
-        DoubleCellValue(expenseRow["Amount"]),
+        IntCellValue(i + 1),
         cellStyle: defaultCellStyle,
       );
 
       sheet.updateCell(
         CellIndex.indexByColumnRow(columnIndex: 1, rowIndex: i + 1),
+        DoubleCellValue(expenseRow["Amount"]),
+        cellStyle: defaultCellStyle,
+      );
+
+      sheet.updateCell(
+        CellIndex.indexByColumnRow(columnIndex: 2, rowIndex: i + 1),
         DateCellValue.fromDateTime(DateTime.parse(expenseRow["Date"])),
         cellStyle: defaultCellStyle,
       );
 
       for (int j = 2; j <= 4; j++) {
         sheet.updateCell(
-          CellIndex.indexByColumnRow(columnIndex: j, rowIndex: i + 1),
+          CellIndex.indexByColumnRow(columnIndex: j + 1, rowIndex: i + 1),
           TextCellValue(expenseRow[headers[j]] ?? ""),
           cellStyle: defaultCellStyle,
         );
