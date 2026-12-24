@@ -11,7 +11,8 @@ flutter_native_splash:
 
   #! FOR ALL PLATFORM, except Android 12+:
 
-  color: "#65A555"  ##====================================[REQUIRED]==========
+  color: "#65A555"
+  color_dark: "#65A555"
   image: assets/images/icon/splash.png
   fullscreen: true                # default false
 
@@ -20,4 +21,5 @@ flutter_native_splash:
   #! ANDROID 12+ configuration:
   android_12:
     color: "#65A555"
+    color_dark: "#65A555"
     image: assets/images/icon/splash.png  
