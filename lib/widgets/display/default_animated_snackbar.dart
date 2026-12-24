@@ -67,6 +67,7 @@ class DefaultAnimatedSnackbar {
 
   void show(BuildContext context) {
     _animatedSnackBar.show(context);
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   void remove() {
