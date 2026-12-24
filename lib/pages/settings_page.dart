@@ -538,7 +538,7 @@ class _SettingsPageState extends State<SettingsPage> {
       secondOptionFunction = null;
     } else {
       title = "Updates Available";
-      iconData = Icons.error_rounded;
+      iconData = Icons.notifications_active_rounded;
       contentText = "Download latest version?";
       firstOptionText = "Cancel";
       firstOptionIconData = Icons.cancel_rounded;
