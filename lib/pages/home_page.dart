@@ -41,6 +41,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  DefaultAnimatedSnackbar? _updateAvailableSnackbar;
+
   @override
   void initState() {
     super.initState();
@@ -48,11 +50,19 @@ class _HomePageState extends State<HomePage> {
     _showUpdateSnackbar();
   }
 
+  @override
+  void dispose() {
+    _updateAvailableSnackbar?.remove();
+    _updateAvailableSnackbar = null;
+
+    super.dispose();
+  }
+
   void _showUpdateSnackbar() async {
     final String? downloadUrl = await checkForUpdate();
     if (downloadUrl == null || !mounted) return;
 
-    DefaultAnimatedSnackbar(
+    _updateAvailableSnackbar = DefaultAnimatedSnackbar(
       backgroundColor: KColors.purpleSecondary2,
       widget: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -62,7 +72,12 @@ class _HomePageState extends State<HomePage> {
             style: KTextStyles.regular16.copyWith(color: KColors.whiteText),
           ),
           GestureDetector(
-            onTap: () => showUpdateProgressDialog(context, downloadUrl),
+            onTap: () {
+              _updateAvailableSnackbar?.remove();
+              _updateAvailableSnackbar = null;
+
+              showUpdateProgressDialog(context, downloadUrl);
+            },
             child: Container(
               padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
               decoration: ShapeDecoration(
@@ -90,7 +105,7 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       stayDuration: 10.seconds,
-    ).show(context);
+    )..show(context);
   }
 
   void _onAddExpensePressed() {
