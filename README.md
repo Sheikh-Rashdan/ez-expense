@@ -77,10 +77,6 @@ A bright interface with green and purple accents throughout the app.
 <p align="center">
   <img src="screenshots/view_category_light.webp" width="230" alt="Categories - light mode" />
   <img src="screenshots/create_category_light.webp" width="230" alt="Create category - light mode" />
-  <img src="screenshots/settings_light.webp" width="230" alt="Settings - light mode" />
-</p>
-
-<p align="center">
   <img src="screenshots/warning_light.webp" width="230" alt="Budget warning - light mode" />
 </p>
 
@@ -97,10 +93,6 @@ Prefer a darker look? Switch on Dark Mode in Settings.
 <p align="center">
   <img src="screenshots/view_category_dark.webp" width="230" alt="Categories - dark mode" />
   <img src="screenshots/create_category_dark.webp" width="230" alt="Create category - dark mode" />
-  <img src="screenshots/settings_dark.webp" width="230" alt="Settings - dark mode" />
-</p>
-
-<p align="center">
   <img src="screenshots/warning_dark.webp" width="230" alt="Budget warning - dark mode" />
 </p>
 
