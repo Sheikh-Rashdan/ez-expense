@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
-Future<String?> checkForUpdate() async {
+Future<Uri?> checkForUpdate() async {
   try {
     final Uri url = Uri.parse(KInformation.githubLatestReleaseUrl);
 
@@ -23,7 +23,7 @@ Future<String?> checkForUpdate() async {
       final assets = responseJson["assets"];
       for (final asset in assets) {
         if ((asset["name"] as String).endsWith(".apk")) {
-          return asset["browser_download_url"];
+          return Uri.parse(asset["browser_download_url"]);
         }
       }
     }
