@@ -453,17 +453,20 @@ class _CategorySpendingCard extends StatelessWidget {
                 children: [
                   Expanded(
                     flex: 1,
-                    child: AutoSizeText(
-                      formatCurrency(categorySpendingRatio * (monthlyGoal)),
-                      style: KTextStyles.regular22.copyWith(
-                        color: categorySpendingRatioSet
-                            ? KColors.whiteText
-                            : primaryColorDark,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 8),
+                      child: AutoSizeText(
+                        formatCurrency(categorySpendingRatio * (monthlyGoal)),
+                        style: KTextStyles.regular22.copyWith(
+                          color: categorySpendingRatioSet
+                              ? KColors.whiteText
+                              : primaryColorDark,
+                        ),
+                        maxLines: 1,
+                        minFontSize: KTextStyles.regular12.fontSize ?? 12,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
                       ),
-                      maxLines: 1,
-                      minFontSize: KTextStyles.regular12.fontSize ?? 12,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
                     ),
                   ),
                   Expanded(
