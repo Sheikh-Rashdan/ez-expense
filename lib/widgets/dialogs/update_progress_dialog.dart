@@ -63,8 +63,8 @@ class UpdateProgressDialog extends StatelessWidget {
                         value: progress / 100,
                         color: KColors.orangePrimary2,
                         backgroundColor: context.kColors.gray,
-                        minHeight: 12,
-                        borderRadius: BorderRadius.circular(6),
+                        minHeight: 8,
+                        borderRadius: BorderRadius.circular(4),
                       ),
                     ],
                   )
