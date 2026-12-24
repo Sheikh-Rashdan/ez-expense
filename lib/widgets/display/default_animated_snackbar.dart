@@ -6,13 +6,14 @@ import 'package:material_ui/material_ui.dart';
 
 class DefaultAnimatedSnackbar {
   DefaultAnimatedSnackbar({
-    required String text,
+    String? text,
+    Widget? widget,
     IconData? iconData,
     Color backgroundColor = KColors.greenPrimary2,
     Duration stayDuration = const Duration(seconds: 3),
     double distanceFromEdge = 30,
     bool bottom = true,
-  }) {
+  }) : assert(text != null || widget != null) {
     _animatedSnackBar = AnimatedSnackBar(
       builder: (context) {
         return Container(
@@ -28,22 +29,24 @@ class DefaultAnimatedSnackbar {
               ),
             ],
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: 6,
-            children: [
-              if (iconData != null)
-                Icon(iconData, color: KColors.whiteText, fill: 1),
-              Flexible(
-                child: Text(
-                  text,
-                  style: KTextStyles.medium16.copyWith(
-                    color: KColors.whiteText,
+          child:
+              widget ??
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 6,
+                children: [
+                  if (iconData != null)
+                    Icon(iconData, color: KColors.whiteText, fill: 1),
+                  Flexible(
+                    child: Text(
+                      text!,
+                      style: KTextStyles.medium16.copyWith(
+                        color: KColors.whiteText,
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
         );
       },
       mobileSnackBarPosition: bottom
