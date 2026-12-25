@@ -252,17 +252,19 @@ class _SelectedCategoryChip extends StatelessWidget {
         ],
       ),
       child: Row(
-        spacing: KPagePaddings.columnSpacing,
+        spacing: KPagePaddings.columnGroupedSpacing,
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: show
             ? [
+                Icon(categoryIcon, color: KColors.whiteText, size: 20),
                 Text(
                   categoryName,
                   style: KTextStyles.medium16.copyWith(
                     color: KColors.whiteText,
                   ),
                 ),
+                SizedBox(width: KPagePaddings.columnGroupedSpacing),
                 Text(
                   formatCurrency(categoryValue),
                   style: KTextStyles.bold16.copyWith(color: KColors.whiteText),
