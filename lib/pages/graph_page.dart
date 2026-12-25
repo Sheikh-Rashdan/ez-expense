@@ -1,7 +1,17 @@
+import 'package:ez_expense/constants/k_category.dart';
+import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
+import 'package:ez_expense/constants/k_text_styles.dart';
+import 'package:ez_expense/models/category.dart';
+import 'package:ez_expense/models/expense.dart';
+import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/expense_provider.dart';
+import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:text_autosize/text_autosize.dart';
 
 class GraphPage extends StatelessWidget {
   const GraphPage({super.key});
@@ -21,3 +31,46 @@ class GraphPage extends StatelessWidget {
   }
 }
 
+class _CategoryPieChartSection extends PieChartSectionData {
+  _CategoryPieChartSection._({
+    required double value,
+    required String categoryId,
+    required String categoryName,
+    required Color categoryColor,
+  }) : super(
+         color: categoryColor,
+         showTitle: false,
+         title: categoryId,
+         value: value,
+         borderSide: BorderSide(width: 4, color: KColors.highlight),
+         cornerRadius: 12,
+         badgePositionPercentageOffset: 1.3,
+       );
+
+  factory _CategoryPieChartSection(
+    Category? category,
+    Map<String, (int, Color)> categoryDisplayMap,
+    List<Expense> resultingExpenseList,
+    double total,
+    ExpenseProvider expenseProvider,
+  ) {
+    final double value = expenseProvider.getExpenseListSum(
+      resultingExpenseList.where(
+        (expense) => expense.categoryId == category?.id,
+      ),
+    );
+    final int percentage = total != 0 ? (value / total * 100).round() : 0;
+
+    final String categoryId = category?.id ?? "null";
+    final String categoryName = category?.name ?? "Uncategorized";
+    final Color categoryColor = category?.color ?? KCategory.defaultColor;
+
+    categoryDisplayMap[categoryId] = (percentage, categoryColor);
+
+    return _CategoryPieChartSection._(
+      value: value,
+      categoryId: categoryId,
+      categoryColor: categoryColor,
+    );
+  }
+}
