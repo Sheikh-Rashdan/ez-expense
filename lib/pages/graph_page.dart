@@ -176,6 +176,9 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                       touchCallback: _onPieChartPressed,
                     ),
                     startDegreeOffset: -90,
+                    centerSpaceColor: selectedCategoryColor?.withValues(
+                      alpha: 0.25,
+                    ),
                   ),
                 );
               },
