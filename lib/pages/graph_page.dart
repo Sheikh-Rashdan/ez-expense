@@ -34,6 +34,7 @@ class GraphPage extends StatelessWidget {
 class _CategoryPieChartSection extends PieChartSectionData {
   _CategoryPieChartSection._({
     required double value,
+    required bool selected,
     required String categoryId,
     required String categoryName,
     required Color categoryColor,
@@ -42,6 +43,36 @@ class _CategoryPieChartSection extends PieChartSectionData {
          showTitle: false,
          title: categoryId,
          value: value,
+         badgeWidget: selected
+             ? Container(
+                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                 decoration: ShapeDecoration(
+                   shape: StadiumBorder(
+                     side: BorderSide(width: 2, color: KColors.highlight),
+                   ),
+                   color: categoryColor,
+                   shadows: [
+                     BoxShadow(color: categoryColor, offset: Offset(0, 2)),
+                     BoxShadow(color: KColors.depth, offset: Offset(0, 2)),
+                   ],
+                 ),
+                 child: RichText(
+                   text: TextSpan(
+                     children: [
+                       TextSpan(text: categoryName),
+                       TextSpan(
+                         text: "\n${formatCurrency(value)}",
+                         style: KTextStyles.bold12,
+                       ),
+                     ],
+                     style: KTextStyles.medium12.copyWith(
+                       color: KColors.whiteText,
+                     ),
+                   ),
+                   textAlign: TextAlign.center,
+                 ),
+               )
+             : null,
          borderSide: BorderSide(width: 4, color: KColors.highlight),
          cornerRadius: 12,
          badgePositionPercentageOffset: 1.3,
@@ -49,6 +80,7 @@ class _CategoryPieChartSection extends PieChartSectionData {
 
   factory _CategoryPieChartSection(
     Category? category,
+    String? selectedCategoryId,
     Map<String, (int, Color)> categoryDisplayMap,
     List<Expense> resultingExpenseList,
     double total,
@@ -69,7 +101,9 @@ class _CategoryPieChartSection extends PieChartSectionData {
 
     return _CategoryPieChartSection._(
       value: value,
+      selected: selectedCategoryId == categoryId,
       categoryId: categoryId,
+      categoryName: categoryName,
       categoryColor: categoryColor,
     );
   }
