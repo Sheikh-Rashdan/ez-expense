@@ -78,6 +78,12 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
   String? _selectedCategoryId;
   final Map<String, (int, Color)> _categoryDisplayMap = {};
 
+  void _clearSelectedCategoryId() {
+    setState(() {
+      _selectedCategoryId = null;
+    });
+  }
+
   void _onPieChartPressed(FlTouchEvent event, PieTouchResponse? response) {
     final touchedSection = response?.touchedSection;
     if (event is! FlTapDownEvent ||
