@@ -213,12 +213,12 @@ class _CategoryPieChartSection extends PieChartSectionData {
     Category? category,
     String? selectedCategoryId,
     Map<String, (int, Color)> categoryDisplayMap,
-    List<Expense> resultingExpenseList,
+    List<Expense> filteredExpenseList,
     double total,
     ExpenseProvider expenseProvider,
   ) {
     final double value = expenseProvider.getExpenseListSum(
-      resultingExpenseList.where(
+      filteredExpenseList.where(
         (expense) => expense.categoryId == category?.id,
       ),
     );
