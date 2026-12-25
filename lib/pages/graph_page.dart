@@ -211,7 +211,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
             show: _selectedCategoryId != null,
             categoryName: selectedCategoryName,
             categoryColor: selectedCategoryColor,
-            selectedCategoryValue: selectedCategoryValue ?? 0,
+            categoryValue: selectedCategoryValue ?? 0,
           ),
         ],
       ),
@@ -223,14 +223,14 @@ class _SelectedCategoryChip extends StatelessWidget {
   const _SelectedCategoryChip({
     required this.categoryName,
     required this.categoryColor,
-    required this.selectedCategoryValue,
+    required this.categoryValue,
     required this.show,
   });
 
   final bool show;
   final String categoryName;
   final Color categoryColor;
-  final int selectedCategoryValue;
+  final int categoryValue;
 
   @override
   Widget build(BuildContext context) {
@@ -252,7 +252,7 @@ class _SelectedCategoryChip extends StatelessWidget {
               ? [
                   TextSpan(text: categoryName),
                   TextSpan(
-                    text: "\n${formatCurrency(selectedCategoryValue)}",
+                    text: "\n${formatCurrency(categoryValue)}",
                     style: KTextStyles.bold16,
                   ),
                 ]
