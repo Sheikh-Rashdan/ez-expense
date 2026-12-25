@@ -233,8 +233,6 @@ class _CategoryPieChartSection extends PieChartSectionData {
                  ),
                ).animate().scale(duration: 150.ms, curve: Curves.easeOut)
              : null,
-         borderSide: BorderSide(width: 4, color: KColors.highlight),
-         cornerRadius: 12,
          badgePositionPercentageOffset: 1.3,
        );
 
