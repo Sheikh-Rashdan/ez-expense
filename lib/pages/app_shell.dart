@@ -3,6 +3,7 @@ import 'package:ez_expense/constants/k_information.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/pages/categories/view_category_page.dart';
 import 'package:ez_expense/pages/expenses/view_expense_page.dart';
+import 'package:ez_expense/pages/graph_page.dart';
 import 'package:ez_expense/pages/home_page.dart';
 import 'package:ez_expense/pages/settings_page.dart';
 import 'package:ez_expense/providers/settings_provider.dart';
@@ -38,6 +39,12 @@ class AppShell extends StatelessWidget {
             destinationName: "Categories",
             destinationIconData: Icons.grid_view_rounded,
             pageBuilder: (context) => ViewCategoryPage(),
+            selected: false,
+          ),
+          _NavigationDrawerButton(
+            destinationName: "Graphs",
+            destinationIconData: Icons.pie_chart_rounded,
+            pageBuilder: (context) => GraphPage(),
             selected: false,
           ),
           _NavigationDrawerButton(
