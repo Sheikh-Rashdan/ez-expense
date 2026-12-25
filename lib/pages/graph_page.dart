@@ -272,7 +272,7 @@ class _SelectedCategoryChip extends StatelessWidget {
               ]
             : [
                 Text(
-                  "Tap a segment to\nview category details",
+                  "Tap a segment",
                   style: KTextStyles.medium16.copyWith(
                     color: KColors.whiteText,
                   ),
