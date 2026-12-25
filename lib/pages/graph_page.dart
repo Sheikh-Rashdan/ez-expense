@@ -59,10 +59,40 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
 
   @override
   Widget build(BuildContext context) {
+    final (int? selectedCategoryPercentage, Color? selectedCategoryColor) =
+        _categoryDisplayMap[_selectedCategoryId] ?? (null, null);
+
     return SizedBox.square(
       dimension: MediaQuery.widthOf(context) * 0.6,
       child: Stack(
         children: [
+          if (selectedCategoryColor != null)
+            Positioned.fill(
+              child: Container(
+                margin: EdgeInsets.symmetric(
+                  horizontal: MediaQuery.widthOf(context) * 0.275,
+                ),
+                alignment: Alignment.center,
+                child: AutoSizeText(
+                  selectedCategoryPercentage != null
+                      ? "$selectedCategoryPercentage%"
+                      : "",
+                  style: KTextStyles.regular40.copyWith(
+                    fontSize: 48,
+                    color: selectedCategoryColor,
+                    shadows: [
+                      BoxShadow(
+                        color: KColors.shadow,
+                        offset: Offset(0, 2),
+                        blurRadius: 4,
+                      ),
+                    ],
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
           Positioned.fill(
             child: Consumer2<ExpenseProvider, CategoryProvider>(
               builder: (context, expenseProvider, categoryProvider, child) {
