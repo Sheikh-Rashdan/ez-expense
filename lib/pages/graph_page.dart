@@ -204,12 +204,12 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
             ],
           ),
         ),
-        if (_selectedCategoryId != null)
-          _SelectedCategoryChip(
-            categoryName: selectedCategoryName,
-            categoryColor: selectedCategoryColor,
-            selectedCategoryValue: selectedCategoryValue!,
-          ),
+        _SelectedCategoryChip(
+          show: _selectedCategoryId != null,
+          categoryName: selectedCategoryName,
+          categoryColor: selectedCategoryColor,
+          selectedCategoryValue: selectedCategoryValue ?? 0,
+        ),
       ],
     );
   }
@@ -220,40 +220,49 @@ class _SelectedCategoryChip extends StatelessWidget {
     required this.categoryName,
     required this.categoryColor,
     required this.selectedCategoryValue,
+    required this.show,
   });
 
+  final bool show;
   final String categoryName;
   final Color categoryColor;
   final int selectedCategoryValue;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 4),
-      decoration: ShapeDecoration(
-        shape: StadiumBorder(
-          side: BorderSide(width: 2, color: KColors.highlight),
-        ),
-        color: categoryColor,
-        shadows: [
-          BoxShadow(color: categoryColor, offset: Offset(0, 2)),
-          BoxShadow(color: KColors.depth, offset: Offset(0, 2)),
-        ],
-      ),
-      child: RichText(
-        text: TextSpan(
-          children: [
-            TextSpan(text: categoryName),
-            TextSpan(
-              text: "\n${formatCurrency(selectedCategoryValue)}",
-              style: KTextStyles.bold12,
-            ),
+    return AnimatedSize(
+      duration: 150.ms,
+      curve: Curves.easeOut,
+      clipBehavior: Clip.none,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+        decoration: ShapeDecoration(
+          shape: StadiumBorder(
+            side: BorderSide(width: 2, color: KColors.highlight),
+          ),
+          color: categoryColor,
+          shadows: [
+            BoxShadow(color: categoryColor, offset: Offset(0, 2)),
+            BoxShadow(color: KColors.depth, offset: Offset(0, 2)),
           ],
-          style: KTextStyles.medium12.copyWith(color: KColors.whiteText),
         ),
-        textAlign: TextAlign.center,
-      ),
-    ).animate().scale(duration: 150.ms, curve: Curves.easeOut);
+        child: RichText(
+          text: TextSpan(
+            children: show
+                ? [
+                    TextSpan(text: categoryName),
+                    TextSpan(
+                      text: "\n${formatCurrency(selectedCategoryValue)}",
+                      style: KTextStyles.bold16,
+                    ),
+                  ]
+                : [TextSpan(text: "Tap on a section to\nview it's details")],
+            style: KTextStyles.medium16.copyWith(color: KColors.whiteText),
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ).animate().scale(duration: 150.ms, curve: Curves.easeOut),
+    );
   }
 }
 
