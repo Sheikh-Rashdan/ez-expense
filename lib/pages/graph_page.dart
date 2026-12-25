@@ -132,72 +132,75 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
 
     final double dimensions = MediaQuery.widthOf(context) * 0.6;
 
-    return SizedBox.square(
-      dimension: dimensions,
-      child: Stack(
-        children: [
-          if (_selectedCategoryId != null)
-            Positioned.fill(
-              child: Container(
-                margin: EdgeInsets.symmetric(horizontal: dimensions * 0.5),
-                alignment: Alignment.center,
-                child: Text(
-                  selectedCategoryPercentage != null
-                      ? "$selectedCategoryPercentage%"
-                      : "",
-                  style: KTextStyles.regular40.copyWith(
-                    fontSize: 48,
-                    color: selectedCategoryColor,
-                    shadows: [
-                      BoxShadow(
-                        color: KColors.shadow,
-                        offset: Offset(0, 2),
-                        blurRadius: 4,
+    return Column(
+      children: [
+        SizedBox.square(
+          dimension: dimensions,
+          child: Stack(
+            children: [
+              if (_selectedCategoryId != null)
+                Positioned.fill(
+                  child: Center(
+                    child: Text(
+                      selectedCategoryPercentage != null
+                          ? "$selectedCategoryPercentage%"
+                          : "",
+                      style: KTextStyles.regular40.copyWith(
+                        fontSize: 48,
+                        color: selectedCategoryColor,
+                        shadows: [
+                          BoxShadow(
+                            color: KColors.shadow,
+                            offset: Offset(0, 2),
+                            blurRadius: 4,
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
+              Positioned.fill(
+                child: Consumer<CategoryProvider>(
+                  builder: (context, categoryProvider, child) {
+                    return PieChart(
+                      PieChartData(
+                        sections: [...categoryProvider.categoryList, null]
+                            .map(
+                              (category) => _CategoryPieChartSection(
+                                category,
+                                _selectedCategoryId,
+                                _categoryDisplayMap,
+                                widget.filteredExpenseList,
+                                widget.total,
+                                expenseProvider,
+                              ),
+                            )
+                            .toList(),
+                        pieTouchData: PieTouchData(
+                          enabled: true,
+                          touchCallback: _onPieChartPressed,
+                        ),
+                        startDegreeOffset: -90,
+                        centerSpaceColor: selectedCategoryColor.withValues(
+                          alpha: 0.25,
+                        ),
+                        sectionsSpace: 0,
+                      ),
+                    );
+                  },
+                ),
               ),
-            ),
-          Positioned.fill(
-            child: Consumer<CategoryProvider>(
-              builder: (context, categoryProvider, child) {
-                return PieChart(
-                  PieChartData(
-                    sections: [...categoryProvider.categoryList, null]
-                        .map(
-                          (category) => _CategoryPieChartSection(
-                            category,
-                            _selectedCategoryId,
-                            _categoryDisplayMap,
-                            widget.filteredExpenseList,
-                            widget.total,
-                            expenseProvider,
-                          ),
-                        )
-                        .toList(),
-                    pieTouchData: PieTouchData(
-                      enabled: true,
-                      touchCallback: _onPieChartPressed,
-                    ),
-                    startDegreeOffset: -90,
-                    centerSpaceColor: selectedCategoryColor.withValues(
-                      alpha: 0.25,
-                    ),
-                    sectionsSpace: 0,
-                  ),
-                );
-              },
-            ),
+              _PieChartBorder(dimensions: dimensions),
+              _PieChartBorder(
+                dimensions:
+                    dimensions -
+                    (_CategoryPieChart.radius - _CategoryPieChart.borderWidth) *
+                        2,
+              ),
+            ],
           ),
-          _PieChartBorder(dimensions: dimensions),
-          _PieChartBorder(
-            dimensions:
-                dimensions -
-                (_CategoryPieChart.radius - _CategoryPieChart.borderWidth) * 2,
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
