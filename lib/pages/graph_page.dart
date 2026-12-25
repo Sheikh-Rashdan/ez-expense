@@ -5,6 +5,7 @@ import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/providers/category_provider.dart';
+import 'package:ez_expense/providers/expense_filter_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
@@ -25,7 +26,17 @@ class GraphPage extends StatelessWidget {
           horizontal: KPagePaddings.horizontalMargin,
           vertical: KPagePaddings.columnSpacing,
         ),
-        child: ContentColumn(children: [_CategoryPieChart()]),
+        child: Consumer2<ExpenseProvider, ExpenseFilterProvider>(
+          builder: (context, expenseProvider, expenseFilterProvider, child) {
+            final List<Expense> filteredExpenseList = expenseProvider
+                .getFilteredExpenses(expenseFilterProvider);
+            final double totalAmount = expenseProvider.getExpenseListSum(
+              filteredExpenseList,
+            );
+
+            return ContentColumn(children: [_CategoryPieChart()]);
+          },
+        ),
       ),
     );
   }
