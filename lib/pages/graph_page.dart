@@ -136,6 +136,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
     final double dimensions = MediaQuery.widthOf(context) * 0.6;
 
     return Column(
+      spacing: KPagePaddings.columnSpacing,
       children: [
         SizedBox.square(
           dimension: dimensions,
