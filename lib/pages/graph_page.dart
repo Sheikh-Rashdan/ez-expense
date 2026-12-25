@@ -127,6 +127,9 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
       Category? selectedCategory,
       int? selectedCategoryValue,
     ) = _categoryDisplayMap[_selectedCategoryId] ?? (null, null, null);
+
+    final String selectedCategoryName =
+        selectedCategory?.name ?? "Uncategorized";
     final Color selectedCategoryColor =
         selectedCategory?.color ?? KCategory.defaultColor;
 
@@ -200,6 +203,12 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
             ],
           ),
         ),
+        if (_selectedCategoryId != null)
+          _SelectedCategoryChip(
+            categoryName: selectedCategoryName,
+            categoryColor: selectedCategoryColor,
+            selectedCategoryValue: selectedCategoryValue!,
+          ),
       ],
     );
   }
