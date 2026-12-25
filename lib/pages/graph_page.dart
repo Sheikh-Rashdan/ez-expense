@@ -179,6 +179,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                     centerSpaceColor: selectedCategoryColor?.withValues(
                       alpha: 0.25,
                     ),
+                    sectionsSpace: 0,
                   ),
                 );
               },
