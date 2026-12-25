@@ -266,7 +266,7 @@ class _SelectedCategoryChip extends StatelessWidget {
           ),
           textAlign: TextAlign.center,
         ),
-      ).animate().scale(duration: 150.ms, curve: Curves.easeOut),
+      ),
     );
   }
 }
