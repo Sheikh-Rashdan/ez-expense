@@ -8,6 +8,7 @@ import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_filter_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
+import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -135,82 +136,86 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
 
     final double dimensions = MediaQuery.widthOf(context) * 0.6;
 
-    return Column(
-      spacing: KPagePaddings.columnSpacing,
-      children: [
-        SizedBox.square(
-          dimension: dimensions,
-          child: Stack(
-            children: [
-              if (_selectedCategoryId != null)
-                Positioned.fill(
-                  child: Center(
-                    child: Text(
-                      selectedCategoryPercentage != null
-                          ? "$selectedCategoryPercentage%"
-                          : "",
-                      style: KTextStyles.regular40.copyWith(
-                        fontSize: 48,
-                        color: selectedCategoryColor,
-                        shadows: [
-                          BoxShadow(
-                            color: KColors.shadow,
-                            offset: Offset(0, 2),
-                            blurRadius: 4,
-                          ),
-                        ],
+    return WhiteCard(
+      padding: EdgeInsets.all(16),
+      child: Column(
+        spacing: KPagePaddings.columnSpacing,
+        children: [
+          SizedBox.square(
+            dimension: dimensions,
+            child: Stack(
+              children: [
+                if (_selectedCategoryId != null)
+                  Positioned.fill(
+                    child: Center(
+                      child: Text(
+                        selectedCategoryPercentage != null
+                            ? "$selectedCategoryPercentage%"
+                            : "",
+                        style: KTextStyles.regular40.copyWith(
+                          fontSize: 48,
+                          color: selectedCategoryColor,
+                          shadows: [
+                            BoxShadow(
+                              color: KColors.shadow,
+                              offset: Offset(0, 2),
+                              blurRadius: 4,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              Positioned.fill(
-                child: Consumer<CategoryProvider>(
-                  builder: (context, categoryProvider, child) {
-                    return PieChart(
-                      PieChartData(
-                        sections: [...categoryProvider.categoryList, null]
-                            .map(
-                              (category) => _CategoryPieChartSection(
-                                category,
-                                _selectedCategoryId,
-                                _categoryDisplayMap,
-                                widget.filteredExpenseList,
-                                widget.total,
-                                expenseProvider,
-                              ),
-                            )
-                            .toList(),
-                        pieTouchData: PieTouchData(
-                          enabled: true,
-                          touchCallback: _onPieChartPressed,
+                Positioned.fill(
+                  child: Consumer<CategoryProvider>(
+                    builder: (context, categoryProvider, child) {
+                      return PieChart(
+                        PieChartData(
+                          sections: [...categoryProvider.categoryList, null]
+                              .map(
+                                (category) => _CategoryPieChartSection(
+                                  category,
+                                  _selectedCategoryId,
+                                  _categoryDisplayMap,
+                                  widget.filteredExpenseList,
+                                  widget.total,
+                                  expenseProvider,
+                                ),
+                              )
+                              .toList(),
+                          pieTouchData: PieTouchData(
+                            enabled: true,
+                            touchCallback: _onPieChartPressed,
+                          ),
+                          startDegreeOffset: -90,
+                          centerSpaceColor: selectedCategoryColor.withValues(
+                            alpha: 0.25,
+                          ),
+                          sectionsSpace: 0,
                         ),
-                        startDegreeOffset: -90,
-                        centerSpaceColor: selectedCategoryColor.withValues(
-                          alpha: 0.25,
-                        ),
-                        sectionsSpace: 0,
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
-              ),
-              _PieChartBorder(dimensions: dimensions),
-              _PieChartBorder(
-                dimensions:
-                    dimensions -
-                    (_CategoryPieChart.radius - _CategoryPieChart.borderWidth) *
-                        2,
-              ),
-            ],
+                _PieChartBorder(dimensions: dimensions),
+                _PieChartBorder(
+                  dimensions:
+                      dimensions -
+                      (_CategoryPieChart.radius -
+                              _CategoryPieChart.borderWidth) *
+                          2,
+                ),
+              ],
+            ),
           ),
-        ),
-        _SelectedCategoryChip(
-          show: _selectedCategoryId != null,
-          categoryName: selectedCategoryName,
-          categoryColor: selectedCategoryColor,
-          selectedCategoryValue: selectedCategoryValue ?? 0,
-        ),
-      ],
+          _SelectedCategoryChip(
+            show: _selectedCategoryId != null,
+            categoryName: selectedCategoryName,
+            categoryColor: selectedCategoryColor,
+            selectedCategoryValue: selectedCategoryValue ?? 0,
+          ),
+        ],
+      ),
     );
   }
 }
