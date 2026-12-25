@@ -82,7 +82,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
   late final ExpenseFilterProvider _expenseFilterProvider;
 
   String? _selectedCategoryId;
-  final Map<String, (int, Category?)> _categoryDisplayMap = {};
+  final Map<String, (int, Category?, int)> _categoryDisplayMap = {};
 
   @override
   void initState() {
@@ -122,8 +122,11 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
   Widget build(BuildContext context) {
     final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
 
-    final (int? selectedCategoryPercentage, Category? selectedCategory) =
-        _categoryDisplayMap[_selectedCategoryId] ?? (null, null);
+    final (
+      int? selectedCategoryPercentage,
+      Category? selectedCategory,
+      int? selectedCategoryValue,
+    ) = _categoryDisplayMap[_selectedCategoryId] ?? (null, null, null);
     final Color selectedCategoryColor =
         selectedCategory?.color ?? KCategory.defaultColor;
 
@@ -244,7 +247,7 @@ class _CategoryPieChartSection extends PieChartSectionData {
   factory _CategoryPieChartSection(
     Category? category,
     String? selectedCategoryId,
-    Map<String, (int, Category?)> categoryDisplayMap,
+    Map<String, (int, Category?, int)> categoryDisplayMap,
     List<Expense> filteredExpenseList,
     double total,
     ExpenseProvider expenseProvider,
@@ -260,7 +263,7 @@ class _CategoryPieChartSection extends PieChartSectionData {
     final String categoryName = category?.name ?? "Uncategorized";
     final Color categoryColor = category?.color ?? KCategory.defaultColor;
 
-    categoryDisplayMap[categoryId] = (percentage, category);
+    categoryDisplayMap[categoryId] = (percentage, category, value.floor());
 
     return _CategoryPieChartSection._(
       value: value,
