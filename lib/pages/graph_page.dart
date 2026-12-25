@@ -51,7 +51,6 @@ class GraphPage extends StatelessWidget {
                 _CategoryPieChart(
                   filteredExpenseList: filteredExpenseList,
                   total: totalAmount,
-                  expenseProvider: expenseProvider,
                 ),
               ],
             );
@@ -66,12 +65,10 @@ class _CategoryPieChart extends StatefulWidget {
   const _CategoryPieChart({
     required this.filteredExpenseList,
     required this.total,
-    required this.expenseProvider,
   });
 
   final List<Expense> filteredExpenseList;
   final double total;
-  final ExpenseProvider expenseProvider;
 
   @override
   State<_CategoryPieChart> createState() => _CategoryPieChartState();
@@ -98,6 +95,8 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
 
   @override
   Widget build(BuildContext context) {
+    final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+
     final (int? selectedCategoryPercentage, Color? selectedCategoryColor) =
         _categoryDisplayMap[_selectedCategoryId] ?? (null, null);
 
@@ -145,7 +144,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                             _categoryDisplayMap,
                             widget.filteredExpenseList,
                             widget.total,
-                            widget.expenseProvider,
+                            expenseProvider,
                           ),
                         )
                         .toList(),
