@@ -123,6 +123,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                       enabled: true,
                       touchCallback: _onPieChartPressed,
                     ),
+                    startDegreeOffset: -90,
                   ),
                 );
               },
