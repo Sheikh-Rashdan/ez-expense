@@ -112,7 +112,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
     final String title = (touchedSection.props[0] as PieChartSectionData).title;
 
     setState(() {
-      _selectedCategoryId = title;
+      _selectedCategoryId = _selectedCategoryId != title ? title : null;
     });
   }
 
