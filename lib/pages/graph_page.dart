@@ -124,16 +124,16 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
     final (int? selectedCategoryPercentage, Color? selectedCategoryColor) =
         _categoryDisplayMap[_selectedCategoryId] ?? (null, null);
 
+    final double dimensions = MediaQuery.widthOf(context) * 0.6;
+
     return SizedBox.square(
-      dimension: MediaQuery.widthOf(context) * 0.6,
+      dimension: dimensions,
       child: Stack(
         children: [
           if (selectedCategoryColor != null)
             Positioned.fill(
               child: Container(
-                margin: EdgeInsets.symmetric(
-                  horizontal: MediaQuery.widthOf(context) * 0.275,
-                ),
+                margin: EdgeInsets.symmetric(horizontal: dimensions * 0.5),
                 alignment: Alignment.center,
                 child: AutoSizeText(
                   selectedCategoryPercentage != null
