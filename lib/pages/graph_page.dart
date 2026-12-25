@@ -48,7 +48,11 @@ class GraphPage extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                _CategoryPieChart(),
+                _CategoryPieChart(
+                  filteredExpenseList: filteredExpenseList,
+                  total: totalAmount,
+                  expenseProvider: expenseProvider,
+                ),
               ],
             );
           },
@@ -59,7 +63,15 @@ class GraphPage extends StatelessWidget {
 }
 
 class _CategoryPieChart extends StatefulWidget {
-  const _CategoryPieChart();
+  const _CategoryPieChart({
+    required this.filteredExpenseList,
+    required this.total,
+    required this.expenseProvider,
+  });
+
+  final List<Expense> filteredExpenseList;
+  final double total;
+  final ExpenseProvider expenseProvider;
 
   @override
   State<_CategoryPieChart> createState() => _CategoryPieChartState();
@@ -121,17 +133,8 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
               ),
             ),
           Positioned.fill(
-            child: Consumer2<ExpenseProvider, CategoryProvider>(
-              builder: (context, expenseProvider, categoryProvider, child) {
-                final List<Expense> resultingExpenseList = expenseProvider
-                    .getExpenseWithinDateRange(
-                      DateTime.now(),
-                      DateTime.now().subtract(Duration(days: 30)),
-                    );
-                final double total = expenseProvider.getExpenseListSum(
-                  resultingExpenseList,
-                );
-
+            child: Consumer<CategoryProvider>(
+              builder: (context, categoryProvider, child) {
                 return PieChart(
                   PieChartData(
                     sections: [...categoryProvider.categoryList, null]
@@ -140,9 +143,9 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                             category,
                             _selectedCategoryId,
                             _categoryDisplayMap,
-                            resultingExpenseList,
-                            total,
-                            expenseProvider,
+                            widget.filteredExpenseList,
+                            widget.total,
+                            widget.expenseProvider,
                           ),
                         )
                         .toList(),
