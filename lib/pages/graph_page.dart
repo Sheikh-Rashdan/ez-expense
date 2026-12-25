@@ -75,10 +75,27 @@ class _CategoryPieChart extends StatefulWidget {
 }
 
 class _CategoryPieChartState extends State<_CategoryPieChart> {
+  late final ExpenseFilterProvider _expenseFilterProvider;
+
   String? _selectedCategoryId;
   final Map<String, (int, Color)> _categoryDisplayMap = {};
 
+  @override
+  void initState() {
+    super.initState();
+
+    _expenseFilterProvider = context.read<ExpenseFilterProvider>();
+    _expenseFilterProvider.addListener(_clearSelectedCategoryId);
+  }
+
+  @override
+  void dispose() {
+    _expenseFilterProvider.removeListener(_clearSelectedCategoryId);
+    super.dispose();
+  }
+
   void _clearSelectedCategoryId() {
+    if (!mounted) return;
     setState(() {
       _selectedCategoryId = null;
     });
