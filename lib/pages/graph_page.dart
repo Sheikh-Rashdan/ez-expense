@@ -261,7 +261,7 @@ class _SelectedCategoryChip extends StatelessWidget {
                       style: KTextStyles.bold16,
                     ),
                   ]
-                : [TextSpan(text: "Tap on a section to\nview it's details")],
+                : [TextSpan(text: "Tap a segment to\nview category details")],
             style: KTextStyles.medium16.copyWith(color: KColors.whiteText),
           ),
           textAlign: TextAlign.center,
