@@ -11,7 +11,6 @@ import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:text_autosize/text_autosize.dart';
@@ -235,37 +234,32 @@ class _SelectedCategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedSize(
-      duration: 150.ms,
-      curve: Curves.easeOut,
-      clipBehavior: Clip.none,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 18, vertical: 4),
-        decoration: ShapeDecoration(
-          shape: StadiumBorder(
-            side: BorderSide(width: 2, color: KColors.highlight),
-          ),
-          color: categoryColor,
-          shadows: [
-            BoxShadow(color: categoryColor, offset: Offset(0, 2)),
-            BoxShadow(color: KColors.depth, offset: Offset(0, 2)),
-          ],
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+      decoration: ShapeDecoration(
+        shape: StadiumBorder(
+          side: BorderSide(width: 2, color: KColors.highlight),
         ),
-        child: RichText(
-          text: TextSpan(
-            children: show
-                ? [
-                    TextSpan(text: categoryName),
-                    TextSpan(
-                      text: "\n${formatCurrency(selectedCategoryValue)}",
-                      style: KTextStyles.bold16,
-                    ),
-                  ]
-                : [TextSpan(text: "Tap a segment to\nview category details")],
-            style: KTextStyles.medium16.copyWith(color: KColors.whiteText),
-          ),
-          textAlign: TextAlign.center,
+        color: categoryColor,
+        shadows: [
+          BoxShadow(color: categoryColor, offset: Offset(0, 2)),
+          BoxShadow(color: KColors.depth, offset: Offset(0, 2)),
+        ],
+      ),
+      child: RichText(
+        text: TextSpan(
+          children: show
+              ? [
+                  TextSpan(text: categoryName),
+                  TextSpan(
+                    text: "\n${formatCurrency(selectedCategoryValue)}",
+                    style: KTextStyles.bold16,
+                  ),
+                ]
+              : [TextSpan(text: "Tap a segment to\nview category details")],
+          style: KTextStyles.medium16.copyWith(color: KColors.whiteText),
         ),
+        textAlign: TextAlign.center,
       ),
     );
   }
