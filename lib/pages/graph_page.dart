@@ -40,6 +40,7 @@ class _CategoryPieChart extends StatefulWidget {
 
 class _CategoryPieChartState extends State<_CategoryPieChart> {
   String? _selectedCategoryId;
+  final Map<String, (int, Color)> _categoryDisplayMap = {};
 
   void _onPieChartPressed(FlTouchEvent event, PieTouchResponse? response) {
     final touchedSection = response?.touchedSection;
@@ -65,7 +66,35 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
           Positioned.fill(
             child: Consumer2<ExpenseProvider, CategoryProvider>(
               builder: (context, expenseProvider, categoryProvider, child) {
-                return Placeholder();
+                final List<Expense> resultingExpenseList = expenseProvider
+                    .getExpenseWithinDateRange(
+                      DateTime.now(),
+                      DateTime.now().subtract(Duration(days: 30)),
+                    );
+                final double total = expenseProvider.getExpenseListSum(
+                  resultingExpenseList,
+                );
+
+                return PieChart(
+                  PieChartData(
+                    sections: [...categoryProvider.categoryList, null]
+                        .map(
+                          (category) => _CategoryPieChartSection(
+                            category,
+                            _selectedCategoryId,
+                            _categoryDisplayMap,
+                            resultingExpenseList,
+                            total,
+                            expenseProvider,
+                          ),
+                        )
+                        .toList(),
+                    pieTouchData: PieTouchData(
+                      enabled: true,
+                      touchCallback: _onPieChartPressed,
+                    ),
+                  ),
+                );
               },
             ),
           ),
