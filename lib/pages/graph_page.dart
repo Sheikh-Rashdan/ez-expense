@@ -191,6 +191,33 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
   }
 }
 
+class _PieChartBorder extends StatelessWidget {
+  const _PieChartBorder({required this.dimensions});
+
+  final double dimensions;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      ignoring: true,
+      child: Center(
+        child: Container(
+          width: dimensions,
+          height: dimensions,
+          decoration: ShapeDecoration(
+            shape: OvalBorder(
+              side: BorderSide(
+                width: _CategoryPieChart.borderWidth,
+                color: KColors.highlight,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _CategoryPieChartSection extends PieChartSectionData {
   _CategoryPieChartSection._({
     required double value,
