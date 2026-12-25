@@ -135,7 +135,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
               child: Container(
                 margin: EdgeInsets.symmetric(horizontal: dimensions * 0.5),
                 alignment: Alignment.center,
-                child: AutoSizeText(
+                child: Text(
                   selectedCategoryPercentage != null
                       ? "$selectedCategoryPercentage%"
                       : "",
@@ -150,8 +150,6 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                       ),
                     ],
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),
