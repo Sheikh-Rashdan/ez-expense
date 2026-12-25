@@ -130,6 +130,8 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
 
     final String selectedCategoryName =
         selectedCategory?.name ?? "Uncategorized";
+    final IconData selectedCategoryIcon =
+        selectedCategory?.iconData ?? KCategory.defaultIconData;
     final Color selectedCategoryColor =
         selectedCategory?.color ?? KCategory.defaultColor;
 
@@ -209,6 +211,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
           ),
           _SelectedCategoryChip(
             show: _selectedCategoryId != null,
+            categoryIcon: selectedCategoryIcon,
             categoryName: selectedCategoryName,
             categoryColor: selectedCategoryColor,
             categoryValue: selectedCategoryValue ?? 0,
@@ -222,6 +225,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
 class _SelectedCategoryChip extends StatelessWidget {
   const _SelectedCategoryChip({
     required this.categoryName,
+    required this.categoryIcon,
     required this.categoryColor,
     required this.categoryValue,
     required this.show,
@@ -229,6 +233,7 @@ class _SelectedCategoryChip extends StatelessWidget {
 
   final bool show;
   final String categoryName;
+  final IconData categoryIcon;
   final Color categoryColor;
   final int categoryValue;
 
