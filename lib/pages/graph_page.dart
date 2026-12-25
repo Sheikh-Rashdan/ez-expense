@@ -239,37 +239,6 @@ class _CategoryPieChartSection extends PieChartSectionData {
          title: categoryId,
          radius: _CategoryPieChart.radius,
          value: value,
-         badgeWidget: selected
-             ? Container(
-                 padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                 decoration: ShapeDecoration(
-                   shape: StadiumBorder(
-                     side: BorderSide(width: 2, color: KColors.highlight),
-                   ),
-                   color: categoryColor,
-                   shadows: [
-                     BoxShadow(color: categoryColor, offset: Offset(0, 2)),
-                     BoxShadow(color: KColors.depth, offset: Offset(0, 2)),
-                   ],
-                 ),
-                 child: RichText(
-                   text: TextSpan(
-                     children: [
-                       TextSpan(text: categoryName),
-                       TextSpan(
-                         text: "\n${formatCurrency(value)}",
-                         style: KTextStyles.bold12,
-                       ),
-                     ],
-                     style: KTextStyles.medium12.copyWith(
-                       color: KColors.whiteText,
-                     ),
-                   ),
-                   textAlign: TextAlign.center,
-                 ),
-               ).animate().scale(duration: 150.ms, curve: Curves.easeOut)
-             : null,
-         badgePositionPercentageOffset: 1.3,
        );
 
   factory _CategoryPieChartSection(
