@@ -258,10 +258,17 @@ class _SelectedCategoryChip extends StatelessWidget {
         children: show
             ? [
                 Icon(categoryIcon, color: KColors.whiteText, size: 20),
-                Text(
-                  categoryName,
-                  style: KTextStyles.medium16.copyWith(
-                    color: KColors.whiteText,
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.widthOf(context) * 0.4,
+                  ),
+                  child: Text(
+                    categoryName,
+                    style: KTextStyles.medium16.copyWith(
+                      color: KColors.whiteText,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 SizedBox(width: KPagePaddings.columnGroupedSpacing),
