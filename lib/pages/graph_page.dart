@@ -25,7 +25,34 @@ class GraphPage extends StatelessWidget {
           horizontal: KPagePaddings.horizontalMargin,
           vertical: KPagePaddings.columnSpacing,
         ),
-        child: ContentColumn(children: []),
+        child: ContentColumn(children: [_CategoryPieChart()]),
+      ),
+    );
+  }
+}
+
+class _CategoryPieChart extends StatefulWidget {
+  const _CategoryPieChart();
+
+  @override
+  State<_CategoryPieChart> createState() => _CategoryPieChartState();
+}
+
+class _CategoryPieChartState extends State<_CategoryPieChart> {
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: MediaQuery.widthOf(context) * 0.6,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Consumer2<ExpenseProvider, CategoryProvider>(
+              builder: (context, expenseProvider, categoryProvider, child) {
+                return Placeholder();
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
