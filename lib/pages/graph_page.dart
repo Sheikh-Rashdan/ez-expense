@@ -246,20 +246,32 @@ class _SelectedCategoryChip extends StatelessWidget {
           BoxShadow(color: KColors.depth, offset: Offset(0, 2)),
         ],
       ),
-      child: RichText(
-        text: TextSpan(
-          children: show
-              ? [
-                  TextSpan(text: categoryName),
-                  TextSpan(
-                    text: "\n${formatCurrency(categoryValue)}",
-                    style: KTextStyles.bold16,
+      child: Row(
+        spacing: KPagePaddings.columnSpacing,
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: show
+            ? [
+                Text(
+                  categoryName,
+                  style: KTextStyles.medium16.copyWith(
+                    color: KColors.whiteText,
                   ),
-                ]
-              : [TextSpan(text: "Tap a segment to\nview category details")],
-          style: KTextStyles.medium16.copyWith(color: KColors.whiteText),
-        ),
-        textAlign: TextAlign.center,
+                ),
+                Text(
+                  formatCurrency(categoryValue),
+                  style: KTextStyles.bold16.copyWith(color: KColors.whiteText),
+                ),
+              ]
+            : [
+                Text(
+                  "Tap a segment to\nview category details",
+                  style: KTextStyles.medium16.copyWith(
+                    color: KColors.whiteText,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
       ),
     );
   }
