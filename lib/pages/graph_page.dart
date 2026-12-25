@@ -300,7 +300,7 @@ class _CategoryPieChartSection extends PieChartSectionData {
     required String categoryName,
     required Color categoryColor,
   }) : super(
-         color: categoryColor,
+         color: categoryColor.withValues(alpha: selected ? 1 : 0.9),
          showTitle: false,
          title: categoryId,
          radius: _CategoryPieChart.radius,
