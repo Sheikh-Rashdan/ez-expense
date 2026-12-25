@@ -39,6 +39,23 @@ class _CategoryPieChart extends StatefulWidget {
 }
 
 class _CategoryPieChartState extends State<_CategoryPieChart> {
+  String? _selectedCategoryId;
+
+  void _onPieChartPressed(FlTouchEvent event, PieTouchResponse? response) {
+    final touchedSection = response?.touchedSection;
+    if (event is! FlTapDownEvent ||
+        touchedSection == null ||
+        touchedSection.props[0] == null) {
+      return;
+    }
+
+    final String title = (touchedSection.props[0] as PieChartSectionData).title;
+
+    setState(() {
+      _selectedCategoryId = title;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox.square(
