@@ -10,6 +10,7 @@ import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:text_autosize/text_autosize.dart';
@@ -230,7 +231,7 @@ class _CategoryPieChartSection extends PieChartSectionData {
                    ),
                    textAlign: TextAlign.center,
                  ),
-               )
+               ).animate().scale(duration: 150.ms, curve: Curves.easeOut)
              : null,
          borderSide: BorderSide(width: 4, color: KColors.highlight),
          cornerRadius: 12,
