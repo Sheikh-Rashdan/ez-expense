@@ -82,7 +82,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
   late final ExpenseFilterProvider _expenseFilterProvider;
 
   String? _selectedCategoryId;
-  final Map<String, (int, Color)> _categoryDisplayMap = {};
+  final Map<String, (int, Category?)> _categoryDisplayMap = {};
 
   @override
   void initState() {
@@ -122,8 +122,10 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
   Widget build(BuildContext context) {
     final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
 
-    final (int? selectedCategoryPercentage, Color? selectedCategoryColor) =
+    final (int? selectedCategoryPercentage, Category? selectedCategory) =
         _categoryDisplayMap[_selectedCategoryId] ?? (null, null);
+    final Color selectedCategoryColor =
+        selectedCategory?.color ?? KCategory.defaultColor;
 
     final double dimensions = MediaQuery.widthOf(context) * 0.6;
 
@@ -131,7 +133,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
       dimension: dimensions,
       child: Stack(
         children: [
-          if (selectedCategoryColor != null)
+          if (_selectedCategoryId != null)
             Positioned.fill(
               child: Container(
                 margin: EdgeInsets.symmetric(horizontal: dimensions * 0.5),
@@ -176,7 +178,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                       touchCallback: _onPieChartPressed,
                     ),
                     startDegreeOffset: -90,
-                    centerSpaceColor: selectedCategoryColor?.withValues(
+                    centerSpaceColor: selectedCategoryColor.withValues(
                       alpha: 0.25,
                     ),
                     sectionsSpace: 0,
@@ -273,7 +275,7 @@ class _CategoryPieChartSection extends PieChartSectionData {
   factory _CategoryPieChartSection(
     Category? category,
     String? selectedCategoryId,
-    Map<String, (int, Color)> categoryDisplayMap,
+    Map<String, (int, Category?)> categoryDisplayMap,
     List<Expense> filteredExpenseList,
     double total,
     ExpenseProvider expenseProvider,
@@ -289,7 +291,7 @@ class _CategoryPieChartSection extends PieChartSectionData {
     final String categoryName = category?.name ?? "Uncategorized";
     final Color categoryColor = category?.color ?? KCategory.defaultColor;
 
-    categoryDisplayMap[categoryId] = (percentage, categoryColor);
+    categoryDisplayMap[categoryId] = (percentage, category);
 
     return _CategoryPieChartSection._(
       value: value,
