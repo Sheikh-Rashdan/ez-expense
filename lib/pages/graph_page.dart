@@ -71,6 +71,9 @@ class _CategoryPieChart extends StatefulWidget {
   final List<Expense> filteredExpenseList;
   final double total;
 
+  static const double radius = 40;
+  static const double borderWidth = 6;
+
   @override
   State<_CategoryPieChart> createState() => _CategoryPieChartState();
 }
@@ -198,6 +201,7 @@ class _CategoryPieChartSection extends PieChartSectionData {
          color: categoryColor,
          showTitle: false,
          title: categoryId,
+         radius: _CategoryPieChart.radius,
          value: value,
          badgeWidget: selected
              ? Container(
