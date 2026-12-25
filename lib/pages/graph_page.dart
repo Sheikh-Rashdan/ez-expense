@@ -205,6 +205,48 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
   }
 }
 
+class _SelectedCategoryChip extends StatelessWidget {
+  const _SelectedCategoryChip({
+    required this.categoryName,
+    required this.categoryColor,
+    required this.selectedCategoryValue,
+  });
+
+  final String categoryName;
+  final Color categoryColor;
+  final int selectedCategoryValue;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+      decoration: ShapeDecoration(
+        shape: StadiumBorder(
+          side: BorderSide(width: 2, color: KColors.highlight),
+        ),
+        color: categoryColor,
+        shadows: [
+          BoxShadow(color: categoryColor, offset: Offset(0, 2)),
+          BoxShadow(color: KColors.depth, offset: Offset(0, 2)),
+        ],
+      ),
+      child: RichText(
+        text: TextSpan(
+          children: [
+            TextSpan(text: categoryName),
+            TextSpan(
+              text: "\n${formatCurrency(selectedCategoryValue)}",
+              style: KTextStyles.bold12,
+            ),
+          ],
+          style: KTextStyles.medium12.copyWith(color: KColors.whiteText),
+        ),
+        textAlign: TextAlign.center,
+      ),
+    ).animate().scale(duration: 150.ms, curve: Curves.easeOut);
+  }
+}
+
 class _PieChartBorder extends StatelessWidget {
   const _PieChartBorder({required this.dimensions});
 
