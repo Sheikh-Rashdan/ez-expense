@@ -185,6 +185,12 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
               },
             ),
           ),
+          _PieChartBorder(dimensions: dimensions),
+          _PieChartBorder(
+            dimensions:
+                dimensions -
+                (_CategoryPieChart.radius - _CategoryPieChart.borderWidth) * 2,
+          ),
         ],
       ),
     );
