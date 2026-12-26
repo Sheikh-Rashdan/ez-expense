@@ -37,18 +37,6 @@ class GraphPage extends StatelessWidget {
 
             return ContentColumn(
               children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 4),
-                  child: AutoSizeText(
-                    "Total: ${formatCurrency(totalAmount)}",
-                    style: KTextStyles.regular36.copyWith(
-                      color: context.kColors.grayText,
-                    ),
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
                 _CategoryPieChart(
                   filteredExpenseList: filteredExpenseList,
                   total: totalAmount,
