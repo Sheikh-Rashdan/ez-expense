@@ -72,7 +72,7 @@ class _CategoryPieChart extends StatefulWidget {
   final double total;
 
   static const double radius = 40;
-  static const double borderWidth = 6;
+  static const double borderWidth = 5;
 
   @override
   State<_CategoryPieChart> createState() => _CategoryPieChartState();
