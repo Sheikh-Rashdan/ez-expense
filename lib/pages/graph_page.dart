@@ -119,14 +119,20 @@ class _FilterDateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WhiteCard(
+    return Container(
+      padding: EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: KColors.orangePrimary2,
+        boxShadow: [
+          BoxShadow(color: KColors.shadow, offset: Offset(0, 2), blurRadius: 8),
+        ],
+      ),
       child: Column(
         children: [
           AutoSizeText(
             "Total: ${formatCurrency(totalAmount)}",
-            style: KTextStyles.regular28.copyWith(
-              color: context.kColors.grayText,
-            ),
+            style: KTextStyles.regular28.copyWith(color: KColors.whiteText),
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -140,6 +146,7 @@ class _FilterDateCard extends StatelessWidget {
                   onPressed: () => onFilterDatePressed(true),
                   missingDateText: "Start",
                   compact: true,
+                  white: true,
                 ),
               ),
               Expanded(
@@ -148,6 +155,7 @@ class _FilterDateCard extends StatelessWidget {
                   onPressed: () => onFilterDatePressed(false),
                   missingDateText: "End",
                   compact: true,
+                  white: true,
                 ),
               ),
             ],
