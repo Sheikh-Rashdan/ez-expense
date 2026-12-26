@@ -83,6 +83,12 @@ class _GraphPageState extends State<GraphPage> {
                   filteredExpenseList: filteredExpenseList,
                   total: totalAmount,
                 ),
+                _FilterDateCard(
+                  totalAmount: totalAmount,
+                  filterDateStart: _filterDateStart,
+                  filterDateEnd: _filterDateEnd,
+                  onFilterDatePressed: _onFilterDatePressed,
+                ),
               ],
             );
           },
