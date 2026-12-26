@@ -15,8 +15,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:text_autosize/text_autosize.dart';
 
-class GraphPage extends StatelessWidget {
+class GraphPage extends StatefulWidget {
   const GraphPage({super.key});
+
+  @override
+  State<GraphPage> createState() => _GraphPageState();
+}
+
+class _GraphPageState extends State<GraphPage> {
 
   @override
   Widget build(BuildContext context) {
