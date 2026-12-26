@@ -35,7 +35,7 @@ class _GraphPageState extends State<GraphPage> {
 
     final DateTime now = DateTime.now();
     _filterDateStart = DateTime(now.year, now.month);
-    _filterDateEnd = DateTime(now.year, now.month + 1, 0);
+    _filterDateEnd = normalizeDateTime(now);
   }
 
   void _onFilterDatePressed(bool isStart) async {
