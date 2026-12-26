@@ -8,7 +8,9 @@ import 'package:ez_expense/providers/category_provider.dart';
 import 'package:ez_expense/providers/expense_filter_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
+import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
+import 'package:ez_expense/widgets/input/date_picker_builder.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,6 +37,27 @@ class _GraphPageState extends State<GraphPage> {
     _filterDateEnd = DateTime(now.year, now.month + 1, 0);
   }
 
+  void _onFilterDatePressed(bool isStart) async {
+    DateTime? selectedDateTime = await showDatePicker(
+      context: context,
+      firstDate: DateTime(0),
+      lastDate: normalizeDateTime(DateTime.now()),
+      barrierDismissible: false,
+      initialDate: (isStart ? _filterDateStart : _filterDateEnd),
+      builder: (context, child) => DatePickerBuilder(child: child!),
+    );
+
+    if (selectedDateTime == null) return;
+
+    selectedDateTime = normalizeDateTime(selectedDateTime);
+
+    if (isStart) {
+      _filterDateStart = selectedDateTime;
+    } else {
+      _filterDateEnd = selectedDateTime;
+    }
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
