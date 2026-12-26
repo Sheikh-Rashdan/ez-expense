@@ -35,7 +35,7 @@ class DatePickerButton extends StatelessWidget {
         selectedDate == null
             ? missingDateText
             : DateFormat(
-                compact ? "dd-MM-yy" : "dd MMMM yyyy",
+                compact ? "dd MMM yyyy" : "dd MMMM yyyy",
               ).format(selectedDate!),
         style: KTextStyles.regular16.copyWith(color: context.kColors.grayText),
         textAlign: TextAlign.center,
