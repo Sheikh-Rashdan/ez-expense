@@ -94,11 +94,13 @@ class _GraphPageState extends State<GraphPage> {
 
 class _FilterDateCard extends StatelessWidget {
   const _FilterDateCard({
+    required this.totalAmount,
     required this.filterDateStart,
     required this.filterDateEnd,
     required this.onFilterDatePressed,
   });
 
+  final double totalAmount;
   final DateTime filterDateStart;
   final DateTime filterDateEnd;
   final void Function(bool) onFilterDatePressed;
@@ -108,6 +110,15 @@ class _FilterDateCard extends StatelessWidget {
     return WhiteCard(
       child: Column(
         children: [
+          AutoSizeText(
+            "Total: ${formatCurrency(totalAmount)}",
+            style: KTextStyles.regular28.copyWith(
+              color: context.kColors.grayText,
+            ),
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
           Row(
             spacing: KPagePaddings.columnGroupedSpacing,
             children: [
