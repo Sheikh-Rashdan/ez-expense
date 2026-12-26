@@ -212,11 +212,16 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
             )
             .toList();
 
-    final (
+    var (
       int? selectedCategoryPercentage,
       Category? selectedCategory,
       int? selectedCategoryValue,
     ) = _categoryDisplayMap[_selectedCategoryId] ?? (null, null, null);
+
+    if (selectedCategoryValue == 0) {
+      _selectedCategoryId = null;
+      selectedCategory = null;
+    }
 
     final String selectedCategoryName =
         selectedCategory?.name ?? "Uncategorized";
