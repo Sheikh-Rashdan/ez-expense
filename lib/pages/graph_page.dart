@@ -88,9 +88,6 @@ class _GraphPageState extends State<GraphPage> {
                 _CategoryPieChart(
                   filteredExpenseList: filteredExpenseList,
                   total: totalAmount,
-                ),
-                _FilterDateCard(
-                  totalAmount: totalAmount,
                   filterDateStart: _filterDateStart,
                   filterDateEnd: _filterDateEnd,
                   onFilterDatePressed: _onFilterDatePressed,
@@ -170,10 +167,16 @@ class _CategoryPieChart extends StatefulWidget {
   const _CategoryPieChart({
     required this.filteredExpenseList,
     required this.total,
+    required this.filterDateStart,
+    required this.filterDateEnd,
+    required this.onFilterDatePressed,
   });
 
   final List<Expense> filteredExpenseList;
   final double total;
+  final DateTime filterDateStart;
+  final DateTime filterDateEnd;
+  final void Function(bool) onFilterDatePressed;
 
   static const double radius = 40;
   static const double borderWidth = 5;
@@ -308,6 +311,12 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
             categoryName: selectedCategoryName,
             categoryColor: selectedCategoryColor,
             categoryValue: selectedCategoryValue ?? 0,
+          ),
+          _FilterDateCard(
+            totalAmount: widget.total,
+            filterDateStart: widget.filterDateStart,
+            filterDateEnd: widget.filterDateEnd,
+            onFilterDatePressed: widget.onFilterDatePressed,
           ),
         ],
       ),
