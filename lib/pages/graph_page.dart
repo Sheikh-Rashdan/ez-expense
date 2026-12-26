@@ -23,6 +23,18 @@ class GraphPage extends StatefulWidget {
 }
 
 class _GraphPageState extends State<GraphPage> {
+  late DateTime _filterDateStart;
+  late DateTime _filterDateEnd;
+
+  @override
+  void initState() {
+    super.initState();
+
+    final DateTime now = DateTime.now();
+    _filterDateStart = DateTime(now.year, now.month);
+    _filterDateEnd = DateTime(now.year, now.month + 1, 0);
+  }
+
 
   @override
   Widget build(BuildContext context) {
