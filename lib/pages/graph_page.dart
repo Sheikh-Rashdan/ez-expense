@@ -72,7 +72,7 @@ class _GraphPageState extends State<GraphPage> {
         child: Consumer2<ExpenseProvider, ExpenseFilterProvider>(
           builder: (context, expenseProvider, expenseFilterProvider, child) {
             final List<Expense> filteredExpenseList = expenseProvider
-                .getFilteredExpenses(expenseFilterProvider);
+                .getExpenseWithinDateRange(_filterDateStart, _filterDateEnd);
             final double totalAmount = expenseProvider.getExpenseListSum(
               filteredExpenseList,
             );
