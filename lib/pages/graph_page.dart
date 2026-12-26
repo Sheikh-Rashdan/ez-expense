@@ -57,6 +57,13 @@ class _GraphPageState extends State<GraphPage> {
     } else {
       _filterDateEnd = selectedDateTime;
     }
+
+    if (_filterDateStart.isAfter(_filterDateEnd)) {
+      final DateTime swapVariable = _filterDateStart;
+      _filterDateStart = _filterDateEnd;
+      _filterDateEnd = swapVariable;
+    }
+
     setState(() {});
   }
 
