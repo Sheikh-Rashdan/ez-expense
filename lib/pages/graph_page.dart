@@ -11,6 +11,7 @@ import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/time.dart';
 import 'package:ez_expense/widgets/container/white_card.dart';
 import 'package:ez_expense/widgets/input/date_picker_builder.dart';
+import 'package:ez_expense/widgets/input/date_picker_button.dart';
 import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
@@ -86,6 +87,49 @@ class _GraphPageState extends State<GraphPage> {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+class _FilterDateCard extends StatelessWidget {
+  const _FilterDateCard({
+    required this.filterDateStart,
+    required this.filterDateEnd,
+    required this.onFilterDatePressed,
+  });
+
+  final DateTime filterDateStart;
+  final DateTime filterDateEnd;
+  final void Function(bool) onFilterDatePressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return WhiteCard(
+      child: Column(
+        children: [
+          Row(
+            spacing: KPagePaddings.columnGroupedSpacing,
+            children: [
+              Expanded(
+                child: DatePickerButton(
+                  selectedDate: filterDateStart,
+                  onPressed: () => onFilterDatePressed(true),
+                  missingDateText: "Start",
+                  compact: true,
+                ),
+              ),
+              Expanded(
+                child: DatePickerButton(
+                  selectedDate: filterDateEnd,
+                  onPressed: () => onFilterDatePressed(false),
+                  missingDateText: "End",
+                  compact: true,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
