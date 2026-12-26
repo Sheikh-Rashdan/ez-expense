@@ -38,6 +38,7 @@ class DatePickerButton extends StatelessWidget {
                 compact ? "dd-MM-yy" : "dd MMMM yyyy",
               ).format(selectedDate!),
         style: KTextStyles.regular16.copyWith(color: context.kColors.grayText),
+        textAlign: TextAlign.center,
       ),
     );
   }
