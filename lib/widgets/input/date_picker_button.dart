@@ -10,12 +10,14 @@ class DatePickerButton extends StatelessWidget {
     required this.onPressed,
     this.missingDateText = "Date",
     this.compact = false,
+    this.white = false,
   });
 
   final DateTime? selectedDate;
   final VoidCallback onPressed;
   final String missingDateText;
   final bool compact;
+  final bool white;
 
   @override
   Widget build(BuildContext context) {
@@ -25,19 +27,27 @@ class DatePickerButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(10),
         ),
-        side: BorderSide(width: 1.5, color: context.kColors.gray),
+        side: BorderSide(
+          width: 1.5,
+          color: white ? KColors.whiteText : context.kColors.gray,
+        ),
         visualDensity: VisualDensity(
           vertical: VisualDensity.maximumDensity * (compact ? 0.4 : 0.75),
         ),
       ),
-      icon: Icon(Icons.calendar_month_rounded, color: context.kColors.grayText),
+      icon: Icon(
+        Icons.calendar_month_rounded,
+        color: white ? KColors.whiteText : context.kColors.grayText,
+      ),
       label: Text(
         selectedDate == null
             ? missingDateText
             : DateFormat(
                 compact ? "dd MMM yyyy" : "dd MMMM yyyy",
               ).format(selectedDate!),
-        style: KTextStyles.regular16.copyWith(color: context.kColors.grayText),
+        style: KTextStyles.regular16.copyWith(
+          color: white ? KColors.whiteText : context.kColors.grayText,
+        ),
         textAlign: TextAlign.center,
       ),
     );
