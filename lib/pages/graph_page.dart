@@ -278,13 +278,17 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                     ),
                   ),
                 ),
-                _PieChartBorder(dimensions: dimensions),
+                _PieChartBorder(
+                  dimensions: dimensions,
+                  empty: widget.total == 0,
+                ),
                 _PieChartBorder(
                   dimensions:
                       dimensions -
                       (_CategoryPieChart.radius -
                               _CategoryPieChart.borderWidth) *
                           2,
+                  empty: widget.total == 0,
                 ),
               ],
             ),
@@ -375,9 +379,10 @@ class _SelectedCategoryChip extends StatelessWidget {
 }
 
 class _PieChartBorder extends StatelessWidget {
-  const _PieChartBorder({required this.dimensions});
+  const _PieChartBorder({required this.dimensions, required this.empty});
 
   final double dimensions;
+  final bool empty;
 
   @override
   Widget build(BuildContext context) {
@@ -391,7 +396,7 @@ class _PieChartBorder extends StatelessWidget {
             shape: OvalBorder(
               side: BorderSide(
                 width: _CategoryPieChart.borderWidth,
-                color: KColors.highlight,
+                color: empty ? context.kColors.gray : KColors.highlight,
               ),
             ),
           ),
