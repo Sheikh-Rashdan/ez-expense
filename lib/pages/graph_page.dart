@@ -291,6 +291,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
           ),
           _SelectedCategoryChip(
             show: _selectedCategoryId != null,
+            total: widget.total,
             categoryIcon: selectedCategoryIcon,
             categoryName: selectedCategoryName,
             categoryColor: selectedCategoryColor,
@@ -304,14 +305,16 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
 
 class _SelectedCategoryChip extends StatelessWidget {
   const _SelectedCategoryChip({
+    required this.show,
+    required this.total,
     required this.categoryName,
     required this.categoryIcon,
     required this.categoryColor,
     required this.categoryValue,
-    required this.show,
   });
 
   final bool show;
+  final double total;
   final String categoryName;
   final IconData categoryIcon;
   final Color categoryColor;
@@ -359,7 +362,7 @@ class _SelectedCategoryChip extends StatelessWidget {
               ]
             : [
                 Text(
-                  "Tap a segment",
+                  total == 0 ? "No Expenses" : "Tap a segment",
                   style: KTextStyles.medium16.copyWith(
                     color: KColors.whiteText,
                   ),
