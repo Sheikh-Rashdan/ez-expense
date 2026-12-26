@@ -42,9 +42,9 @@ class DatePickerButton extends StatelessWidget {
       label: Text(
         selectedDate == null
             ? missingDateText
-            : DateFormat(
-                compact ? "dd MMM yyyy" : "dd MMMM yyyy",
-              ).format(selectedDate!),
+            : compact
+            ? "${DateFormat("dd MMM").format(selectedDate!)} ’${DateFormat("yy").format(selectedDate!)}"
+            : DateFormat("dd MMMM yyyy").format(selectedDate!),
         style: KTextStyles.regular16.copyWith(
           color: white ? KColors.whiteText : context.kColors.grayText,
         ),
