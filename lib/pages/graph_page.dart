@@ -194,6 +194,23 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
   @override
   Widget build(BuildContext context) {
     final ExpenseProvider expenseProvider = context.read<ExpenseProvider>();
+    final CategoryProvider categoryProvider = context.watch<CategoryProvider>();
+
+    _categoryDisplayMap.clear();
+
+    final List<PieChartSectionData> sections =
+        [...categoryProvider.categoryList, null]
+            .map(
+              (category) => _CategoryPieChartSection(
+                category,
+                _selectedCategoryId,
+                _categoryDisplayMap,
+                widget.filteredExpenseList,
+                widget.total,
+                expenseProvider,
+              ),
+            )
+            .toList();
 
     final (
       int? selectedCategoryPercentage,
@@ -241,34 +258,19 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                     ),
                   ),
                 Positioned.fill(
-                  child: Consumer<CategoryProvider>(
-                    builder: (context, categoryProvider, child) {
-                      return PieChart(
-                        PieChartData(
-                          sections: [...categoryProvider.categoryList, null]
-                              .map(
-                                (category) => _CategoryPieChartSection(
-                                  category,
-                                  _selectedCategoryId,
-                                  _categoryDisplayMap,
-                                  widget.filteredExpenseList,
-                                  widget.total,
-                                  expenseProvider,
-                                ),
-                              )
-                              .toList(),
-                          pieTouchData: PieTouchData(
-                            enabled: true,
-                            touchCallback: _onPieChartPressed,
-                          ),
-                          startDegreeOffset: -90,
-                          centerSpaceColor: selectedCategoryColor.withValues(
-                            alpha: 0.25,
-                          ),
-                          sectionsSpace: 0,
-                        ),
-                      );
-                    },
+                  child: PieChart(
+                    PieChartData(
+                      sections: sections,
+                      pieTouchData: PieTouchData(
+                        enabled: true,
+                        touchCallback: _onPieChartPressed,
+                      ),
+                      startDegreeOffset: -90,
+                      centerSpaceColor: selectedCategoryColor.withValues(
+                        alpha: 0.25,
+                      ),
+                      sectionsSpace: 0,
+                    ),
                   ),
                 ),
                 _PieChartBorder(dimensions: dimensions),
