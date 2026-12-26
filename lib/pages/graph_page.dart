@@ -69,8 +69,8 @@ class _GraphPageState extends State<GraphPage> {
           horizontal: KPagePaddings.horizontalMargin,
           vertical: KPagePaddings.columnSpacing,
         ),
-        child: Consumer2<ExpenseProvider, ExpenseFilterProvider>(
-          builder: (context, expenseProvider, expenseFilterProvider, child) {
+        child: Consumer<ExpenseProvider>(
+          builder: (context, expenseProvider, child) {
             final List<Expense> filteredExpenseList = expenseProvider
                 .getExpenseWithinDateRange(_filterDateStart, _filterDateEnd);
             final double totalAmount = expenseProvider.getExpenseListSum(
