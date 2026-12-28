@@ -17,7 +17,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class GraphPage extends StatefulWidget {
-  const GraphPage({super.key});
+  const GraphPage({super.key, this.viewMonth});
+
+  final DateTime? viewMonth;
 
   @override
   State<GraphPage> createState() => _GraphPageState();
@@ -31,9 +33,29 @@ class _GraphPageState extends State<GraphPage> {
   void initState() {
     super.initState();
 
+    _initializeDateFilter();
+  }
+
+  void _initializeDateFilter() {
     final DateTime now = DateTime.now();
-    _filterDateStart = DateTime(now.year, now.month);
-    _filterDateEnd = normalizeDateTime(now);
+
+    if (widget.viewMonth != null &&
+        !(widget.viewMonth!.year == now.year &&
+            widget.viewMonth!.month == now.month)) {
+      _filterDateStart = DateTime(
+        widget.viewMonth!.year,
+        widget.viewMonth!.month,
+        1,
+      );
+      _filterDateEnd = DateTime(
+        widget.viewMonth!.year,
+        widget.viewMonth!.month + 1,
+        0,
+      );
+    } else {
+      _filterDateStart = DateTime(now.year, now.month);
+      _filterDateEnd = normalizeDateTime(now);
+    }
   }
 
   void _onFilterDatePressed(bool isStart) async {
