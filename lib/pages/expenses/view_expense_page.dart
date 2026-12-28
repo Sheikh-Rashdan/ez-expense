@@ -38,6 +38,8 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
   final ScrollController _expenseViewColumnScrollController =
       ScrollController();
 
+  bool? _pinchDialogShown;
+
   @override
   void dispose() {
     _expenseViewColumnScrollController.dispose();
