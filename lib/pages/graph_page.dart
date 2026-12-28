@@ -260,21 +260,21 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                 if (_selectedCategoryId != null)
                   Positioned.fill(
                     child: Center(
-                      child: Text(
-                        selectedCategoryPercentage != null
-                            ? "$selectedCategoryPercentage%"
-                            : "",
-                        style: KTextStyles.regular40.copyWith(
-                          fontSize: 48,
-                          color: selectedCategoryColor,
-                          shadows: [
-                            BoxShadow(
-                              color: KColors.shadow,
-                              offset: Offset(0, 2),
-                              blurRadius: 4,
+                      child: RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: "$selectedCategoryPercentage%",
+                              style: KTextStyles.regular40,
                             ),
+                            TextSpan(text: "\nof expenses"),
                           ],
+                          style: KTextStyles.medium12.copyWith(
+                            color: selectedCategoryColor,
+                            height: 0.9,
+                          ),
                         ),
+                        textAlign: TextAlign.center,
                       ),
                     ),
                   ),
