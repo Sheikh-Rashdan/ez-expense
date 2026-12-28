@@ -5,6 +5,7 @@ import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
 import 'package:ez_expense/pages/expenses/input_expense_page.dart';
+import 'package:ez_expense/pages/graph_page.dart';
 import 'package:ez_expense/providers/expense_filter_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
 import 'package:ez_expense/utilities/currency.dart';
@@ -122,6 +123,13 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
       if (context == null || !context.mounted) return;
       Scrollable.ensureVisible(context, duration: 100.ms, alignment: 0.25);
     }
+  }
+
+  void _onExpenseMonthHeaderExpandedPressed(DateTime? date) async {
+    if (date == null) return;
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => GraphPage(viewMonth: date)));
   }
 
   void _setCompactView(bool value) {
