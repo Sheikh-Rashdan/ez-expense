@@ -55,7 +55,6 @@ class KThemeColors extends ThemeExtension<KThemeColors> {
   }
 }
 
-// Shorthand: context.kColors.scaffold
 extension KThemeContext on BuildContext {
   KThemeColors get kColors => Theme.of(this).extension<KThemeColors>()!;
 }
