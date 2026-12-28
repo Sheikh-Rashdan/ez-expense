@@ -443,7 +443,9 @@ class _CategoryPieChartSection extends PieChartSectionData {
     required String categoryName,
     required Color categoryColor,
   }) : super(
-         color: categoryColor.withValues(alpha: selected ? 1 : 0.9),
+         color: selected
+             ? Color.lerp(categoryColor, Colors.white, 0.1)
+             : categoryColor,
          showTitle: false,
          title: categoryId,
          radius: _CategoryPieChart.radius,
@@ -473,7 +475,7 @@ class _CategoryPieChartSection extends PieChartSectionData {
 
     return _CategoryPieChartSection._(
       value: value,
-      selected: selectedCategoryId == categoryId,
+      selected: categoryId == selectedCategoryId,
       categoryId: categoryId,
       categoryName: categoryName,
       categoryColor: categoryColor,
