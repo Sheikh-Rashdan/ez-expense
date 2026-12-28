@@ -151,8 +151,9 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
           appBar: AppBar(title: Text("Your Expenses")),
           body: GestureDetector(
             onScaleUpdate: (details) {
-              if (details.scale > 1.1 || details.scale < 0.9) {
-                _setCompactView(details.scale < 1);
+              if (details.horizontalScale > 1.1 ||
+                  details.horizontalScale < 0.9) {
+                _setCompactView(details.horizontalScale < 1);
               }
             },
             child: Padding(
