@@ -110,7 +110,7 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
     context.read<ExpenseFilterProvider>().clearSelectedExpenses();
   }
 
-  void _onExpenseMonthHeaderPressed(String expenseGroupSum) async {
+  void _onExpenseMonthHeaderCompactPressed(String expenseGroupSum) async {
     _setCompactView(false);
 
     for (int i = 0; i < 10; i++) {
@@ -167,7 +167,8 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
                     controller: _expenseViewColumnScrollController,
                     onExpensePressed: _onExpensePressed,
                     expenseGroups: expenseGroups,
-                    onExpenseMonthHeaderPressed: _onExpenseMonthHeaderPressed,
+                    onExpenseMonthHeaderCompactPressed:
+                        _onExpenseMonthHeaderCompactPressed,
                     expenseMonthHeaderKeys: _expenseMonthHeaderKeys,
                     compact: _compactView,
                   ),
@@ -186,7 +187,7 @@ class _ExpenseViewColumn extends StatelessWidget {
     required this.controller,
     required this.onExpensePressed,
     required this.expenseGroups,
-    required this.onExpenseMonthHeaderPressed,
+    required this.onExpenseMonthHeaderCompactPressed,
     required this.expenseMonthHeaderKeys,
     required this.compact,
   });
@@ -194,7 +195,7 @@ class _ExpenseViewColumn extends StatelessWidget {
   final ScrollController controller;
   final ValueChanged<String> onExpensePressed;
   final Map<String, List<Expense>> expenseGroups;
-  final void Function(String) onExpenseMonthHeaderPressed;
+  final void Function(String) onExpenseMonthHeaderCompactPressed;
   final Map<String, GlobalKey> expenseMonthHeaderKeys;
   final bool compact;
 
@@ -223,7 +224,8 @@ class _ExpenseViewColumn extends StatelessWidget {
                 ? _ExpenseMonthHeader(
                     expenseGroupKey: expenseGroupKey,
                     expenseGroupValue: expenseGroupValue,
-                    onExpenseMonthHeaderPressed: onExpenseMonthHeaderPressed,
+                    onExpenseMonthHeaderCompactPressed:
+                        onExpenseMonthHeaderCompactPressed,
                     key: headerKey,
                     compact: true,
                   )
@@ -423,13 +425,13 @@ class _ExpenseMonthHeader extends StatelessWidget {
     super.key,
     required this.expenseGroupKey,
     required this.expenseGroupValue,
-    this.onExpenseMonthHeaderPressed,
+    required this.onExpenseMonthHeaderCompactPressed,
     this.compact = false,
   });
 
   final String expenseGroupKey;
   final List<Expense> expenseGroupValue;
-  final void Function(String)? onExpenseMonthHeaderPressed;
+  final void Function(String) onExpenseMonthHeaderCompactPressed;
   final bool compact;
 
   @override
@@ -445,7 +447,7 @@ class _ExpenseMonthHeader extends StatelessWidget {
         bottom: compact ? 0 : 4,
       ),
       child: GestureDetector(
-        onTap: () => onExpenseMonthHeaderPressed?.call(expenseGroupKey),
+        onTap: () => onExpenseMonthHeaderCompactPressed?.call(expenseGroupKey),
         child: SpringyHeroHere(
           key: ValueKey((expenseGroupKey, compact)),
           tag: expenseGroupKey,
