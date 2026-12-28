@@ -213,7 +213,7 @@ class _ExpenseViewColumn extends StatelessWidget {
             final String expenseGroupKey = expenseGroupEntry.key;
             final List<Expense> expenseGroupValue = expenseGroupEntry.value;
 
-            final double maxMonthHeight = 250;
+            final double maxMonthHeight = 350;
             final GlobalKey headerKey = expenseMonthHeaderKeys.putIfAbsent(
               expenseGroupKey,
               () => GlobalObjectKey(Object()),
