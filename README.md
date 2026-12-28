@@ -11,6 +11,7 @@ EzExpense is an Android app for keeping track of daily expenses and sticking to 
 ## Features
 
 - Monthly budget tracking, spending forecasts and weekly spending recommendations
+- Color-changing home screen based on your spending pace
 - Seven-day spending chart and recent expenses
 - Quick expense entry with arithmetic expressions and merchant suggestions
 - Reusable expense templates and repeat-last-expense shortcut
@@ -25,6 +26,22 @@ EzExpense is an Android app for keeping track of daily expenses and sticking to 
 ### Know where you stand with your budget
 
 Set a monthly budget and see how much of it you've used right from the home screen. EzExpense looks at your current spending pace to tell you whether you're likely to go over budget and how much you can spend per week to stay within it.
+
+### Your spending pace
+
+You don't have to look at the numbers to know how you're doing with your budget. The home screen changes color based on your current spending pace.
+
+- 🟢 **Green** > You're on track to stay within your monthly budget.
+- 🟠 **Orange** > You're likely to go over budget if you keep spending at your current pace.
+- 🔴 **Red** > You've already exceeded your monthly budget.
+
+The home screen also tells you how much you can afford to spend per week.
+
+<p align="center">
+  <img src="screenshots/budget_safe.webp" width="230" alt="Green - on track" />
+  <img src="screenshots/budget_projected_over.webp" width="230" alt="Orange - projected to exceed budget" />
+  <img src="screenshots/budget_exceeded.webp" width="230" alt="Red - budget exceeded" />
+</p>
 
 ### Your week at a glance
 
@@ -114,12 +131,12 @@ EzExpense stores its data locally on the device. No account is needed to get sta
 
 ## Tech stack
 
-|  |  |
-| --- | --- |
-| Flutter & Dart | App development |
-| Provider | State management |
-| SQLite / sqflite | Local database |
-| Shared Preferences | App preferences |
+|                    |                  |
+| ------------------ | ---------------- |
+| Flutter & Dart     | App development  |
+| Provider           | State management |
+| SQLite / sqflite   | Local database   |
+| Shared Preferences | App preferences  |
 
 ## Project structure
 
