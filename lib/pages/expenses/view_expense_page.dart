@@ -44,6 +44,63 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
     super.dispose();
   }
 
+  void _showPinchDialog() {
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => showDialog(
+        context: context,
+        barrierColor: Colors.black.withValues(alpha: 0.5),
+        builder: (context) => Material(
+          type: MaterialType.transparency,
+          child: Listener(
+            onPointerDown: (_) => Navigator.of(context).pop(),
+            child:
+                Container(
+                  color: Colors.transparent,
+                  padding: EdgeInsetsGeometry.all(16),
+                  child: Column(
+                    spacing: 10,
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.pinch_rounded,
+                        color: KColors.whiteText,
+                        shadows: [
+                          BoxShadow(
+                            color: KColors.shadow,
+                            offset: Offset(0, 4),
+                          ),
+                        ],
+                        size: 96,
+                      ),
+                      SizedBox(height: 10),
+                      Text(
+                        "Pinch in and out horizontally to toggle compact mode.",
+                        style: KTextStyles.medium22.copyWith(
+                          color: KColors.whiteText,
+                          height: 1.2,
+                          shadows: [
+                            BoxShadow(
+                              color: KColors.shadow,
+                              offset: Offset(0, 2.5),
+                            ),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ).animate().scale(
+                  duration: 300.ms,
+                  curve: Curves.easeOutQuart,
+                  begin: Offset(0, 0),
+                ),
+          ),
+        ),
+      ),
+    );
+  }
+
   void _onExpensePressed(String expenseId) {
     context.read<ExpenseFilterProvider>().toggleSelectExpense(expenseId);
   }
