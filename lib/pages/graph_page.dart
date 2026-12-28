@@ -247,6 +247,12 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
       child: Column(
         spacing: KPagePaddings.columnSpacing,
         children: [
+          Text(
+            "Category Breakdown",
+            style: KTextStyles.regular22.copyWith(
+              color: context.kColors.grayText,
+            ),
+          ),
           SizedBox.square(
             dimension: dimensions,
             child: Stack(
