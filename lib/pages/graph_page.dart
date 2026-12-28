@@ -283,7 +283,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                       ),
                       startDegreeOffset: -90,
                       centerSpaceColor: selectedCategoryColor.withValues(
-                        alpha: 0.25,
+                        alpha: 0.15,
                       ),
                       sectionsSpace: 0,
                     ),
