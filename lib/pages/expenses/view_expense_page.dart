@@ -1,6 +1,7 @@
 import 'package:ez_expense/constants/k_category.dart';
 import 'package:ez_expense/constants/k_colors.dart';
 import 'package:ez_expense/constants/k_page_paddings.dart';
+import 'package:ez_expense/constants/k_storage_keys.dart';
 import 'package:ez_expense/constants/k_text_styles.dart';
 import 'package:ez_expense/models/category.dart';
 import 'package:ez_expense/models/expense.dart';
@@ -8,6 +9,7 @@ import 'package:ez_expense/pages/expenses/input_expense_page.dart';
 import 'package:ez_expense/pages/graph_page.dart';
 import 'package:ez_expense/providers/expense_filter_provider.dart';
 import 'package:ez_expense/providers/expense_provider.dart';
+import 'package:ez_expense/storage/shared_prefs_manager.dart';
 import 'package:ez_expense/utilities/currency.dart';
 import 'package:ez_expense/utilities/expense_month_year.dart';
 import 'package:ez_expense/widgets/bottomsheets/expense_filter_bottomsheet.dart';
@@ -46,7 +48,16 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
     super.dispose();
   }
 
-  void _showPinchDialog() {
+  void _showPinchDialog() async {
+    _pinchDialogShown ??= await SharedPrefsManager.getBool(
+      KStorageKeys.pinchDialogShown,
+    );
+
+    if (_pinchDialogShown! || !mounted) return;
+
+    _pinchDialogShown = true;
+    SharedPrefsManager.setBool(KStorageKeys.pinchDialogShown, true);
+
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => showDialog(
         context: context,
@@ -205,6 +216,8 @@ class _ViewExpensePageState extends State<ViewExpensePage> {
             .watch<ExpenseFilterProvider>();
         final Map<String, List<Expense>> expenseGroups = expenseProvider
             .getFilteredMonthwiseExpenses(expenseFilterProvider);
+
+        if (expenseGroups.entries.length >= 3) _showPinchDialog();
 
         return Scaffold(
           appBar: AppBar(title: Text("Your Expenses")),
