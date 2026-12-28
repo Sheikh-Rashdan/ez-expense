@@ -201,7 +201,7 @@ class _ExpenseViewColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FadeShaderMask(
-      ratio: 0.025,
+      ratio: 0.01,
       child: ClippedHeroHereSwitcher(
         child: VerticalListView(
           height: MediaQuery.of(context).size.height * 0.64,
