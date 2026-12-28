@@ -317,13 +317,16 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
               ],
             ),
           ),
-          _SelectedCategoryChip(
-            show: _selectedCategoryId != null,
-            total: widget.total,
-            categoryIcon: selectedCategoryIcon,
-            categoryName: selectedCategoryName,
-            categoryColor: selectedCategoryColor,
-            categoryValue: selectedCategoryValue ?? 0,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: _SelectedCategoryChip(
+              show: _selectedCategoryId != null,
+              total: widget.total,
+              categoryIcon: selectedCategoryIcon,
+              categoryName: selectedCategoryName,
+              categoryColor: selectedCategoryColor,
+              categoryValue: selectedCategoryValue ?? 0,
+            ),
           ),
           _FilterDateCard(
             totalAmount: widget.total,
