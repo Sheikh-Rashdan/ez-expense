@@ -15,7 +15,6 @@ import 'package:ez_expense/widgets/layout/content_column.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:text_autosize/text_autosize.dart';
 
 class GraphPage extends StatefulWidget {
   const GraphPage({super.key});
@@ -127,12 +126,20 @@ class _FilterDateCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          AutoSizeText(
-            "Total: ${formatCurrency(totalAmount)}",
-            style: KTextStyles.regular28.copyWith(color: KColors.whiteText),
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          Text(
+            "Total Expenses",
+            style: KTextStyles.regular16.copyWith(color: KColors.whiteText),
+          ),
+          Text(
+            formatCurrency(totalAmount),
+            style: KTextStyles.medium28.copyWith(color: KColors.whiteText),
+          ),
+          Divider(
+            thickness: 2,
+            color: KColors.depth,
+            indent: 90,
+            endIndent: 90,
+            radius: BorderRadius.circular(2),
           ),
           Row(
             spacing: KPagePaddings.columnGroupedSpacing,
