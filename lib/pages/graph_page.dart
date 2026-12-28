@@ -272,7 +272,11 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
 
     final HSLColor hslColor = HSLColor.fromColor(selectedCategoryColor);
     final Color selectedTextColor = hslColor
-        .withLightness(hslColor.lightness - 0.075)
+        .withLightness(
+          hslColor.lightness -
+              0.075 *
+                  (Theme.of(context).brightness == Brightness.dark ? -1 : 1),
+        )
         .toColor();
 
     final double dimensions = MediaQuery.widthOf(context) * 0.6;
