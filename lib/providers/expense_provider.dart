@@ -51,6 +51,8 @@ class ExpenseProvider with ChangeNotifier {
         expenseFilterProvider.filterCategoryIdList;
     final String filterSearchText = expenseFilterProvider.filterSearchText;
 
+    final Map<String?, String> categoryIdNameMap = {};
+
     if (expenseFilterProvider.isFiltering) {
       if (filterDateStart != null || filterDateEnd != null) {
         resultingExpenseList = getExpenseWithinDateRange(
@@ -77,7 +79,10 @@ class ExpenseProvider with ChangeNotifier {
           cutoff: 40,
           sorted: false,
           getter: (expense) {
-            final String categoryName = getExpenseCategory(expense)?.name ?? "";
+            final String categoryName = categoryIdNameMap.putIfAbsent(
+              expense.categoryId,
+              () => getExpenseCategory(expense)?.name ?? "",
+            );
             return "$categoryName ${expense.merchant} ${expense.description}";
           },
         ).toList();
