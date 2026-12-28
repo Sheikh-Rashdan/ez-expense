@@ -277,7 +277,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                             ),
                             TextSpan(text: "\nof expenses"),
                           ],
-                          style: KTextStyles.medium12.copyWith(
+                          style: KTextStyles.medium16.copyWith(
                             color: selectedCategoryColor,
                             height: 0.9,
                           ),
