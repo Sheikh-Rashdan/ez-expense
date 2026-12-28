@@ -42,7 +42,7 @@ class AppShell extends StatelessWidget {
             selected: false,
           ),
           _NavigationDrawerButton(
-            destinationName: "Graphs",
+            destinationName: "Analytics",
             destinationIconData: Icons.pie_chart_rounded,
             pageBuilder: (context) => GraphPage(),
             selected: false,
