@@ -573,7 +573,7 @@ class _HomePageAppbar extends StatelessWidget {
         subtitleSecondText = " each week.";
       } else {
         subtitleFirstText = "You can spend up to ";
-        subtitleAmount = weeklyAverageCanSpend;
+        subtitleAmount = min(weeklyAverageCanSpend, monthlyGoal!);
         subtitleSecondText = " each week to stay within your monthly budget.";
       }
     } else {
