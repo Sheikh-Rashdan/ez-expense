@@ -248,6 +248,11 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
     final Color selectedCategoryColor =
         selectedCategory?.color ?? KCategory.defaultColor;
 
+    final HSLColor hslColor = HSLColor.fromColor(selectedCategoryColor);
+    final Color selectedTextColor = hslColor
+        .withLightness(hslColor.lightness - 0.075)
+        .toColor();
+
     final double dimensions = MediaQuery.widthOf(context) * 0.6;
 
     return WhiteCard(
@@ -278,7 +283,7 @@ class _CategoryPieChartState extends State<_CategoryPieChart> {
                             TextSpan(text: "\nof expenses"),
                           ],
                           style: KTextStyles.medium16.copyWith(
-                            color: selectedCategoryColor,
+                            color: selectedTextColor,
                             height: 0.9,
                           ),
                         ),
