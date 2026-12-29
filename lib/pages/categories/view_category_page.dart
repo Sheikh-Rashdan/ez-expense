@@ -140,6 +140,7 @@ class _CategoryRatioDisplay extends StatelessWidget {
         final categoryList = categoryProvider.categoryListWithSpendingRatio;
 
         return Container(
+          margin: EdgeInsetsGeometry.directional(bottom: 4, start: 8, end: 8),
           height: 14,
           decoration: ShapeDecoration(
             shape: StadiumBorder(
