@@ -64,7 +64,7 @@ class CategoryDatabaseHelper {
 
   static void deleteCategoryById(String categoryId) async {
     final Database db = await DatabaseManager.instance.database;
-    db.update(
+    await db.update(
       _tableName,
       {"isHidden": 1},
       where: "id = ?",
@@ -79,7 +79,7 @@ class CategoryDatabaseHelper {
         (await ExpenseDatabaseHelper.getUsedCategoryIds()).toList();
     final String placeholders = getPlaceholders(usedCategoryIds.length);
 
-    db.delete(
+    await db.delete(
       _tableName,
       where: "isHidden = 1 AND id not in ($placeholders)",
       whereArgs: usedCategoryIds,
@@ -89,7 +89,7 @@ class CategoryDatabaseHelper {
   static Future<void> resetCategories({Database? db}) async {
     db ??= await DatabaseManager.instance.database;
 
-    db.delete(_tableName);
+    await db.delete(_tableName);
     CategoryDatabaseHelper.addCategories(KCategory.defaultCategories, db: db);
   }
 
@@ -99,6 +99,6 @@ class CategoryDatabaseHelper {
   ) async {
     if (json.isEmpty) return;
     final Database db = await DatabaseManager.instance.database;
-    db.update(_tableName, json, where: "id = ?", whereArgs: [categoryId]);
+    await db.update(_tableName, json, where: "id = ?", whereArgs: [categoryId]);
   }
 }
