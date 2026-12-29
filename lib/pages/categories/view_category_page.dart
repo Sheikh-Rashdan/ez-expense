@@ -80,6 +80,7 @@ class _ViewCategoryPageState extends State<ViewCategoryPage> {
                   "Unallocated monthly budget: ${formatCurrency(unallocatedAmount)} (${(unallocatedRatio * 100).floor()}%)",
                   style: KTextStyles.regular16.copyWith(
                     color: context.kColors.grayText,
+                    height: 0.4,
                   ),
                   textAlign: TextAlign.center,
                 );
