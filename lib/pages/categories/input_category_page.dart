@@ -430,7 +430,7 @@ class _CategorySpendingCard extends StatelessWidget {
             children: [
               GestureDetector(
                 onTap: () => onCategorySpendingRatioCheckboxClick(
-                  categorySpendingRatioSet,
+                  !categorySpendingRatioSet,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
