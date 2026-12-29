@@ -730,12 +730,6 @@ class _SettingsPageState extends State<SettingsPage> {
                 _SettingsListView(
                   label: "Actions",
                   items: [
-                    // TODO: implement after notification parsing
-                    // _SettingsListViewItem(
-                    //   label: "Configure Permissions",
-                    //   iconData: Icons.security_rounded,
-                    //   onTap: () {},
-                    // ),
                     _SettingsListViewItem(
                       label: "Save as Excel",
                       iconData: Symbols.table_convert_rounded,
