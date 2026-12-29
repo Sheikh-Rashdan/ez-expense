@@ -199,7 +199,7 @@ class _InputCategoryPageState extends State<InputCategoryPage> {
     final double maxSpendingRatio = context
         .read<CategoryProvider>()
         .getMaxSpendingRatioExcluding(id: widget.editingCategoryId);
-    final bool inputInvalid = value == 0;
+    final bool inputInvalid = value == 0 && _categorySpendingRatioSet;
 
     setState(() {
       _categorySpendingRatio = min(maxSpendingRatio, value);
