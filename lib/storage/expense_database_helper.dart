@@ -60,7 +60,7 @@ class ExpenseDatabaseHelper {
 
   static void addExpense(Expense expense) async {
     final Database db = await DatabaseManager.instance.database;
-    db.insert(_tableName, expense.toJson());
+    await db.insert(_tableName, expense.toJson());
   }
 
   static void deleteExpensesById(List<String> expenseIds) async {
@@ -68,7 +68,7 @@ class ExpenseDatabaseHelper {
 
     final String placeholders = getPlaceholders(expenseIds.length);
 
-    db.delete(
+    await db.delete(
       _tableName,
       where: "id in ($placeholders)",
       whereArgs: expenseIds,
@@ -78,7 +78,7 @@ class ExpenseDatabaseHelper {
   static Future<void> resetExpenses() async {
     final Database db = await DatabaseManager.instance.database;
 
-    db.delete(_tableName);
+    await db.delete(_tableName);
   }
 
   static void editExpensesById(
@@ -91,7 +91,7 @@ class ExpenseDatabaseHelper {
 
     final String placeholders = getPlaceholders(expenseIds.length);
 
-    db.update(
+    await db.update(
       _tableName,
       json,
       where: "id in ($placeholders)",
