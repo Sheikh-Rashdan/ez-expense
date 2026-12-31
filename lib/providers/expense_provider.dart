@@ -377,7 +377,7 @@ class ExpenseProvider with ChangeNotifier {
 
   double getWeeklyAverageCanSpendThisMonth(int monthlyGoal) {
     final DateTime now = DateTime.now();
-    final int days = DateTime(now.year, now.month + 1, 0).day - now.day;
+    final int days = DateTime(now.year, now.month + 1, 0).day - now.day + 1;
     final double monthTotalCanSpend = monthlyGoal - getMonthTotalExpense();
     return monthTotalCanSpend / days * 7;
   }
