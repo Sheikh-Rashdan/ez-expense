@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.2] - 2026-12-31
+
+### Improved
+
+- Improved database operation reliability by awaiting database helpers consistently.
+- Refined category budget and unallocated budget layouts for cleaner spacing and padding.
+- Limited the home screen's weekly spending amount to the remaining monthly budget after expenses.
+
+### Fixed
+
+- Prevented division by zero in the weekly spending calculation.
+- Fixed category monthly budget validation so categories can be saved when the budget setting is disabled.
+- Fixed the category budget text control so tapping it toggles the budget setting correctly.
+
 ## [0.1.1] - 2026-12-28
 
 ### Added
