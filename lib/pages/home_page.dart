@@ -330,7 +330,11 @@ class _WeekStatisticsCard extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("Last 7 Days", style: KTextStyles.regular16),
+                      AutoSizeText(
+                        "Last 7 Days",
+                        style: KTextStyles.regular16,
+                        maxLines: 1,
+                      ),
                       AutoSizeText(
                         formatCurrency(weekExpenseAmountSum),
                         style: KTextStyles.medium28,
